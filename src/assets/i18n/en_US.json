@@ -1,0 +1,31 @@
+{
+  "general.title": "One Hour of Power",
+  "general.welcome": "Welcome",
+  "general.welcome.text": "As a registered user, you have access to additional functions. You can register your team online, use the chat or search for a team or paddler for your own team in the paddler exchange.",
+  "general.login": "Login",
+  "general.logout": "Logout",
+  "general.cancel": "Cancel",
+
+  "registration.info": "Registration takes place via the Login.",
+
+  "forgot_password.description": "For security reasons, please enter your e-mail address and submit the form. Once you have entered the information correctly, you will receive an e-mail from us with a link. Open the link and follow the instructions to create a new password.",
+
+  "nav.results": "Results",
+  "nav.accommodations": "Accommodations",
+  "nav.pictures": "Pictures",
+  "nav.home": "General",
+  "nav.home.news": "Aktuelles",
+  "nav.home.teams": "registered Teams",
+  "nav.home.journey": "Route Map",
+  "nav.home.program": "Program",
+  "nav.home.tender": "Tender",
+  "nav.language.language": "Language",
+  "nav.language.dialog.title": "Please choice the language!",
+  "nav.language.german": "German",
+  "nav.language.english": "English",
+  "nav.instagram.title": "Follow us Instagram",
+  "nav.youtube.title": "Follow us Youtube",
+
+  "form.email.error.invalid": "The email you entered is invalid.",
+  "form.error.required": "Input is required."
+}
