@@ -1,0 +1,8 @@
+<ng-container *ngIf="user$ | async as user; else notLoggedIn">
+  <button mat-button (click)="logout()">{{ 'general.logout' | translate }}</button>
+</ng-container>
+<ng-template #notLoggedIn>
+  <button mat-button (click)="loginSSO()">
+    {{ 'general.login' | translate }}
+  </button>
+</ng-template>

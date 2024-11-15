@@ -1,0 +1,73 @@
+// set theme specific variables
+@import '../variables.scss';
+
+.header-container {
+  height: 500px;
+  background-image: url('../../../assets/img/content/background/Teaser_large.png');
+  background-repeat: no-repeat;
+}
+.header-row {
+  color: $text-color-primary;
+  background-color: $CORPORATE-LIGHT_BROWN;
+  //border-style: solid;
+  //border-color: $CORPORATE-LIGHT;
+  display: flex;
+  //justify-content: space-between;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  opacity: 0.5;
+}
+
+.header-row h1,
+h2,
+h3 {
+  color: $CORPORATE-PRIMARY;
+  margin-bottom: 0;
+}
+
+.first_header_line {
+  background-color: $CORPORATE-PRIMARY;
+  margin: auto;
+  padding: 2px;
+}
+
+.share-tools {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+
+  > li {
+    margin: 5px;
+  }
+}
+
+.instagram {
+  display: flex;
+  margin: 2px;
+  width: 2em;
+  height: 2em;
+  background-image: url('../../../assets/img/instagram/Instagram_Glyph_Black.png');
+  background-repeat: no-repeat;
+  background-size: 2em 2em;
+  background-position: center;
+  &:hover {
+    background-image: url('../../../assets/img/instagram/Instagram_Glyph_Gradient1.png');
+  }
+}
+
+.youtube {
+  display: flex;
+  margin: 2px;
+  width: 2em;
+  height: 2em;
+  background-image: url('../../../assets/img/youtube/youtube_dark.png');
+  background-repeat: no-repeat;
+  background-size: 2em 1.95em;
+  background-position: center;
+  &:hover {
+    background-image: url('../../../assets/img/youtube/youtube_rgb.png');
+  }
+}

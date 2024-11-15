@@ -1,0 +1,22 @@
+//CORPORATE DESIGN COLORS
+
+$CORPORATE-PRIMARY: #2aa3c1; // BLUE
+$CORPORATE-SECONDARY: darken($CORPORATE-PRIMARY, 10%);
+$CORPORATE-LIGHT: lighten($CORPORATE-PRIMARY, 10%);
+$CORPORATE-DARK: darken($CORPORATE-PRIMARY, 20%);
+$CORPORATE-SHADOW: #7f9ecc80; // with alpha transparency
+$CORPORATE-BLACK: #000000; // black
+$CORPORATE-LIGHT_BROWN: #d6d5cb; // light brown
+
+//TEXT COLORS
+
+$text-color-corporate: $CORPORATE-PRIMARY;
+
+$text-color-primary: #222;
+$text-color-secondary: #555;
+$text-color-tertiary: #8b8b8b;
+$text-color-quaternary: #999;
+$text-color-quinary: #eee;
+
+$text-color-inverse: #fff;
+$text-color-special: #ea1919; //RED

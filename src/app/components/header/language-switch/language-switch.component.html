@@ -1,0 +1,16 @@
+<div>
+  <mat-form-field>
+    <mat-label><i class="fa-solid fa-earth-europe"></i>{{ 'nav.language.language' | translate }}</mat-label>
+    <mat-select [value]="currentLang.id" (selectionChange)="setLanguage($event.value)">
+      <mat-option *ngFor="let language of languages" [value]="language.id">
+        {{ getTranslation(language.translation_key) }}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+</div>
+
+<!--<select name="choice">
+  <option *ngFor="let language of languages" value="language.id">
+    {{ language.translation_key | translate }}
+  </option>
+</select>-->

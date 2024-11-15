@@ -1,0 +1,80 @@
+<div class="header-container">
+  <div class="header-row d-flex align-items-center justify-content-between">
+    <div class="ms-4">
+      <h1>One Hour of Power</h1>
+    </div>
+
+    <div class="me-4">
+      <ul class="list-vertical">
+        <!--login section-->
+        <li><app-login /></li>
+        <!--language section-->
+        <li><app-language-switch /></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="row first_header_line">
+  <div class="row justify-content-center">
+    <!-- navigation section -->
+    <div class="col-6 offset-2">
+      <ul ngbNav [(activeId)]="active">
+        <li [ngbNavItem]="1">
+          <div class="d-inline-block" ngbDropdown #navDropDown="ngbDropdown">
+            <button
+              type="button"
+              class="btn btn-outline-primary me-2"
+              id="dropdownManual"
+              ngbDropdownAnchor
+              (focus)="navDropDown.open()"
+            >
+              {{ 'nav.home' | translate }}
+            </button>
+            <div ngbDropdownMenu aria-labelledby="dropdownManual">
+              <button ngbDropdownItem [routerLink]="['/home/news']" class="d-block">
+                {{ 'nav.home.news' | translate }}
+              </button>
+              <button ngbDropdownItem [routerLink]="['/home/teams']" class="d-block">
+                {{ 'nav.home.teams' | translate }}
+              </button>
+              <button ngbDropdownItem [routerLink]="['/home/tender']" class="d-block">
+                {{ 'nav.home.tender' | translate }}
+              </button>
+              <button ngbDropdownItem [routerLink]="['/home/program']" class="d-block">
+                {{ 'nav.home.program' | translate }}
+              </button>
+              <button ngbDropdownItem [routerLink]="['/home/journey']" class="d-block">
+                {{ 'nav.home.journey' | translate }}
+              </button>
+            </div>
+          </div>
+        </li>
+        <li [ngbNavItem]="2">
+          <a ngbNavLink routerLink="/results">{{ 'nav.results' | translate }}</a>
+        </li>
+        <li [ngbNavItem]="3">
+          <a ngbNavLink routerLink="/accommodations">{{ 'nav.accommodations' | translate }}</a>
+        </li>
+        <li [ngbNavItem]="4">
+          <a ngbNavLink routerLink="/pictures">{{ 'nav.pictures' | translate }}</a>
+        </li>
+      </ul>
+    </div>
+    <!-- language switch -->
+    <div class="col-2 offset-1">
+      <ul class="share-tools">
+        <li>
+          <a href="{{ instagram_url }}" target="”_blank”" title="{{ 'nav.instagram.title' | translate }}"
+            ><div class="instagram"></div
+          ></a>
+        </li>
+        <li>
+          <a href="{{ youtube_url }}" target="”_blank”" title="{{ 'nav.youtube.title' | translate }}"
+            ><div class="youtube"></div
+          ></a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
