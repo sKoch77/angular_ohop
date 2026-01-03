@@ -1,28 +1,22 @@
-import { LanguageType } from '../../utils/db-event.types';
 import { ConfigurationsData } from './configurations.interface';
-import { Configurations } from './configurations.model';
+import { Configurations, Language } from './configurations.model';
 
 export class ConfigurationsMapper {
   static fromData(data: ConfigurationsData): Configurations {
     return {
-      selectedLanguage: ConfigurationsMapper.getLanguage(data.defaultLanguage),
-      languages: ConfigurationsMapper.getLanguages(data.languages),
-      instagram_url: data.instagram_url,
-      youtube_url: data.youtube_url,
-      sender_mail_address: data.sender_mail_address,
+      selectedLanguage: { id: data.defaultLanguage },
+      languages: ConfigurationsMapper.mapLanguages(data.languages),
+      sender_mail_addresses: data.sender_mail_addresses || [],
+      dataServerBaseURL: data.dataServerBaseURL,
+      keycloak: data.keycloak,
     };
   }
 
-  private static getLanguages(data: LanguageType[]): { id: LanguageType; translation_key: string }[] {
+  private static mapLanguages(data: string[]): Language[] {
     return data.map(entry => {
       return {
         id: entry,
-        translation_key: entry === 'de_DE' ? 'nav.language.german' : 'nav.language.english',
       };
     });
-  }
-
-  private static getLanguage(data: LanguageType): { id: string; translation_key: string } {
-    return { id: data, translation_key: data === 'de_DE' ? 'nav.language.german' : 'nav.language.english' };
   }
 }

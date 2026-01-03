@@ -1,0 +1,33 @@
+// styling modal component
+@import '../../../../../assets/styles/variables.scss';
+
+.nav-item {
+  font-size: 20px !important;
+}
+
+a.nav-link {
+  padding-left: 10px;
+  &:hover {
+    background-color: $CORPORATE-PRIMARY !important;
+    border-radius: 4px !important;
+  }
+}
+
+.dropdown-menu {
+  border: 0 !important;
+  padding-left: 10px !important;
+}
+
+.dropdown-item {
+  padding-left: 10px !important;
+  font-size: 20px !important;
+  font-family: $CORPORATE-FONT-SAIRA !important;
+  &:hover {
+    border-radius: 4px;
+    background-color: $CORPORATE-PRIMARY_LIGHT !important;
+  }
+}
+
+.smaller-text {
+  font-size: 15px !important;
+}

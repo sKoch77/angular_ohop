@@ -1,0 +1,80 @@
+<div class="race-management-container p-2">
+  <h1 class="pt-2 main-content-heading text-center">{{ 'races.management.heading' | translate }}</h1>
+  <p [innerHTML]="'races.management.description' | translate"></p>
+  <div class="col-12 mb-3">
+    <div class="d-flex justify-content-start">
+      <ul class="list-unstyled list-group list-group-horizontal">
+        <li>
+          <button class="btn btn-outline-primary" type="button" (click)="toggleCreateRaceComponent()">
+            {{ 'races.management.button.create' | translate }}
+          </button>
+        </li>
+        <li class="ms-1">
+          <button class="btn btn-outline-primary" type="button" (click)="toggleUpdateRaceComponent()">
+            {{ 'races.management.button.update' | translate }}
+          </button>
+        </li>
+        <li class="ms-1">
+          <button class="btn btn-outline-primary" type="button" (click)="toggleAddTeamComponent()">
+            {{ 'races.management.button.add-team' | translate }}
+          </button>
+        </li>
+        <li class="ms-1">
+          <button class="btn btn-outline-danger" type="button" (click)="open(deleteRace)">
+            {{ 'races.management.button.delete' | translate }}
+          </button>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <!-- Create Race Component -->
+  <ng-container *ngIf="createRaceVisible">
+    <app-race-create (terminated)="toggleCreateRaceComponent()"></app-race-create>
+  </ng-container>
+  <!-- Add Team Component -->
+  <ng-container *ngIf="addTeamVisible">
+    <ng-container *ngIf="currentRace">
+      <app-add-team [currentRace]="currentRace" (closeComponent)="toggleAddTeamComponent()"></app-add-team>
+    </ng-container>
+  </ng-container>
+  <!-- Update Race Component -->
+  <ng-container *ngIf="updateRaceVisible">
+    <ng-container *ngIf="currentRace">
+      <app-race-update [currentRace]="currentRace" (closeComponent)="toggleUpdateRaceComponent()"></app-race-update>
+    </ng-container>
+  </ng-container>
+  <!-- Initial Race Creation Component -->
+  <ng-template #create>
+    <div class="col-12 mb-3 chat-entry-create">
+      <app-race-create></app-race-create>
+    </div>
+  </ng-template>
+  <div class="col-12">
+    <ng-container *ngIf="currentRace">
+      <app-race-table [currentRace]="currentRace"></app-race-table>
+      <div class="d-flex justify-content-end mt-2">
+        <ul class="list-unstyled list-group list-group-horizontal">
+          <li>
+            <button class="btn btn-primary" type="button" (click)="open(publishRace)">
+              {{ 'races.management.button.publish' | translate }}
+            </button>
+          </li>
+        </ul>
+      </div>
+    </ng-container>
+  </div>
+</div>
+
+<!--Publish Modal -->
+<ng-template #publishRace let-modal>
+  <ng-container *ngIf="currentRace">
+    <app-race-publish [currentRace]="currentRace" (closeModal)="modal.close()"></app-race-publish>
+  </ng-container>
+</ng-template>
+
+<!-- Delete Modal -->
+<ng-template #deleteRace let-modal>
+  <ng-container *ngIf="currentRace">
+    <app-delete-race [currentRace]="currentRace" (closeModal)="modal.close()"></app-delete-race>
+  </ng-container>
+</ng-template>

@@ -1,0 +1,58 @@
+<ng-container *ngIf="!isModal; else modalTemplate">
+  <h2 class="modal-title text-center">{{ 'teams.management.title.create' | translate }}</h2>
+  <p [innerHTML]="'teams.management.description.create' | translate"></p>
+
+  <form [formGroup]="teamForm">
+    <formly-form [form]="teamForm" [fields]="teamFields" [model]="teamModel"></formly-form>
+  </form>
+
+  <div class="row">
+    <div class="d-flex align-items-center justify-content-left mb-2">
+      <div class="me-1 ps-2 offset-md-1">
+        <button type="submit" class="btn btn-primary" (click)="open(confirmation)">
+          {{ 'general.create' | translate }}
+        </button>
+      </div>
+      <div class="me-1">
+        <button type="button" class="btn btn-outline-secondary" (click)="close()">
+          {{ 'general.cancel' | translate }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <ng-template #confirmation let-modal>
+    <app-confirm-dialog-new
+      [textLocalizationKey]="teamForm.invalid ? 'general.form.invalid.description' : 'general.confirmation.text'"
+      [errorModal]="teamForm.invalid ? true : false"
+      (closeModal)="submit($event)"
+    ></app-confirm-dialog-new>
+  </ng-template>
+</ng-container>
+
+<ng-template #modalTemplate>
+  <div class="modal-header background-color-corporate-light-brown">
+    <h4
+      class="modal-title"
+      id="modal-basic-title"
+      [innerHTML]="'teams.management.component.update.title' | translate: { name: team.name }"
+    ></h4>
+  </div>
+  <div class="manage-teams row p-2">
+    <div class="col-12">
+      <form [formGroup]="teamForm">
+        <formly-form [form]="teamForm" [fields]="teamFields" [model]="teamModel"></formly-form>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-footer background-color-corporate-light-brown">
+    <button type="button" class="btn btn-secondary" (click)="closeCreationModal()">
+      {{ 'general.cancel' | translate }}
+    </button>
+    <button type="button" class="btn btn-primary" (click)="createTeam()">
+      {{ 'general.save' | translate }}
+    </button>
+  </div>
+</ng-template>

@@ -3,7 +3,6 @@ import { Configurations } from '../../models/configurations/configurations.model
 import { Observable, of } from 'rxjs';
 import { ConfigurationsMapper } from '../../models/configurations/configurations.mapper';
 import { environment } from '../../../environments/environment';
-import { getLanguageType } from '../../utils/operators';
 
 /**
  * The Configurations Service handles the interaction with the REST API concerning appliction configurations.
@@ -13,11 +12,11 @@ export class ConfigurationService {
   getConfigurations(): Observable<Configurations> {
     return of(
       ConfigurationsMapper.fromData({
-        defaultLanguage: getLanguageType(environment.defaultLocale),
-        languages: environment.locales.map(locale => getLanguageType(locale)),
-        instagram_url: environment.instagramURL,
-        youtube_url: environment.youtubeURL,
-        sender_mail_address: environment.sender_mail_address,
+        defaultLanguage: environment.defaultLocale,
+        languages: environment.locales,
+        sender_mail_addresses: environment.sender_mail_addresses,
+        dataServerBaseURL: environment.dataServerBaseURL,
+        keycloak: environment.keycloak,
       })
     );
   }

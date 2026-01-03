@@ -4,35 +4,119 @@
 // styling header component
 @import 'component/header';
 
-// fontawesome free icons
-@import '@fortawesome/fontawesome-free/css/all.css';
+// styling header component
+@import 'theme';
+
+@import 'component/back-to-top';
+
+// styling accommodations component
+@import 'component/accommodations';
+
+// styling results component
+@import 'component/results';
+
+// styling statistics component
+@import 'component/statistics';
+
+// styling teams component
+@import 'component/teams';
+
+// styling chat component
+@import 'component/chat';
+
+// styling articles component
+@import 'component/articles';
+
+// styling task-board component
+@import 'component/task-board';
+
+// styling cookies component
+@import 'component/cookies';
+
+// styling buttons
+@import 'component/buttons';
+
+// styling icons
+@import 'component/icons';
+
+// styling forms
+@import 'component/forms/race-registration-form';
 
 body {
-  font-size: 16px;
-  font-family: Helvetica, Arial, sans-serif;
-  color: $text-color-primary;
+  font-size: 18px;
+  font-family: $CORPORATE-FONT-ROBOTO;
+  color: $CORPORATE-BLACK;
 }
 
-h1,
-h2,
-h3 {
-  color: $text-color-corporate;
+.card-text {
+  font-size: 14px;
+  font-family: $CORPORATE-FONT-ROBOTO;
 }
 
-.list-vertical {
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  padding: 0;
-  margin: 0;
-  list-style: none;
+.main-content-heading {
+  font-family: $CORPORATE-FONT-SAIRA;
+  color: $CORPORATE-BLACK;
 }
 
-.list-horizontal {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 0;
-  margin: 0;
-  list-style: none;
+.registration-info-link {
+  font-family: $CORPORATE-FONT-SAIRA;
+  text-decoration: none;
+  color: darken($CORPORATE-PRIMARY, 40%);
+
+  &:hover {
+    color: darken($CORPORATE-PRIMARY, 10%);
+    font-weight: bold;
+  }
+}
+
+.info-block {
+  padding-left: 10px;
+  padding-right: 10px;
+  padding-bottom: 5px;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  font-family: $CORPORATE-FONT-SAIRA;
+  background-color: $CORPORATE-LIGHT_BROWN_0;
+  border: 1px solid $CORPORATE-PRIMARY;
+  border-radius: 10px;
+  width: fit-content;
+}
+
+.info-label {
+  padding-top: 10px;
+  color: $CORPORATE-PRIMARY;
+  font-size: 18px;
+  text-align: left;
+}
+
+.required-fields-note {
+  font-size: 14px;
+  color: $CORPORATE-DARK;
+  font-style: italic;
+  font-family: $CORPORATE-FONT-SAIRA;
+}
+
+.validation-message {
+  font-size: 14px;
+  color: $CORPORATE-RED;
+  font-style: italic;
+  font-family: $CORPORATE-FONT-SAIRA;
+}
+
+.div-spacer {
+  color: $CORPORATE-PRIMARY;
+  margin-top: 30px;
+  margin-bottom: 30px;
+}
+
+.confirmation-dialog-header {
+  background-color: $CORPORATE-PRIMARY;
+  color: $CORPORATE-WHITE;
+  font-family: $CORPORATE-FONT-SAIRA;
+}
+
+.confirmation-dialog-validation-error-header {
+  background-color: $CORPORATE-RED;
+  font-family: $CORPORATE-FONT-SAIRA;
+  color: $CORPORATE-WHITE;
 }

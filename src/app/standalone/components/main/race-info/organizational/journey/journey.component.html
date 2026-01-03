@@ -1,0 +1,28 @@
+<div class="row m-2">
+  <div class="col-lg-6 d-none d-lg-block">
+    <app-image cssClass="img-fluid" height="100%" [imageName]="imageUrl" />
+  </div>
+
+  <div class="col-12 col-lg-6">
+    <h2 class="main-content-heading">{{ 'journey.title' | translate }}</h2>
+    <br />
+    <h4 class="main-content-heading">{{ 'journey.map.location.subtitle' | translate }}</h4>
+    <address>
+      SEZ Kloster<br />
+      Klosterstraße 1<br />
+      07929 Saalburg-Ebersdorf<br />
+      <a
+        href="https://www.google.com/maps/place/SEZ+Kloster/@50.515999,11.7291031,17z"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {{ 'journey.map.location.link' | translate }}
+      </a>
+    </address>
+    <h4 class="main-content-heading">{{ 'journey.map.trailer.subtitle' | translate }} (1)</h4>
+    <p [innerHTML]="'journey.map.trailer.description' | translate"></p>
+    <p class="font_roboto">{{ 'journey.map.description' | translate }}</p>
+    <h4 class="main-content-heading">{{ 'journey.map.parking.subtitle' | translate }} (2)</h4>
+    <p [innerHTML]="'journey.map.parking.description' | translate"></p>
+  </div>
+</div>

@@ -1,0 +1,20 @@
+<div class="row m-1 p-1 statistics-slot-medium">
+  <div class="col-12">
+    <h4 class="main-content-heading">{{ 'statistics.average-speed.title' | translate }}</h4>
+    <p>{{ 'statistics.average-speed.description' | translate }}</p>
+    <div *ngIf="speedSeries[0].series.length > 0" class="font_roboto">
+      <ngx-charts-line-chart
+        [scheme]="'cool'"
+        [showXAxisLabel]="true"
+        [showYAxisLabel]="true"
+        [xAxis]="true"
+        [yAxis]="true"
+        [autoScale]="true"
+        [xAxisLabel]="'statistics.average-speed.graph.year.label' | translate"
+        [yAxisLabel]="'statistics.average-speed.graph.velocity.label' | translate"
+        [results]="speedSeries"
+      >
+      </ngx-charts-line-chart>
+    </div>
+  </div>
+</div>

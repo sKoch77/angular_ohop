@@ -1,0 +1,22 @@
+<div class="modal-header background-color-corporate">
+  <h4
+    class="modal-title font_cinzel"
+    id="modal-basic-title"
+    [innerHTML]="'races.management.component.time.title' | translate: { teamName: teamName }"
+  ></h4>
+</div>
+<div class="modal-body">
+  <p [innerHTML]="'races.management.component.time.description' | translate"></p>
+  <mat-form-field>
+    <mat-label>{{ 'general.time' | translate }}</mat-label>
+    <input matInput type="text" [(ngModel)]="time" />
+  </mat-form-field>
+</div>
+<div class="modal-footer background-color-corporate-light-brown">
+  <button type="button" class="btn btn-outline-secondary" (click)="closeTimeModal()">
+    {{ 'general.cancel' | translate }}
+  </button>
+  <button type="button" class="btn btn-primary" (click)="changeTime()">
+    {{ 'general.save' | translate }}
+  </button>
+</div>

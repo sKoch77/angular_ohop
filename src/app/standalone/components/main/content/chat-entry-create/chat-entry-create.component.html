@@ -1,0 +1,30 @@
+<div class="row m-2 p-4 chat-entry-create">
+  <div class="modal-body">
+    <form [formGroup]="createEntryForm">
+      <formly-form
+        [form]="createEntryForm"
+        [fields]="createEntryFields"
+        [model]="createEntryModel"
+        [options]="options"
+      ></formly-form>
+      <button
+        type="button"
+        class="btn btn-primary me-2"
+        style="width: 150px"
+        (click)="submit()"
+        [disabled]="createEntryForm.invalid"
+      >
+        {{ 'general.create' | translate }}
+      </button>
+      <button
+        *ngIf="canBeCancelled"
+        type="button"
+        class="btn btn-outline-primary"
+        style="width: 150px"
+        (click)="close()"
+      >
+        {{ 'general.cancel' | translate }}
+      </button>
+    </form>
+  </div>
+</div>

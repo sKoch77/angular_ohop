@@ -1,0 +1,8 @@
+<h2 mat-dialog-title>{{'general.confirmation.header' | translate}}</h2>
+<mat-dialog-content>
+  {{'general.confirmation.text' | translate}}
+</mat-dialog-content>
+<mat-dialog-actions>
+  <button mat-button mat-dialog-close >{{'general.no' | translate}}</button>
+  <button mat-button mat-dialog-close cdkFocusInitial (click)="confirm()">{{'general.yes' | translate}}</button>
+</mat-dialog-actions>

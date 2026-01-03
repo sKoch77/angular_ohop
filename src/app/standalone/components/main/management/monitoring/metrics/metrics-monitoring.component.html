@@ -1,0 +1,68 @@
+<div class="list-container p-2">
+  <div class="col-12">
+    <h1 class="main-content-heading text-center">{{ 'monitoring.management.metrics.title' | translate }}</h1>
+    <div *ngIf="metrics$ | async as metrics">
+      <div class="row">
+        <!-- registrated users -->
+        <div class="col-md-3">
+          <div class="row d-flex-row align-items-center">
+            <div class="col-6 text-end">
+              <i class="bi bi-person-circle"></i>
+            </div>
+            <div class="col-6 number-display">
+              {{ numberOfUsers$ | async }}
+            </div>
+            <div class="col-12 description-text text-center ps-2">
+              {{ 'monitoring.management.metrics.registered-users' | translate }}
+            </div>
+          </div>
+        </div>
+
+        <!-- download metric -->
+        <div class="col-md-3">
+          <div class="row d-flex-row align-items-center">
+            <div class="col-6 text-end">
+              <i class="bi bi-download"></i>
+            </div>
+            <div class="col-6 number-display">
+              {{ metrics.downloadsRegistrationFormular }}
+            </div>
+            <div class="col-12 description-text text-center ps-2">
+              {{ 'monitoring.management.metrics.downloads-registration-formular' | translate }}
+            </div>
+          </div>
+        </div>
+
+        <!-- race registration requests metric -->
+        <div class="col-md-3">
+          <div class="row d-flex-row align-items-center">
+            <div class="col-6 text-end">
+              <i class="bi bi-question-circle"></i>
+            </div>
+            <div class="col-6 number-display">
+              {{ metrics.raceRegistrationRequests }}
+            </div>
+            <div class="col-12 description-text text-center ps-2">
+              {{ 'monitoring.management.metrics.race-registration-requests' | translate }}
+            </div>
+          </div>
+        </div>
+
+        <!-- race registration approvals metric -->
+        <div class="col-md-3">
+          <div class="row d-flex-row align-items-center">
+            <div class="col-6 text-end">
+              <i class="bi bi-check-square"></i>
+            </div>
+            <div class="col-6 number-display">
+              {{ metrics.raceRegistrationApprovals }}
+            </div>
+            <div class="col-12 description-text text-center ps-2">
+              {{ 'monitoring.management.metrics.race-registration-approvals' | translate }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

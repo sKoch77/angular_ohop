@@ -1,0 +1,21 @@
+<div class="accommodations-management-container p-2">
+  <h1 class="pt-2 main-content-heading text-center">{{ 'accommodations.management.heading' | translate }}</h1>
+  <p [innerHTML]="'accommodations.management.description' | translate"></p>
+  <div class="col-12 mb-3">
+    <div class="d-flex justify-content-start">
+      <button class="btn btn-outline-primary" type="button" (click)="toggleCreateAccommodationsComponent()">
+        {{ 'accommodations.management.create.button' | translate }}
+      </button>
+    </div>
+  </div>
+  <!-- Create Accommodations Component -->
+  <ng-container *ngIf="createAccommodationsVisible">
+    <div class="col-12 chat-entry-create">
+      <app-accommodations-create (terminated)="toggleCreateAccommodationsComponent()"></app-accommodations-create>
+    </div>
+  </ng-container>
+
+  <div class="col-12">
+    <app-accommodations-list [accommodations$]="accommodations$"></app-accommodations-list>
+  </div>
+</div>

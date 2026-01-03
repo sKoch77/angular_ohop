@@ -1,0 +1,20 @@
+<div id="carouselArticlesControls" class="carousel slide carousel-fade article-carousel">
+  <div class="carousel-inner">
+    <div
+      *ngFor="let article of articles$ | async; let first = first"
+      class="carousel-item"
+      [ngClass]="{ active: first }"
+    >
+      <app-article [article]="article"></app-article>
+    </div>
+
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselArticlesControls" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselArticlesControls" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Next</span>
+    </button>
+  </div>
+</div>

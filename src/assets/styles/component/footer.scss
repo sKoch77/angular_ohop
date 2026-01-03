@@ -1,0 +1,47 @@
+.footer {
+  background-color: $CORPORATE-LIGHT_BROWN_DARKEN;
+  padding: 2px;
+}
+
+.table-imprint {
+  border: hidden;
+}
+
+.sub-table-imprint {
+  @extend .table-imprint;
+}
+
+.table-header-column {
+  padding-right: 20px;
+}
+
+.table-column {
+  padding-right: 20px;
+}
+
+.footer-list {
+  list-style: none;
+  font-family: $CORPORATE-FONT-ROBOTO;
+  font-weight: 500;
+  font-style: normal;
+  color: $CORPORATE-BLUE;
+}
+
+.footer-list-h1 {
+  color: $CORPORATE-BLACK;
+  font-family: $CORPORATE-FONT-RIGHTEOUS;
+}
+
+.footer-list-h3 {
+  color: $CORPORATE-BLACK;
+  font-family: $CORPORATE-FONT-CINZEL;
+}
+
+.fit-picture {
+  width: 50px;
+  height: 50px;
+}
+
+.imprint {
+  font-family: $CORPORATE-FONT-CINZEL;
+}

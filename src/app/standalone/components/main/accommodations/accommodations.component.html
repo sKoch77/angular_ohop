@@ -1,0 +1,8 @@
+<div class="accommodations-container p-2">
+  <h1 class="pt-2 main-content-heading text-center">{{ 'accommodations.title' | translate }}</h1>
+  <p class="font_roboto">{{ 'accommodations.description' | translate }}</p>
+
+  <ng-container *ngFor="let accommodation of accommodations$ | async; let i = index" class="list-group-item">
+    <app-accommodations-details [accommodation]="accommodation"></app-accommodations-details>
+  </ng-container>
+</div>

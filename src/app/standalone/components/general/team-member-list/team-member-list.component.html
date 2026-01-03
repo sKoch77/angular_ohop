@@ -1,0 +1,33 @@
+<div class="col-12">
+  <form [formGroup]="membersForm">
+    <formly-form [form]="membersForm" [fields]="membersFormFields" [model]="membersFormlyModel"></formly-form>
+  </form>
+  <div class="row">
+    <div class="d-flex align-items-center justify-content-left mb-2">
+      <div class="me-1 ps-2 offset-md-1">
+        <button type="submit" class="btn btn-primary" (click)="open(confirmation)">
+          {{ 'race.registration.members.form.submit.button' | translate }}
+        </button>
+      </div>
+      <div class="me-1">
+        <button type="button" class="btn btn-outline-secondary" (click)="close()">
+          {{ 'general.cancel' | translate }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Confirmation Modal -->
+<ng-template #confirmation let-modal>
+  <ng-container *ngIf="membersForm.invalid; else confirmDialog">
+    <app-confirm-dialog-new
+      [textLocalizationKey]="'race.registration.form.member.invalid'"
+      [errorModal]="true"
+      (closeModal)="closeModal(false)"
+    ></app-confirm-dialog-new>
+  </ng-container>
+  <ng-template #confirmDialog>
+    <app-confirm-dialog-new (closeModal)="closeModal($event)"></app-confirm-dialog-new>
+  </ng-template>
+</ng-template>

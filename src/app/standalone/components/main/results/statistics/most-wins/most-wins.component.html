@@ -1,0 +1,20 @@
+<div class="row m-1 p-1 statistics-slot-medium">
+  <div class="col-12">
+    <h4 class="main-content-heading">{{ 'statistics.most-wins.title' | translate }}</h4>
+    <p>{{ 'statistics.most-wins.description' | translate }}</p>
+    <div *ngIf="wins.length > 0" class="font_roboto">
+      <ngx-charts-bar-vertical
+        [scheme]="'cool'"
+        [showXAxisLabel]="true"
+        [showYAxisLabel]="true"
+        [xAxis]="true"
+        [yAxis]="true"
+        [gradient]="true"
+        [xAxisLabel]="'statistics.most-wins.graph.team.label' | translate"
+        [yAxisLabel]="'statistics.most-wins.graph.wins.label' | translate"
+        [results]="wins"
+      >
+      </ngx-charts-bar-vertical>
+    </div>
+  </div>
+</div>

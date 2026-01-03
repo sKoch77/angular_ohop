@@ -1,0 +1,32 @@
+<div class="row m-1 p-1 statistics-slot-medium">
+  <div class="col-12">
+    <h4 class="main-content-heading">{{ 'statistics.team-places.title' | translate }}</h4>
+    <p>{{ 'statistics.team-places.description' | translate }}</p>
+
+    <div class="select-container">
+      <mat-form-field>
+        <mat-label>{{ 'teams.search.filter.placeholder' | translate }}</mat-label>
+        <mat-select [(ngModel)]="selectedTeamId" (selectionChange)="onTeamSelected()">
+          <mat-option *ngFor="let team of teams" [value]="team.id">
+            {{ team.name }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <div class="chart-container" *ngIf="chartData">
+      <ngx-charts-line-chart
+        [scheme]="'cool'"
+        [showXAxisLabel]="true"
+        [showYAxisLabel]="true"
+        [xAxis]="true"
+        [yAxis]="true"
+        [xAxisLabel]="'statistics.average-speed.graph.year.label' | translate"
+        [yAxisLabel]="'general.place' | translate"
+        [timeline]="false"
+        [results]="chartData"
+      >
+      </ngx-charts-line-chart>
+    </div>
+  </div>
+</div>

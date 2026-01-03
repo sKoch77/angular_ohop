@@ -1,0 +1,35 @@
+<div class="row">
+  <h2>{{ 'races.management.title.create' | translate }}</h2>
+  <p [innerHTML]="'races.management.description.create' | translate"></p>
+
+  <div class="col-12">
+    <form [formGroup]="raceForm" (ngSubmit)="triggerResult('submit')">
+      <formly-form [form]="raceForm" [fields]="preparingFormFields" [model]="raceModel"></formly-form>
+
+      <div *ngIf="raceForm.get('createArticle')?.value" class="article-form-section" class="row">
+        <div class="offset-1 col-10 chat-entry-create background-color-corporate-lighter-brown mb-2">
+          <h3>{{ 'articles.management.create.title' | translate }}</h3>
+          <p [innerHTML]="'articles.management.create.description' | translate"></p>
+          <formly-form [form]="articleForm" [fields]="articleFields" [model]="articleModel"></formly-form>
+        </div>
+      </div>
+
+      <div *ngIf="raceForm.get('sendAnnouncementEmail')?.value" class="article-form-section" class="row">
+        <div class="offset-1 col-10 chat-entry-create background-color-corporate-lighter-brown mb-2">
+          <h3>{{ 'email.create.title' | translate }}</h3>
+          <p [innerHTML]="'email.create.description' | translate"></p>
+          <formly-form [form]="emailForm" [fields]="emailFields" [model]="emailModel"></formly-form>
+        </div>
+      </div>
+
+      <formly-form [form]="raceForm" [fields]="mainRaceFields" [model]="raceModel"></formly-form>
+
+      <app-confirm-dialog
+        [canBeCanceled]="true"
+        [isFormInvalid]="raceForm.invalid"
+        [buttonText]="'races.management.button.create'"
+        (dialogResult)="triggerResult($event)"
+      ></app-confirm-dialog>
+    </form>
+  </div>
+</div>

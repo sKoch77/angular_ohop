@@ -1,0 +1,18 @@
+<div class="modal-header">
+  <h4
+    class="modal-title"
+    id="modal-basic-title"
+    [innerHTML]="'users.management.gdpr.modal.title' | translate: { name: getCurrentUserName() }"
+  ></h4>
+</div>
+<div class="modal-body">
+  <p [innerHTML]="'users.management.gdpr.modal.description' | translate"></p>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-secondary" (click)="closeUpdateModal()">
+      {{ 'general.cancel' | translate }}
+    </button>
+    <button type="button" class="btn btn-primary" (click)="sendEmail()">
+      {{ 'general.email.button' | translate }}
+    </button>
+  </div>
+</div>

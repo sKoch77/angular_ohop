@@ -1,0 +1,146 @@
+<div class="row pe-2">
+  <div class="offset-1 col-md-2 text-center">
+    <span class="span-label">{{ 'races.management.component.details.day.label' | translate }}</span
+    ><br />
+    <span class="span-value">{{ currentRace.day }}{{ currentRace.year }}</span>
+  </div>
+  <div class="col-md-2 text-center">
+    <span class="span-label">{{ 'races.management.component.details.attendees.label' | translate }}</span
+    ><br />
+    <span class="span-value">{{ attendees }}</span>
+  </div>
+  <div class="col-md-2 text-center">
+    <div class="d-flex flex-column">
+      <div class="d-flex justify-content-center">
+        <span class="span-label">{{ 'races.management.component.details.distance.label' | translate }}</span
+        ><br />
+      </div>
+      <div class="d-flex justify-content-center">
+        <ul class="list-unstyled li-value">
+          <li *ngFor="let team of currentRace.teamsWithTheLongestJourney; index as i" class="text-start">
+            {{ i + 1 }}: {{ team.teamName }} ({{ team.distance }} km)
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-2 text-center">
+    <div class="d-flex flex-column">
+      <div class="d-flex justify-content-center">
+        <span class="span-label">{{ 'races.management.component.details.female.label' | translate }}</span
+        ><br />
+      </div>
+      <div class="d-flex justify-content-center">
+        <ul class="list-unstyled li-value">
+          <li *ngFor="let team of currentRace.teamsWithTheMostWoman; index as i" class="text-start">
+            {{ i + 1 }}: {{ team.teamName }} ({{ team.womanCount }})
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-2 text-center">
+    <div class="d-flex flex-column">
+      <div class="d-flex justify-content-center">
+        <span class="span-label">{{ 'races.management.component.details.age.label' | translate }}</span
+        ><br />
+      </div>
+      <div class="d-flex justify-content-center">
+        <ul class="list-unstyled li-value">
+          <li *ngFor="let team of currentRace.teamsWithTheHighestAverageAge; index as i" class="text-start">
+            {{ i + 1 }}: {{ team.teamName }} ({{ team.averageAge }} Jahre)
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="list-container">
+  <div class="mx-2 mt-2">
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th scope="col">
+            {{ 'races.management.component.table.subtitle.place' | translate }}
+          </th>
+          <th scope="col">
+            {{ 'races.management.component.table.subtitle.name' | translate }}
+          </th>
+          <th scope="col">
+            {{ 'races.management.component.table.subtitle.time' | translate }}
+          </th>
+          <th scope="col">{{ 'general.actions' | translate }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (result of resultsOnPage$ | async; track result; let i = $index) {
+          <tr>
+            <td>{{ i + 1 }}</td>
+            <td>
+              {{ result.teamName }}
+            </td>
+            <td>
+              {{ result.time }}
+            </td>
+            <td>
+              <button
+                type="button"
+                class="btn btn-link trash-color"
+                (click)="open(unassignTeam, result)"
+                title="{{ 'races.management.unassign.button.tooltip' | translate }}"
+              >
+                <i class="bi bi-trash3"></i>
+              </button>
+              <button
+                type="button"
+                class="btn btn-link trash-color"
+                (click)="open(manageTime, result)"
+                title="{{ 'races.management.time.button.tooltip' | translate }}"
+              >
+                <i class="bi bi-stopwatch"></i>
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <div class="row px-2">
+    <div class="col-6">
+      <ngb-pagination
+        [collectionSize]="collectionSize"
+        [(page)]="page"
+        [pageSize]="pageSize"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="onPageChange(page)"
+      >
+      </ngb-pagination>
+    </div>
+    <div class="col-6">
+      <div class="d-flex justify-content-end">
+        <select class="form-select select-page-size" [(ngModel)]="pageSize" (ngModelChange)="onPageSizeChange()">
+          <option [ngValue]="10" selected>{{ 'general.table.size.elements' | translate }}: 10</option>
+          <option [ngValue]="15">{{ 'general.table.size.elements' | translate }}: 15</option>
+          <option [ngValue]="30">{{ 'general.table.size.elements' | translate }}: 30</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Unassign Team Modal -->
+<ng-template #unassignTeam let-modal>
+  <app-race-unassign-team
+    [team]="(selectedTeam$ | async)!"
+    [currentRace]="currentRace"
+    [currentResult]="selectedResult"
+    (closeModal)="modal.close()"
+  ></app-race-unassign-team>
+</ng-template>
+<!-- Add Time Modal -->
+<ng-template #manageTime let-modal>
+  <app-race-manage-time [result]="selectedResult" (closeModal)="modal.close(); sortEntries()"></app-race-manage-time>
+</ng-template>

@@ -1,16 +1,18 @@
-export const environment = {
-  production: false,
+import { Environment } from './environment.model';
 
-  restClientBaseURL: 'http://localhost:9090',
-  identityProviderURL: 'https://identity.example.com',
-  instagramURL: 'https://www.instagram.com/onehourofpower/',
-  youtubeURL: 'https://www.youtube.com/@DracoJenensis',
+export const environment: Environment = {
+  dataServerBaseURL: 'http://localhost:9081',
   locales: ['en_US', 'de_DE'],
   defaultLocale: 'de_DE',
-  sender_mail_address: 'draco.jenensis@googlemail.com',
+  sender_mail_addresses: ['testUser@test.de'],
 
   // KeyCloak settings
-  issuer: 'http://localhost:8090/realms/OHOP',
-  clientId: 'ohop_angular',
-  showDebugInformation: true,
+  keycloak: {
+    realm: 'realm_name',
+    baseUrl: 'http://localhost:8081',
+    client: 'client_name',
+    pkceMethod: false,
+    redirectUri: window.location.origin,
+    silentRefreshRedirectUri: window.location.origin + '/silent-refresh.html',
+  },
 };

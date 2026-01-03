@@ -1,0 +1,15 @@
+<div class="monitoring-container p-2">
+  <h1 class="pt-2 main-content-heading text-center">{{ 'monitoring.title' | translate }}</h1>
+  <p [innerHTML]="'monitoring.description' | translate"></p>
+
+  <app-metrics-monitoring></app-metrics-monitoring>
+  <app-registrations-monitoring
+    class="pt-4"
+    [raceRegistrations$]="raceRegistrations$"
+    [currentRace$]="currentRace$"
+  ></app-registrations-monitoring>
+  <app-chats-monitoring
+    [paddleMarketChats$]="paddleMarketChats$"
+    [guestBookChats$]="guestBookChats$"
+  ></app-chats-monitoring>
+</div>

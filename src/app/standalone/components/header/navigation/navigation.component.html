@@ -1,0 +1,175 @@
+<ul class="navbar-nav flex-grow-1 pe-3">
+  <li class="nav-item">
+    <a class="nav-link" aria-current="page" routerLink="/home" data-bs-dismiss="offcanvas">{{
+      'nav.home' | translate
+    }}</a>
+  </li>
+  <li class="nav-item dropdown">
+    <a
+      *ngIf="(user$ | async)?.isAdmin || (user$ | async)?.isMember"
+      class="nav-link dropdown-toggle"
+      href="#"
+      role="button"
+      data-bs-toggle="dropdown"
+      aria-expanded="false"
+      >{{ 'nav.management' | translate }}</a
+    >
+    <ul class="dropdown-menu">
+      <li>
+        <a
+          *ngIf="(user$ | async)?.isAdmin || (user$ | async)?.isMember"
+          class="dropdown-item"
+          routerLink="/monitoring"
+          data-bs-dismiss="offcanvas"
+          >{{ 'nav.management.monitoring' | translate }}</a
+        >
+      </li>
+      <li>
+        <a
+          *ngIf="(user$ | async)?.isAdmin"
+          class="dropdown-item"
+          routerLink="/news-management"
+          data-bs-dismiss="offcanvas"
+          >{{ 'nav.management.news' | translate }}</a
+        >
+      </li>
+      <li>
+        <a
+          *ngIf="(user$ | async)?.isAdmin"
+          class="dropdown-item"
+          routerLink="/accommodations-management"
+          data-bs-dismiss="offcanvas"
+          >{{ 'nav.management.accommodations' | translate }}</a
+        >
+      </li>
+      <li>
+        <a
+          *ngIf="(user$ | async)?.isAdmin"
+          class="dropdown-item"
+          routerLink="/users-management"
+          data-bs-dismiss="offcanvas"
+          >{{ 'nav.management.users' | translate }}</a
+        >
+      </li>
+      <li>
+        <a
+          *ngIf="(user$ | async)?.isAdmin"
+          class="dropdown-item"
+          routerLink="/races-management"
+          data-bs-dismiss="offcanvas"
+          >{{ 'nav.management.races' | translate }}</a
+        >
+      </li>
+      <li>
+        <a
+          *ngIf="(user$ | async)?.isAdmin"
+          class="dropdown-item"
+          routerLink="/teams-management"
+          data-bs-dismiss="offcanvas"
+          >{{ 'nav.management.teams' | translate }}</a
+        >
+      </li>
+      <li>
+        <a
+          *ngIf="(user$ | async)?.isAdmin || (user$ | async)?.isMember"
+          class="dropdown-item"
+          routerLink="/planning-management"
+          data-bs-dismiss="offcanvas"
+          >{{ 'nav.management.planning' | translate }}</a
+        >
+      </li>
+    </ul>
+  </li>
+  <li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">{{
+      'nav.race' | translate
+    }}</a>
+    <ul class="dropdown-menu">
+      <li>
+        <a class="dropdown-item" routerLink="/organizational" data-bs-dismiss="offcanvas">{{
+          'nav.organizational' | translate
+        }}</a>
+      </li>
+      <li>
+        <a class="dropdown-item" routerLink="/registration" data-bs-dismiss="offcanvas">{{
+          'nav.race.registration' | translate
+        }}</a>
+      </li>
+      <li>
+        <a class="dropdown-item" routerLink="/teams" data-bs-dismiss="offcanvas">{{ 'nav.race.teams' | translate }}</a>
+      </li>
+      <li>
+        <a
+          class="dropdown-item"
+          routerLink="/race-info"
+          fragment="rules-section"
+          (click)="closeOffcanvasAndNavigate('/race-info', 'rules-section')"
+          >{{ 'nav.organizational.rules' | translate }}</a
+        >
+      </li>
+      <li>
+        <a
+          class="dropdown-item"
+          routerLink="/race-info"
+          fragment="journey-section"
+          (click)="closeOffcanvasAndNavigate('/race-info', 'journey-section')"
+          >{{ 'journey.title' | translate }}</a
+        >
+      </li>
+    </ul>
+  </li>
+  <li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">{{
+      'nav.results' | translate
+    }}</a>
+    <ul class="dropdown-menu">
+      <li>
+        <a class="dropdown-item" routerLink="/results" data-bs-dismiss="offcanvas">{{
+          'nav.results.race' | translate
+        }}</a>
+      </li>
+      <li>
+        <a class="dropdown-item" routerLink="/statistics" data-bs-dismiss="offcanvas">{{
+          'nav.results.statistics' | translate
+        }}</a>
+      </li>
+    </ul>
+  </li>
+
+  <li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">{{
+      'chats.general.title' | translate
+    }}</a>
+    <ul class="dropdown-menu">
+      <li>
+        <a class="dropdown-item" routerLink="/guestbook" data-bs-dismiss="offcanvas">{{
+          'chats.guest-book.title' | translate
+        }}</a>
+      </li>
+      <li>
+        <a class="dropdown-item" routerLink="/paddle-market" data-bs-dismiss="offcanvas">{{
+          'chats.paddler-exchange.title' | translate
+        }}</a>
+      </li>
+    </ul>
+  </li>
+
+  <li class="nav-item">
+    <a class="nav-link" aria-current="page" routerLink="/accommodations" data-bs-dismiss="offcanvas">{{
+      'nav.accommodations' | translate
+    }}</a>
+  </li>
+  <hr class="div-spacer" />
+  <li class="nav-item">
+    <a class="nav-link smaller-text" aria-current="page" routerLink="/imprint" data-bs-dismiss="offcanvas">{{
+      'general.imprint.link' | translate
+    }}</a>
+  </li>
+
+  <li class="nav-item">
+    <a class="nav-link smaller-text" aria-current="page" routerLink="/privacy-policy" data-bs-dismiss="offcanvas">{{
+      'general.privacy-policy.link' | translate
+    }}</a>
+  </li>
+  <hr class="div-spacer" />
+</ul>

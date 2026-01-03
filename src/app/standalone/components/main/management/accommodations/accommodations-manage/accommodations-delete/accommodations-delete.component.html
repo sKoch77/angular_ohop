@@ -1,0 +1,11 @@
+<div class="modal-body">
+  <p [innerHTML]="'accommodations.management.delete.modal.description' | translate: { name: accommodation.name }"></p>
+</div>
+<div class="modal-footer">
+  <button type="button" class="btn btn-secondary" (click)="closeDeleteModal()">
+    {{ 'general.no' | translate }}
+  </button>
+  <button type="button" class="btn btn-primary" (click)="deleteAccommodation()">
+    {{ 'general.yes' | translate }}
+  </button>
+</div>

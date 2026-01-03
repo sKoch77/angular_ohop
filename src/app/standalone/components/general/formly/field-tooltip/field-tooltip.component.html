@@ -1,0 +1,14 @@
+<ng-container *ngIf="tooltipInfo">
+  <ng-template #popover>
+    <span [innerHTML]="tooltipInfo.text | translate"></span>
+  </ng-template>
+  <a
+    [ngbPopover]="popover"
+    [popoverTitle]="tooltipInfo.title ? (tooltipInfo.title | translate) : ''"
+    placement="top"
+    [ngClass]="tooltipInfo.class"
+    style="cursor: pointer"
+    >{{ tooltipInfo.link | translate }}
+    <i class="bi bi-info-circle" [ngClass]="tooltipInfo.iconSize" style="vertical-align: top"></i>
+  </a>
+</ng-container>

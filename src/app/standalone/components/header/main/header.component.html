@@ -1,0 +1,58 @@
+<nav class="navbar bg-light fixed-top background-color-corporate-light-brown">
+  <div class="col-md-4 ps-1">
+    <app-language-switch></app-language-switch>
+  </div>
+  <div class="col-md-4">
+    <div class="d-flex justify-content-center heading-header">One Hour Of Power</div>
+    <div class="d-flex justify-content-center">established since 2009</div>
+  </div>
+  <div class="col-md-4 pe-1">
+    <ul class="vertical-list d-flex align-items-center">
+      <li>
+        <app-login></app-login>
+      </li>
+
+      <li>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="offcanvas"
+          data-bs-target="#offcanvasNavbar"
+          aria-controls="offcanvasNavbar"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </li>
+    </ul>
+  </div>
+
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
+    <div class="offcanvas-header">
+      <h1 class="offcanvas-title font_saira" id="offcanvasNavbarLabel">{{ 'general.menu' | translate }}</h1>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column">
+      <div class="side-nav">
+        <app-navigation></app-navigation>
+      </div>
+
+      <!-- Bottom -->
+      <div class="d-flex flex-row justify-content-evenly align-items-center">
+        <a href="{{ instagram_url }}" target="_blank" title="{{ 'nav.instagram.title' | translate }}">
+          <i class="bi bi-instagram"></i>
+        </a>
+        <a href="{{ youtube_url }}" target="_blank" title="{{ 'nav.youtube.title' | translate }}">
+          <i class="bi bi-youtube"></i>
+        </a>
+        <a href="https://jkrv.de" target="_blank" title="Jenaer Kanu- & Ruderverein">
+          <app-image [src]="'assets/img/logos/jkrv_logo.png'" [height]="'50px'" [width]="'auto'"></app-image>
+        </a>
+        <a href="https://www.kanu-thueringen.de" target="_blank" title="TKV">
+          <app-image [src]="'assets/img/logos/tkv_logo.png'" [height]="'50px'" [width]="'auto'"></app-image>
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<app-back-to-top />

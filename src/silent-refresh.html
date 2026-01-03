@@ -1,0 +1,14 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Silent Refresh</title>
+  </head>
+  <body>
+    <script>
+      // Silent Refresh für OAuth Token
+      // Diese Datei wird in einem unsichtbaren iframe geladen
+      parent.postMessage(location.hash, location.origin);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,47 @@
+<div class="row mb-6">
+  <!-- content center -->
+  <div class="col-lg-8">
+    <h1 class="main-content-heading text-center">{{ 'race.rules.label' | translate }}</h1>
+    <div class="table-responsive">
+      <table class="table table-borderless">
+        <tbody>
+          <tr>
+            <td><span [innerHTML]="'race.rules.team-lead.description' | translate"></span></td>
+          </tr>
+          <tr>
+            <td><span [innerHTML]="'race.rules.registration-list.description' | translate"></span></td>
+          </tr>
+          <tr>
+            <td><span [innerHTML]="'race.rules.starting-time.description' | translate"></span></td>
+          </tr>
+          <tr>
+            <td><span [innerHTML]="'race.rules.instruction-organization.description' | translate"></span></td>
+          </tr>
+          <tr>
+            <td><span [innerHTML]="'race.rules.swimming-ability.description' | translate"></span></td>
+          </tr>
+          <tr>
+            <td><span [innerHTML]="'race.rules.voluntariness.description' | translate"></span></td>
+          </tr>
+          <tr>
+            <td><span [innerHTML]="'race.rules.weather.description' | translate"></span></td>
+          </tr>
+          <tr>
+            <td><span [innerHTML]="'race.rules.boats.description' | translate"></span></td>
+          </tr>
+          <tr>
+            <td><span [innerHTML]="'race.rules.regatta-course.description' | translate"></span></td>
+          </tr>
+          <tr>
+            <td><span [innerHTML]="'race.rules.dsgvo.description' | translate"></span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <!-- image right -->
+  <div class="col-lg-4 d-none d-lg-block">
+    <app-image cssClass="img-fluid" height="100%" [imageName]="imageUrl" />
+  </div>
+  <hr class="div-spacer" />
+</div>

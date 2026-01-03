@@ -1,0 +1,132 @@
+@import '../../../../../../assets/styles/variables.scss';
+
+.countdown-container {
+  text-align: center;
+  background-color: $CORPORATE-LIGHT_BROWN_0;
+  padding: 5px;
+  border: 1px solid $CORPORATE-BLACK;
+  border-bottom: none;
+  border-radius: 4px 4px 0 0;
+  box-shadow: 2px 0 5px -1px rgba(0, 0, 0, 0.5);
+  opacity: 0.9;
+}
+
+.time-slot {
+  background-color: transparent;
+  border: 1px solid $CORPORATE-LIGHT_BROWN_0;
+  box-shadow:
+    inset 2px 2px 5px rgba(0, 0, 0, 0.5),
+    inset -2px -2px 5px rgba(255, 255, 255, 0.5);
+  border-radius: 4px;
+  padding: 10px;
+  width: 100px;
+  text-align: center;
+}
+
+.time-value {
+  font-family: $CORPORATE-FONT-BEBAS;
+  color: #2ac194;
+  margin: 0px !important;
+}
+
+.time-label {
+  font-family: $CORPORATE-FONT-BEBAS;
+  color: $CORPORATE-PRIMARY;
+  margin: 0px !important;
+}
+
+.countdown-title {
+  font-size: 20px;
+  font-family: $CORPORATE-FONT-RIGHTEOUS;
+  color: $CORPORATE-BLACK;
+  text-align: center;
+}
+
+.registration-button-container-top-left {
+  display: flex;
+
+  a {
+    font-size: 18px;
+    font-family: $CORPORATE-FONT-RIGHTEOUS;
+    color: $CORPORATE-BLACK;
+    width: 100%;
+    border-left: 1px solid;
+    border-right: 1px solid;
+    border-top: 1px solid;
+    border-bottom: none;
+    border-radius: 0;
+    border-color: $CORPORATE-BLACK;
+    background-color: $CORPORATE-PRIMARY;
+    opacity: 0.9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &.disabled {
+      background-color: $CORPORATE-GREY;
+      cursor: not-allowed;
+      font-size: 11px;
+    }
+
+    &:hover {
+      background-color: $CORPORATE-SILVER;
+    }
+  }
+
+  &.disabled {
+    a,
+    button {
+      background-color: $CORPORATE-GREY;
+      cursor: not-allowed;
+
+      &:hover {
+        background-color: $CORPORATE-GREY;
+      }
+    }
+  }
+}
+
+.registration-button-container-top-right {
+  display: flex;
+
+  a {
+    font-size: 18px;
+    font-family: $CORPORATE-FONT-RIGHTEOUS;
+    color: $CORPORATE-BLACK;
+    width: 100%;
+    border-left: 0px;
+    border-right: 1px solid;
+    border-top: 1px solid;
+    border-bottom: none;
+    border-radius: 0;
+    box-shadow: 2px 0 5px -1px rgba(0, 0, 0, 0.5);
+    border-color: $CORPORATE-BLACK;
+    background-color: $CORPORATE-DARK;
+    opacity: 0.9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &:hover {
+      background-color: $CORPORATE-BRONZE;
+    }
+  }
+}
+
+.registration-button-container-bottom {
+  a {
+    font-size: 18px;
+    font-family: $CORPORATE-FONT-RIGHTEOUS;
+    color: $CORPORATE-BLACK;
+    width: 100%;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+    border-radius: 0 0 4px 4px;
+    border-color: $CORPORATE-BLACK;
+    background-color: #2ac194;
+    opacity: 0.9;
+
+    &:hover {
+      background-color: #104d3b;
+    }
+  }
+}

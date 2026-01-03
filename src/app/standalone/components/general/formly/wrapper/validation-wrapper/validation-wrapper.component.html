@@ -1,0 +1,6 @@
+<div [class.has-error]="showError">
+  <ng-template #fieldComponent></ng-template>
+  <ng-container *ngIf="showError" class="invalid-feedback d-block">
+    <app-validation-message [field]="field" class="validation-message" />
+  </ng-container>
+</div>

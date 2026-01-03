@@ -1,0 +1,24 @@
+@import '../../../../../assets/styles/variables';
+
+// Custom styling for Bootstrap 5 icons
+::ng-deep .bi.bi-youtube {
+  font-size: 50px !important;
+  line-height: 50px !important;
+  color: $CORPORATE-RED !important;
+
+  &:hover {
+    color: $CORPORATE-PRIMARY !important;
+    transition: color 0.3s ease;
+  }
+}
+
+::ng-deep .bi.bi-instagram {
+  font-size: 50px !important;
+  line-height: 50px !important;
+  color: $CORPORATE-PRIMARY !important;
+
+  &:hover {
+    color: $CORPORATE-RED !important;
+    transition: color 0.3s ease;
+  }
+}

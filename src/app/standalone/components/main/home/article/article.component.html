@@ -1,0 +1,29 @@
+<div class="article-content">
+  <div class="article-description">
+    <ng-container *ngIf="!moreDetailed; else moreDetails">
+      <h2
+        class="text-center {{ article.headline_styling_font_color }} {{ article.headline_styling_font_family }}"
+        style="font-size: {{ article.headline_styling_font_size }}"
+        [innerHTML]="getHeadline()"
+      ></h2>
+      <p
+        class="{{ article.description_styling_font_color }} {{ article.description_styling_font_family }}"
+        style="font-size: {{ article.description_styling_font_size }}"
+        [innerHTML]="getDescription()"
+      ></p>
+      <div class="text-center">
+        <button class="btn btn-link p-0 text-decoration-none" (click)="clickMoreDetails()">
+          {{ 'accommodations.card.description.link.show-more' | translate }}
+        </button>
+      </div>
+    </ng-container>
+    <ng-template #moreDetails>
+      <app-article-details [article]="article"></app-article-details>
+      <div class="text-center">
+        <button class="btn btn-link p-0 text-decoration-none" (click)="clickLessDetails()">
+          {{ 'accommodations.card.description.link.show-less' | translate }}
+        </button>
+      </div>
+    </ng-template>
+  </div>
+</div>

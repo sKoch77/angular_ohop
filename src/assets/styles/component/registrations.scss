@@ -1,0 +1,23 @@
+.registration-info {
+  padding: 10px;
+  text-align: center;
+  background-color: $CORPORATE-PRIMARY;
+  border: 1px solid $CORPORATE-BLACK;
+  border-radius: 5px;
+  font-family: $CORPORATE-FONT-BRUNO;
+}
+
+.border-bottom {
+  border-bottom: 2px solid $CORPORATE-PRIMARY;
+  padding-bottom: 10px;
+}
+
+.border-start {
+  border-left: 4px solid $CORPORATE-PRIMARY;
+  padding-left: 10px;
+}
+
+.border-end {
+  border-right: 4px solid $CORPORATE-PRIMARY;
+  padding-right: 10px;
+}

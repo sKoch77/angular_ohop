@@ -1,0 +1,7 @@
+.team-card {
+  background: linear-gradient(to left, $CORPORATE-PRIMARY, lighten($CORPORATE-BLUE, 20%));
+}
+
+.empty-team-card-background {
+  background: linear-gradient(to left, lighten($CORPORATE-GREEN, 35%), lighten($CORPORATE-GREEN, 10%));
+}

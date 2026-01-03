@@ -1,0 +1,9 @@
+<button
+  type="button"
+  class="btn shadow back-to-top-btn btn-primary"
+  [style.display]="isVisible ? 'block' : 'none'"
+  [title]="'general.back-to-top' | translate"
+  (click)="jump()"
+>
+  <i class="bi bi-chevron-double-up"></i>
+</button>

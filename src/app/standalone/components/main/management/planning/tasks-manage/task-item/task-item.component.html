@@ -1,0 +1,30 @@
+<div class="p-2 task-tile" cdkDrag>
+  <div class="d-flex justify-content-between">
+    <div>
+      <h5 class="font_righteous">{{ task.title }}</h5>
+    </div>
+    <div>
+      <button
+        type="button"
+        class="btn btn-link pe-1"
+        (click)="openFormModal()"
+        title="{{ 'tasks.button.update' | translate }}"
+      >
+        <i class="bi bi-pencil-fill"></i>
+      </button>
+      <button
+        type="button"
+        class="btn btn-link"
+        (click)="openDeleteModal()"
+        title="{{ 'tasks.button.delete' | translate }}"
+      >
+        <i class="bi bi-trash3"></i>
+      </button>
+    </div>
+  </div>
+
+  <p [innerHTML]="task.content"></p>
+  <p>
+    <small class="text-muted color-corporate-green">{{ task.members }}</small>
+  </p>
+</div>

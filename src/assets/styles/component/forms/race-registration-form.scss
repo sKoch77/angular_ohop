@@ -1,0 +1,24 @@
+.race-registration-form-container {
+  padding: 15px;
+  border: 1px solid #dee2e6;
+  border-radius: 5px;
+  background-color: #f8f9fa;
+  font-family: $CORPORATE-FONT-SAIRA;
+  color: $CORPORATE-BLACK;
+
+  .form-control,
+  .form-check-input,
+  .form-select {
+    font-family: $CORPORATE-FONT-SAIRA;
+    font-size: 14px;
+    color: $CORPORATE-BLACK;
+    border-color: $CORPORATE-PRIMARY;
+  }
+}
+
+.btn-customize {
+  width: 300px;
+  height: 70px;
+  font-size: 25px;
+  padding: 0px;
+}

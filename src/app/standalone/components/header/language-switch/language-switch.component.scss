@@ -1,0 +1,18 @@
+// styling modal component
+@import '../../../../../assets/styles/variables.scss';
+
+.language-switch {
+  max-width: 200px;
+  & select {
+    background-color: #7f9ecc80;
+
+    &:focus {
+      background-color: #c0c0c0;
+    }
+  }
+}
+
+.form-select {
+  border: 1px solid $CORPORATE-BLACK !important;
+  font-family: $CORPORATE-FONT-SAIRA !important;
+}

@@ -1,0 +1,57 @@
+<div class="chat-main-container" [ngStyle]="{ 'margin-left': getPaddingValue() }">
+  <!-- heading -->
+  <div class="d-flex flex-column">
+    <div>
+      <div [ngSwitch]="item.type">
+        <strong *ngSwitchCase="'PADDLE_MARKET_OFFER'" class="offer_tag">{{
+          'chats.entry.type.paddle_market_offer' | translate
+        }}</strong>
+        <strong *ngSwitchCase="'PADDLE_MARKET_SEARCH'" class="offer_search">{{
+          'chats.entry.type.paddle_market_search' | translate
+        }}</strong>
+      </div>
+      <ng-template #searchType>
+        <strong class="offer_search">{{ 'chats.entry.type.paddle_market_search' | translate }}</strong>
+      </ng-template>
+      <span class="chat-item-heading-text">
+        {{
+          'chats.entry.created.text'
+            | translate
+              : {
+                  name: item.creator,
+                  date: transformDate(item.creationDate),
+                }
+        }}
+      </span>
+      <div class="d-flex flex-column">
+        <div>
+          <p class="chat-item-context-text">{{ item.content }}</p>
+        </div>
+        <div *ngIf="showCreateEntry && (user$ | async) as user">
+          <app-chat-entry-create
+            [canBeCancelled]="true"
+            [parent]="item"
+            [type]="item.type"
+            [currentUser]="user"
+            (terminated)="toggleCreationSlot()"
+          ></app-chat-entry-create>
+        </div>
+      </div>
+    </div>
+    <div *ngIf="user$ | async as user" class="item-border">
+      <div class="d-flex flex-row mb-2">
+        <button
+          *ngIf="!showCreateEntry"
+          class="btn btn-outline-primary me-2"
+          style="width: 150px"
+          (click)="toggleCreationSlot()"
+        >
+          {{ 'chats.create.comment.answer.button' | translate }}
+        </button>
+        <button *ngIf="user.isAdmin" class="btn btn-outline-primary" style="width: 150px" (click)="deleteChatEntry()">
+          {{ 'general.delete' | translate }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

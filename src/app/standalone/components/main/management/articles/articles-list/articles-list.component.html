@@ -1,0 +1,78 @@
+<div class="articles-list-container">
+  <div class="m-2">
+    <label for="table-filtering-search" class="col-xs-3 col-sm-auto col-form-label"
+      >{{ 'articles.search.filter.placeholder' | translate }}:</label
+    >
+    <div class="col-xs-3 col-sm-auto">
+      <input id="table-filtering-search" class="form-control" type="text" [formControl]="filter" />
+    </div>
+  </div>
+
+  <div class="mx-2 mt-2">
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th scope="col" class="sortable" (click)="sortBy('headline')" style="cursor: pointer">
+            {{ 'articles.table.column.headline' | translate }}
+            <i class="bi" [ngClass]="getSortIcon('headline')" class="ms-1 color-corporate-grey"></i>
+          </th>
+          <th scope="col" class="sortable" (click)="sortBy('creationDate')" style="cursor: pointer">
+            {{ 'articles.table.column.creation-date' | translate }}
+            <i class="bi" [ngClass]="getSortIcon('creationDate')" class="ms-1 color-corporate-grey"></i>
+          </th>
+          <th scope="col">{{ 'general.actions' | translate }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (article of articlesOnPage$ | async; track article.id; let i = $index) {
+          <tr>
+            <td>
+              <ngb-highlight [result]="article.headline_de" [term]="filter.value" />
+            </td>
+            <td><ngb-highlight [result]="transformDate(article.creationDate)" [term]="filter.value" /></td>
+            <td>
+              <button
+                type="button"
+                class="btn btn-link trash-color"
+                (click)="deleteArticle(article.id)"
+                title="{{ 'general.delete' | translate }}"
+              >
+                <i class="bi bi-trash3"></i>
+              </button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="4" style="text-align: center">
+              {{ 'general.table.elements.not-found' | translate }}
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <div class="row px-2">
+    <div class="col-6">
+      <ngb-pagination
+        [collectionSize]="collectionSize"
+        [(page)]="page"
+        [pageSize]="pageSize"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="onPageChange(page)"
+      >
+      </ngb-pagination>
+    </div>
+    <div class="col-6">
+      <div class="d-flex justify-content-end">
+        <select class="form-select select-page-size" [(ngModel)]="pageSize" (ngModelChange)="onPageSizeChange()">
+          <option [ngValue]="10" selected>{{ 'general.table.size.elements' | translate }}: 10</option>
+          <option [ngValue]="15">{{ 'general.table.size.elements' | translate }}: 15</option>
+          <option [ngValue]="30">{{ 'general.table.size.elements' | translate }}: 30</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</div>
