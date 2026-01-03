@@ -1,0 +1,24 @@
+// apply scroll-behavior except when running in Cypress context (it breaks a lot of tests)
+html:not(.cypress-tests) {
+  scroll-behavior: smooth;
+}
+
+@keyframes back-to-top-btn-animation {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.back-to-top-btn {
+  position: fixed;
+  right: 15px;
+  bottom: 15px;
+  z-index: 3;
+  width: auto !important;
+  margin-bottom: 0 !important;
+  animation: back-to-top-btn-animation 0.15s ease-in-out;
+}

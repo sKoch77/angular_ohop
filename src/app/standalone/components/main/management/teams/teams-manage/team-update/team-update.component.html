@@ -1,0 +1,24 @@
+<div class="modal-header background-color-corporate-light-brown">
+  <h4
+    class="modal-title"
+    id="modal-basic-title"
+    [innerHTML]="'teams.management.component.update.title' | translate: { name: team.name }"
+  ></h4>
+</div>
+
+<div class="manage-teams row p-2">
+  <div class="col-12">
+    <form [formGroup]="teamForm">
+      <formly-form [form]="teamForm" [fields]="teamFields" [model]="teamModel"></formly-form>
+    </form>
+  </div>
+</div>
+
+<div class="modal-footer background-color-corporate-light-brown">
+  <button type="button" class="btn btn-secondary" (click)="closeUpdateModal()">
+    {{ 'general.cancel' | translate }}
+  </button>
+  <button type="button" class="btn btn-primary" (click)="updateTeam()">
+    {{ 'general.save' | translate }}
+  </button>
+</div>

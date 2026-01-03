@@ -1,0 +1,65 @@
+<div class="planning-container p-2">
+  <h1 class="pt-2 main-content-heading text-center">{{ 'tasks.management.heading' | translate }}</h1>
+  <p [innerHTML]="'tasks.management.description' | translate"></p>
+  <div *ngIf="projects$ | async as projects">
+    <div class="row">
+      <ng-container *ngIf="projects.length > 0">
+        <ng-container *ngIf="projects.length > 0">
+          <div class="col-3">
+            <select class="form-select project-select" (change)="selectProject($event)">
+              <option value="" disabled selected>{{ 'projects.select.label' | translate }}</option>
+              @for (project of projects; track project) {
+                <option [value]="project.id">
+                  {{ project.title }}
+                </option>
+              }
+            </select>
+          </div>
+        </ng-container>
+      </ng-container>
+      <div class="col-9">
+        <button class="btn btn-primary me-2 btn-tasks" type="button" (click)="toggleCreateProjectComponent()">
+          {{ 'projects.new.button.create' | translate }}
+        </button>
+        <button
+          class="btn btn-warning btn-tasks"
+          type="button"
+          (click)="open(deleteProject)"
+          [disabled]="!selectedProjectId"
+        >
+          {{ 'projects.button.delete' | translate }}
+        </button>
+      </div>
+    </div>
+  </div>
+  <div *ngIf="createProjectVisible" class="col-12 mt-1 p-2">
+    <form [formGroup]="projectForm">
+      <formly-form [form]="projectForm" [fields]="projectFields" [model]="projectModel"></formly-form>
+    </form>
+    <button type="submit" class="btn btn-primary" (click)="open(confirmation)">
+      {{ 'projects.button.create' | translate }}
+    </button>
+    <!-- Confirmation Modal -->
+    <ng-template #confirmation let-modal>
+      <ng-container *ngIf="projectForm.invalid; else confirmDialog">
+        <app-confirm-dialog-new
+          [textLocalizationKey]="'general.form.invalid.description'"
+          [errorModal]="true"
+          (closeModal)="submit(false)"
+        ></app-confirm-dialog-new>
+      </ng-container>
+      <ng-template #confirmDialog>
+        <app-confirm-dialog-new (closeModal)="submit($event)"></app-confirm-dialog-new>
+      </ng-template>
+    </ng-template>
+  </div>
+</div>
+
+<ng-container *ngIf="selectedProject$ | async as selectedProject">
+  <app-task-board [tasks$]="tasks$" [project]="selectedProject"></app-task-board>
+</ng-container>
+
+<!-- Delete Modal -->
+<ng-template #deleteProject let-modal>
+  <app-project-delete [projectId]="selectedProjectId" (closeModal)="closeDeleteModal()"></app-project-delete>
+</ng-template>

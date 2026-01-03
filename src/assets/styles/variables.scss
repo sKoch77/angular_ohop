@@ -1,22 +1,208 @@
+// google fonts - optimized
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Righteous&family=Roboto:wght@400;500;700&family=Saira:wght@400;700&family=Sigmar&family=Special+Gothic+Expanded+One&family=Tuffy:wght@400;700&family=Bebas+Neue&family=Oi&family=Tulpen+One&family=Bruno+Ace+SC&display=swap');
+
+// FONTS
+$CORPORATE-FONT-ROBOTO: 'Roboto', sans-serif;
+$CORPORATE-FONT-SIGMAR: 'Sigmar', sans-serif;
+$CORPORATE-FONT-RIGHTEOUS: 'Righteous', sans-serif;
+$CORPORATE-FONT-GOTHIC: 'Special Gothic Expanded One', sans-serif;
+$CORPORATE-FONT-CINZEL: 'Cinzel', serif;
+$CORPORATE-FONT-TUFFY: 'Tuffy', sans-serif;
+$CORPORATE-FONT-SAIRA: 'Saira', sans-serif;
+$CORPORATE-FONT-BEBAS: 'Bebas Neue', sans-serif;
+$CORPORATE-FONT-OI: 'Oi', serif;
+$CORPORATE-FONT-TULPEN: 'Tulpen One', sans-serif;
+$CORPORATE-FONT-BRUNO: 'Bruno Ace SC', sans-serif;
+
+.font_roboto {
+  font-family: $CORPORATE-FONT-ROBOTO !important;
+}
+.font_sigmar {
+  font-family: $CORPORATE-FONT-SIGMAR !important;
+}
+.font_righteous {
+  font-family: $CORPORATE-FONT-RIGHTEOUS !important;
+}
+.font_gothic {
+  font-family: $CORPORATE-FONT-GOTHIC !important;
+}
+.font_cinzel {
+  font-family: $CORPORATE-FONT-CINZEL !important;
+}
+.font_tuffy {
+  font-family: $CORPORATE-FONT-TUFFY !important;
+}
+.font_saira {
+  font-family: $CORPORATE-FONT-SAIRA !important;
+}
+.font_bebas {
+  font-family: $CORPORATE-FONT-BEBAS !important;
+}
+.font_oi {
+  font-family: $CORPORATE-FONT-OI !important;
+}
+.font_tulpen {
+  font-family: $CORPORATE-FONT-TULPEN !important;
+}
+.font_bruno {
+  font-family: $CORPORATE-FONT-BRUNO !important;
+}
+
+.font_small {
+  font-weight: lighter !important;
+}
+.font_medium {
+  font-weight: normal !important;
+}
+.font_bold {
+  font-weight: bold !important;
+}
+
 //CORPORATE DESIGN COLORS
 
 $CORPORATE-PRIMARY: #2aa3c1; // BLUE
+$CORPORATE-PRIMARY-LIGHT: lighten($CORPORATE-PRIMARY, 20%);
 $CORPORATE-SECONDARY: darken($CORPORATE-PRIMARY, 10%);
 $CORPORATE-LIGHT: lighten($CORPORATE-PRIMARY, 10%);
 $CORPORATE-DARK: darken($CORPORATE-PRIMARY, 20%);
-$CORPORATE-SHADOW: #7f9ecc80; // with alpha transparency
+$CORPORATE-GREY: #7f9ecc80; // with alpha transparency
 $CORPORATE-BLACK: #000000; // black
-$CORPORATE-LIGHT_BROWN: #d6d5cb; // light brown
+$CORPORATE-WHITE: #ffffff; // white
+$CORPORATE-LIGHT_BROWN_0: #e9e8e3; // light brown
+$CORPORATE-LIGHT_BROWN_5: darken($CORPORATE-LIGHT_BROWN_0, 5%);
+$CORPORATE-LIGHT_BROWN_10: darken($CORPORATE-LIGHT_BROWN_0, 10%);
+$CORPORATE-LIGHT_BROWN_15: darken($CORPORATE-LIGHT_BROWN_0, 15%);
+$CORPORATE-LIGHT_BROWN_DARKEN: darken($CORPORATE-LIGHT_BROWN_0, 30%); // light brown darken
+$CORPORATE-RED: #dc3545; // red
+$CORPORATE-DARK-RED: #7f2200; // dark red
+$CORPORATE-GREEN: #086606; // green
+$CORPORATE-BLUE: #0d6efd; // material blue
+$CORPORATE-ORANGE: #ff8c00; // orange
+$CORPORATE-YELLOW: #ffcc00; // yellow
+$CORPORATE-GOLD: #ffd700; // gold
+$CORPORATE-SILVER: #c0c0c0; // silver
+$CORPORATE-BRONZE: #cd7f32; // bronze
 
-//TEXT COLORS
+.color-corporate {
+  color: $CORPORATE-PRIMARY !important;
+}
+.color-corporate-light {
+  color: $CORPORATE-PRIMARY-LIGHT !important;
+}
+.color-corporate-secondary {
+  color: $CORPORATE-SECONDARY !important;
+}
+.color-corporate-dark {
+  color: $CORPORATE-DARK !important;
+}
+.color-corporate-grey {
+  color: $CORPORATE-GREY !important;
+}
+.color-corporate-black {
+  color: $CORPORATE-BLACK !important;
+}
+.color-corporate-white {
+  color: $CORPORATE-WHITE !important;
+}
+.color-corporate-light-brown {
+  color: $CORPORATE-LIGHT_BROWN_0 !important;
+}
+.color-corporate-brown {
+  color: $CORPORATE-LIGHT_BROWN_DARKEN !important;
+}
+.color-corporate-red {
+  color: $CORPORATE-RED !important;
+}
+.color-corporate-dark-red {
+  color: $CORPORATE-DARK-RED !important;
+}
+.color-corporate-green {
+  color: $CORPORATE-GREEN !important;
+}
+.color-corporate-blue {
+  color: $CORPORATE-BLUE !important;
+}
+.color-corporate-orange {
+  color: $CORPORATE-ORANGE !important;
+}
+.color-corporate-yellow {
+  color: $CORPORATE-YELLOW !important;
+}
+.color-corporate-gold {
+  color: $CORPORATE-GOLD !important;
+}
 
-$text-color-corporate: $CORPORATE-PRIMARY;
+.background-color-corporate {
+  background-color: $CORPORATE-PRIMARY !important;
+}
+.background-color-corporate-light {
+  background-color: $CORPORATE-PRIMARY-LIGHT !important;
+}
+.background-color-corporate-secondary {
+  background-color: $CORPORATE-SECONDARY !important;
+}
+.background-color-corporate-dark {
+  background-color: $CORPORATE-DARK !important;
+}
+.background-color-corporate-grey {
+  background-color: $CORPORATE-GREY !important;
+}
+.background-color-corporate-black {
+  background-color: $CORPORATE-BLACK !important;
+}
+.background-color-corporate-white {
+  background-color: $CORPORATE-WHITE !important;
+}
+.background-color-corporate-light-brown {
+  background-color: $CORPORATE-LIGHT_BROWN_0 !important;
+}
+.background-color-corporate-light-brown_5 {
+  background-color: $CORPORATE-LIGHT_BROWN_5 !important;
+}
+.background-color-corporate-light-brown_10 {
+  background-color: $CORPORATE-LIGHT_BROWN_10 !important;
+}
+.background-color-corporate-light-brown_15 {
+  background-color: $CORPORATE-LIGHT_BROWN_15 !important;
+}
+.background-color-corporate-brown {
+  background-color: $CORPORATE-LIGHT_BROWN_DARKEN !important;
+}
+.background-color-corporate-red {
+  background-color: $CORPORATE-RED !important;
+}
+.background-color-corporate-dark-red {
+  background-color: $CORPORATE-DARK-RED !important;
+}
+.background-color-corporate-green {
+  background-color: $CORPORATE-GREEN !important;
+}
+.background-color-corporate-blue {
+  background-color: $CORPORATE-BLUE !important;
+}
+.background-color-corporate-orange {
+  background-color: $CORPORATE-ORANGE !important;
+}
+.background-color-corporate-yellow {
+  background-color: $CORPORATE-YELLOW !important;
+}
+.background-color-corporate-gold {
+  background-color: $CORPORATE-GOLD !important;
+}
+.background-color-corporate-silver {
+  background-color: $CORPORATE-SILVER !important;
+}
+.background-color-corporate-bronze {
+  background-color: $CORPORATE-BRONZE !important;
+}
 
-$text-color-primary: #222;
-$text-color-secondary: #555;
-$text-color-tertiary: #8b8b8b;
-$text-color-quaternary: #999;
-$text-color-quinary: #eee;
-
-$text-color-inverse: #fff;
-$text-color-special: #ea1919; //RED
+// ICON SIZES
+.bi-small {
+  font-size: 14px;
+}
+.bi-medium {
+  font-size: 20px;
+}
+.bi-large {
+  font-size: 24px;
+}

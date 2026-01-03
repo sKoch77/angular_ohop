@@ -1,0 +1,55 @@
+.chat-main-container {
+  font-family: $CORPORATE-FONT-ROBOTO;
+}
+
+.chat-entry-create {
+  border-top: 2px solid $CORPORATE-PRIMARY;
+  border-bottom: 2px solid $CORPORATE-PRIMARY;
+  border-radius: 20px;
+  margin-bottom: 20px;
+}
+
+.chat-item-container {
+  border: none !important;
+}
+
+.chat-item-heading-text {
+  font-family: $CORPORATE-FONT-CINZEL;
+  font-size: 12px;
+  color: $CORPORATE-BLACK;
+}
+.chat-item-context-text {
+  font-family: $CORPORATE-FONT-SAIRA;
+
+  font-size: 20px;
+  padding-right: 100px;
+}
+
+.offer_tag {
+  color: $CORPORATE-SECONDARY;
+}
+
+.offer_search {
+  color: $CORPORATE-GREEN;
+}
+
+table[mat-table].chat-item-container tbody {
+  border: none !important;
+}
+
+// header of the table
+[mat-header-cell] {
+  border: none !important;
+  font-family: $CORPORATE-FONT-RIGHTEOUS !important;
+  font-size: 25px !important;
+}
+
+// header of the table
+.mat-mdc-cell {
+  border: none !important;
+  padding: 5px 16px 0 16px !important;
+}
+
+.item-border {
+  border-bottom: 1px solid $CORPORATE-PRIMARY;
+}

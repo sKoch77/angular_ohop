@@ -1,0 +1,58 @@
+<div class="statistics-container p-2">
+  <h1 class="pt-2 main-content-heading text-center">{{ 'statistics.title' | translate }}</h1>
+  <p class="font_roboto">{{ 'statistics.description' | translate }}</p>
+  <ng-container *ngIf="teams$ | async as teams">
+    <ng-container *ngIf="teams.length > 0">
+      <div class="col-12" *ngIf="raceStatistics$ | async as statistics">
+        <ng-container *ngIf="teamStatistics$ | async as teamStatistics">
+          <app-statistics-general-numbers
+            [raceStatistics]="statistics"
+            [teamStatistics]="teamStatistics"
+            [teams]="teams"
+          ></app-statistics-general-numbers>
+        </ng-container>
+      </div>
+      <div class="row">
+        <div class="col-12 col-md-4 d-md-block">
+          <div class="w-100">
+            <app-statistics-most-wins [statistics$]="teamStatistics$" [teams]="teams"></app-statistics-most-wins>
+          </div>
+        </div>
+        <div class="col-12 col-md-4 d-md-block">
+          <div class="w-100">
+            <app-statistics-most-participations
+              [statistics$]="teamStatistics$"
+              [teams]="teams"
+            ></app-statistics-most-participations>
+          </div>
+        </div>
+        <div class="col-12 col-md-4 d-md-block">
+          <div class="w-100">
+            <app-statistics-travel-distance
+              [statistics$]="teamStatistics$"
+              [teams]="teams"
+            ></app-statistics-travel-distance>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+  </ng-container>
+  <div class="col-12">
+    <app-statistics-average-speed [statistics$]="raceStatistics$"></app-statistics-average-speed>
+  </div>
+  <div class="col-12">
+    <app-statistics-speed-difference [statistics$]="raceStatistics$"></app-statistics-speed-difference>
+  </div>
+  <ng-container *ngIf="teams$ | async as teams">
+    <div class="row">
+      <ng-container *ngIf="teamStatistics$ | async as teamStatistics">
+        <div class="col-12 col-md-6 d-md-block">
+          <app-team-average-speed [teamStatistics]="teamStatistics" [teams]="teams"></app-team-average-speed>
+        </div>
+        <div class="col-12 col-md-6 d-md-block">
+          <app-team-places [teamStatistics]="teamStatistics" [teams]="teams"></app-team-places>
+        </div>
+      </ng-container>
+    </div>
+  </ng-container>
+</div>

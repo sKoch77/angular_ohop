@@ -1,0 +1,40 @@
+<div [ngClass]="{ 'form-group': field.type === 'app-checkbox-field' }" class="row">
+  <div
+    *ngIf="props['title']"
+    class="col-form-label"
+    [ngClass]="props['titleClass'] ? props['titleClass'] : dprops.titleClass"
+  >
+    <span
+      >{{ props['titleNoTranslate'] ? props['title'] : (props['title'] | translate) }}
+      <!-- <span *ngIf="props['required'] && !props['hideRequiredMarker']" class="required">*</span> -->
+      <app-field-tooltip *ngIf="props['tooltip']" [tooltipInfo]="props['tooltip']"
+    /></span>
+  </div>
+  <div
+    class="col-form-label"
+    [class.has-error]="showError"
+    [ngClass]="[
+      props['fieldClass'] ? props['fieldClass'] : dprops.fieldClass,
+      props['title'] || props['fieldClass'] ? '' : dprops.noTitleClass,
+    ]"
+  >
+    <div>
+      <ng-template #fieldComponent></ng-template>
+      <div *ngIf="props['label']">
+        <label
+          [attr.for]="id"
+          class="form-check-label"
+          [ngClass]="props['labelClass'] ? props['labelClass'] : dprops.labelClass"
+        >
+          <span
+            >{{ props['labelNoTranslate'] ? props['label'] : (props['label'] | translate)
+            }}<app-field-tooltip *ngIf="props['tooltip']" [tooltipInfo]="props['tooltip']"
+          /></span>
+        </label>
+      </div>
+    </div>
+    <ng-container *ngIf="showError" class="invalid-feedback d-block">
+      <app-validation-message [field]="field" class="validation-message" />
+    </ng-container>
+  </div>
+</div>

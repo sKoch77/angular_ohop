@@ -1,0 +1,69 @@
+@import '../../../../../../../assets/styles/variables.scss';
+
+.articles-list-container {
+  display: flex;
+  flex-direction: column;
+  background-color: $CORPORATE-LIGHT_BROWN_0;
+}
+
+th {
+  font-family: $CORPORATE-FONT-BEBAS;
+  color: $CORPORATE-PRIMARY;
+  font-size: 25px;
+  font-weight: lighter !important;
+}
+
+tr {
+  font-family: $CORPORATE-FONT-SAIRA;
+  font-size: 20px;
+}
+
+ngb-pagination {
+  font-family: $CORPORATE-FONT-BEBAS !important;
+  color: $CORPORATE-PRIMARY !important;
+  font-weight: lighter !important;
+}
+
+::ng-deep .pagination .page-item .page-link {
+  font-size: 20px !important;
+}
+
+::ng-deep .pagination .page-item.active .page-link {
+  background-color: $CORPORATE-PRIMARY !important;
+  border-color: $CORPORATE-PRIMARY !important;
+  color: $CORPORATE-WHITE !important;
+}
+
+::ng-deep .pagination .page-item .page-link {
+  color: $CORPORATE-PRIMARY !important;
+}
+
+::ng-deep .ngb-highlight {
+  color: lighten($CORPORATE-GREEN, 10%) !important;
+}
+
+.select-page-size {
+  width: auto;
+  font-family: $CORPORATE-FONT-BEBAS;
+  color: $CORPORATE-PRIMARY;
+  font-weight: lighter !important;
+  font-size: 20px !important;
+}
+
+label {
+  font-family: $CORPORATE-FONT-BEBAS;
+  font-weight: lighter !important;
+}
+
+input#table-filtering-search {
+  font-family: $CORPORATE-FONT-SAIRA;
+  color: $CORPORATE-PRIMARY;
+  font-size: 20px !important;
+}
+
+.trash-color {
+  color: $CORPORATE-DARK;
+  &:hover {
+    color: $CORPORATE-PRIMARY;
+  }
+}

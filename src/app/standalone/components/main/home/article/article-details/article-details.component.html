@@ -1,0 +1,73 @@
+<div class="row">
+  <ng-container *ngIf="article.image_position === 'LEFT' || article.image_position === 'RIGHT'; else ContentFullWidth">
+    <!-- image left -->
+    <div *ngIf="article.image_position === 'LEFT' && article.image_url" class="col-md-4 d-none d-md-block p-0">
+      <app-image cssClass="img-fluid" [imageName]="article.image_url" />
+    </div>
+    <!-- content center -->
+    <div class="article-content" [ngClass]="getResponsiveClass()">
+      <div class="row p-1">
+        <h2
+          class="text-center {{ article.headline_styling_font_color }} {{ article.headline_styling_font_family }}"
+          style="font-size: {{ article.headline_styling_font_size }}"
+          [innerHTML]="getHeadline()"
+        ></h2>
+        <div class="col-12">
+          <span class="articles_help_text">
+            {{
+              'articles.entry.created.text'
+                | translate
+                  : {
+                      date: transformDate(article.creationDate),
+                    }
+            }}
+          </span>
+        </div>
+        <div class="col-12">
+          <p
+            class="{{ article.description_styling_font_color }} {{ article.description_styling_font_family }}"
+            style="font-size: {{ article.description_styling_font_size }}"
+            [innerHTML]="getDescription()"
+          ></p>
+        </div>
+      </div>
+    </div>
+    <!-- image right -->
+    <div *ngIf="article.image_position === 'RIGHT' && article.image_url" class="col-md-4 d-none d-md-block p-0">
+      <app-image cssClass="img-fluid" height="100%" [imageName]="article.image_url" />
+    </div>
+  </ng-container>
+  <ng-template #ContentFullWidth>
+    <div class="article-content" [ngClass]="getResponsiveClass()">
+      <div class="row p-1">
+        <h2
+          class="text-center {{ article.headline_styling_font_color }} {{ article.headline_styling_font_family }}"
+          style="font-size: {{ article.headline_styling_font_size }}"
+          [innerHTML]="getHeadline()"
+        ></h2>
+        <div class="col-12">
+          <span class="articles_help_text">
+            {{
+              'articles.entry.created.text'
+                | translate
+                  : {
+                      date: transformDate(article.creationDate),
+                    }
+            }}
+          </span>
+        </div>
+        <div class="col-12">
+          <p
+            class="{{ article.description_styling_font_color }} {{ article.description_styling_font_family }}"
+            style="font-size: {{ article.description_styling_font_size }}"
+            [innerHTML]="getDescription()"
+          ></p>
+        </div>
+      </div>
+    </div>
+    <!-- image bottom -->
+    <div *ngIf="article.image_position === 'BOTTOM' && article.image_url" class="col-12 d-none d-md-block p-0">
+      <app-image cssClass="img-fluid" height="100%" [imageName]="article.image_url" />
+    </div>
+  </ng-template>
+</div>

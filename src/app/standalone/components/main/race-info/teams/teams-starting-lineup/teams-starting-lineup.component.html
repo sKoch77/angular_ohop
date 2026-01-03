@@ -1,0 +1,42 @@
+<div class="starting-lineup-container p-2">
+  <h1 class="pt-2 main-content-heading text-center">{{ 'teams.registered.header' | translate }}</h1>
+  <p class="font_roboto" [innerHTML]="'teams.registered.content' | translate"></p>
+  <app-info [textKey]="'starting-blocks.draw.numbers'"></app-info>
+
+  <div class="row">
+    <ng-container *ngIf="teamStatistics$ | async as teamStatistics">
+      <!-- first line -->
+      <div class="col-lg-6 d-none d-lg-block">
+        <app-teams-tile
+          *ngFor="let team of firstLineTeams"
+          [team]="team"
+          [teamStatistics]="teamStatistics"
+          [isFirstLine]="true"
+        ></app-teams-tile>
+      </div>
+      <!-- second line -->
+      <div class="col-lg-6 d-none d-lg-block">
+        <app-teams-tile
+          *ngFor="let team of secondLineTeams; index as i"
+          [team]="team"
+          [teamStatistics]="teamStatistics"
+          [isFirstLine]="false"
+        ></app-teams-tile>
+      </div>
+      <div class="col-12 d-lg-none">
+        <app-teams-tile
+          *ngFor="let team of firstLineTeams"
+          [team]="team"
+          [teamStatistics]="teamStatistics"
+          [isFirstLine]="true"
+        ></app-teams-tile>
+        <app-teams-tile
+          *ngFor="let team of secondLineTeams; index as i"
+          [team]="team"
+          [teamStatistics]="teamStatistics"
+          [isFirstLine]="false"
+        ></app-teams-tile>
+      </div>
+    </ng-container>
+  </div>
+</div>

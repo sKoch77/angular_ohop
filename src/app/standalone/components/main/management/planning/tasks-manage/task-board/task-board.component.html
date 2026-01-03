@@ -1,0 +1,134 @@
+<div *ngIf="project" class="mx-2 p-3 task-wrapper">
+  <div class="d-flex justify-content-between me-2 mt-2">
+    <h3 class="main-content-heading">
+      {{ project.title }}
+    </h3>
+
+    <div class="d-flex flex-row">
+      <!-- all tasks-->
+      <div class="row d-flex-row align-items-center">
+        <div class="col-6 text-end">
+          <i class="bi bi-card-list"></i>
+        </div>
+        <div class="col-6 number-display">
+          {{ getAllTasks() | async }}
+        </div>
+        <div class="col-12 description-text text-center ps-2">
+          {{ 'tasks.number.all' | translate }}
+        </div>
+      </div>
+      <!-- active tasks-->
+      <div class="row d-flex-row align-items-center">
+        <div class="col-6 text-end">
+          <i class="bi bi-bookmarks"></i>
+        </div>
+        <div class="col-6 number-display">
+          {{ getActiveTasks() | async }}
+        </div>
+        <div class="col-12 description-text text-center ps-2">
+          {{ 'tasks.status.active' | translate }}
+        </div>
+      </div>
+      <!-- resolved tasks-->
+      <div class="row d-flex-row align-items-center">
+        <div class="col-6 text-end">
+          <i class="bi bi-bookmark-check-fill"></i>
+        </div>
+        <div class="col-6 number-display">
+          {{ getResolvedTasks() | async }}
+        </div>
+        <div class="col-12 description-text text-center ps-2">
+          {{ 'tasks.status.resolved' | translate }}
+        </div>
+      </div>
+    </div>
+    <button class="btn btn-primary btn-tasks" (click)="openNotes(content)">
+      {{ 'projects.button.notes' | translate }}
+    </button>
+  </div>
+  <hr class="div-spacer" />
+  <div class="col-4 task-container">
+    <h2>{{ 'tasks.status.new' | translate }}</h2>
+    <ng-container *ngIf="newTasks">
+      <div
+        cdkDropList
+        id="New"
+        [cdkDropListData]="newTasks"
+        [cdkDropListConnectedTo]="['InProgress', 'Resolved']"
+        class="task-list"
+        (cdkDropListDropped)="drop($event)"
+      >
+        <button type="button" class="btn btn-outline-primary m-1" (click)="open(openFormModal)">
+          <i class="bi bi-bookmark-plus">{{ 'tasks.status.new' | translate }}</i>
+        </button>
+
+        @for (task of newTasks; track task) {
+          <app-task-item
+            [task]="task"
+            (update)="open(openFormModal, $event)"
+            (delete)="open(deleteModal, $event)"
+          ></app-task-item>
+        }
+      </div>
+    </ng-container>
+  </div>
+
+  <div class="col-4 task-container">
+    <h2>{{ 'tasks.status.active' | translate }}</h2>
+    <ng-container *ngIf="inProgressTasks">
+      <div
+        cdkDropList
+        id="InProgress"
+        [cdkDropListData]="inProgressTasks"
+        [cdkDropListConnectedTo]="['New', 'Resolved']"
+        class="task-list"
+        (cdkDropListDropped)="drop($event)"
+      >
+        @for (task of inProgressTasks; track task) {
+          <app-task-item
+            [task]="task"
+            (update)="open(openFormModal, $event)"
+            (delete)="open(deleteModal, $event)"
+          ></app-task-item>
+        }
+      </div>
+    </ng-container>
+  </div>
+
+  <div class="col-4 task-container">
+    <h2>{{ 'tasks.status.resolved' | translate }}</h2>
+    <ng-container *ngIf="resolvedTasks">
+      <div
+        cdkDropList
+        id="Resolved"
+        [cdkDropListData]="resolvedTasks"
+        [cdkDropListConnectedTo]="['New', 'InProgress']"
+        class="task-list"
+        (cdkDropListDropped)="drop($event)"
+      >
+        @for (task of resolvedTasks; track task) {
+          <app-task-item
+            [task]="task"
+            (update)="open(openFormModal, $event)"
+            (delete)="open(deleteModal, $event)"
+          ></app-task-item>
+        }
+      </div>
+    </ng-container>
+  </div>
+
+  <!-- Task Form Modal -->
+  <ng-template #openFormModal let-modal>
+    <app-task-form [task]="selectedTask" [projectId]="project.id" (closeModal)="modal.close()"></app-task-form>
+  </ng-template>
+
+  <!-- Delete Modal -->
+  <ng-template #deleteModal let-modal>
+    <app-task-delete [task]="selectedTask!" (closeModal)="modal.close()"></app-task-delete>
+  </ng-template>
+
+  <!-- Notes Modal -->
+  <ng-template #content let-offcanvas>
+    <app-project-notes [projectId]="project.id" (closeModal)="closeNotesModal()"></app-project-notes>
+  </ng-template>
+</div>

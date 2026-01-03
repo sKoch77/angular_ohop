@@ -1,0 +1,19 @@
+@import '../../../../../../assets/styles/variables.scss';
+
+.results-container {
+  display: flex;
+  flex-direction: column;
+  margin-top: calc(var(--bs-navbar-height, 56px));
+  background-color: $CORPORATE-WHITE;
+}
+
+.results-table-container {
+  background-color: $CORPORATE-WHITE;
+  border-top: 1px solid $CORPORATE-PRIMARY;
+  border-bottom: 1px solid $CORPORATE-PRIMARY;
+}
+
+.race-select {
+  font-size: 20px;
+  font-family: $CORPORATE-FONT_SAIRA;
+}

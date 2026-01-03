@@ -1,0 +1,19 @@
+<div class="form-group row">
+  <label
+    *ngIf="props['labelPosition'] !== 'hidden' && props['labelPosition'] === 'before'"
+    [attr.for]="id"
+    class="col-form-label"
+    [ngClass]="props['labelClass'] ? props['labelClass'] : dprops.labelClass"
+    >{{ props['label'] || '' | translate }}<span *ngIf="props.required" class="required">*</span>
+  </label>
+  <div [ngClass]="props['fieldClass'] ? props['fieldClass'] : dprops.fieldClass">
+    <ng-template #fieldComponent></ng-template>
+  </div>
+  <label
+    *ngIf="props['labelPosition'] !== 'hidden' && props['labelPosition'] === 'after'"
+    [attr.for]="id"
+    class="col-form-label"
+    [ngClass]="props['labelClass'] ? props['labelClass'] : dprops.labelClass"
+    >{{ props['label'] || '' | translate }}<span *ngIf="props.required" class="required">*</span>
+  </label>
+</div>

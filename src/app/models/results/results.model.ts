@@ -1,9 +1,8 @@
 export interface Result {
+  id?: string;
   teamId: string;
+  teamName: string;
   time: string;
-  place: number;
-}
-
-export interface Results {
-  data: Result[];
+  rank?: number;
+  raceId: string;
 }

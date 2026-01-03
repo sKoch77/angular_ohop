@@ -1,0 +1,80 @@
+<ng-container *ngIf="isRegisteredTeam(); else emptySlot">
+  <div class="card team-card mb-3">
+    <div class="row">
+      <div class="col-4 d-flex flex-column justify-content-center align-items-center">
+        <p class="font_righteous">{{ 'teams.starting-position.row' | translate }}&nbsp;</p>
+        <h1 class="font_righteous">
+          {{ getRow() }}
+        </h1>
+      </div>
+      <div class="col-8">
+        <div class="card-body">
+          <h5 class="card-title font_righteous">{{ team.name }}</h5>
+          <ul class="list-unstyled card-text font_roboto">
+            <li>
+              <strong>{{ 'teams.club' | translate }}</strong
+              >: {{ team.club }}
+            </li>
+            <li>
+              <strong>{{ 'teams.participations' | translate }}</strong
+              >: {{ statistics?.participation }}
+            </li>
+            <li>
+              <strong>{{ 'teams.bestPlace' | translate }}</strong
+              >: {{ beautifyName(statistics ?? undefined) }}
+            </li>
+            <li *ngIf="placeOfLastRace > 0">
+              <strong>{{ 'teams.place.lastRace' | translate }}({{ yearOfLastRace }})</strong>: {{ placeOfLastRace }}
+            </li>
+            <li *ngIf="team.homepage">
+              <a class="color-corporate-white" href="{{ team.homepage }}" target="_blank">Homepage</a>
+            </li>
+          </ul>
+          <p class="card-text">
+            <small class="text-muted color-corporate-green"
+              >{{ 'teams.coefficient' | translate }}: {{ team.coefficient | number: '1.2-2' }}</small
+            >
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-container>
+<ng-template #emptySlot>
+  <div class="card empty-team-card-background mb-3">
+    <div class="row">
+      <div class="col-4 d-flex flex-column justify-content-center align-items-center">
+        <p class="font_righteous">{{ 'teams.starting-position.row' | translate }}&nbsp;</p>
+        <h1 class="font_righteous">
+          {{ getRow() }}
+        </h1>
+      </div>
+      <div class="col-8 card-body">
+        <div class="card-body">
+          <h4 class="font_righteous">{{ 'teams.starting-position.placeholder' | translate }}</h4>
+          <ul class="list-unstyled card-text font_roboto">
+            <li>
+              <strong>{{ 'teams.club' | translate }}</strong
+              >:
+            </li>
+            <li>
+              <strong>{{ 'teams.participations' | translate }}</strong
+              >:
+            </li>
+            <li>
+              <strong>{{ 'teams.bestPlace' | translate }}</strong
+              >:
+            </li>
+            <li *ngIf="placeOfLastRace > 0">
+              <strong>{{ 'teams.place.lastRace' | translate }}({{ yearOfLastRace }})</strong>:
+            </li>
+            <li *ngIf="team.homepage"></li>
+          </ul>
+          <p class="card-text">
+            <small class="text-muted color-corporate-green"></small>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-template>

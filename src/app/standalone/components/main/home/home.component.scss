@@ -1,0 +1,15 @@
+.home-background {
+  background-image: url('../../../../../assets/img/content/Background_large.png'); // Using absolute path from root
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+
+  z-index: -1; // Ensure it is behind other content
+  padding-top: 0px !important;
+  margin-top: calc(var(--bs-navbar-height, 56px));
+  height: 100vh;
+}
+
+.between-space {
+  margin-top: 38vh;
+}

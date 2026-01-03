@@ -1,0 +1,11 @@
+<div class="paddle-market-container p-2">
+  <div class="pt-2 col-12">
+    <h1 class="main-content-heading text-center">
+      {{ 'chats.paddler-exchange.title' | translate }}
+    </h1>
+
+    <p>{{ 'chats.paddler-exchange.description' | translate }}</p>
+    <app-chat-entry-create *ngIf="user$ | async as user" [currentUser]="user"></app-chat-entry-create>
+    <app-chat-list [chats$]="chats$"></app-chat-list>
+  </div>
+</div>

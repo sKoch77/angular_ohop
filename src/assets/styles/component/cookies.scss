@@ -1,0 +1,44 @@
+.cookies-banner {
+  position: fixed;
+  bottom: 0;
+  z-index: 4;
+  width: 100%;
+  padding: 5px;
+  color: $CORPORATE-BLACK;
+  background-color: $CORPORATE-LIGHT_BROWN_15 !important;
+  opacity: 0.9;
+
+  .cookies-banner-text {
+    margin-bottom: 5px;
+
+    a {
+      color: $CORPORATE-BLACK;
+    }
+  }
+
+  .btn-link {
+    margin-bottom: 5px;
+    color: $CORPORATE-BLACK !important;
+    text-decoration: underline;
+
+    &:hover {
+      color: $CORPORATE-GREY !important;
+    }
+
+    @media (max-width: 768px) {
+      display: block;
+      width: 100%;
+    }
+  }
+}
+
+.cookies-modal {
+  .cookie-option {
+    label {
+      span {
+        padding-left: 5px;
+        font-family: $CORPORATE-FONT-ROBOTO;
+      }
+    }
+  }
+}

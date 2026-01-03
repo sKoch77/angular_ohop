@@ -1,0 +1,27 @@
+@import '../../../../../../assets/styles/variables.scss';
+
+.article-management-container {
+  display: flex;
+  flex-direction: column;
+  margin-top: calc(var(--bs-navbar-height, 56px));
+  background-color: $CORPORATE-WHITE;
+  height: 100vh;
+}
+
+.article-content-container {
+  padding: 20px;
+  font-family: $CORPORATE-FONT-SAIRA;
+}
+
+.nav-tabs {
+  --bs-nav-tabs-link-active-border-color: $CORPORATE-PRIMARY;
+  --bs-nav-tabs-border-color: $CORPORATE-PRIMARY;
+  border-bottom: 1px solid $CORPORATE-PRIMARY;
+}
+
+.nav-link {
+  font-family: $CORPORATE-FONT-ROBOTO !important;
+  color: $CORPORATE-PRIMARY !important;
+  border-bottom: 0px !important;
+  font-size: 22px !important;
+}

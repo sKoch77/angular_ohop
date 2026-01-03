@@ -1,0 +1,50 @@
+<div class="card accommodation-card mb-3">
+  <div class="row g-0">
+    <div class="col-md-4">
+      <app-image cssClass="img-fluid rounded-start" height="100%" [imageName]="accommodation.image_url" />
+    </div>
+    <div class="col-md-8">
+      <div class="card-body">
+        <h5 class="main-content-heading">{{ accommodation.name }}</h5>
+        <p class="font_roboto">
+          {{ getDescription() }}
+        </p>
+
+        <div class="row">
+          <div class="col-md-6">
+            <ul class="card-text list-unstyled list-group">
+              <li>
+                <strong>{{ 'accommodations.create.guests-number.label' | translate }}:&nbsp;</strong>
+                <span class="color-corporate-dark-red">{{ accommodation.guestsNumber }}</span>
+              </li>
+              <li>
+                <strong>{{ 'accommodations.create.distance.label' | translate }}:&nbsp;</strong>
+                <span class="color-corporate-dark-red">{{ accommodation.distanceToLocation | number: '1.2-2' }}</span>
+              </li>
+              <li>
+                <strong>{{ 'accommodations.card.phone.label' | translate }}:&nbsp;</strong>
+                <span class="color-corporate-dark-red">{{ accommodation.phone }}</span>
+              </li>
+              <li>
+                <a
+                  class="text-decoration-none color-corporate-dark-red"
+                  href="{{ accommodation.homepage }}"
+                  target="_blank"
+                  >{{ 'accommodations.card.homepage.link' | translate }}</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="col-md-6">
+            <address class="card-text">
+              <strong>{{ 'accommodations.card.address.label' | translate }}:</strong><br />
+              {{ accommodation.address.firstName }}&nbsp;{{ accommodation.address.lastName }}<br />
+              {{ accommodation.address.addressLine }}<br />
+              {{ accommodation.address.postalCode }}&nbsp;{{ accommodation.address.city }}
+            </address>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

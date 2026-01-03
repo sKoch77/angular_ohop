@@ -1,0 +1,15 @@
+# Docker-spezifische Ignores
+# Diese Zeilen sollten zu deiner .gitignore hinzugefügt werden
+
+# Environment-Dateien mit sensiblen Daten
+.env
+.env.local
+.env.*.local
+
+# SSL-Zertifikate
+nginx/ssl/*.crt
+nginx/ssl/*.key
+nginx/ssl/*.pem
+
+# Nginx Logs
+nginx/logs/

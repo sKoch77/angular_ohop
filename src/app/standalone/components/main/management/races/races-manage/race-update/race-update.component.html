@@ -1,0 +1,27 @@
+<div class="row p-2">
+  <div class="col-12">
+    <h4
+      class="modal-title"
+      id="modal-basic-title"
+      [innerHTML]="'races.management.component.update.title' | translate: { year: currentRace.year }"
+    ></h4>
+
+    <form [formGroup]="raceForm">
+      <formly-form [form]="raceForm" [fields]="raceFields" [model]="raceModel"></formly-form>
+    </form>
+  </div>
+  <div class="col-12">
+    <ul class="list-unstyled list-group list-group-horizontal">
+      <li>
+        <button type="button" class="btn btn-primary" (click)="updateRace()">
+          {{ 'general.save' | translate }}
+        </button>
+      </li>
+      <li class="ms-1">
+        <button type="button" class="btn btn-outline-secondary" (click)="closeUpdateModal()">
+          {{ 'general.cancel' | translate }}
+        </button>
+      </li>
+    </ul>
+  </div>
+</div>

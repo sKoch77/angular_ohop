@@ -1,0 +1,124 @@
+<div class="user-management-container p-2">
+  <h1 class="pt-2 main-content-heading text-center">{{ 'users.management.user.heading' | translate }}</h1>
+  <p [innerHTML]="'users.management.user.table.description' | translate"></p>
+  <div class="list-container">
+    <div class="m-2">
+      <label for="table-filtering-search" class="col-xs-3 col-sm-auto col-form-label"
+        >{{ 'users.management.search.filter.placeholder' | translate }}:</label
+      >
+      <div class="col-xs-3 col-sm-auto">
+        <input id="table-filtering-search" class="form-control" type="text" [formControl]="filter" />
+      </div>
+    </div>
+
+    <div class="mx-2 mt-2">
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th scope="col" class="sortable" (click)="sortBy('name')" style="cursor: pointer">
+              {{ 'general.name' | translate }}
+              <i class="bi" [ngClass]="getSortIcon('name')" class="ms-1 color-corporate-grey"></i>
+            </th>
+            <th scope="col" class="sortable" (click)="sortBy('email')" style="cursor: pointer">
+              {{ 'general.email' | translate }}
+              <i class="bi" [ngClass]="getSortIcon('email')" class="ms-1 color-corporate-grey"></i>
+            </th>
+            <th scope="col" class="sortable" (click)="sortBy('role')" style="cursor: pointer">
+              {{ 'general.role' | translate }}
+              <i class="bi" [ngClass]="getSortIcon('role')" class="ms-1 color-corporate-grey"></i>
+            </th>
+            <th scope="col">{{ 'general.actions' | translate }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (user of usersOnPage$ | async; track user.email; let i = $index) {
+            <tr>
+              <td>
+                <ngb-highlight [result]="user.firstName" [term]="filter.value" />&nbsp;
+                <ngb-highlight [result]="user.lastName" [term]="filter.value" />
+              </td>
+              <td>
+                <ngb-highlight [result]="user.email" [term]="filter.value" />
+              </td>
+              <td>
+                <span *ngFor="let role of user.roles"
+                  ><ngb-highlight [result]="role.name" [term]="filter.value" />&nbsp;</span
+                >
+              </td>
+              <td>
+                <button
+                  type="button"
+                  class="btn btn-link trash-color"
+                  (click)="open(deleteUser, user)"
+                  title="{{ 'users.management.delete.button.tooltip' | translate }}"
+                >
+                  <i class="bi bi-trash3"></i>
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-link trash-color"
+                  (click)="open(roles, user)"
+                  title="{{ 'users.management.edit.button.tooltip' | translate }}"
+                >
+                  <i class="bi bi-pencil-fill"></i>
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-link trash-color"
+                  (click)="open(gdpr, user)"
+                  title="{{ 'users.management.gdpr.button.tooltip' | translate }}"
+                >
+                  <i class="bi bi-envelope-fill"></i>
+                </button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="4" style="text-align: center">
+                {{ 'users.management.search.filter.not-found' | translate }}
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <div class="row px-2">
+      <div class="col-6">
+        <ngb-pagination
+          [collectionSize]="collectionSize"
+          [(page)]="page"
+          [pageSize]="pageSize"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="onPageChange(page)"
+        >
+        </ngb-pagination>
+      </div>
+      <div class="col-6">
+        <div class="d-flex justify-content-end">
+          <select class="form-select select-page-size" [(ngModel)]="pageSize" (ngModelChange)="onPageSizeChange()">
+            <option [ngValue]="10" selected>{{ 'general.table.size.elements' | translate }}: 10</option>
+            <option [ngValue]="15">{{ 'general.table.size.elements' | translate }}: 15</option>
+            <option [ngValue]="30">{{ 'general.table.size.elements' | translate }}: 30</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Delete Modal -->
+<ng-template #deleteUser let-modal>
+  <app-user-delete [currentUser]="currentUser" (closeModal)="modal.close()"></app-user-delete>
+</ng-template>
+
+<!-- Roles Modal -->
+<ng-template #roles let-modal>
+  <app-user-role-update [currentUser]="currentUser" (closeModal)="modal.close()"></app-user-role-update>
+</ng-template>
+
+<!-- GDPR Modal -->
+<ng-template #gdpr let-modal>
+  <app-gdpr-information [currentUser]="currentUser" (closeModal)="modal.close()"></app-gdpr-information>
+</ng-template>

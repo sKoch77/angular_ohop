@@ -1,0 +1,36 @@
+<div class="row p-2">
+  <div class="col-12">
+    <h4>{{ 'races.management.component.add-team.title' | translate }}</h4>
+    <p>{{ 'races.management.component.add-team.description' | translate }}</p>
+    <ul class="list-unstyled list-group">
+      <li>
+        <mat-label>{{ 'races.add-team.checkbox.label' | translate }}</mat-label>
+        <mat-checkbox [(ngModel)]="checked"></mat-checkbox>
+      </li>
+      <li>
+        <mat-form-field>
+          <mat-label>{{ 'races.add-team.select.label' | translate }}</mat-label>
+          <mat-select (selectionChange)="selectTeam($event)">
+            @for (team of teams; track team) {
+              <mat-option [value]="team.id">{{ team.name }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </li>
+    </ul>
+  </div>
+  <div class="col-12">
+    <ul class="list-unstyled list-group list-group-horizontal">
+      <li>
+        <button type="button" class="btn btn-primary" (click)="submit()">
+          {{ 'general.save' | translate }}
+        </button>
+      </li>
+      <li class="ms-1">
+        <button type="button" class="btn btn-outline-secondary" (click)="close()">
+          {{ 'general.cancel' | translate }}
+        </button>
+      </li>
+    </ul>
+  </div>
+</div>

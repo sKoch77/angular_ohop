@@ -1,0 +1,52 @@
+<div class="article-management-container p-2">
+  <h1 class="pt-2 main-content-heading text-center">{{ 'articles.management.title' | translate }}</h1>
+  <p [innerHTML]="'articles.management.description' | translate"></p>
+
+  <ul class="nav nav-tabs">
+    <li class="nav-item">
+      <button class="nav-link" [ngClass]="{ active: isUploadTabActive }" (click)="activateUploadTab()">
+        {{ 'articles.management.file-upload.title' | translate }}
+      </button>
+    </li>
+    <li class="nav-item">
+      <button class="nav-link" [ngClass]="{ active: isDeleteTabActive }" (click)="activateDeleteTab()">
+        {{ 'articles.management.file-delete.title' | translate }}
+      </button>
+    </li>
+    <li class="nav-item">
+      <button class="nav-link" [ngClass]="{ active: isCreateTabActive }" (click)="activateCreateTab()">
+        {{ 'articles.management.create.title' | translate }}
+      </button>
+    </li>
+    <li class="nav-item">
+      <button class="nav-link" [ngClass]="{ active: isTableTabActive }" (click)="activateTableTab()">
+        {{ 'articles.management.table.title' | translate }}
+      </button>
+    </li>
+  </ul>
+
+  <ng-container *ngIf="isUploadTabActive">
+    <div class="article-content-container">
+      <p>{{ 'articles.management.file-upload.description' | translate }}</p>
+      <app-articles-file-upload></app-articles-file-upload>
+    </div>
+  </ng-container>
+  <ng-container *ngIf="isDeleteTabActive">
+    <div class="article-content-container">
+      <p>{{ 'articles.management.file-delete.description' | translate }}</p>
+      <app-articles-file-deletion></app-articles-file-deletion>
+    </div>
+  </ng-container>
+  <ng-container *ngIf="isCreateTabActive">
+    <div class="article-content-container">
+      <p>{{ 'articles.management.create.description' | translate }}</p>
+      <app-articles-create></app-articles-create>
+    </div>
+  </ng-container>
+  <ng-container *ngIf="isTableTabActive">
+    <div class="article-content-container">
+      <p>{{ 'articles.management.table.description' | translate }}</p>
+      <app-articles-list [articles$]="articles$"></app-articles-list>
+    </div>
+  </ng-container>
+</div>

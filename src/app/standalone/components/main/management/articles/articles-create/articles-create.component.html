@@ -1,0 +1,26 @@
+<div class="row p-4 chat-entry-create">
+  <div>
+    <form [formGroup]="createArticlesForm">
+      <formly-form
+        [form]="createArticlesForm"
+        [fields]="createArticlesFields"
+        [model]="createArticlesModel"
+      ></formly-form>
+    </form>
+
+    <button type="submit" class="btn btn-primary" (click)="open(confirmation)">
+      {{ 'general.create' | translate }}
+    </button>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <ng-template #confirmation let-modal>
+    <app-confirm-dialog-new
+      [textLocalizationKey]="
+        createArticlesForm.invalid ? 'general.form.invalid.description' : 'general.confirmation.text'
+      "
+      [errorModal]="createArticlesForm.invalid ? true : false"
+      (closeModal)="submit($event)"
+    ></app-confirm-dialog-new>
+  </ng-template>
+</div>

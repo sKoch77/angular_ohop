@@ -1,0 +1,102 @@
+<div class="accommodations-list-container">
+  <div class="m-2">
+    <label for="table-filtering-search" class="col-xs-3 col-sm-auto col-form-label"
+      >{{ 'accommodations.management.search.filter.placeholder' | translate }}:</label
+    >
+    <div class="col-xs-3 col-sm-auto">
+      <input id="table-filtering-search" class="form-control" type="text" [formControl]="filter" />
+    </div>
+  </div>
+
+  <div class="mx-2 mt-2">
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th scope="col" class="sortable" (click)="sortBy('name')" style="cursor: pointer">
+            {{ 'accommodations.management.table.header.name' | translate }}
+            <i class="bi" [ngClass]="getSortIcon('name')" class="ms-1 color-corporate-grey"></i>
+          </th>
+          <th scope="col" class="sortable" (click)="sortBy('address')" style="cursor: pointer">
+            {{ 'accommodations.management.table.header.city' | translate }}
+            <i class="bi" [ngClass]="getSortIcon('address')" class="ms-1 color-corporate-grey"></i>
+          </th>
+          <th scope="col">{{ 'general.actions' | translate }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (accommodation of accommodationsOnPage$ | async; track accommodation; let i = $index) {
+          <tr>
+            <td>
+              <ngb-highlight [result]="accommodation.name" [term]="filter.value" />
+            </td>
+            <td>
+              <ngb-highlight [result]="accommodation.address.city" [term]="filter.value" />
+            </td>
+            <td>
+              <button
+                type="button"
+                class="btn btn-link"
+                (click)="open(deleteAccommodation, accommodation)"
+                title="{{ 'accommodations.management.delete.button.tooltip' | translate }}"
+              >
+                <i class="bi bi-trash3"></i>
+              </button>
+              <button
+                type="button"
+                class="btn btn-link"
+                (click)="triggerUpdateSlot(accommodation)"
+                title="{{ 'accommodations.management.edit.button.tooltip' | translate }}"
+              >
+                <i class="bi bi-pencil-fill"></i>
+              </button>
+            </td>
+          </tr>
+          <tr *ngIf="openUpdateSlot && selectedAccommodation?.id === accommodation.id">
+            <app-update-accommodations
+              [accommodation]="selectedAccommodation"
+              (closeSlot)="triggerUpdateSlot(accommodation)"
+            ></app-update-accommodations>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="7" style="text-align: center">
+              {{ 'accommodations.management.search.filter.not-found' | translate }}
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <div class="row px-2">
+    <div class="col-6">
+      <ngb-pagination
+        [collectionSize]="collectionSize"
+        [(page)]="page"
+        [pageSize]="pageSize"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="onPageChange(page)"
+      >
+      </ngb-pagination>
+    </div>
+    <div class="col-6">
+      <div class="d-flex justify-content-end">
+        <select class="form-select select-page-size" [(ngModel)]="pageSize" (ngModelChange)="onPageSizeChange()">
+          <option [ngValue]="10" selected>{{ 'general.table.size.elements' | translate }}: 10</option>
+          <option [ngValue]="15">{{ 'general.table.size.elements' | translate }}: 15</option>
+          <option [ngValue]="30">{{ 'general.table.size.elements' | translate }}: 30</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Delete Modal -->
+<ng-template #deleteAccommodation let-modal>
+  <app-accommodations-delete
+    [accommodation]="selectedAccommodation"
+    (closeModal)="modal.close()"
+  ></app-accommodations-delete>
+</ng-template>

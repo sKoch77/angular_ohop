@@ -1,9 +1,13 @@
-import { LanguageType } from '../../utils/db-event.types';
+import { KeycloakData } from './keycloak/keycloak.interface';
+
+export interface Language {
+  id: string;
+}
 
 export interface Configurations {
-  selectedLanguage: { id: string; translation_key: string };
-  languages?: { id: LanguageType; translation_key: string }[];
-  instagram_url?: string;
-  youtube_url?: string;
-  sender_mail_address?: string;
+  dataServerBaseURL: string;
+  selectedLanguage: Language;
+  languages?: Language[];
+  sender_mail_addresses?: string[];
+  keycloak?: KeycloakData;
 }

@@ -1,0 +1,66 @@
+<ng-container *ngIf="race">
+  <div class="countdown-container" *ngIf="counter | async as timeLeft">
+    <p class="mb-2 countdown-title">
+      {{ 'race.registration.countdown-title' | translate: { date: race.day?.concat(race.year.toString()) } }}
+    </p>
+
+    <div class="d-flex justify-content-center gap-3 my-2">
+      <div class="time-slot">
+        <h3 class="time-value">{{ getTimeLeft(timeLeft, 'days') }}</h3>
+        <h5 class="time-label">{{ 'general.days' | translate }}</h5>
+      </div>
+      <div class="time-slot">
+        <h3 class="time-value">{{ getTimeLeft(timeLeft, 'hours') }}</h3>
+        <h5 class="time-label">{{ 'general.hours' | translate }}</h5>
+      </div>
+      <div class="time-slot">
+        <h3 class="time-value">{{ getTimeLeft(timeLeft, 'minutes') }}</h3>
+        <h5 class="time-label">{{ 'general.minutes' | translate }}</h5>
+      </div>
+      <div class="time-slot">
+        <h3 class="time-value">{{ getTimeLeft(timeLeft, 'seconds') }}</h3>
+        <h5 class="time-label">{{ 'general.seconds' | translate }}</h5>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <ng-container *ngIf="raceRegistration$ | async as raceRegistration; else noRegistration">
+      <div class="col-12">
+        <app-race-registration-info
+          [homePage]="true"
+          [userId]="userId || ''"
+          [raceRegistration]="raceRegistration"
+        ></app-race-registration-info>
+      </div>
+    </ng-container>
+    <ng-template #noRegistration>
+      <div class="col-6 pe-0 registration-button-container-top-left">
+        <ng-container *ngIf="userId; else loginRequired">
+          <a
+            class="btn"
+            [routerLink]="['/race-info']"
+            [fragment]="'registration-section'"
+            [queryParams]="{ openForm: 'true', id: userId }"
+            >{{ 'general.online' | translate }}<br />{{ 'nav.race.registration' | translate }}</a
+          >
+        </ng-container>
+        <ng-template #loginRequired>
+          <a class="btn disabled" disabled>
+            {{ 'general.online' | translate }}&#32;{{ 'nav.race.registration' | translate }}<br />{{
+              'race.registration.button.online.disabled' | translate
+            }}
+          </a>
+        </ng-template>
+      </div>
+      <div class="col-6 ps-0 registration-button-container-top-right">
+        <a class="btn" href="{{ getDownloadUrl() }}" target="_blank"
+          >{{ 'general.download' | translate }}<br />{{ 'race.registration.form.label' | translate }}</a
+        >
+      </div>
+    </ng-template>
+
+    <div class="col-12 registration-button-container-bottom">
+      <a class="btn" routerLink="/paddle-market">{{ 'chats.paddler-exchange.title' | translate }}</a>
+    </div>
+  </div>
+</ng-container>

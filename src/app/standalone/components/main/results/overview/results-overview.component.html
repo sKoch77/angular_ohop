@@ -1,0 +1,114 @@
+<div class="results-container p-2">
+  <h1 class="pt-2 main-content-heading text-center">{{ 'races.results.title' | translate }}</h1>
+  <p class="font_roboto">{{ 'races.results.description' | translate }}</p>
+
+  <div class="row">
+    <ng-container *ngIf="(user$ | async)?.isAdmin; else fullWidth">
+      <div class="col-10">
+        <select class="form-select race-select" (change)="selectRace($event)">
+          @for (race of races; track race) {
+            <option [value]="race.id">
+              {{ race.year }}
+            </option>
+          }
+        </select>
+      </div>
+      <div class="col-2">
+        <button class="btn btn-primary" type="button" (click)="open(updateRace)">
+          {{ 'races.management.button.update' | translate }}
+        </button>
+      </div>
+    </ng-container>
+    <ng-template #fullWidth>
+      <div class="col-12">
+        <select class="form-select race-select" (change)="selectRace($event)">
+          @for (race of races; track race) {
+            <option [value]="race.id">
+              {{ race.year }}
+            </option>
+          }
+        </select>
+      </div>
+    </ng-template>
+  </div>
+</div>
+<div class="results-table-container p-3">
+  <div *ngIf="results" class="p-4 font_roboto result-container">
+    <p *ngIf="selectedLanguage$ | async as selectedLanguage" [innerHTML]="getDescription(selectedLanguage)"></p>
+    <ng-container *ngIf="isNotMobile(); else mobileView">
+      <table class="table table-bordered results-table">
+        <thead>
+          <tr>
+            <th scope="col">
+              {{ 'general.place' | translate }}
+            </th>
+            <th scope="col">{{ 'teams.management.table.header.name' | translate }}</th>
+            <th scope="col">{{ 'races.results.table.subtitle.time' | translate }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (result of results; track result; let i = $index) {
+            <tr>
+              <td
+                [ngClass]="{
+                  'background-color-corporate-gold': i === 0,
+                  'background-color-corporate-silver': i === 1,
+                  'background-color-corporate-bronze': i === 2,
+                }"
+              >
+                {{ i + 1 }}
+              </td>
+              <td
+                [ngClass]="{
+                  'background-color-corporate-gold': i === 0,
+                  'background-color-corporate-silver': i === 1,
+                  'background-color-corporate-bronze': i === 2,
+                }"
+              >
+                {{ result.teamName }}
+              </td>
+              <td
+                [ngClass]="{
+                  'background-color-corporate-gold': i === 0,
+                  'background-color-corporate-silver': i === 1,
+                  'background-color-corporate-bronze': i === 2,
+                }"
+              >
+                {{ result.time }}
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+      <app-pictures *ngIf="hasImages()" [imageData]="getImages()"></app-pictures>
+    </ng-container>
+    <ng-template #mobileView>
+      <div class="row">
+        @for (result of results; track result; let i = $index) {
+          <div class="col-12 mb-3">
+            <div class="card">
+              <div class="card-body">
+                <h5 class="card-title">{{ 'general.place' | translate }} {{ i + 1 }}</h5>
+                <ul class="list-unstyled card-text font_roboto">
+                  <li>
+                    <strong>{{ 'teams.management.table.header.name' | translate }}</strong
+                    >: {{ result.teamName }}
+                  </li>
+                  <li>
+                    <strong>{{ 'races.results.table.subtitle.time' | translate }}</strong
+                    >: {{ result.time }}
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </ng-template>
+  </div>
+</div>
+
+<!--Update Race Modal -->
+<ng-template #updateRace let-modal>
+  <app-race-publish [currentRace]="getCurrentRace()" (closeModal)="modal.close()"></app-race-publish>
+</ng-template>

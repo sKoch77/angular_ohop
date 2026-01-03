@@ -1,0 +1,241 @@
+import { DestroyRef, Injectable } from '@angular/core';
+import Keycloak from 'keycloak-js';
+import { User } from '../../models/users/users.model';
+import { forkJoin, map, Observable, of, switchMap } from 'rxjs';
+import { HttpClient } from '@angular/common/http';
+import { environment } from '../../../environments/environment';
+import { ssoLoginSuccessful } from '../../store/core/core';
+import { CoreState } from '../../store/core/core/core.reducer';
+import { Store } from '@ngrx/store';
+import { KeycloakUserMapper } from '../../models/keycloak/keycloak-user.mapper';
+import { KeycloakUser } from '../../models/keycloak/keycloak-user.interface';
+import { KeycloakUserData } from '../../models/keycloak/keycloak-user.model';
+import { KeycloakRealmRoleData } from '../../models/keycloak/keycloak-realm-role.model';
+import { KeycloakRealmRoleMapper } from '../../models/keycloak/keycloak-realm-role.mapper';
+import { KeycloakRealmRole } from '../../models/keycloak/keycloak-realm-role.interface';
+import { ConfigurationsFacade } from '../../core/facades/configurations.facade';
+import { KeycloakData } from '../../models/configurations/keycloak/keycloak.interface';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class KeycloakService {
+  private _keycloak: Keycloak | undefined;
+  private _profile!: User;
+  private keyCloakConfig!: KeycloakData;
+  private initialized = false;
+  private initPromise: Promise<void> | null = null;
+
+  constructor(
+    private store: Store<{ core: CoreState }>,
+    private configurationsFacade: ConfigurationsFacade,
+    private destroyRef: DestroyRef,
+    private httpClient: HttpClient
+  ) {
+    // Initialisiere mit environment-Werten
+    this.keyCloakConfig = environment.keycloak;
+  }
+
+  get keycloak(): Keycloak {
+    if (!this._keycloak) {
+      this._keycloak = new Keycloak({
+        url: this.keyCloakConfig.baseUrl,
+        clientId: this.keyCloakConfig.client,
+        realm: this.keyCloakConfig.realm,
+      });
+    }
+    return this._keycloak;
+  }
+
+  get isInitialized(): boolean {
+    return this.initialized;
+  }
+
+  get profile(): User {
+    return this._profile;
+  }
+
+  configureKeycloak() {
+    this.configurationsFacade.keycloakData$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(keycloakData => {
+      if (keycloakData) {
+        this.keyCloakConfig = keycloakData;
+      }
+    });
+  }
+
+  async init() {
+    // Wenn bereits initialisiert, direkt zurückkehren
+    if (this.initialized) {
+      return;
+    }
+
+    // Wenn bereits eine Initialisierung läuft, auf diese warten
+    if (this.initPromise) {
+      return this.initPromise;
+    }
+
+    // Neue Initialisierung starten
+    this.initPromise = (async () => {
+      this.configureKeycloak();
+      const authenticated: boolean = await this.keycloak.init({
+        onLoad: 'check-sso',
+        checkLoginIframe: false,
+        pkceMethod: this.keyCloakConfig.pkceMethod ? this.keyCloakConfig.pkceMethod : undefined,
+        redirectUri: this.keyCloakConfig.redirectUri,
+        silentCheckSsoRedirectUri: this.keyCloakConfig.silentRefreshRedirectUri,
+      });
+
+      this.initialized = true;
+
+      if (authenticated) {
+        this._profile = (await this.keycloak.loadUserProfile()) as User;
+        this._profile.token = this.keycloak.token;
+
+        // Add role information to the user profile
+        if (this.keycloak.tokenParsed) {
+          // Get realm roles
+          const realmRoles = this.keycloak.tokenParsed.realm_access?.roles || [];
+
+          realmRoles.forEach((role: string) => {
+            if (role === 'admin') {
+              this._profile.isAdmin = true;
+            }
+            if (role === 'member') {
+              this._profile.isMember = true;
+            }
+          });
+        }
+        this.store.dispatch(ssoLoginSuccessful({ user: this._profile }));
+      }
+    })();
+
+    return this.initPromise;
+  }
+
+  isLoggedIn(): boolean {
+    if (!this.initialized || !this._keycloak) {
+      return false;
+    }
+    return !!this.keycloak.token;
+  }
+
+  isTokenExpired(): boolean {
+    if (!this.initialized || !this._keycloak) {
+      return true;
+    }
+    return this.keycloak.isTokenExpired(30); // 30 Sekunden Puffer
+  }
+
+  login() {
+    return this.keycloak.login();
+  }
+
+  logout() {
+    return this.keycloak.logout();
+  }
+
+  getAllUsers(): Observable<KeycloakUser[]> {
+    return this.httpClient
+      .get<KeycloakUserData[]>(`${this.keycloak.authServerUrl}/admin/realms/db_event/users`, {
+        headers: {
+          Authorization: `Bearer ${this.keycloak.token}`,
+          'Content-Type': 'application/json',
+        },
+      })
+      .pipe(
+        switchMap(users => {
+          // Fetch realm roles for each user
+          const userObservables = users.map(user => {
+            return this.httpClient
+              .get<KeycloakRealmRoleData[]>(
+                `${this.keycloak.authServerUrl}/admin/realms/db_event/users/${user.id}/role-mappings/realm`,
+                {
+                  headers: {
+                    Authorization: `Bearer ${this.keycloak.token}`,
+                    'Content-Type': 'application/json',
+                  },
+                }
+              )
+              .pipe(map(roles => KeycloakUserMapper.mapKeycloakUserData(user, roles)));
+          });
+
+          return userObservables.length ? forkJoin(userObservables) : of([]);
+        })
+      );
+  }
+
+  getUserById(userId: string): Observable<KeycloakUser> {
+    const userUrl = `${this.keycloak.authServerUrl}/admin/realms/db_event/users/${userId}`;
+
+    return this.httpClient
+      .get<KeycloakUserData>(userUrl, {
+        headers: {
+          Authorization: `Bearer ${this.keycloak.token}`,
+          'Content-Type': 'application/json',
+        },
+      })
+      .pipe(
+        switchMap(user => {
+          return this.httpClient
+            .get<KeycloakRealmRoleData[]>(
+              `${this.keycloak.authServerUrl}/admin/realms/db_event/users/${userId}/role-mappings/realm`,
+              {
+                headers: {
+                  Authorization: `Bearer ${this.keycloak.token}`,
+                  'Content-Type': 'application/json',
+                },
+              }
+            )
+            .pipe(map(roles => KeycloakUserMapper.mapKeycloakUserData(user, roles)));
+        })
+      );
+  }
+
+  getRealmRoles(): Observable<KeycloakRealmRole[]> {
+    const realm = 'db_event';
+    const rolesUrl = `${this.keycloak.authServerUrl}/admin/realms/${realm}/roles`;
+
+    return this.httpClient
+      .get<KeycloakRealmRoleData[]>(rolesUrl, {
+        headers: {
+          Authorization: `Bearer ${this.keycloak.token}`,
+          'Content-Type': 'application/json',
+        },
+      })
+      .pipe(map(roles => KeycloakRealmRoleMapper.fromKeycloakRealmData(roles)));
+  }
+
+  unassignRealmRole(userId: string, roles: KeycloakRealmRole[]) {
+    const roleUrl = `${this.keycloak.authServerUrl}/admin/realms/db_event/users/${userId}/role-mappings/realm`;
+    return this.httpClient.delete<void>(`${roleUrl}`, {
+      headers: {
+        Authorization: `Bearer ${this.keycloak.token}`,
+        'Content-Type': 'application/json',
+      },
+      body: roles,
+    });
+  }
+
+  assignRealmRole(userId: string, roles: KeycloakRealmRole[]) {
+    const roleUrl = `${this.keycloak.authServerUrl}/admin/realms/db_event/users/${userId}/role-mappings/realm`;
+    return this.httpClient.post<void>(`${roleUrl}`, roles, {
+      headers: {
+        Authorization: `Bearer ${this.keycloak.token}`,
+        'Content-Type': 'application/json',
+      },
+    });
+  }
+
+  deleteUser(id: string): Observable<void> {
+    const realm = 'db_event';
+    const userUrl = `${this.keycloak.authServerUrl}/admin/realms/${realm}/users/${id}`;
+
+    return this.httpClient.delete<void>(userUrl, {
+      headers: {
+        Authorization: `Bearer ${this.keycloak.token}`,
+        'Content-Type': 'application/json',
+      },
+    });
+  }
+}

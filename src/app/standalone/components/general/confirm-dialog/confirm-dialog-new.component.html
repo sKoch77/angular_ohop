@@ -1,0 +1,27 @@
+<ng-container *ngIf="errorModal; else defaultTitle">
+  <div class="modal-header confirmation-dialog-validation-error-header">
+    <h4 class="modal-title" id="modal-basic-title">
+      {{ 'general.form.invalid.title' | translate }}
+    </h4>
+  </div>
+</ng-container>
+<ng-template #defaultTitle>
+  <div class="modal-header confirmation-dialog-header">
+    <h4 class="modal-title" id="modal-basic-title">
+      {{ 'general.confirmation.header' | translate }}
+    </h4>
+  </div>
+</ng-template>
+<div class="modal-body">
+  <section>
+    <p [innerHTML]="textLocalizationKey | translate"></p>
+  </section>
+</div>
+<div class="modal-footer">
+  <button type="button" class="btn btn-secondary" (click)="closeConfirmationModal()">
+    {{ 'general.cancel' | translate }}
+  </button>
+  <button *ngIf="!errorModal" type="button" class="btn btn-primary" (click)="submit()">
+    {{ 'general.save' | translate }}
+  </button>
+</div>

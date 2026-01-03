@@ -1,24 +1,42 @@
-import { Component } from '@angular/core';
-import { Store, select } from '@ngrx/store';
+import { Component, DestroyRef, inject, OnInit } from '@angular/core';
+import { HeaderComponent } from './standalone/components/header/main/header.component';
+import { RouterOutlet } from '@angular/router';
+import { select, Store } from '@ngrx/store';
+import { CoreState } from './store/core/core/core.reducer';
+import { loadConfigurations } from './store/core/core/core.actions';
+import { getConfigurationState } from './store/core/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { TranslateService } from '@ngx-translate/core';
-import { CoreState } from './store/core/core-store';
-import { getConfiguration, loadConfigurations } from './store/core/configuration';
+import { CookiesBannerComponent } from './standalone/components/general/cookies-banner/cookies-banner.component';
+import { AuthFacade } from './core/facades/auth.facade';
+
+const importComponents = [CookiesBannerComponent, HeaderComponent];
+const importModules = [RouterOutlet];
 
 @Component({
   selector: 'app-root',
+  standalone: true,
   templateUrl: './app.component.html',
+  imports: [...importComponents, ...importModules],
 })
-export class AppComponent {
+export class AppComponent implements OnInit {
+  private destroyRef = inject(DestroyRef);
+
   constructor(
-    translate: TranslateService,
-    private store: Store<CoreState>
+    private store: Store<{ core: CoreState }>,
+    private translateService: TranslateService,
+    private authFacade: AuthFacade
   ) {
     this.store.dispatch(loadConfigurations());
-
-    this.store.pipe(select(getConfiguration)).subscribe(config => {
-      translate.use(config.selectedLanguage.id);
-      translate.addLangs(config.languages.map(entry => entry.id));
-      translate.setDefaultLang(config.selectedLanguage.id);
+    this.store.pipe(select(getConfigurationState), takeUntilDestroyed(this.destroyRef)).subscribe(config => {
+      this.translateService.use(config.selectedLanguage.id);
+      this.translateService.addLangs(config.languages.map(entry => entry.id));
+      this.translateService.setDefaultLang(config.selectedLanguage.id);
     });
+  }
+
+  async ngOnInit(): Promise<void> {
+    // OAuth PKCE Initialisierung beim App-Start
+    await this.authFacade.initKeycloak();
   }
 }

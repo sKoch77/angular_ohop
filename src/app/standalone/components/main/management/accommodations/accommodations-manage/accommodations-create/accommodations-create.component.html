@@ -1,0 +1,40 @@
+<div class="p-2">
+  <h2 class="modal-title text-center">{{ 'accommodations.management.create.title' | translate }}</h2>
+  <p [innerHTML]="'accommodations.management.create.description' | translate"></p>
+
+  <form [formGroup]="accommodationForm">
+    <formly-form
+      [form]="accommodationForm"
+      [fields]="accommodationFormFields"
+      [model]="accommodationFormlyModel"
+    ></formly-form>
+  </form>
+  <div class="row">
+    <div class="d-flex align-items-center justify-content-left mb-2">
+      <div class="me-1 ps-2 offset-md-1">
+        <button type="submit" class="btn btn-primary" (click)="open(confirmation)">
+          {{ 'general.create' | translate }}
+        </button>
+      </div>
+      <div class="me-1">
+        <button type="button" class="btn btn-outline-secondary" (click)="close()">
+          {{ 'general.cancel' | translate }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Confirmation Modal -->
+<ng-template #confirmation let-modal>
+  <ng-container *ngIf="accommodationForm.invalid; else confirmDialog">
+    <app-confirm-dialog-new
+      [textLocalizationKey]="'accommodations.management.create.form.invalid'"
+      [errorModal]="true"
+      (closeModal)="closeModal(false)"
+    ></app-confirm-dialog-new>
+  </ng-container>
+  <ng-template #confirmDialog>
+    <app-confirm-dialog-new (closeModal)="closeModal($event)"></app-confirm-dialog-new>
+  </ng-template>
+</ng-template>

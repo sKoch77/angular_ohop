@@ -1,0 +1,14 @@
+import { CommonModule } from '@angular/common';
+import { Component } from '@angular/core';
+import { TranslateModule } from '@ngx-translate/core';
+import { ImageComponent } from '../../../../general/image/image.component';
+
+@Component({
+  selector: 'app-journey',
+  standalone: true,
+  templateUrl: './journey.component.html',
+  imports: [ImageComponent, CommonModule, TranslateModule],
+})
+export class JourneyComponent {
+  imageUrl: string = 'lageplan.jpg';
+}

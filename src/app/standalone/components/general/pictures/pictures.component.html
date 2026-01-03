@@ -1,0 +1,27 @@
+<div class="row m-2">
+  <h1 class="main-content-heading">{{ 'pictures.title' | translate }}</h1>
+  <p class="font_roboto" [innerHTML]="'pictures.description' | translate"></p>
+  <div class="basic-container">
+    <gallery
+      bullets="true"
+      loop="true"
+      dotsPosition="bottom"
+      counter="true"
+      imageSize="contain"
+      thumbs="true"
+      thumbPosition="left"
+      [items]="items"
+      [itemAutosize]="true"
+      bulletSize="10"
+      (itemClick)="openModal(showLargeImage, $event)"
+      style="cursor: pointer"
+    ></gallery>
+  </div>
+</div>
+
+<!-- Show large Image Modal -->
+<ng-template #showLargeImage let-modal>
+  <div class="g-0" (click)="modal.close()" (keydown.escape)="modal.close()" tabindex="0">
+    <img [src]="selectedImagePath" class="img-fluid" alt="Large Image" />
+  </div>
+</ng-template>

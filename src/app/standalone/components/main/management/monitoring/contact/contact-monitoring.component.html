@@ -1,0 +1,43 @@
+<div class="row mb-2 font_roboto result-container">
+  <h1 class="main-content-heading">{{ 'monitoring.contact.title' | translate }}</h1>
+  <p [innerHTML]="'monitoring.contact.description' | translate"></p>
+  {{ contacts$ | async | json }}
+  <!-- <table class="table table-bordered results-table">
+    <thead>
+      <tr>
+        <th scope="col">{{ 'contact-us.monitoring.heading.sender' | translate }}</th>
+        <th scope="col">{{ 'contact-us.monitoring.heading.subject' | translate }}</th>
+        <th scope="col">{{ 'contact-us.monitoring.heading.content' | translate }}</th>
+        <th scope="col">{{ 'general.actions' | translate }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (contact of contacts$ | async; track contact) {
+        <tr>
+          <td>{{ contact.sender }}</td>
+          <td>{{ contact.subject }}</td>
+          <td>{{ contact.content }}</td>
+          <td>
+            <button
+              type="button"
+              class="btn btn-link"
+              (click)="answerSlot(contact)"
+              title="{{ 'race.registration.select-status.title' | translate }}"
+            >
+              <fa-icon [icon]="faUserPen"></fa-icon>
+            </button>
+          </td>
+        </tr>
+        <tr *ngIf="openAnswerSlot && currentContact?.id === contact.id">
+          <td colspan="6">
+
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="4" style="text-align: center">{{ 'contact-us.monitoring.table.empty' | translate }}</td>
+        </tr>
+      }
+    </tbody>
+  </table> -->
+</div>

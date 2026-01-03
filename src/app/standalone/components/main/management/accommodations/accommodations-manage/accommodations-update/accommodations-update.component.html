@@ -1,0 +1,23 @@
+<div class="manage-teams row p-2">
+  <div class="col-12">
+    <form [formGroup]="accommodationForm">
+      <formly-form
+        [form]="accommodationForm"
+        [fields]="accommodationFormFields"
+        [model]="accommodationFormlyModel"
+      ></formly-form>
+    </form>
+    <div class="d-flex justity-content-left">
+      <div class="m-1">
+        <button type="button" class="btn btn-secondary" (click)="close()">
+          {{ 'general.cancel' | translate }}
+        </button>
+      </div>
+      <div class="m-1">
+        <button type="button" class="btn btn-primary" (click)="updateAccommodation()">
+          {{ 'general.save' | translate }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
