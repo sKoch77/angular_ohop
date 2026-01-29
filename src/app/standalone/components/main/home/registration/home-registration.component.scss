@@ -113,13 +113,34 @@
   }
 }
 
+.participating-teams-button-container {
+  a {
+    font-size: 18px;
+    font-family: $CORPORATE-FONT-RIGHTEOUS;
+    color: $CORPORATE-BLACK;
+    width: 100%;
+    border-left: 1px solid;
+    border-right: 1px solid;
+    border-top: 1px solid;
+    border-bottom: none;
+    border-radius: 0;
+    border-color: $CORPORATE-BLACK;
+    background-color: #f5a425;
+    opacity: 0.9;
+
+    &:hover {
+      background-color: #7a4c12;
+    }
+  }
+}
+
 .registration-button-container-bottom {
   a {
     font-size: 18px;
     font-family: $CORPORATE-FONT-RIGHTEOUS;
     color: $CORPORATE-BLACK;
     width: 100%;
-    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+    box-shadow: 2px 0px 5px rgba(0, 0, 0, 0.5);
     border-radius: 0 0 4px 4px;
     border-color: $CORPORATE-BLACK;
     background-color: #2ac194;

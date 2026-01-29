@@ -48,10 +48,10 @@
         </div>
       </div>
       <!-- action buttons -->
-      <div class="col-md-6">
-        <div class="d-flex flex-row justify-content-center">
+      <div class="col-sm-12 col-md-6">
+        <div class="d-flex flex-column flex-md-row justify-content-center align-items-center">
           <button
-            class="btn btn-primary btn-customize me-2"
+            class="btn btn-primary btn-customize mb-2 mb-md-0 me-md-2"
             (click)="triggerUpdateTeamMemberListSlot()"
             [disabled]="openTeamSlot"
           >
@@ -83,8 +83,8 @@
       <p [innerHTML]="'race.registration.new.description' | translate"></p>
     </div>
 
-    <div class="d-flex flex-row justify-content-start mb-3">
-      <div class="me-3">
+    <div class="d-flex flex-column flex-md-row justify-content-center align-items-center mb-3">
+      <div class="mb-2 mb-md-0 me-md-3">
         <ng-container *ngIf="!openForm; else cancelButton">
           <button class="btn btn-primary btn-customize" (click)="openFormDialog()" [disabled]="userId === ''">
             {{ 'race.registration.button.online.start' | translate }}

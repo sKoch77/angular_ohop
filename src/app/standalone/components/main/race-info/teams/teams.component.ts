@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { Observable } from 'rxjs';
+import { filter, Observable, switchMap } from 'rxjs';
 import { Team } from '../../../../../models/teams/teams.model';
 import { TeamsStartingLineupComponent } from './teams-starting-lineup/teams-starting-lineup.component';
 import { TeamsFacade } from '../../../../../core/facades/teams.facade';
@@ -22,12 +22,13 @@ export class TeamsComponent implements OnInit {
     private statisticsFacade: StatisticsFacade,
     private teamsFacade: TeamsFacade
   ) {
-    this.teamsFacade.loadTeams();
     this.statisticsFacade.loadStatistics();
+    this.teamsFacade.loadTeams();
   }
 
   ngOnInit(): void {
-    this.teams$ = this.teamsFacade.teams$;
     this.teamStatistics$ = this.statisticsFacade.teamStatistics$;
+    this.teams$ = this.teamStatistics$.pipe(filter(statistics => statistics.length > 0),switchMap(() =>this.teamsFacade.teams$));
   }
 }
+

@@ -5,10 +5,34 @@
   background-color: $CORPORATE-LIGHT_BROWN_0;
   border-top: 1px solid $CORPORATE-DARK;
   border-bottom: 1px solid $CORPORATE-DARK;
+
+  @media (max-width: 460px) {
+    padding: 10px 60px;
+  }
+
+  @media (max-width: 767px) {
+    padding: 10px 80px;
+  }
+
+   @media (min-width: 2350px) {
+    padding: 10px 250px;
+  }
 }
 
 .article-description {
   font-size: 16px;
   font-family: $CORPORATE-FONT-SAIRA;
   color: $CORPORATE-BLACK;
+
+  h2 {
+    @media (max-width: 767px) {
+      font-size: 20px !important;
+    }
+  }
+
+  p {
+    @media (max-width: 767px) {
+      font-size: 12px !important;
+    }
+  }
 }

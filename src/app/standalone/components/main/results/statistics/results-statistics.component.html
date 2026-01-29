@@ -5,11 +5,14 @@
     <ng-container *ngIf="teams.length > 0">
       <div class="col-12" *ngIf="raceStatistics$ | async as statistics">
         <ng-container *ngIf="teamStatistics$ | async as teamStatistics">
-          <app-statistics-general-numbers
-            [raceStatistics]="statistics"
-            [teamStatistics]="teamStatistics"
-            [teams]="teams"
-          ></app-statistics-general-numbers>
+          <ng-container *ngIf="teamStatistics.length > 0 && statistics.length > 0">
+            <app-statistics-general-numbers
+              [raceStatistics]="statistics"
+              [teamStatistics]="teamStatistics"
+              [teams]="teams"
+            ></app-statistics-general-numbers>
+          </ng-container>
+
         </ng-container>
       </div>
       <div class="row">
