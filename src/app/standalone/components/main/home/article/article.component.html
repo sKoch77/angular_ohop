@@ -3,12 +3,12 @@
     <ng-container *ngIf="!moreDetailed; else moreDetails">
       <h2
         class="text-center {{ article.headline_styling_font_color }} {{ article.headline_styling_font_family }}"
-        style="font-size: {{ article.headline_styling_font_size }}"
+        [style.font-size]="article.headline_styling_font_size"
         [innerHTML]="getHeadline()"
       ></h2>
       <p
         class="{{ article.description_styling_font_color }} {{ article.description_styling_font_family }}"
-        style="font-size: {{ article.description_styling_font_size }}"
+        [style.font-size]="article.description_styling_font_size"
         [innerHTML]="getDescription()"
       ></p>
       <div class="text-center">
