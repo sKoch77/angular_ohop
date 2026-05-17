@@ -1,136 +1,44 @@
-<div class="registration-container p-2">
-  <!-- registration info for existing race registration -->
-  <ng-container *ngIf="raceRegistration; else registrationSlot">
-    <h1 class="main-content-heading text-center">{{ 'race.registration.label' | translate }}</h1>
-    <p *ngIf="completenessStatus.registrationStatus === 1" class="text-center">
-      {{ 'race.registration.info.new' | translate }}
-    </p>
-    <p
-      *ngIf="completenessStatus.registrationStatus === 2 && completenessStatus.memberListStatus === 1"
-      class="text-center"
-    >
-      {{ 'race.registration.info.incomplete' | translate }}
-    </p>
-    <p
-      *ngIf="completenessStatus.registrationStatus === 2 && completenessStatus.memberListStatus === 2"
-      class="text-center"
-    >
-      {{ 'race.registration.info.complete' | translate }}
-    </p>
-    <div class="row">
-      <!-- status registration -->
-      <div class="col-md-3">
-        <div class="row d-flex-row align-items-center">
-          <div class="col-6 text-end">
-            <i class="bi bi-check2-circle"></i>
-          </div>
-          <div class="col-6 text-display">
-            {{ completenessStatus.localizedRegistrationStatus | translate }}
-          </div>
-          <div class="col-12 description-text text-center ps-2">
-            {{ 'race.registration.status.label' | translate }}
-          </div>
-        </div>
-      </div>
-
-      <!-- status member list -->
-      <div class="col-md-3">
-        <div class="row d-flex-row align-items-center">
-          <div class="col-6 text-end">
-            <i class="bi bi-people"></i>
-          </div>
-          <div class="col-6 text-display">
-            {{ completenessStatus.localizedMemberListStatus | translate }}
-          </div>
-          <div class="col-12 description-text text-center ps-2">
-            {{ 'race.registration.status.members.label' | translate }}
-          </div>
-        </div>
-      </div>
-      <!-- action buttons -->
-      <div class="col-md-6">
-        <div class="d-flex flex-row justify-content-center">
-          <button
-            class="btn btn-primary btn-customize me-2"
-            (click)="triggerUpdateTeamMemberListSlot()"
-            [disabled]="openTeamSlot"
-          >
-            {{ 'race.registration.form.member.button' | translate }}
-          </button>
-          <a
-            href="{{ getDownloadUrl() }}"
-            class="btn btn-primary btn-customize d-flex align-items-center justify-content-center"
-            target="_blank"
-          >
-            <span>{{ 'race.registration.button.download' | translate }}</span>
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <app-team-member-list
-      *ngIf="openTeamSlot"
-      [canBeCancelled]="true"
-      [currentRaceRegistration]="raceRegistration"
-      (closeSlot)="triggerUpdateTeamMemberListSlot()"
-    ></app-team-member-list>
-  </ng-container>
-
-  <!-- registration slot for new race registration -->
-  <ng-template #registrationSlot>
-    <div class="">
-      <h1 class="main-content-heading text-center">{{ 'race.registration.new.label' | translate }}</h1>
-      <p [innerHTML]="'race.registration.new.description' | translate"></p>
-    </div>
-
-    <div class="d-flex flex-row justify-content-start mb-3">
-      <div class="me-3">
-        <ng-container *ngIf="!openForm; else cancelButton">
-          <button class="btn btn-primary btn-customize" (click)="openFormDialog()" [disabled]="userId === ''">
-            {{ 'race.registration.button.online.start' | translate }}
-          </button>
-        </ng-container>
-        <ng-template #cancelButton>
-          <button class="btn btn-warning btn-customize" (click)="openForm = !openForm">
-            {{ 'race.registration.button.online.cancel' | translate }}
-          </button>
-        </ng-template>
-      </div>
-      <div>
-        <a
-          href="{{ getDownloadUrl() }}"
-          class="btn btn-primary btn-customize d-flex align-items-center justify-content-center"
-          target="_blank"
+<div class="row registration-container">
+  <h2>{{ 'teams.registration.header.title' | translate }}</h2>
+  <div class="col-12 col-md-6">
+    <p [innerHTML]="'race.registration.new.description' | translate"></p>
+  </div>
+  <div class="col-12 col-md-6">
+    <div class="d-flex flex-column gap-2 mb-2">
+      <app-race-registration-info [completenessStatus]="completenessStatus"></app-race-registration-info>
+      <div class="d-flex flex-column flex-sm-row gap-2">
+        <button
+          class="btn d-flex align-items-center"
+          [ngClass]="getRegistrationStatusClass()"
+          (click)="toggleSlot()"
+          [disabled]="openTeamSlot || !userId"
         >
-          <span>{{ 'race.registration.button.download' | translate }}</span>
+          @if (getRegistrationStatusClass() === 'btn-primary') {
+            <span class="me-2"><i class="bi bi-globe"></i></span
+            ><span class="link-text">{{ 'general.online' | translate }} {{ 'nav.race.registration' | translate }}</span>
+          } @else {
+            <span class="me-2"><i class="bi bi-person-lines-fill"></i></span
+            ><span class="link-text">{{ 'race.registration.form.member.button' | translate }}</span>
+          }
+        </button>
+        <a class="btn btn-light d-flex align-items-center" href="{{ getDownloadUrl() }}" target="_blank">
+          <span class="me-2"><i class="bi bi-filetype-pdf"></i></span>
+          <span class="link-text">{{ 'race.registration.button.download' | translate }}</span>
         </a>
       </div>
     </div>
+  </div>
 
-    <div *ngIf="openForm" class="col-12 mt-2 race-registration-form-container">
-      <form [formGroup]="raceRegistrationForm" (ngSubmit)="triggerResult('submit')">
-        <div class="d-flex flex-row justify-content-between">
-          <div>
-            <h3 class="main-content-heading">{{ 'race.registration.form.label' | translate }}</h3>
-            <p class="required-fields-note">{{ 'race.registration.form.required-fields.note' | translate }}</p>
-          </div>
-          <div>
-            <app-confirm-dialog
-              [isFormInvalid]="raceRegistrationForm.invalid"
-              [canBeCanceled]="false"
-              [buttonText]="'race.registration.form.submit.button'"
-              [cssButtonClass]="'btn-customize'"
-              (dialogResult)="triggerResult($event)"
-            ></app-confirm-dialog>
-          </div>
-        </div>
-        <formly-form
-          [form]="raceRegistrationForm"
-          [fields]="raceRegistrationFormFields"
-          [model]="raceRegistrationFormlyModel"
-        ></formly-form>
-      </form>
-    </div>
-  </ng-template>
-  <hr class="div-spacer" />
+  @if (openTeamSlot) {
+    @if (completenessStatus) {
+      <!-- edit team member list slot -->
+      <app-team-members-form
+        [currentRaceRegistration]="raceRegistration"
+        (closeSlot)="toggleSlot()"
+      ></app-team-members-form>
+    } @else {
+      <!-- team registration form slot -->
+      <app-race-registration-form [userId]="userId" (closeSlot)="toggleSlot()"></app-race-registration-form>
+    }
+  }
 </div>

@@ -1,71 +1,33 @@
-<ng-container *ngIf="!homePage; else homePageTemplate">
-  <div *ngIf="raceRegistration" class="row mb-2">
-    <div class="col-12 registration-info" [ngClass]="backgroundClass">
-      <h3 class="main-content-heading">{{ 'race.registration.info.heading' | translate }}</h3>
-      <p *ngIf="completenessStatus.registrationStatus === 1">{{ 'race.registration.info.new' | translate }}</p>
-      <p *ngIf="completenessStatus.registrationStatus === 2 && completenessStatus.memberListStatus === 1">
-        {{ 'race.registration.info.incomplete' | translate
-        }}<button
-          type="button"
-          class="btn btn-link registration-info-link color-corporate-white"
-          (click)="triggerUpdateTeamMemberListSlot()"
-        >
-          {{ 'race.registration.form.member.button' | translate }}
-        </button>
-      </p>
-      <p *ngIf="completenessStatus.registrationStatus === 2 && completenessStatus.memberListStatus === 2">
-        {{ 'race.registration.info.complete' | translate }}
-        <button
-          type="button"
-          class="btn btn-link registration-info-link color-corporate-white"
-          (click)="triggerUpdateTeamMemberListSlot()"
-        >
-          {{ 'race.registration.form.member.button' | translate }}
-        </button>
-      </p>
-      <app-team-member-list
-        *ngIf="openUpdateSlot"
-        [canBeCancelled]="true"
-        [currentRaceRegistration]="raceRegistration"
-        (closeSlot)="triggerUpdateTeamMemberListSlot()"
-      ></app-team-member-list>
+<div class="registration-status-info-text">
+  <div class="subheader-title">
+    <div class="prefix"></div>
+    <div class="subheader-text">Status der Anmeldung</div>
+  </div>
+  <div class="row">
+    <div class="col-xl-6">
+      <span class="me-2"
+        ><b>{{ 'race.registration.label' | translate }}:</b></span
+      >
+      <span class="color-corporate"><i class="bi {{ registrationStatusIcon }}"></i></span>
+    </div>
+    <div class="col-xl-6">
+      <span class="me-2"
+        ><b>{{ 'race.registration.table.header.members.status' | translate }}:</b></span
+      >
+      <span class="color-corporate"><i class="bi {{ teamStatusIcon }}"></i></span>
     </div>
   </div>
-</ng-container>
-<ng-template #homePageTemplate>
-  <div
-    *ngIf="raceRegistration"
-    class="d-flex flex-column p-2 registration-button-container-full"
-    [ngClass]="backgroundClass"
-  >
-    <h4 class="main-content-heading">{{ 'race.registration.info.heading' | translate }}</h4>
-    <p *ngIf="completenessStatus.registrationStatus === 1">{{ 'race.registration.info.new' | translate }}</p>
-    <p *ngIf="completenessStatus.registrationStatus === 2 && completenessStatus.memberListStatus === 1">
-      {{ 'race.registration.info.incomplete' | translate
-      }}<a
-        class="btn"
-        [routerLink]="['/race-info']"
-        [fragment]="'team-section'"
-        [queryParams]="{ openForm: 'true', id: userId }"
-        >{{ 'race.registration.form.member.button' | translate }}</a
-      >
-    </p>
-    <p *ngIf="completenessStatus.registrationStatus === 2 && completenessStatus.memberListStatus === 2">
+  @if (completenessStatus) {
+    @if (completenessStatus.registrationStatus === 1) {
+      {{ 'race.registration.info.new' | translate }}
+    }
+    @if (completenessStatus.registrationStatus === 2 && completenessStatus.memberListStatus === 1) {
+      {{ 'race.registration.info.incomplete' | translate }}
+    }
+    @if (completenessStatus.registrationStatus === 2 && completenessStatus.memberListStatus === 2) {
       {{ 'race.registration.info.complete' | translate }}
-      <a
-        class="btn"
-        [routerLink]="['/race-info']"
-        [fragment]="'team-section'"
-        [queryParams]="{ openForm: 'true', id: userId }"
-        >{{ 'race.registration.form.member.button' | translate }}</a
-      >
-    </p>
-
-    <app-team-member-list
-      *ngIf="openUpdateSlot"
-      [canBeCancelled]="true"
-      [currentRaceRegistration]="raceRegistration"
-      (closeSlot)="triggerUpdateTeamMemberListSlot()"
-    ></app-team-member-list>
-  </div>
-</ng-template>
+    }
+  } @else {
+    {{ 'race.registration.info.unknown' | translate }}
+  }
+</div>

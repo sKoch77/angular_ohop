@@ -1,12 +1,12 @@
-<nav class="navbar bg-light fixed-top background-color-corporate-light-brown">
-  <div class="col-md-4 ps-1">
+<nav class="navbar fixed-top background-color-corporate-dark-blue d-flex justify-content-between w-100">
+  <div class="ms-3">
     <app-language-switch></app-language-switch>
   </div>
-  <div class="col-md-4">
+  <div class="d-none d-md-block color-corporate-dark text-center">
     <div class="d-flex justify-content-center heading-header">One Hour Of Power</div>
     <div class="d-flex justify-content-center">established since 2009</div>
   </div>
-  <div class="col-md-4 pe-1">
+  <div class="me-3">
     <ul class="vertical-list d-flex align-items-center">
       <li>
         <app-login></app-login>
@@ -14,7 +14,7 @@
 
       <li>
         <button
-          class="navbar-toggler"
+          class="navbar-toggler nav-menu-button"
           type="button"
           data-bs-toggle="offcanvas"
           data-bs-target="#offcanvasNavbar"
@@ -26,9 +26,9 @@
     </ul>
   </div>
 
-  <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
+  <div class="offcanvas offcanvas-end sidebar" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
     <div class="offcanvas-header">
-      <h1 class="offcanvas-title font_saira" id="offcanvasNavbarLabel">{{ 'general.menu' | translate }}</h1>
+      <h1 class="offcanvas-title" id="offcanvasNavbarLabel">{{ 'general.menu' | translate }}</h1>
       <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
     </div>
     <div class="offcanvas-body d-flex flex-column">

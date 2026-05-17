@@ -1,28 +1,36 @@
-<div class="row m-2">
-  <div class="col-lg-6 d-none d-lg-block">
-    <app-image cssClass="img-fluid" height="100%" [imageName]="imageUrl" />
-  </div>
-
-  <div class="col-12 col-lg-6">
-    <h2 class="main-content-heading">{{ 'journey.title' | translate }}</h2>
-    <br />
-    <h4 class="main-content-heading">{{ 'journey.map.location.subtitle' | translate }}</h4>
-    <address>
-      SEZ Kloster<br />
-      Klosterstraße 1<br />
-      07929 Saalburg-Ebersdorf<br />
-      <a
-        href="https://www.google.com/maps/place/SEZ+Kloster/@50.515999,11.7291031,17z"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        {{ 'journey.map.location.link' | translate }}
-      </a>
-    </address>
-    <h4 class="main-content-heading">{{ 'journey.map.trailer.subtitle' | translate }} (1)</h4>
-    <p [innerHTML]="'journey.map.trailer.description' | translate"></p>
-    <p class="font_roboto">{{ 'journey.map.description' | translate }}</p>
-    <h4 class="main-content-heading">{{ 'journey.map.parking.subtitle' | translate }} (2)</h4>
-    <p [innerHTML]="'journey.map.parking.description' | translate"></p>
+<div class="journey-container">
+  <h2>{{ 'journey.title' | translate }}</h2>
+  <div class="row">
+    <div class="col-12 col-lg-6 p-0 mb-2 image-wrapper">
+      <app-image cssClass="img-fluid" height="100%" [imageName]="imageUrl" />
+    </div>
+    <div class="col-12 col-lg-6">
+      <div class="d-flex flex-column align-items-center gap-2">
+        <div class="journey-slot">
+          <h3><i class="bi bi-geo-alt-fill color-corporate pe-2"></i>{{ 'journey.map.location.subtitle' | translate }}</h3>
+            <address>
+              <b>SEZ Kloster</b><br />
+              Klosterstraße 1<br />
+              07929 Saalburg-Ebersdorf<br />
+            </address>
+            <p><a href="https://www.google.com/maps/place/SEZ+Kloster/@50.515999,11.7291031,17z"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-2"
+                ><i class="bi bi-link pe-2"></i>{{ 'journey.map.location.link' | translate }}
+              </a>
+            </p>
+        </div>
+        <div class="journey-slot">
+          <h3 ><i class="bi bi-1-square color-corporate pe-2"></i>{{ 'journey.map.trailer.subtitle' | translate }}</h3>
+          <p [innerHTML]="'journey.map.trailer.description' | translate"></p>
+          <p>{{ 'journey.map.description' | translate }}</p>
+        </div>
+        <div class="journey-slot">
+          <h3 ><i class="bi bi-2-square color-corporate pe-2"></i>{{ 'journey.map.parking.subtitle' | translate }}</h3>
+          <p [innerHTML]="'journey.map.parking.description' | translate"></p>
+        </div>
+      </div>
+    </div>
   </div>
 </div>

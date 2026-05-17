@@ -5,14 +5,14 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Articles } from '../../../../../models/articles/articles.model';
 import { AccountFacade } from '../../../../../core/facades/account.facade';
 import { Language } from '../../../../../models/configurations/configurations.model';
-import { ArticleDetailsComponent } from './article-details/article-details.component';
+import { ImageComponent } from '../../../general/image/image.component';
 
 @Component({
   selector: 'app-article',
   standalone: true,
   templateUrl: './article.component.html',
   styleUrls: ['./article.component.scss'],
-  imports: [CommonModule, TranslateModule, ArticleDetailsComponent],
+  imports: [CommonModule, TranslateModule, ImageComponent],
 })
 export class ArticleComponent implements OnInit {
   @Input() article!: Articles;
@@ -38,7 +38,7 @@ export class ArticleComponent implements OnInit {
     if (this.selectedLanguage.id === 'en_US') {
       description = this.article.description_en;
     }
-    if (description.length <= 250) {
+    if (description.length <= 250 || this.moreDetailed) {
       return description;
     }
     return description.substring(0, 250) + '...&#32;';

@@ -1,0 +1,14 @@
+# robots.txt für OneHourOfPower
+# https://one-hour-of-power.de/
+
+User-agent: *
+Allow: /
+
+# Sitemap Location
+Sitemap: https://one-hour-of-power.de/sitemap.xml
+
+# Seiten die nicht indexiert werden sollen
+Disallow: /api/
+Disallow: /admin/
+Disallow: /silent-refresh.html
+Disallow: /*.pdf$

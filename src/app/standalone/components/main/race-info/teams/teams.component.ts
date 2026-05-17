@@ -1,33 +1,44 @@
-import { Component, OnInit } from '@angular/core';
-import { Observable } from 'rxjs';
-import { Team } from '../../../../../models/teams/teams.model';
-import { TeamsStartingLineupComponent } from './teams-starting-lineup/teams-starting-lineup.component';
-import { TeamsFacade } from '../../../../../core/facades/teams.facade';
-import { StatisticsFacade } from '../../../../../core/facades/statistics.facade';
-import { TeamStatistics } from '../../../../../models/statistics/teams/team-statistics.model';
 import { CommonModule } from '@angular/common';
+import { Component, OnInit } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
+import { filter, Observable, switchMap } from 'rxjs';
+import { RacesFacade } from '../../../../../core/facades/races.facade';
+import { StatisticsFacade } from '../../../../../core/facades/statistics.facade';
+import { TeamsFacade } from '../../../../../core/facades/teams.facade';
+import { Race } from '../../../../../models/races/races.model';
+import { TeamStatistics } from '../../../../../models/statistics/teams/team-statistics.model';
+import { Team } from '../../../../../models/teams/teams.model';
+import { PageHeaderComponent } from '../../../general/page-header/page-header.component';
+import { PageSectionComponent } from '../../../general/page-section/page-section.component';
+import { TeamsStartingLineupComponent } from './teams-starting-lineup/teams-starting-lineup.component';
 
 @Component({
   selector: 'app-teams',
   standalone: true,
   templateUrl: './teams.component.html',
-  imports: [CommonModule, TranslateModule, TeamsStartingLineupComponent],
+  styleUrl: './teams.component.scss',
+  imports: [CommonModule, TranslateModule, TeamsStartingLineupComponent, PageHeaderComponent, PageSectionComponent],
 })
 export class TeamsComponent implements OnInit {
   teams$!: Observable<Team[]>;
   teamStatistics$!: Observable<TeamStatistics[]>;
+  currentRace$!: Observable<Race | undefined>;
 
   constructor(
+    private racesFacade: RacesFacade,
     private statisticsFacade: StatisticsFacade,
     private teamsFacade: TeamsFacade
   ) {
-    this.teamsFacade.loadTeams();
     this.statisticsFacade.loadStatistics();
+    this.teamsFacade.loadTeams();
   }
 
   ngOnInit(): void {
-    this.teams$ = this.teamsFacade.teams$;
+    this.currentRace$ = this.racesFacade.currentRace$;
     this.teamStatistics$ = this.statisticsFacade.teamStatistics$;
+    this.teams$ = this.teamStatistics$.pipe(
+      filter(statistics => statistics.length > 0),
+      switchMap(() => this.teamsFacade.teams$)
+    );
   }
 }

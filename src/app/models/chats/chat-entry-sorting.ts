@@ -1,24 +1,39 @@
-import { ChatEntry } from './chat-entry.model';
+import { ChatEntry, ChatEntryNode, ChatEntryTree } from './chat-entry.model';
 
-export function sort(list: ChatEntry[]): ChatEntry[] {
-  const deepSortedList = list.sort((a, b) => (a.deep ?? 0) - (b.deep ?? 0));
+export function getTree(list: ChatEntry[]): ChatEntryTree {
+  // Finde Root-Knoten (ohne Referenz oder deep === 0)
+  const roots = list.filter(entry => !entry.reference || entry.reference === '');
 
-  const sortedList: ChatEntry[] = [];
-  let currentDeep = 0;
+  // Sortiere Roots nach Erstellungsdatum
+  const sortedRoots = roots.sort((a, b) => new Date(a.creationDate).getTime() - new Date(b.creationDate).getTime());
 
-  for (const entry of deepSortedList) {
-    if (entry.deep === currentDeep && sortedList.find(e => e.id === entry.id) === undefined) {
-      sortedList.push(entry);
-      getChildren(entry.id, deepSortedList).forEach(child => sortedList.push(child));
-    }
+  // Baue den Baum rekursiv auf
+  const rootNodes: ChatEntryNode[] = sortedRoots.map(root => buildNode(root, null, list));
 
-    if ((entry.deep ?? 0) > currentDeep) {
-      currentDeep++;
-    }
-  }
-  return sortedList;
+  return {
+    roots: rootNodes,
+  };
 }
 
-function getChildren(id: string, list: ChatEntry[]): ChatEntry[] {
-  return list.filter(entry => entry.reference === id).flatMap(child => [child, ...getChildren(child.id, list)]);
+function buildNode(entry: ChatEntry, parent: ChatEntry | null, list: ChatEntry[]): ChatEntryNode {
+  // Finde direkte Kinder dieses Knotens
+  const directChildren = list.filter(e => e.reference === entry.id);
+
+  // Sortiere Kinder nach Erstellungsdatum
+  const sortedChildren = directChildren.sort(
+    (a, b) => new Date(a.creationDate).getTime() - new Date(b.creationDate).getTime()
+  );
+
+  // Baue Kinder-Knoten rekursiv auf
+  const childNodes: ChatEntryNode[] = sortedChildren.map(child => buildNode(child, entry, list));
+
+  // Zähle alle Kind-Einträge rekursiv (direkte + deren Kinder)
+  const totalChildEntries = childNodes.reduce((sum, child) => sum + 1 + (child.totalChildEntries ?? 0), 0);
+
+  return {
+    parentNode: parent as ChatEntry,
+    currentNode: entry,
+    totalChildEntries,
+    children: childNodes,
+  };
 }

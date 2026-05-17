@@ -65,7 +65,10 @@ $CORPORATE-PRIMARY-LIGHT: lighten($CORPORATE-PRIMARY, 20%);
 $CORPORATE-SECONDARY: darken($CORPORATE-PRIMARY, 10%);
 $CORPORATE-LIGHT: lighten($CORPORATE-PRIMARY, 10%);
 $CORPORATE-DARK: darken($CORPORATE-PRIMARY, 20%);
-$CORPORATE-GREY: #7f9ecc80; // with alpha transparency
+$CORPORATE-DARK-BLUE: #041d24; // dark blue
+$CORPORATE-GREY: #424242; // with alpha transparency
+$CORPORATE-GREY_1: #64748b; // with alpha transparency
+$CORPORATE-GREY_LIGHT: lighten($CORPORATE-GREY, 20%); // light grey
 $CORPORATE-BLACK: #000000; // black
 $CORPORATE-WHITE: #ffffff; // white
 $CORPORATE-LIGHT_BROWN_0: #e9e8e3; // light brown
@@ -74,15 +77,24 @@ $CORPORATE-LIGHT_BROWN_10: darken($CORPORATE-LIGHT_BROWN_0, 10%);
 $CORPORATE-LIGHT_BROWN_15: darken($CORPORATE-LIGHT_BROWN_0, 15%);
 $CORPORATE-LIGHT_BROWN_DARKEN: darken($CORPORATE-LIGHT_BROWN_0, 30%); // light brown darken
 $CORPORATE-RED: #dc3545; // red
+$CORPORATE-RED-LIGHT: lighten($CORPORATE-RED, 20%); // red light
 $CORPORATE-DARK-RED: #7f2200; // dark red
 $CORPORATE-GREEN: #086606; // green
 $CORPORATE-BLUE: #0d6efd; // material blue
 $CORPORATE-ORANGE: #ff8c00; // orange
 $CORPORATE-YELLOW: #ffcc00; // yellow
-$CORPORATE-GOLD: #ffd700; // gold
+$CORPORATE-GOLD: #f59e0b; // gold
 $CORPORATE-SILVER: #c0c0c0; // silver
-$CORPORATE-BRONZE: #cd7f32; // bronze
+$CORPORATE-BRONZE: #b45309; // bronze
 
+$CORPORATE-BLUE_1: #000f28; // dark blue
+$CORPORATE-DARK-BLUE-1: #000f28; // dark blue
+$CORPORATE-DARK-BLUE-2: #060d1a; // dark blue
+$CORPORATE-BLUE_GREY: #cacadcdc; // dark blue grey
+
+.color-corporate-blue-grey {
+  color: $CORPORATE-BLUE_GREY !important;
+}
 .color-corporate {
   color: $CORPORATE-PRIMARY !important;
 }
@@ -131,6 +143,12 @@ $CORPORATE-BRONZE: #cd7f32; // bronze
 .color-corporate-gold {
   color: $CORPORATE-GOLD !important;
 }
+.color-corporate-silver {
+  color: $CORPORATE-SILVER !important;
+}
+.color-corporate-bronze {
+  color: $CORPORATE-BRONZE !important;
+}
 
 .background-color-corporate {
   background-color: $CORPORATE-PRIMARY !important;
@@ -155,6 +173,9 @@ $CORPORATE-BRONZE: #cd7f32; // bronze
 }
 .background-color-corporate-light-brown {
   background-color: $CORPORATE-LIGHT_BROWN_0 !important;
+}
+.background-color-corporate-dark-blue {
+  background-color: $CORPORATE-DARK-BLUE !important;
 }
 .background-color-corporate-light-brown_5 {
   background-color: $CORPORATE-LIGHT_BROWN_5 !important;

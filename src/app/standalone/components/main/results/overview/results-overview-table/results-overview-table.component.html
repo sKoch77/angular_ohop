@@ -1,0 +1,88 @@
+<div class="result-table">
+  <div class="result-table-header d-flex flex-row justify-content-between align-items-center">
+    <div class="d-flex align-items-center">
+      <div class="table-header-left">{{ 'general.place' | translate }}</div>
+      <div class="table-header-center">
+        <span class="d-none d-lg-inline">{{ 'teams.management.table.header.name' | translate }}</span>
+        <span class="d-lg-none">{{ 'general.team' | translate }}</span>
+      </div>
+    </div>
+    <div class="d-none d-lg-flex justify-content-end">
+      <span class="d-none d-lg-inline">{{ 'races.results.table.subtitle.time' | translate }}</span>
+      <span class="d-lg-none">{{ 'general.time' | translate }}</span>
+    </div>
+  </div>
+
+  @for (result of results; track result; let i = $index) {
+    <div class="result-table-row d-flex flex-row justify-content-between align-items-center">
+      <div class="d-flex align-items-center">
+        <div class="d-flex justify-content-center table-cell-left">
+          @if (i <= 2) {
+            <div
+              class="icon-wrapper"
+              [style.--medal-color]="getMedalColor(i)"
+              [style.--medal-color-light]="getMedalColorLight(i)"
+            >
+              <span class="icon">{{ i + 1 }}</span>
+            </div>
+          } @else {
+            <span class="position-text">{{ i + 1 }}</span>
+          }
+        </div>
+        <div class="table-cell-center d-flex align-items-center gap-2">
+          @if (i <= 2) {
+            <div class="vertical-divider" [style.--medal-color]="getMedalColor(i)"></div>
+          }
+          <div class="d-flex flex-column flex-lg-row align-items-start align-items-lg-center gap-1">
+            <span
+              class="team-name"
+              [ngClass]="
+                i <= 2
+                  ? i === 0
+                    ? 'color-corporate-gold'
+                    : i === 1
+                      ? 'color-corporate-silver'
+                      : 'color-corporate-bronze'
+                  : ''
+              "
+              >{{ result.teamName }}</span
+            >
+            @if (i === 0) {
+              <span class="d-none d-lg-inline badge rounded-pill text-bg-warning">{{
+                'general.winner' | translate
+              }}</span>
+            }
+            <span
+              class="d-lg-none team-time"
+              [ngClass]="
+                i <= 2
+                  ? i === 0
+                    ? 'color-corporate-gold'
+                    : i === 1
+                      ? 'color-corporate-silver'
+                      : 'color-corporate-bronze'
+                  : ''
+              "
+              >{{ result.time }}</span
+            >
+          </div>
+        </div>
+      </div>
+      <div class="d-none d-lg-flex justify-content-end table-cell me-2">
+        <span
+          class="team-time"
+          [ngClass]="
+            i <= 2
+              ? i === 0
+                ? 'color-corporate-gold'
+                : i === 1
+                  ? 'color-corporate-silver'
+                  : 'color-corporate-bronze'
+              : ''
+          "
+          >{{ result.time }}</span
+        >
+      </div>
+    </div>
+  }
+</div>

@@ -1,43 +1,52 @@
-import { Component, DestroyRef, inject, OnInit, TemplateRef } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
 import { CommonModule } from '@angular/common';
+import { Component, OnInit, TemplateRef } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
-import { ResultFacade } from '../../../../../core/facades/result.facade';
-import { map, Observable } from 'rxjs';
-import { Result } from '../../../../../models/results/results.model';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { AccountFacade } from '../../../../../core/facades/account.facade';
-import { Language } from '../../../../../models/configurations/configurations.model';
-import { PicturesComponent } from '../../../general/pictures/pictures.component';
-import { ConfigurationsFacade } from '../../../../../core/facades/configurations.facade';
-import { Race } from '../../../../../models/races/races.model';
-import { RacesFacade } from '../../../../../core/facades/races.facade';
-import { AuthFacade } from '../../../../../core/facades/auth.facade';
-import { User } from '../../../../../models/users/users.model';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateModule } from '@ngx-translate/core';
+import { distinctUntilChanged, filter, Observable } from 'rxjs';
+import { AccountFacade } from '../../../../../core/facades/account.facade';
+import { AuthFacade } from '../../../../../core/facades/auth.facade';
+import { RacesFacade } from '../../../../../core/facades/races.facade';
+import { ResultFacade } from '../../../../../core/facades/result.facade';
+import { Language } from '../../../../../models/configurations/configurations.model';
+import { Race } from '../../../../../models/races/races.model';
+import { Result } from '../../../../../models/results/results.model';
+import { User } from '../../../../../models/users/users.model';
+import { PageHeaderComponent } from '../../../general/page-header/page-header.component';
+import { PageSectionComponent } from '../../../general/page-section/page-section.component';
+import { PicturesComponent } from '../../../general/pictures/pictures.component';
 import { RacePublishComponent } from '../../management/races/races-manage/race-publish/race-publish.component';
+import { ResultsOverviewGeneralInformationComponent } from './results-overview-general-information/results-overview-general-information.component';
+import { ResultsOverviewTableComponent } from './results-overview-table/results-overview-table.component';
 
 @Component({
   selector: 'app-race-results',
   standalone: true,
-  styleUrls: ['./results-overview.component.scss'],
   templateUrl: './results-overview.component.html',
-  imports: [CommonModule, ReactiveFormsModule, TranslateModule, PicturesComponent, RacePublishComponent],
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    TranslateModule,
+    PicturesComponent,
+    RacePublishComponent,
+    PageHeaderComponent,
+    PageSectionComponent,
+    ResultsOverviewGeneralInformationComponent,
+    ResultsOverviewTableComponent,
+  ],
 })
 export class ResultsOverviewComponent implements OnInit {
   selectedLanguage$!: Observable<Language>;
-  races!: Race[];
-  selectedIndex!: number;
-  results!: Result[];
-  private destroyRef = inject(DestroyRef);
-  imageNameList!: Array<string>;
-  private baseURL: string = '';
+  races$!: Observable<Race[]>;
+  results$!: Observable<Result[]>;
+  imageNameList$!: Observable<{ srcUrl: string; previewUrl: string }[]>;
+
   user$!: Observable<User | undefined>;
+  race!: Race;
 
   constructor(
     private accountFacade: AccountFacade,
     private authFacade: AuthFacade,
-    private configurationsFacade: ConfigurationsFacade,
     private modalService: NgbModal,
     private racesFacade: RacesFacade,
     private resultFacade: ResultFacade
@@ -49,84 +58,24 @@ export class ResultsOverviewComponent implements OnInit {
 
   ngOnInit(): void {
     this.user$ = this.authFacade.user$;
-    this.racesFacade.races$
-      .pipe(
-        map((races: Race[]) => {
-          return races.sort((a, b) => b.year - a.year).filter((race: Race) => race.status === 'FINISHED');
-        })
-      )
-      .subscribe(races => {
-        if (races?.length > 0) {
-          this.races = races;
-          const selectedRaceId = this.races[0].id;
-          this.resultFacade.loadResultsOfRace(selectedRaceId);
-          this.resultFacade
-            .results$(selectedRaceId)
-            .pipe(takeUntilDestroyed(this.destroyRef))
-            .subscribe(results => {
-              this.results = results;
-            });
-          this.selectedIndex = this.races.findIndex((race: Race) => race.id === selectedRaceId);
-        }
-      });
-    this.accountFacade.imageNameList$
-      .pipe(
-        map(list => (list ? Object.values(list) : [])),
-        takeUntilDestroyed(this.destroyRef)
-      )
-      .subscribe(imageNameList => {
-        this.imageNameList = imageNameList ?? [];
-      });
-    this.configurationsFacade.baseURL$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(baseURL => {
-      this.baseURL = baseURL ? baseURL.concat('/files/') : '';
-    });
   }
 
-  selectRace(event: Event): void {
-    const selectElement = event.target as HTMLSelectElement;
-    const selectedRaceId = selectElement.value;
-    this.resultFacade.loadResultsOfRace(selectedRaceId);
-    this.resultFacade
-      .results$(selectedRaceId)
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe(results => {
-        this.results = results;
-      });
-    this.selectedIndex = this.races.findIndex((race: Race) => race.id === selectedRaceId);
+  getCurrentRaceResults(race: Race) {
+    this.race = race;
+    this.resultFacade.loadResultsOfRace(race.id);
+    this.results$ = this.resultFacade.results$(race.id).pipe(
+      filter(results => !!results),
+      distinctUntilChanged()
+    );
+    this.imageNameList$ = this.getRaceImages$();
   }
 
-  getDescription(language: Language): string {
-    return language.id === 'de_DE'
-      ? (this.races[this.selectedIndex].description_de ?? '')
-      : (this.races[this.selectedIndex].description_en ?? '');
-  }
-
-  hasImages(): boolean {
-    const yearPrefix = this.races[this.selectedIndex].year.toString();
-    return this.imageNameList.some(imageName => imageName.startsWith(yearPrefix));
-  }
-
-  getImages(): { srcUrl: string; previewUrl: string }[] {
-    return this.imageNameList
-      .filter(
-        imageName =>
-          imageName.startsWith(this.races[this.selectedIndex].year.toString()) &&
-          !(imageName.endsWith('small.jpg') || imageName.endsWith('medium.jpg'))
-      )
-      .map(imageName => {
-        const filePath = this.baseURL.concat(imageName);
-        const srcUrl = filePath;
-        const previewUrl = filePath.replace('.jpg', '_small.jpg');
-        return { srcUrl, previewUrl };
-      });
+  getRaceImages$(): Observable<{ srcUrl: string; previewUrl: string }[]> {
+    return this.accountFacade.getRacePictures(this.race?.year?.toString() || '');
   }
 
   isNotMobile(): boolean {
     return window.innerWidth >= 768;
-  }
-
-  getCurrentRace(): Race {
-    return this.races[this.selectedIndex];
   }
 
   open(content: TemplateRef<unknown>): void {

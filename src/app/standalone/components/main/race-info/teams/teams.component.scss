@@ -1,0 +1,100 @@
+@import '../../../../../../assets/styles/variables.scss';
+
+.race-info-slot {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 1rem;
+  background: $CORPORATE-DARK-BLUE-1;
+  color: $CORPORATE-GREY_1;
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba($CORPORATE-BLUE_GREY, 0.22);
+  border-radius: 16px;
+  padding: 9px;
+  font-size: 13px;
+
+  .number {
+    font-size: 16px;
+    font-weight: bold;
+    color: $CORPORATE-PRIMARY;
+
+    &.free {
+      color: $CORPORATE-GOLD;
+    }
+
+    &.over-all {
+      color: $CORPORATE-GREY_1;
+    }
+  }
+}
+
+.section-container {
+  font-size: 14px;
+  color: $CORPORATE-GREY_1;
+
+  .race-info-container {
+    padding: 10px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    background-color: $CORPORATE-DARK-BLUE-2;
+    border: 1px solid $CORPORATE-GREY_1;
+    color: $CORPORATE-WHITE;
+    border-radius: 8px;
+    width: fit-content;
+  }
+}
+.subtitle-calculation {
+  display: flex;
+  align-items: flex-start;
+  color: $CORPORATE-PRIMARY;
+  padding-top: 2px;
+  margin-bottom: 3px;
+
+  i {
+    margin-right: 4px;
+    font-size: 20px;
+    color: $CORPORATE-PRIMARY;
+  }
+
+  .text {
+    margin-top: 2px;
+    margin-bottom: 2px;
+    font-size: 16px;
+  }
+}
+
+.example-slot {
+  background: rgba($CORPORATE-DARK-BLUE-1, 0.72);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba($CORPORATE-BLUE_GREY, 0.18);
+  border-image: initial;
+  border-radius: 16px;
+  padding: 20px 22px;
+  margin-bottom: 4px;
+
+  .subtitle-example {
+    display: flex;
+    align-items: flex-start;
+    color: $CORPORATE-PRIMARY;
+    padding-top: 2px;
+    margin-bottom: 4px;
+
+    i {
+      margin-right: 3px;
+      font-size: 16px;
+      color: $CORPORATE-PRIMARY;
+    }
+
+    .subtitle-example-text {
+      margin-top: 1px;
+      margin-bottom: 1px;
+      font-size: 14px;
+    }
+  }
+
+  .example-description {
+    font-size: 14px;
+    color: $CORPORATE-WHITE;
+    margin-top: 4px;
+  }
+}

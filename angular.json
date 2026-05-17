@@ -33,6 +33,8 @@
               "src/favicon.ico",
               "src/assets",
               "src/silent-refresh.html",
+              "src/robots.txt",
+              "src/sitemap.xml",
               {
                 "glob": "**/*",
                 "input": "node_modules/tinymce",

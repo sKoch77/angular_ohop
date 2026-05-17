@@ -1,0 +1,87 @@
+<div class="row">
+  @if (selectedRaceDescription) {
+    <div class="result-text-container">
+      <p class="result-description" [innerHTML]="selectedRaceDescription"></p>
+    </div>
+  }
+  <div class="row result-general-information-container">
+    <div class="col-lg-4 h-lg-100">
+      <div class="d-flex flex-column align-items-start h-100">
+        <div class="result-slot">
+          @if (races && races.length > 0) {
+            <app-page-section-title [title]="'general.year' | translate"></app-page-section-title>
+            <app-results-overview-select-box
+              [races]="races"
+              (selectedRaceId)="selectRace($event)"
+            ></app-results-overview-select-box>
+          }
+        </div>
+        <div class="result-slot d-flex align-items-center">
+          <div class="icon-wrapper">
+            <i class="bi bi-person-walking"></i>
+          </div>
+
+          <div class="d-flex flex-column">
+            @if (race && race.distance) {
+              <strong>{{ 'races.create.distance.label' | translate }}</strong>
+              <span class="description-text">{{ race.distance }} km</span>
+            }
+          </div>
+        </div>
+        <div class="result-slot d-flex align-items-center mb-0">
+          <div class="icon-wrapper">
+            <i class="bi bi-people-fill"></i>
+          </div>
+          <div class="d-flex flex-column">
+            @if (race && race.attendees) {
+              <strong>{{ 'races.management.component.details.attendees.label' | translate }}</strong>
+              <span class="description-text">{{ race.attendees }}</span>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-8 h-lg-100">
+      @if (results) {
+        <div class="podium-container d-flex flex-column justify-content-between">
+          <app-page-section-title [title]="'general.podium' | translate"> </app-page-section-title>
+          <div class="d-flex align-items-end flex-row justify-content-between podium-wrapper">
+            <div class="d-flex flex-column align-items-center justify-content-end h-100">
+              <div class="podium-team-name color-corporate-silver">
+                @if (results && results.length > 1) {
+                  <i class="bi bi-trophy me-2"></i>{{ results[1].teamName }} <br />
+                  <span class="podium-time">
+                    {{ results[1].time }}
+                  </span>
+                }
+              </div>
+              <div class="podium-slot-silver"><strong>2</strong></div>
+            </div>
+            <div class="d-flex flex-column align-items-center justify-content-end h-100">
+              <div class="podium-team-name color-corporate-gold">
+                @if (results && results.length > 1) {
+                  <i class="bi bi-trophy me-2"></i>{{ results[0].teamName }} <br />
+                  <span class="podium-time">
+                    {{ results[0].time }}
+                  </span>
+                }
+              </div>
+              <div class="podium-slot-gold"><strong>1</strong></div>
+            </div>
+            <div class="d-flex flex-column align-items-center justify-content-end h-100">
+              <div class="podium-team-name color-corporate-bronze">
+                @if (results && results.length > 2) {
+                  <i class="bi bi-trophy me-2"></i>{{ results[2].teamName }} <br />
+                  <span class="podium-time">
+                    {{ results[2].time }}
+                  </span>
+                }
+              </div>
+              <div class="podium-slot-bronze"><strong>3</strong></div>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</div>

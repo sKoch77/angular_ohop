@@ -1,70 +1,41 @@
-<div class="row">
-  <div class="col-lg-4 d-none d-lg-block">
-    <app-image cssClass="img-fluid" height="100%" [imageName]="imageUrl" />
-  </div>
-  <!-- content center -->
-  <div class="col-lg-8">
-    <h1 class="main-content-heading text-center">{{ 'race.tender.label' | translate }}</h1>
-    <div class="table-responsive">
-      <table class="table table-borderless">
-        <tbody>
-          <tr>
-            <td>
-              <h4 class="main-content-heading color-corporate">{{ 'race.tender.organizer.label' | translate }}</h4>
-            </td>
-            <td><span [innerHTML]="'race.tender.organizer.description' | translate"></span></td>
-          </tr>
-          <tr>
-            <td>
-              <h4 class="main-content-heading color-corporate">{{ 'race.tender.organizer-team.label' | translate }}</h4>
-            </td>
-            <td><span [innerHTML]="'race.tender.organizer-team.description' | translate"></span></td>
-          </tr>
-          <tr>
-            <td>
-              <h4 class="main-content-heading color-corporate">{{ 'race.tender.course.label' | translate }}</h4>
-            </td>
-            <td><span [innerHTML]="'race.tender.course.description' | translate"></span></td>
-          </tr>
-          <tr>
-            <td>
-              <h4 class="main-content-heading color-corporate">{{ 'race.tender.rules.label' | translate }}</h4>
-            </td>
-            <td><span [innerHTML]="'race.tender.rules.description' | translate"></span></td>
-          </tr>
-          <tr>
-            <td>
-              <h4 class="main-content-heading color-corporate">{{ 'race.tender.time.label' | translate }}</h4>
-            </td>
-            <td><span [innerHTML]="'race.tender.time.description' | translate"></span></td>
-          </tr>
-          <tr>
-            <td>
-              <h4 class="main-content-heading color-corporate">{{ 'race.tender.participants.label' | translate }}</h4>
-            </td>
-            <td><span [innerHTML]="'race.tender.participants.description' | translate"></span></td>
-          </tr>
-          <tr>
-            <td>
-              <h4 class="main-content-heading color-corporate">{{ 'race.tender.racing-class.label' | translate }}</h4>
-            </td>
-            <td><span [innerHTML]="'race.tender.racing-class.description' | translate"></span></td>
-          </tr>
-          <tr>
-            <td>
-              <h4 class="main-content-heading color-corporate">{{ 'race.tender.boat-material.label' | translate }}</h4>
-            </td>
-            <td><span [innerHTML]="'race.tender.boat-material.description' | translate"></span></td>
-          </tr>
-          <tr>
-            <td>
-              <h4 class="main-content-heading color-corporate">{{ 'race.tender.honor.label' | translate }}</h4>
-            </td>
-            <td><span [innerHTML]="'race.tender.honor.description' | translate"></span></td>
-          </tr>
-        </tbody>
-      </table>
+<div class="tender-container">
+  <h2>{{ 'race.tender.title' | translate }}</h2>
+  <div class="d-flex flex-column tender-content-wrapper">
+    <div class="tender-content-row">
+      <div class="left-column">{{ 'race.tender.organizer.label' | translate }}</div>
+      <div class="right-column"><span [innerHTML]="'race.tender.organizer.description' | translate"></span></div>
+    </div>
+    <div class="tender-content-row">
+      <div class="left-column">{{ 'race.tender.organizer-team.label' | translate }}</div>
+      <div class="right-column"><span [innerHTML]="'race.tender.organizer-team.description' | translate"></span></div>
+    </div>
+    <div class="tender-content-row">
+      <div class="left-column">{{ 'race.tender.course.label' | translate }}</div>
+      <div class="right-column"><span [innerHTML]="'race.tender.course.description' | translate"></span></div>
+    </div>
+    <div class="tender-content-row">
+      <div class="left-column">{{ 'race.tender.rules.label' | translate }}</div>
+      <div class="right-column"><span [innerHTML]="'race.tender.rules.description' | translate"></span></div>
+    </div>
+    <div class="tender-content-row">
+      <div class="left-column">{{ 'race.tender.time.label' | translate }}</div>
+      <div class="right-column"><span [innerHTML]="'race.tender.time.description' | translate"></span></div>
+    </div>
+    <div class="tender-content-row">
+      <div class="left-column">{{ 'race.tender.participants.label' | translate }}</div>
+      <div class="right-column"><span [innerHTML]="'race.tender.participants.description' | translate"></span></div>
+    </div>
+    <div class="tender-content-row">
+      <div class="left-column">{{ 'race.tender.racing-class.label' | translate }}</div>
+      <div class="right-column"><span [innerHTML]="'race.tender.racing-class.description' | translate"></span></div>
+    </div>
+    <div class="tender-content-row">
+      <div class="left-column">{{ 'race.tender.boat-material.label' | translate }}</div>
+      <div class="right-column"><span [innerHTML]="'race.tender.boat-material.description' | translate"></span></div>
+    </div>
+    <div class="tender-content-row">
+      <div class="left-column">{{ 'race.tender.honor.label' | translate }}</div>
+      <div class="right-column"><span [innerHTML]="'race.tender.honor.description' | translate"></span></div>
     </div>
   </div>
-  <hr class="div-spacer" />
 </div>

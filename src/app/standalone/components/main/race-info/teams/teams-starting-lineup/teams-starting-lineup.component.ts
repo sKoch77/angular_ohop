@@ -1,21 +1,19 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, Input, OnInit } from '@angular/core';
 
+import { CommonModule } from '@angular/common';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { TranslateModule } from '@ngx-translate/core';
+import { Observable } from 'rxjs';
+import { TeamStatistics } from '../../../../../../models/statistics/teams/team-statistics.model';
 import { Team } from '../../../../../../models/teams/teams.model';
 import { TeamsTileComponent } from './teams-tile/teams-tile.component';
-import { CommonModule } from '@angular/common';
-import { TranslateModule } from '@ngx-translate/core';
-import { TeamStatistics } from '../../../../../../models/statistics/teams/team-statistics.model';
-import { Observable } from 'rxjs';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { InfoComponent } from '../../../../general/info/info.component';
 
 @Component({
   selector: 'app-teams-starting-lineup',
   templateUrl: './teams-starting-lineup.component.html',
-  styleUrls: ['./teams-starting-lineup.component.scss'],
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Default,
-  imports: [InfoComponent, TeamsTileComponent, CommonModule, TranslateModule],
+  imports: [TeamsTileComponent, CommonModule, TranslateModule],
 })
 export class TeamsStartingLineupComponent implements OnInit {
   private readonly EMPTY_TEAM: Team = {

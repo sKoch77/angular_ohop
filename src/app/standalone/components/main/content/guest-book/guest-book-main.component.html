@@ -1,11 +1,23 @@
-<div class="guest-book-container p-2">
-  <div class="pt-2 col-12">
-    <h1 class="main-content-heading text-center">
-      {{ 'chats.guest-book.title' | translate }}
-    </h1>
+<div class="page-container">
+  <app-page-header
+    [activePage]="'chats.guest-book.title'"
+    [title]="'chats.guest-book.title'"
+    [description]="'chats.guest-book.description'"
+  >
+  </app-page-header>
+  @if (user$ | async; as user) {
+    <!-- new guestbook entry section -->
+    <section class="section-container">
+      <app-page-section subtitle="chats.general.entry.new.title">
+        <app-chat-entry-create [type]="'CHAT'" [currentUser]="user"></app-chat-entry-create>
+      </app-page-section>
+    </section>
+  }
 
-    <p>{{ 'chats.guest-book.description' | translate }}</p>
-    <app-chat-entry-create *ngIf="user$ | async as user" [type]="'CHAT'" [currentUser]="user"></app-chat-entry-create>
-    <app-chat-list class="p-2" [chats$]="chats$" [isPaddleMarket]="false"></app-chat-list>
-  </div>
+  <!-- new guestbook entry section -->
+  <section class="section-container">
+    <app-page-section subtitle="chats.guest-book.table.title">
+      <app-chat-list [chats$]="chats$" [isPaddleMarket]="false"></app-chat-list>
+    </app-page-section>
+  </section>
 </div>

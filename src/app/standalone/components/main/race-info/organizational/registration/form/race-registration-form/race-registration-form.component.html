@@ -1,0 +1,54 @@
+<div class="registration-form-wrapper">
+  <app-page-section-title [title]="'race.registration.new.label' | translate"></app-page-section-title>
+  <p>{{ 'race.registration.form.member.description' | translate }}</p>
+  <div class="registration-form-info-container">
+    <span class="color-corporate"><i class="bi bi-info-square-fill pe-2"></i>{{ 'info.box.label' | translate }}:</span>
+    <p class="mt-2">{{ 'race.registration.form.member.info-box' | translate }}</p>
+    <span class="required-fields-note color-corporate">{{
+      'race.registration.form.required-fields.note' | translate
+    }}</span>
+  </div>
+  <div class="d-flex align-items-center justify-content-end">
+    <div class="btn-group-equal">
+      <button type="submit" class="btn btn-primary" (click)="openModal(confirmation)">
+        <i class="bi bi-floppy2 me-2"></i>{{ 'race.registration.form.submit.button' | translate }}
+      </button>
+      <button type="button" class="btn btn-outline-secondary" (click)="close()">
+        {{ 'general.cancel' | translate }}
+      </button>
+    </div>
+  </div>
+
+  <app-page-section-title [title]="'race.registration.form.label' | translate"></app-page-section-title>
+  <form [formGroup]="raceRegistrationForm">
+    <formly-form
+      [form]="raceRegistrationForm"
+      [fields]="raceRegistrationFormFields"
+      [model]="raceRegistrationFormlyModel"
+    ></formly-form>
+  </form>
+  <div class="d-flex align-items-center">
+    <div class="btn-group-equal">
+      <button type="submit" class="btn btn-primary" (click)="openModal(confirmation)">
+        <i class="bi bi-floppy2 me-2"></i>{{ 'race.registration.form.submit.button' | translate }}
+      </button>
+      <button type="button" class="btn btn-outline-secondary" (click)="close()">
+        {{ 'general.cancel' | translate }}
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirmation Modal -->
+<ng-template #confirmation let-modal>
+  <ng-container *ngIf="raceRegistrationForm.invalid; else confirmDialog">
+    <app-confirm-dialog-new
+      [textLocalizationKey]="'race.registration.form.member.invalid'"
+      [errorModal]="true"
+      (closeModal)="closeModal(false)"
+    ></app-confirm-dialog-new>
+  </ng-container>
+  <ng-template #confirmDialog>
+    <app-confirm-dialog-new (closeModal)="closeModal($event)"></app-confirm-dialog-new>
+  </ng-template>
+</ng-template>

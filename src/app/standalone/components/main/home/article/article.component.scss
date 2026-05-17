@@ -1,14 +1,20 @@
 @import '../../../../../../assets/styles/variables.scss';
 
-.article-content {
-  padding: 10px 200px;
-  background-color: $CORPORATE-LIGHT_BROWN_0;
-  border-top: 1px solid $CORPORATE-DARK;
-  border-bottom: 1px solid $CORPORATE-DARK;
-}
-
-.article-description {
+.article-container {
+  border: 1px solid transparent;
+  border-radius: 12px;
+  padding: 10px;
+  padding-bottom: 50px;
+  background-color: $CORPORATE-WHITE;
+  font-family: "Segoe UI", system-ui, sans-serif;
   font-size: 16px;
-  font-family: $CORPORATE-FONT-SAIRA;
-  color: $CORPORATE-BLACK;
+
+  .date {
+    font-size: 14px;
+    color: $CORPORATE-GREY;
+  }
+
+  .btn-link {
+    color:  $CORPORATE-PRIMARY !important;
+  }
 }

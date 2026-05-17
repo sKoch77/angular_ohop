@@ -1,23 +1,93 @@
-<app-teams-starting-lineup [teams$]="teams$" [teamStatistics$]="teamStatistics$"></app-teams-starting-lineup>
-
-<div class="row p-2 background-color-corporate-white">
-  <h1 class="main-content-heading text-center">{{ 'starting-blocks.calculation.header' | translate }}</h1>
-  <p class="font_roboto" [innerHTML]="'starting-blocks.calculation.description' | translate"></p>
-
-  <dl>
-    <dt>{{ 'starting-blocks.calculation.example' | translate }}</dt>
-    <dd>{{ 'starting-blocks.calculation.example.1' | translate }}</dd>
-    <dd>{{ 'starting-blocks.calculation.example.2' | translate }}</dd>
-    <dd>{{ 'starting-blocks.calculation.example.3' | translate }}</dd>
-
-    <dt>{{ 'starting-blocks.calculation.further_example' | translate }}</dt>
-    <dd>{{ 'starting-blocks.calculation.further_example.1' | translate }}</dd>
-    <dd>{{ 'starting-blocks.calculation.further_example.2' | translate }}</dd>
-    <dd>{{ 'starting-blocks.calculation.further_example.3' | translate }}</dd>
-
-    <dt>{{ 'starting-blocks.calculation.last_example' | translate }}</dt>
-    <dd>{{ 'starting-blocks.calculation.last_example.1' | translate }}</dd>
-    <dd>{{ 'starting-blocks.calculation.last_example.2' | translate }}</dd>
-    <dd>{{ 'starting-blocks.calculation.last_example.3' | translate }}</dd>
-  </dl>
+<div class="page-container">
+  <app-page-header
+    [activePage]="'nav.race.teams'"
+    [title]="'teams.registered.header'"
+    [description]="'teams.registered.race.description'"
+  >
+    @if (currentRace$ | async; as currentRace) {
+      <div class="d-flex flex-row gap-3 mt-2">
+        <div class="race-info-slot">
+          <span class="number">{{ currentRace.attendees }}</span
+          >{{ 'teams.registered.race.registered' | translate }}
+        </div>
+        <div class="race-info-slot">
+          <span class="number free">{{ 20 - (currentRace.attendees ?? 0) }}</span
+          >{{ 'teams.registered.race.free' | translate }}
+        </div>
+        <div class="race-info-slot">
+          <span class="number over-all">20</span>{{ 'teams.registered.race.over-all' | translate }}
+        </div>
+      </div>
+    }
+  </app-page-header>
+  <!-- starting lineup section -->
+  <section class="section-container">
+    <app-page-section subtitle="teams.registered.starting-lineup">
+      <p [innerHTML]="'teams.registered.content' | translate"></p>
+      <div class="race-info-container">
+        <span class="color-corporate"
+          ><i class="bi bi-info-square-fill pe-2"></i>{{ 'info.box.label' | translate }}:</span
+        >
+        <p class="mt-2" [innerHTML]="'starting-blocks.draw.numbers' | translate"></p>
+      </div>
+      <app-teams-starting-lineup [teams$]="teams$" [teamStatistics$]="teamStatistics$"></app-teams-starting-lineup>
+    </app-page-section>
+  </section>
+  <!-- starting blocks calculation section -->
+  <section class="section-container">
+    <app-page-section subtitle="starting-blocks.calculation.header">
+      <span class="subtitle-calculation"
+        ><i class="bi bi-info-square-fill"></i
+        ><span class="text">{{ 'starting-blocks.calculation.subtitle' | translate }}</span></span
+      >
+      <p [innerHTML]="'starting-blocks.calculation.description' | translate"></p>
+      <div class="d-flex flex-column">
+        <div class="example-slot">
+          <span class="subtitle-example">
+            <i class="bi bi-calculator"></i>
+            <span class="subtitle-example-text">
+              {{ 'starting-blocks.calculation.example' | translate }}
+            </span>
+          </span>
+          <div>
+            <ul class="list-unstyled">
+              <li>{{ 'starting-blocks.calculation.example.1' | translate }}</li>
+              <li>{{ 'starting-blocks.calculation.example.2' | translate }}</li>
+            </ul>
+          </div>
+          <p class="example-description">{{ 'starting-blocks.calculation.example.3' | translate }}</p>
+        </div>
+        <div class="example-slot">
+          <span class="subtitle-example">
+            <i class="bi bi-calculator"></i>
+            <span class="subtitle-example-text">
+              {{ 'starting-blocks.calculation.further_example' | translate }}
+            </span>
+          </span>
+          <div>
+            <ul class="list-unstyled">
+              <li>{{ 'starting-blocks.calculation.further_example.1' | translate }}</li>
+              <li>{{ 'starting-blocks.calculation.further_example.2' | translate }}</li>
+            </ul>
+          </div>
+          <p class="example-description">{{ 'starting-blocks.calculation.further_example.3' | translate }}</p>
+        </div>
+        <div class="example-slot">
+          <span class="subtitle-example">
+            <i class="bi bi-calculator"></i>
+            <span class="subtitle-example-text">
+              {{ 'starting-blocks.calculation.last_example' | translate }}
+            </span>
+          </span>
+          <div>
+            <ul class="list-unstyled">
+              <li>{{ 'starting-blocks.calculation.last_example.1' | translate }}</li>
+              <li>{{ 'starting-blocks.calculation.last_example.2' | translate }}</li>
+            </ul>
+          </div>
+          <p class="example-description">{{ 'starting-blocks.calculation.last_example.3' | translate }}</p>
+        </div>
+      </div>
+    </app-page-section>
+  </section>
 </div>

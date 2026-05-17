@@ -1,66 +1,81 @@
-<ng-container *ngIf="race">
-  <div class="countdown-container" *ngIf="counter | async as timeLeft">
-    <p class="mb-2 countdown-title">
-      {{ 'race.registration.countdown-title' | translate: { date: race.day?.concat(race.year.toString()) } }}
-    </p>
-
-    <div class="d-flex justify-content-center gap-3 my-2">
-      <div class="time-slot">
-        <h3 class="time-value">{{ getTimeLeft(timeLeft, 'days') }}</h3>
-        <h5 class="time-label">{{ 'general.days' | translate }}</h5>
-      </div>
-      <div class="time-slot">
-        <h3 class="time-value">{{ getTimeLeft(timeLeft, 'hours') }}</h3>
-        <h5 class="time-label">{{ 'general.hours' | translate }}</h5>
-      </div>
-      <div class="time-slot">
-        <h3 class="time-value">{{ getTimeLeft(timeLeft, 'minutes') }}</h3>
-        <h5 class="time-label">{{ 'general.minutes' | translate }}</h5>
-      </div>
-      <div class="time-slot">
-        <h3 class="time-value">{{ getTimeLeft(timeLeft, 'seconds') }}</h3>
-        <h5 class="time-label">{{ 'general.seconds' | translate }}</h5>
-      </div>
+<div class="registration-container">
+  <div class="countdown-container">
+    <div class="countdown-heading">{{ 'race.registration.countdown-title' | translate }}</div>
+    <div class="d-flex align-items-start justify-content-center gap-4">
+      @if (counter | async; as timeLeft) {
+        <div class="d-flex flex-column align-items-center">
+          <div class="countdown-slot">{{ getTimeLeft(timeLeft, 'days') }}</div>
+          <span class="slot-description">{{ 'general.days' | translate }}</span>
+        </div>
+        <div class="d-flex flex-column align-items-center">
+          <div class="countdown-slot">{{ getTimeLeft(timeLeft, 'hours') }}</div>
+          <span class="slot-description">{{ 'general.hours' | translate }}</span>
+        </div>
+        <div class="d-flex flex-column align-items-center">
+          <div class="countdown-slot">{{ getTimeLeft(timeLeft, 'minutes') }}</div>
+          <span class="slot-description">{{ 'general.minutes' | translate }}</span>
+        </div>
+        <div class="d-flex flex-column align-items-center">
+          <div class="countdown-slot">{{ getTimeLeft(timeLeft, 'seconds') }}</div>
+          <span class="slot-description">{{ 'general.seconds' | translate }}</span>
+        </div>
+      }
     </div>
   </div>
-  <div class="row">
-    <ng-container *ngIf="raceRegistration$ | async as raceRegistration; else noRegistration">
-      <div class="col-12">
-        <app-race-registration-info
-          [homePage]="true"
-          [userId]="userId || ''"
-          [raceRegistration]="raceRegistration"
-        ></app-race-registration-info>
-      </div>
-    </ng-container>
-    <ng-template #noRegistration>
-      <div class="col-6 pe-0 registration-button-container-top-left">
-        <ng-container *ngIf="userId; else loginRequired">
-          <a
-            class="btn"
-            [routerLink]="['/race-info']"
-            [fragment]="'registration-section'"
-            [queryParams]="{ openForm: 'true', id: userId }"
-            >{{ 'general.online' | translate }}<br />{{ 'nav.race.registration' | translate }}</a
-          >
-        </ng-container>
-        <ng-template #loginRequired>
-          <a class="btn disabled" disabled>
-            {{ 'general.online' | translate }}&#32;{{ 'nav.race.registration' | translate }}<br />{{
-              'race.registration.button.online.disabled' | translate
-            }}
-          </a>
-        </ng-template>
-      </div>
-      <div class="col-6 ps-0 registration-button-container-top-right">
-        <a class="btn" href="{{ getDownloadUrl() }}" target="_blank"
-          >{{ 'general.download' | translate }}<br />{{ 'race.registration.form.label' | translate }}</a
-        >
-      </div>
-    </ng-template>
+  <div class="registration-info-container">
+    <!-- user already has a race registration -->
+    @if (raceRegistration && registrationStatus) {
+      <a
+        [ngClass]="
+          registrationStatus.memberListStatus === 2
+            ? 'btn btn-success d-flex align-items-center'
+            : 'btn btn-info d-flex align-items-center'
+        "
+        [routerLink]="['/race-info']"
+        [fragment]="'team-section'"
+        [queryParams]="{ openForm: 'true', id: userId }"
+      >
+        <span class="me-2"><i class="bi bi-person-lines-fill"></i></span>
+        <div>
+          <div class="link-text-primary">{{ 'race.registration.form.member.button' | translate }}</div>
+          @if (registrationStatus) {
+            <div class="link-text-secondary">{{ registrationInfoText }}</div>
+          }
+        </div>
+      </a>
+    } @else {
+      <!--- user is not logged in or user has no race registration --->
+      <a
+        [ngClass]="
+          userId ? 'btn btn-primary d-flex align-items-center' : 'btn btn-secondary disabled d-flex align-items-center'
+        "
+        [routerLink]="['/race-info']"
+        [fragment]="'registration-section'"
+        [queryParams]="{ openForm: 'true', id: userId }"
+      >
+        <span class="me-2"><i class="bi bi-globe"></i></span>
+        <div>
+          <div class="link-text-primary">
+            {{ 'general.online' | translate }} {{ 'nav.race.registration' | translate }}
+          </div>
+          @if (!userId) {
+            <div class="link-text-secondary">{{ 'race.registration.button.online.disabled' | translate }}</div>
+          }
+        </div>
+      </a>
+    }
 
-    <div class="col-12 registration-button-container-bottom">
-      <a class="btn" routerLink="/paddle-market">{{ 'chats.paddler-exchange.title' | translate }}</a>
-    </div>
+    <a class="btn btn-light" href="{{ getDownloadUrl() }}" target="_blank">
+      <span class="me-2"><i class="bi bi-filetype-pdf"></i></span>
+      <span class="link-text-primary">{{ 'race.registration.button.download' | translate }}</span>
+    </a>
+    <a class="btn btn-warning" routerLink="/teams">
+      <span class="me-2"><i class="bi bi-people-fill"></i></span>
+      <span class="link-text-primary">{{ 'nav.race.teams' | translate }}</span>
+    </a>
+    <a class="btn btn-success" routerLink="/paddle-market">
+      <span class="me-2"><i class="bi bi-chat-left-text"></i></span>
+      <span class="link-text-primary">{{ 'chats.paddler-exchange.title' | translate }}</span>
+    </a>
   </div>
-</ng-container>
+</div>

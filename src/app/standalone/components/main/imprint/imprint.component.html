@@ -1,82 +1,66 @@
-<div class="imprint-container p-2">
-  <div class="d-flex flex-column">
-    <div class="d-flex justify-content-center">
-      <h1 class="main-content-heading">{{ 'imprint.title' | translate }}</h1>
-    </div>
-    <div class="d-flex justify-content-center">
-      <p class="font_roboto">{{ 'imprint.description' | translate }}</p>
-    </div>
-  </div>
+<div class="page-container">
+  <app-page-header
+    [activePage]="'general.imprint.link'"
+    [title]="'general.imprint.link'"
+    [description]="'general.imprint.description'"
+  >
+  </app-page-header>
 
-  <div class="row">
-    <div class="col-12 offset-md-1 col-md-5 text-center">
-      <h4>{{ 'imprint.subtitle1.title' | translate }}</h4>
-      <address>
-        <strong>Jenaer Kanu- und Ruderverein e.V.</strong><br />
-        Burgauer Weg 13<br />
-        07745 Jena
-      </address>
-    </div>
-    <div class="col-12 offset-md-1 col-md-5 text-center">
-      <h4>{{ 'imprint.subtitle2.title' | translate }}</h4>
-      <address>
-        <strong>{{ 'imprint.subtitle2.content' | translate }}</strong
-        ><br />
-        Sylvio Koch
-      </address>
-    </div>
-  </div>
-  <div class="d-flex justify-content-center p-2">
-    <h3 class="main-content-heading">{{ 'imprint.subtitle3.title' | translate }}</h3>
-  </div>
-  <div class="row">
-    <div class="col-12 offset-md-1 col-md-5 text-center">
-      <h4>{{ 'imprint.subtitle4.title' | translate }}</h4>
-      <address>
-        Steffen Brandt<br />
-        <a href="mailto:vorsitzender@jkrv.de">E-Mail</a>
-      </address>
-    </div>
-    <div class="col-12 offset-md-1 col-md-5 text-center">
-      <h4>{{ 'imprint.subtitle5.title' | translate }}</h4>
-      <address>
-        Sylvio Koch<br />
-        <a href="mailto:draco.jenensis@googlemail.com">E-Mail</a>
-      </address>
-    </div>
-  </div>
-  <div class="row">
-    <div class="col-12 offset-md-1 col-md-5 text-center">
-      <h4>{{ 'imprint.subtitle6.title' | translate }}</h4>
-      <address>
-        <span [innerHTML]="'imprint.subtitle6.content1' | translate"></span><br />
-        <span [innerHTML]="'imprint.subtitle6.content2' | translate"></span><br />
-      </address>
-    </div>
-    <div class="col-12 offset-md-1 col-md-5 text-center">
-      <h4>{{ 'imprint.subtitle7.title' | translate }}</h4>
-      <a href="mailto:info@jkrv.de">E-Mail</a>
-    </div>
-  </div>
+  <section class="imprint-container">
+    <app-page-section-title [title]="'imprint.subtitle1.title'"></app-page-section-title>
 
-  <div class="d-flex justify-content-center p-2">
-    <h3 class="main-content-heading">{{ 'imprint.subtitle8.title' | translate }}</h3>
-  </div>
-  <div class="row ms-2 me-2">
-    <div class="col-12 col-md-4">
-      <strong>{{ 'imprint.subtitle9.title' | translate }}</strong
-      ><br />
-      {{ 'imprint.subtitle9.content' | translate }}
+    <div class="row">
+      <div class="col-md-6 mb-4">
+        <div class="imprint-slot mx-2 h-100">
+          <h5>{{ 'imprint.subtitle1.subtitle1' | translate }}</h5>
+          <p>Steffen Brandt</p>
+          <a href="javascript:void(0)" (click)="openMail('chairman')" class="email-link"
+            ><i class="bi bi-envelope me-2"></i>{{ getChairmanEmail() }}</a
+          >
+        </div>
+      </div>
+      <div class="col-md-6 mb-4">
+        <div class="imprint-slot mx-2 h-100">
+          <h5>{{ 'imprint.subtitle1.subtitle2' | translate }}</h5>
+          <address>
+            <p [innerHTML]="'imprint.subtitle1.subtitle2.content' | translate"></p>
+            Sylvio Koch
+          </address>
+        </div>
+      </div>
+
+      <div class="col-md-6 mb-4">
+        <div class="imprint-slot mx-2 h-100">
+          <h5>{{ 'imprint.subtitle1.subtitle3' | translate }}</h5>
+          <p [innerHTML]="'imprint.subtitle1.subtitle3.content1' | translate"></p>
+          <span [innerHTML]="'imprint.subtitle1.subtitle3.content2' | translate"></span><br />
+          <span [innerHTML]="'imprint.subtitle1.subtitle3.content3' | translate"></span>
+        </div>
+      </div>
+      <div class="col-md-6 mb-4">
+        <div class="imprint-slot mx-2 h-100">
+          <h5>{{ 'imprint.subtitle1.subtitle4.title' | translate }}</h5>
+          <p>{{ 'imprint.subtitle1.subtitle4.content1' | translate }}</p>
+          <a href="javascript:void(0)" (click)="openMail()" class="email-link"
+            ><i class="bi bi-envelope me-2"></i>{{ getEmail() }}</a
+          >
+        </div>
+      </div>
     </div>
-    <div class="col-12 col-md-4">
-      <strong>{{ 'imprint.subtitle10.title' | translate }}</strong
-      ><br />
-      {{ 'imprint.subtitle10.content' | translate }}
+  </section>
+  <section class="imprint-container pb-4">
+    <app-page-section-title [title]="'imprint.subtitle2.title'"></app-page-section-title>
+    <div class="imprint-slot mb-4">
+      <h5>{{ 'imprint.subtitle2.subtitle1.title' | translate }}</h5>
+      <p>{{ 'imprint.subtitle2.subtitle1.content' | translate }}</p>
     </div>
-    <div class="col-12 col-md-4">
-      <strong>{{ 'imprint.subtitle11.title' | translate }}</strong
-      ><br />
-      {{ 'imprint.subtitle11.content' | translate }}
+    <div class="imprint-slot mb-4">
+      <h5>{{ 'imprint.subtitle2.subtitle2.title' | translate }}</h5>
+      <p>{{ 'imprint.subtitle2.subtitle2.content' | translate }}</p>
     </div>
-  </div>
+    <div class="imprint-slot">
+      <h5>{{ 'imprint.subtitle2.subtitle3.title' | translate }}</h5>
+      <p>{{ 'imprint.subtitle2.subtitle3.content' | translate }}</p>
+    </div>
+  </section>
 </div>

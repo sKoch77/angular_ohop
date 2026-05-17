@@ -1,11 +1,23 @@
-<div class="paddle-market-container p-2">
-  <div class="pt-2 col-12">
-    <h1 class="main-content-heading text-center">
-      {{ 'chats.paddler-exchange.title' | translate }}
-    </h1>
+<div class="page-container">
+  <app-page-header
+    [activePage]="'chats.paddler-exchange.title'"
+    [title]="'chats.paddler-exchange.title'"
+    [description]="'chats.paddler-exchange.description'"
+  >
+  </app-page-header>
+  @if (user$ | async; as user) {
+    <!-- new paddle market entry section -->
+    <section class="section-container">
+      <app-page-section subtitle="chats.general.entry.new.title">
+        <app-chat-entry-create [currentUser]="user"></app-chat-entry-create>
+      </app-page-section>
+    </section>
+  }
 
-    <p>{{ 'chats.paddler-exchange.description' | translate }}</p>
-    <app-chat-entry-create *ngIf="user$ | async as user" [currentUser]="user"></app-chat-entry-create>
-    <app-chat-list [chats$]="chats$"></app-chat-list>
-  </div>
+  <!-- paddle market list section -->
+  <section class="section-container">
+    <app-page-section subtitle="chats.paddler-exchange.table.title">
+      <app-chat-list [chats$]="chats$" [isPaddleMarket]="true"></app-chat-list>
+    </app-page-section>
+  </section>
 </div>

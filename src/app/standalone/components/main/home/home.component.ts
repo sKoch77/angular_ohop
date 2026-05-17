@@ -1,26 +1,48 @@
-import { Component, OnInit } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Component, DestroyRef, OnInit } from '@angular/core';
+import { map, Observable } from 'rxjs';
 import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import { Articles } from '../../../../models/articles/articles.model';
 import { ArticlesFacade } from '../../../../core/facades/articles.facade';
 import { HomeRegistrationComponent } from './registration/home-registration.component';
 import { ArticleListComponent } from './article-list/article-list.component';
+import { RacesFacade } from '../../../../core/facades/races.facade';
+import { Race } from '../../../../models/races/races.model';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { TeamsFacade } from '../../../../core/facades/teams.facade';
 
 @Component({
   selector: 'app-home',
   standalone: true,
   styleUrls: ['./home.component.scss'],
   templateUrl: './home.component.html',
-  imports: [CommonModule, ArticleListComponent, HomeRegistrationComponent],
+  imports: [CommonModule, RouterLink, TranslateModule, ArticleListComponent, HomeRegistrationComponent],
 })
 export class HomeComponent implements OnInit {
   articles$!: Observable<Articles[]>;
+  race!: Race | undefined;
+  attendees$!: Observable<number | undefined>;
 
-  constructor(private articlesFacade: ArticlesFacade) {
+  constructor(private articlesFacade: ArticlesFacade, private racesFacade: RacesFacade, private teamsFacade: TeamsFacade, private translateService: TranslateService, private destroyRef: DestroyRef) {
     this.articlesFacade.loadArticles();
+    this.racesFacade.loadRaces();
+    this.teamsFacade.loadTeams();
   }
 
   ngOnInit(): void {
     this.articles$ = this.articlesFacade.articles$;
+    this.racesFacade.currentRace$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(race => {
+      this.race = race;
+    });
+    this.attendees$ = this.teamsFacade.registeredTeams$.pipe(map(teams => teams?.length));
+  }
+
+  getDate(date: string | undefined, year: string): string {
+    if (!date) {
+      return '';
+    }
+    const [day, month] = date.split('.'); // Assuming date format is "dd.MM.yyyy"
+    return day.concat('.', this.translateService.instant(`general.month.${month}`), ' ', year);
   }
 }
