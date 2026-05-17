@@ -85,9 +85,9 @@
 </div>
 
 <div class="row" *ngIf="openUpdateSlot">
-  <app-team-member-list
+  <app-team-members-form
     [currentRaceRegistration]="currentRaceRegistration"
     [canBeCancelled]="true"
     (closeSlot)="triggerUpdateTeamMemberListSlot()"
-  ></app-team-member-list>
+  ></app-team-members-form>
 </div>

@@ -39,7 +39,7 @@ export class AddTeamComponent implements OnInit {
 
   ngOnInit(): void {
     this.teamsFacade.teams$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((teams: Team[]) => {
-      this.teams = teams.filter(team => team.registered !== 'true');
+      this.teams = teams;
       this.attendees = teams.filter(team => team.registered === 'true').length;
     });
   }

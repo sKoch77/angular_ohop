@@ -1,20 +1,14 @@
-<div id="carouselArticlesControls" class="carousel slide carousel-fade article-carousel">
-  <div class="carousel-inner">
-    <div
-      *ngFor="let article of articles$ | async; let first = first"
-      class="carousel-item"
-      [ngClass]="{ active: first }"
-    >
-      <app-article [article]="article"></app-article>
-    </div>
-
-    <button class="carousel-control-prev" type="button" data-bs-target="#carouselArticlesControls" data-bs-slide="prev">
-      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-      <span class="visually-hidden">Previous</span>
-    </button>
-    <button class="carousel-control-next" type="button" data-bs-target="#carouselArticlesControls" data-bs-slide="next">
-      <span class="carousel-control-next-icon" aria-hidden="true"></span>
-      <span class="visually-hidden">Next</span>
-    </button>
+<div id="carouselArticlesControls" class="carousel carousel-dark slide" data-bs-ride="carousel">
+  <div class="carousel-indicators mt-4">
+    @for (article of articles$ | async; track article; let i = $index; let first = $first) {
+      <button type="button" data-bs-target="#carouselArticlesControls" [attr.data-bs-slide-to]="i" [class.active]="first" [attr.aria-current]="first ? 'true' : null" [attr.aria-label]="'Slide ' + (i + 1)"></button>
+    }
+  </div>
+  <div class="carousel-inner mt-4">
+    @for (article of articles$ | async; track article; let first = $first) {
+      <div class="carousel-item" [class.active]="first">
+        <app-article [article]="article"></app-article>
+      </div>
+    }
   </div>
 </div>

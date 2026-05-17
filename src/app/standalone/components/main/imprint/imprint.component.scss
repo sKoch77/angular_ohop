@@ -1,8 +1,33 @@
 @import '../../../../../assets/styles/variables.scss';
 
 .imprint-container {
-  display: flex;
-  flex-direction: column;
-  margin-top: calc(var(--bs-navbar-height, 56px));
-  background-color: $CORPORATE-WHITE;
+  padding-top: 20px;
+  margin: 0px 18%;
+}
+
+.imprint-slot {
+  background: $CORPORATE-BLUE_1;
+  color: $CORPORATE-GREY_1;
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba($CORPORATE-BLUE_GREY, 0.22);
+  border-radius: 16px;
+  padding: 32px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 14px;
+
+  h5 {
+    color: $CORPORATE-PRIMARY;
+    font-size: 20px;
+    margin-bottom: 16px;
+  }
+
+  .email-link {
+    color: $CORPORATE-PRIMARY;
+    text-decoration: none;
+
+    &:hover {
+      color: darken($CORPORATE-PRIMARY, 10%);
+      font-weight: bold;
+    }
+  }
 }

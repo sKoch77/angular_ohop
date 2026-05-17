@@ -1,132 +1,75 @@
 @import '../../../../../../assets/styles/variables.scss';
 
-.countdown-container {
-  text-align: center;
-  background-color: $CORPORATE-LIGHT_BROWN_0;
-  padding: 5px;
-  border: 1px solid $CORPORATE-BLACK;
-  border-bottom: none;
-  border-radius: 4px 4px 0 0;
-  box-shadow: 2px 0 5px -1px rgba(0, 0, 0, 0.5);
-  opacity: 0.9;
-}
-
-.time-slot {
-  background-color: transparent;
-  border: 1px solid $CORPORATE-LIGHT_BROWN_0;
-  box-shadow:
-    inset 2px 2px 5px rgba(0, 0, 0, 0.5),
-    inset -2px -2px 5px rgba(255, 255, 255, 0.5);
-  border-radius: 4px;
-  padding: 10px;
-  width: 100px;
-  text-align: center;
-}
-
-.time-value {
-  font-family: $CORPORATE-FONT-BEBAS;
-  color: #2ac194;
-  margin: 0px !important;
-}
-
-.time-label {
-  font-family: $CORPORATE-FONT-BEBAS;
-  color: $CORPORATE-PRIMARY;
-  margin: 0px !important;
-}
-
-.countdown-title {
-  font-size: 20px;
-  font-family: $CORPORATE-FONT-RIGHTEOUS;
-  color: $CORPORATE-BLACK;
-  text-align: center;
-}
-
-.registration-button-container-top-left {
+.registration-container {
   display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: flex-start;
 
-  a {
-    font-size: 18px;
-    font-family: $CORPORATE-FONT-RIGHTEOUS;
-    color: $CORPORATE-BLACK;
+  .countdown-container {
+    background: rgba(0, 10, 30, 0.72);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(0, 200, 220, 0.2);
+    border-radius: 14px;
+    padding: 22px 28px;
+    max-width: 380px;
     width: 100%;
-    border-left: 1px solid;
-    border-right: 1px solid;
-    border-top: 1px solid;
-    border-bottom: none;
-    border-radius: 0;
-    border-color: $CORPORATE-BLACK;
-    background-color: $CORPORATE-PRIMARY;
-    opacity: 0.9;
+
+    .countdown-heading {
+      color: rgb(226, 248, 251);
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-align: center;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+    .countdown-slot {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(0, 200, 220, 0.3);
+      border-radius: 8px;
+      padding: 10px 14px;
+      color: rgb(45, 212, 232);
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      min-width: 64px;
+      text-align: center;
+      line-height: 1;
+    }
+    .slot-description {
+      color: rgb(148, 163, 184);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-top: 6px;
+    }
+
+  }
+
+  .registration-info-container {
+    background: rgba(0, 10, 30, 0.72);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(0, 200, 220, 0.2);
+    border-radius: 14px;
+    padding: 18px 20px;
+    max-width: 380px;
+    width: 100%;
     display: flex;
-    align-items: center;
-    justify-content: center;
+    flex-direction: column;
+    gap: 10px;
 
-    &.disabled {
-      background-color: $CORPORATE-GREY;
-      cursor: not-allowed;
-      font-size: 11px;
+    a {
+      text-align: left;
     }
 
-    &:hover {
-      background-color: $CORPORATE-SILVER;
+    .link-text-primary {
+        font-family: "Segoe UI", system-ui, sans-serif !important;
+        font-size: 13px;
     }
-  }
 
-  &.disabled {
-    a,
-    button {
-      background-color: $CORPORATE-GREY;
-      cursor: not-allowed;
-
-      &:hover {
-        background-color: $CORPORATE-GREY;
-      }
-    }
-  }
-}
-
-.registration-button-container-top-right {
-  display: flex;
-
-  a {
-    font-size: 18px;
-    font-family: $CORPORATE-FONT-RIGHTEOUS;
-    color: $CORPORATE-BLACK;
-    width: 100%;
-    border-left: 0px;
-    border-right: 1px solid;
-    border-top: 1px solid;
-    border-bottom: none;
-    border-radius: 0;
-    box-shadow: 2px 0 5px -1px rgba(0, 0, 0, 0.5);
-    border-color: $CORPORATE-BLACK;
-    background-color: $CORPORATE-DARK;
-    opacity: 0.9;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    &:hover {
-      background-color: $CORPORATE-BRONZE;
-    }
-  }
-}
-
-.registration-button-container-bottom {
-  a {
-    font-size: 18px;
-    font-family: $CORPORATE-FONT-RIGHTEOUS;
-    color: $CORPORATE-BLACK;
-    width: 100%;
-    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
-    border-radius: 0 0 4px 4px;
-    border-color: $CORPORATE-BLACK;
-    background-color: #2ac194;
-    opacity: 0.9;
-
-    &:hover {
-      background-color: #104d3b;
+    .link-text-secondary {
+        font-family: "Segoe UI", system-ui, sans-serif !important;
+        font-size: 11px;
     }
   }
 }

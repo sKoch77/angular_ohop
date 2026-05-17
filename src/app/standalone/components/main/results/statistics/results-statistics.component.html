@@ -1,58 +1,73 @@
-<div class="statistics-container p-2">
-  <h1 class="pt-2 main-content-heading text-center">{{ 'statistics.title' | translate }}</h1>
-  <p class="font_roboto">{{ 'statistics.description' | translate }}</p>
-  <ng-container *ngIf="teams$ | async as teams">
-    <ng-container *ngIf="teams.length > 0">
-      <div class="col-12" *ngIf="raceStatistics$ | async as statistics">
-        <ng-container *ngIf="teamStatistics$ | async as teamStatistics">
-          <app-statistics-general-numbers
-            [raceStatistics]="statistics"
-            [teamStatistics]="teamStatistics"
-            [teams]="teams"
-          ></app-statistics-general-numbers>
-        </ng-container>
-      </div>
-      <div class="row">
-        <div class="col-12 col-md-4 d-md-block">
-          <div class="w-100">
+<div class="page-container">
+  <app-page-header
+    [activePage]="'statistics.title'"
+    [title]="'statistics.title'"
+    [description]="'statistics.description'"
+  >
+  </app-page-header>
+
+  @if (teams$ | async; as teams) {
+    @if (teamStatistics$ | async; as teamStatistics) {
+      @if (raceStatistics$ | async; as statistics) {
+        <!-- general race statistics section -->
+        <section class="section-container">
+          <app-page-section subtitle="statistics.general-numbers.title">
+            <app-statistics-general-numbers
+              [raceStatistics]="statistics"
+              [teamStatistics]="teamStatistics"
+              [teams]="teams"
+            ></app-statistics-general-numbers>
+          </app-page-section>
+        </section>
+        <!-- general most wins statistics section -->
+        <section class="section-container">
+          <app-page-section subtitle="statistics.most-wins.title">
             <app-statistics-most-wins [statistics$]="teamStatistics$" [teams]="teams"></app-statistics-most-wins>
-          </div>
-        </div>
-        <div class="col-12 col-md-4 d-md-block">
-          <div class="w-100">
+          </app-page-section>
+        </section>
+        <!-- general most participations statistics section -->
+        <section class="section-container">
+          <app-page-section subtitle="statistics.most-participations.title">
             <app-statistics-most-participations
               [statistics$]="teamStatistics$"
               [teams]="teams"
             ></app-statistics-most-participations>
-          </div>
-        </div>
-        <div class="col-12 col-md-4 d-md-block">
-          <div class="w-100">
+          </app-page-section>
+        </section>
+        <!-- general travel distance statistics section -->
+        <section class="section-container">
+          <app-page-section subtitle="statistics.travel-distance.title">
             <app-statistics-travel-distance
               [statistics$]="teamStatistics$"
               [teams]="teams"
             ></app-statistics-travel-distance>
-          </div>
-        </div>
-      </div>
-    </ng-container>
-  </ng-container>
-  <div class="col-12">
-    <app-statistics-average-speed [statistics$]="raceStatistics$"></app-statistics-average-speed>
-  </div>
-  <div class="col-12">
-    <app-statistics-speed-difference [statistics$]="raceStatistics$"></app-statistics-speed-difference>
-  </div>
-  <ng-container *ngIf="teams$ | async as teams">
-    <div class="row">
-      <ng-container *ngIf="teamStatistics$ | async as teamStatistics">
-        <div class="col-12 col-md-6 d-md-block">
-          <app-team-average-speed [teamStatistics]="teamStatistics" [teams]="teams"></app-team-average-speed>
-        </div>
-        <div class="col-12 col-md-6 d-md-block">
-          <app-team-places [teamStatistics]="teamStatistics" [teams]="teams"></app-team-places>
-        </div>
-      </ng-container>
-    </div>
-  </ng-container>
+          </app-page-section>
+        </section>
+        <!-- general average speed statistics section -->
+        <section class="section-container">
+          <app-page-section subtitle="statistics.average-speed.title">
+            <app-statistics-average-speed [statistics$]="raceStatistics$"></app-statistics-average-speed>
+          </app-page-section>
+        </section>
+        <!-- general speed difference statistics section -->
+        <section class="section-container">
+          <app-page-section subtitle="statistics.speed-difference.title">
+            <app-statistics-speed-difference [statistics$]="raceStatistics$"></app-statistics-speed-difference>
+          </app-page-section>
+        </section>
+        <!-- general team average speed statistics section -->
+        <section class="section-container">
+          <app-page-section subtitle="statistics.team-average-speed.title">
+            <app-team-average-speed [teamStatistics]="teamStatistics" [teams]="teams"></app-team-average-speed>
+          </app-page-section>
+        </section>
+        <!-- general team places statistics section -->
+        <section class="section-container">
+          <app-page-section subtitle="statistics.team-places.title">
+            <app-team-places [teamStatistics]="teamStatistics" [teams]="teams"></app-team-places>
+          </app-page-section>
+        </section>
+      }
+    }
+  }
 </div>

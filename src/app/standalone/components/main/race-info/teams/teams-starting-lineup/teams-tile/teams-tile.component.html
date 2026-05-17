@@ -1,80 +1,88 @@
-<ng-container *ngIf="isRegisteredTeam(); else emptySlot">
-  <div class="card team-card mb-3">
-    <div class="row">
-      <div class="col-4 d-flex flex-column justify-content-center align-items-center">
-        <p class="font_righteous">{{ 'teams.starting-position.row' | translate }}&nbsp;</p>
-        <h1 class="font_righteous">
-          {{ getRow() }}
-        </h1>
+@if (isRegisteredTeam()) {
+  <div class="position-slot mb-3">
+    <div class="d-flex flex-column justify-content-between gap-4">
+      <div class="d-flex flex-row justify-content-between align-items-center">
+        <div class="d-flex flex-column gap-0">
+          <div class="d-flex flex-row align-items-center">
+            <h5>{{ team.name }}</h5>
+            @if (team.homepage) {
+              <a href="{{ team.homepage }}" target="_blank" title="Homepage"><i class="bi bi-globe"></i></a>
+            }
+          </div>
+          <span>{{ team.club }}</span>
+        </div>
+        <div class="position-circle">{{ position }}</div>
       </div>
-      <div class="col-8">
-        <div class="card-body">
-          <h5 class="card-title font_righteous">{{ team.name }}</h5>
-          <ul class="list-unstyled card-text font_roboto">
-            <li>
-              <strong>{{ 'teams.club' | translate }}</strong
-              >: {{ team.club }}
-            </li>
-            <li>
-              <strong>{{ 'teams.participations' | translate }}</strong
-              >: {{ statistics?.participation }}
-            </li>
-            <li>
-              <strong>{{ 'teams.bestPlace' | translate }}</strong
-              >: {{ beautifyName(statistics ?? undefined) }}
-            </li>
-            <li *ngIf="placeOfLastRace > 0">
-              <strong>{{ 'teams.place.lastRace' | translate }}({{ yearOfLastRace }})</strong>: {{ placeOfLastRace }}
-            </li>
-            <li *ngIf="team.homepage">
-              <a class="color-corporate-white" href="{{ team.homepage }}" target="_blank">Homepage</a>
-            </li>
-          </ul>
-          <p class="card-text">
-            <small class="text-muted color-corporate-green"
-              >{{ 'teams.coefficient' | translate }}: {{ team.coefficient | number: '1.2-2' }}</small
+
+      <ul class="list-unstyled">
+        <li>
+          <strong>{{ 'teams.participations' | translate }}</strong
+          >: {{ statistics?.participation ? statistics?.participation : 0 }}
+        </li>
+        <li>
+          <strong>{{ 'teams.bestPlace' | translate }}</strong
+          >: {{ beautifyName(statistics ?? undefined) }}
+        </li>
+        <li>
+          <div class="d-flex justify-content-between stats-row">
+            @if (placeOfLastRace > 0) {
+              <span
+                ><strong>{{ 'teams.place.lastRace' | translate }}({{ yearOfLastRace }})</strong>:
+                {{ placeOfLastRace }}</span
+              >
+            } @else {
+              <span
+                ><strong>{{ 'teams.place.lastRace' | translate }}</strong
+                >: {{ placeOfLastRace }}</span
+              >
+            }
+            <span class="coefficient"
+              >{{ 'teams.coefficient' | translate }}:
+              {{ team.coefficient ? (team.coefficient | number: '1.2-2') : 0 }}</span
             >
-          </p>
-        </div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+} @else {
+  <div class="position-slot-empty mb-3">
+    <div class="d-flex flex-column justify-content-center gap-4 align-items-center">
+      <h4>{{ 'teams.starting-position.placeholder' | translate }}</h4>
+      <!--- user is not logged in or user has no race registration --->
+      <div class="registration-button-container">
+        @if (linkDisabled) {
+          <a class="btn registration-button disabled"
+            ><span class="me-2"><i class="bi bi-globe"></i></span>
+            <div>
+              <div class="link-text-primary">
+                {{ 'general.online' | translate }} {{ 'nav.race.registration' | translate }}
+              </div>
+
+              @if (userId && isAlreadyRegistered) {
+                <div class="link-text-secondary">
+                  {{ 'race.registration.button.online.already-registered' | translate }}
+                </div>
+              } @else {
+                <div class="link-text-secondary">
+                  {{ 'race.registration.button.online.disabled' | translate }}
+                </div>
+              }
+            </div></a
+          >
+        } @else {
+          <a
+            class="btn btn-primary"
+            [routerLink]="['/race-info']"
+            [fragment]="'registration-section'"
+            [queryParams]="{ openForm: 'true', id: userId }"
+          >
+            <div class="link-text-primary">
+              {{ 'general.online' | translate }} {{ 'nav.race.registration' | translate }}
+            </div>
+          </a>
+        }
       </div>
     </div>
   </div>
-</ng-container>
-<ng-template #emptySlot>
-  <div class="card empty-team-card-background mb-3">
-    <div class="row">
-      <div class="col-4 d-flex flex-column justify-content-center align-items-center">
-        <p class="font_righteous">{{ 'teams.starting-position.row' | translate }}&nbsp;</p>
-        <h1 class="font_righteous">
-          {{ getRow() }}
-        </h1>
-      </div>
-      <div class="col-8 card-body">
-        <div class="card-body">
-          <h4 class="font_righteous">{{ 'teams.starting-position.placeholder' | translate }}</h4>
-          <ul class="list-unstyled card-text font_roboto">
-            <li>
-              <strong>{{ 'teams.club' | translate }}</strong
-              >:
-            </li>
-            <li>
-              <strong>{{ 'teams.participations' | translate }}</strong
-              >:
-            </li>
-            <li>
-              <strong>{{ 'teams.bestPlace' | translate }}</strong
-              >:
-            </li>
-            <li *ngIf="placeOfLastRace > 0">
-              <strong>{{ 'teams.place.lastRace' | translate }}({{ yearOfLastRace }})</strong>:
-            </li>
-            <li *ngIf="team.homepage"></li>
-          </ul>
-          <p class="card-text">
-            <small class="text-muted color-corporate-green"></small>
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-</ng-template>
+}

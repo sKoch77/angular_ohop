@@ -1,13 +1,10 @@
 <ng-container *ngIf="user$ | async as user; else notLoggedIn">
-  <span class="pe-2 font_saira" [ngClass]="isMobile ? 'color-corporate-white' : 'color-corporate-black'"
-    >{{ 'general.welcome' | translate }} {{ user.firstName }}</span
-  >
-  <button button class="btn" [ngClass]="getCSSClass()" (click)="logout()">
-    {{ 'general.logout' | translate }}
+  <button class="btn" [ngClass]="getCSSClass()" (click)="logout()">
+    <span class="me-2"><i class="bi bi-box-arrow-left"></i></span>{{ 'general.logout' | translate }}
   </button>
 </ng-container>
 <ng-template #notLoggedIn>
   <button class="btn" [ngClass]="getCSSClass()" (click)="loginSSO()">
-    {{ 'general.login' | translate }}
+    <span class="me-2"><i class="bi bi-box-arrow-in-right"></i></span>{{ 'general.login' | translate }}
   </button>
 </ng-template>

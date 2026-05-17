@@ -1,404 +1,218 @@
-<div class="d-flex flex-column d-flex privacy-policy-container p-2">
-  <div class="d-flex justify-content-center p-2">
-    <h1 class="footer-list-h1">Datenschutzrichtlinien</h1>
-  </div>
+<div class="page-container">
+  <app-page-header
+    [activePage]="'general.privacy-policy.link'"
+    [title]="'general.privacy-policy.link'"
+    [description]="'privacy-policy.content'"
+  >
+    <p class="cursive-text">Januar 2026</p>
+  </app-page-header>
 
-  <!-- Einleitung -->
-  <div class="d-flex flex-column p-3">
-    <div class="p-3">
-      <h2 class="footer-list-h2">Einleitung</h2>
-      <p>
-        Der Schutz Ihrer persönlichen Daten ist uns wichtig. Diese Datenschutzrichtlinien informieren Sie über die
-        Erhebung, Verarbeitung und Nutzung Ihrer personenbezogenen Daten bei der Nutzung unserer Website "One Hour of
-        Power" und der damit verbundenen Dienste.
-      </p>
-      <p>
-        Diese Datenschutzerklärung klärt Sie über die Art, den Umfang und Zweck der Verarbeitung von personenbezogenen
-        Daten (nachfolgend kurz „Daten") innerhalb unseres Onlineangebotes und der mit ihm verbundenen Webseiten,
-        Funktionen und Inhalte sowie externen Onlinepräsenzen auf.
-      </p>
-    </div>
+  <div class="privacy-policy-container pb-4">
+    <!-- Übersicht verarbeiteter Daten -->
+    <div class="privacy-policy-slot mb-4">
+      <app-page-section-title [title]="'privacy-policy.sub-title.overview-processing'"></app-page-section-title>
+      <p>{{ 'privacy-policy.content.overview-processing' | translate }}</p>
+      <p>{{ 'imprint.subtitle2.subtitle1.content' | translate }}</p>
 
-    <!-- Verantwortlicher -->
-    <div class="p-3">
-      <h2 class="footer-list-h2">Verantwortlicher</h2>
-      <p>
-        <strong>Jenaer Kanu- & Ruderverein e.V.</strong><br />
-        Am Paradies 1<br />
-        07743 Jena<br />
-        Deutschland<br /><br />
-        <!-- E-Mail: info@jkrv.de<br>
-        Website: https://jkrv.de -->
-      </p>
-    </div>
-  </div>
-  <div class="d-flex flex-column">
-    <div class="d-flex justify-content-start p-3">
-      <h3 class="footer-list-h3">1. Erhebung, Verarbeitung und Nutzung personenbezogener Daten</h3>
-    </div>
-    <div class="d-flex justify-content-start p-3">
-      <div class="d-flex flex-column justify-content-start p-3">
-        <div><h4>1.1. Herkunft personenbezogener Daten</h4></div>
-        <div class="p-3">
-          <strong>1.1.1. Kontaktformular auf der Webseite</strong><br />
-          Wir erheben folgende personenbezogenen Daten von Ihnen, wenn Sie unser Kontaktformular auf der Webseite
-          ausfüllen:<br /><br />
-          <ul>
-            <li>Der Inhalt ihrer Nachricht</li>
-            <li>Ihr Name und Vorname</li>
-            <li>Ihre E-Mail-Adresse</li>
-          </ul>
-          Zudem können Sie uns freiwillig Ihre Telefonnummer mitteilen. Wir benutzen die erhobenen personenbezogenen
-          Daten ausschließlich dazu, Ihre Anfrage zu beantworten. Nach der Bearbeitung Ihrer Anfrage werden die Daten
-          von uns gelöscht, insoweit wir sie nicht aus Gründen der Nachweisbarkeit oder gesetzlicher
-          Aufbewahrungsfristen länger vorhalten müssen. Um Ihr Anliegen bearbeiten zu können, sind wir darauf
-          angewiesen, zumindest die notwendigsten Informationen von Ihnen zu erhalten. Wenn Sie Pflichtfelder in den
-          Formularen nicht ausfüllen, kann leider keine Bearbeitung Ihres Anliegens unsererseits erfolgen.
-        </div>
-        <div class="p-3">
-          <strong>1.1.2. Registrieren auf der Webseite</strong><br />
-          Wir erheben folgende personenbezogenen Daten von Ihnen, wenn Sie unser Registrierungsformular auf der Webseite
-          ausfüllen:<br /><br />
-          <ul>
-            <li>Der Inhalt ihrer Nachricht</li>
-            <li>Ihr Name und Vorname</li>
-            <li>Ihre E-Mail-Adresse</li>
-          </ul>
-          Zudem können Sie uns freiwillig Ihre Telefonnummer mitteilen. Wir benutzen die erhobenen personenbezogenen
-          Daten ausschließlich dazu, Ihre Anfrage zu beantworten. Nach der Bearbeitung Ihrer Anfrage werden die Daten
-          von uns gelöscht, insoweit wir sie nicht aus Gründen der Nachweisbarkeit oder gesetzlicher
-          Aufbewahrungsfristen länger vorhalten müssen. Um Ihr Anliegen bearbeiten zu können, sind wir darauf
-          angewiesen, zumindest die notwendigsten Informationen von Ihnen zu erhalten. Wenn Sie Pflichtfelder in den
-          Formularen nicht ausfüllen, kann leider keine Bearbeitung Ihres Anliegens unsererseits erfolgen.
-        </div>
-      </div>
-    </div>
-    <div class="d-flex justify-content-start p-3">
-      <div class="d-flex flex-column justify-content-start p-3">
-        <div><h4>1.2. Automatisierte Erhebung personenbezogener Daten auf der Webseite</h4></div>
-        <div class="p-3">
-          Wenn Sie die Webseite unter jkrv.de oder kanu-rudern-jena.de aufrufen, werden automatisch personenbezogene
-          Daten erhoben, verarbeitet und protokolliert. Die Speicherung erfolgt auf unseren Servern und dient internen
-          systembezogenen statistischen Zwecken, um die Webseite zu verbessern. Folgende Daten werden beim Besuch der
-          Webseite erhoben:
-          <br /><br />
-          <ul>
-            <li>Datum und Besuch der URL, auf der sich der Besucher befindet</li>
-            <li>URL, die der Besucher unmittelbar zuvor besucht hat</li>
-            <li>verwendeter Browser</li>
-            <li>verwendetes Betriebssystem</li>
-            <li>die gekürzte IP-Adresse des Besuchers</li>
-          </ul>
-          Falls Sie durch Einstellungen Ihres Browsers die Erhebung dieser Daten blockieren, können mitunter nicht alle
-          Inhalte und Funktionen der Webseite zur Verfügung gestellt werden.
-        </div>
-      </div>
-    </div>
-    <div class="d-flex justify-content-start p-3">
-      <div class="d-flex flex-column justify-content-start p-3">
-        <div><h4>1.3. Verwendung von Cookies auf unserer Webseite</h4></div>
-        <div class="p-3">
-          Cookies sind Daten, die der Browser beim Aufrufen einer Webseite auf dem Computer des Nutzers ablegt. Wir
-          benutzen Cookies um Daten, die zum Besuch unserer Webseite technisch notwendig sind, zu speichern. Wir erhöhen
-          damit die Benutzerfreundlichkeit, indem Sie z.B. Ihre Log-in-Daten und Spracheinstellungen nicht ständig neu
-          eingeben müssen, oder folgen Ihren Wünschen, durch unser Tracking nicht erfasst zu werden. Cookies von
-          Drittanbietern verwenden wir nicht. Beim Besuch unserer Webseite blenden wir einen Hinweis auf die Verwendung
-          von Cookies in einem Banner ein. Für den Fall, dass Sie eine Speicherung von Cookies nicht wünschen, finden
-          Sie in diesem Banner einen Link auf diese Anleitung, anhand der Sie diese Speicherung verhindern können.
-          Unsere Webseite ist in diesem Falle immer noch aufrufbar, die Funktionsweise jedoch möglicherweise
-          eingeschränkt. Beim Speichern von Cookies werden keine personenbezogenen Daten von Ihnen gespeichert. Wenn Sie
-          Ihre Browser-Sitzung beenden, werden die beim Besuch der Webseite automatisch erstellten Cookies wieder
-          gelöscht. Cookies, die Sie bei der Bestätigung des Cookie-Banners oder zur Vermeidung von Tracking explizit
-          selbst gesetzt haben, haben eine längere Speicherfrist.
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="d-flex flex-column">
-    <div class="d-flex justify-content-start p-3">
-      <h3 class="footer-list-h3">2. Weitergabe personenbezogener Daten</h3>
-    </div>
-    <div class="d-flex justify-content-start p-3">
-      Eine Weiterleitung personenbezogener Daten kann zum Zwecke des Vereinsbetriebs notwendig sein. Dies betrifft
-      beispielsweise die Anmeldung bei den jeweiligen Landesfachverbänden oder für Regatten, Schulungen sowie
-      Wanderfahrten.
-      <br /><br />
-      Zur Erfüllung gesetzlicher Anforderungen wird im Verein ein Fahrtenbuch geführt, in dem Vor- und Nachname,
-      Geburtsjahrgang, Geschlecht, Beginn- und Endzeitpunkt der Fahrt und die jeweilige Kilometerleistung verzeichnet
-      werden. Aus Sicherheitsgründen ist dieses Fahrtenbuch offen einsehbar für alle Personen mit Zugang zur Bootshalle.
-      <br /><br />
-      Im Rahmen des Fahrtenwettbewerbs des Deutschen Ruderverbands (DRV) werden aus dem elektronischen Fahrtenbuch Vor-
-      und Nachname, Geburtsjahrgang, Geschlecht, Gesamtkilometerleistung und Informationen über die Teilnahme an
-      Wanderfahrten weitergegeben.
-      <br /><br />
-      Die Daten der Bankverbindung der Mitglieder werden zum Zwecke des Beitragseinzugs an die Sparkasse
-      Jena-Saale-Holzland weitergeleitet.
-      <br /><br />
-      Es kann sein, dass gesetzliche Anforderungen die Weitergabe Ihrer personenbezogenen Daten für uns verpflichtend
-      machen, z.B. zur Auskunft an Strafverfolgungsbehörden bzw. Gerichte und zur Auskunft an öffentliche Stellen,
-      welche Daten aufgrund gesetzlicher Vorschriften erhalten.
-      <br /><br />
-      Personenbezogene Daten können im Zusammenhang mit sportlichen Ereignissen einschließlich der Berichterstattung
-      hierüber auf der Internetseite des Vereins, in Auftritten des Vereins in Sozialen Medien sowie auf Seiten der
-      Fachverbände veröffentlicht und an lokale, regionale und überregionale Printmedien übermittelt werden.
-    </div>
-  </div>
-  <div class="d-flex flex-column">
-    <div class="d-flex justify-content-start p-3">
-      <h3 class="footer-list-h3">3. Speicherung und Löschung Ihrer personenbezogenen Daten</h3>
-    </div>
-    <div class="d-flex justify-content-start p-3">
-      Wir speichern Ihre personenbezogenen Daten so lange, wie es dem Zweck nach nötig ist, oder bis Sie eine erteilte
-      Einwilligung widerrufen.
-      <br /><br />
-      Bestimmte Datenkategorien werden zum Zweck der Vereinschronik gespeichert. Hierbei handelt es sich um die
-      Kategorien Vorname, Nachname, Zugehörigkeit zu einer Mannschaft, besondere sportliche Erfolge oder Ereignisse, an
-      denen die betroffene Person mitgewirkt hat. Der Speicherung liegt ein berechtigtes Interesse des Vereins an der
-      zeitgeschichtlichen Dokumentation von sportlichen Ereignissen und Erfolgen und der jeweiligen Zusammensetzung der
-      Mannschaften zugrunde.
-      <br /><br />
-      Soweit in diesem Dokument nicht anders benannt, werden Ihre Daten nach einem Übergangszeitraum von sechs Monaten
-      nach Wegfall des Nutzungszwecks der Löschung zugeführt. Ihre Daten werden nur dann nicht gelöscht, wenn
-      gesetzliche Aufbewahrungspflichten nach deutschem oder EU-Recht dies erforderlich machen. Dies ist in Einklang mit
-      Art. 17 Abs. 3 lit. b DSGVO.
-    </div>
-  </div>
-  <div class="d-flex flex-column">
-    <div class="d-flex justify-content-start p-3">
-      <h3 class="footer-list-h3">4. Datensicherheit</h3>
-    </div>
-    <div class="d-flex justify-content-start p-3">
-      Unsere datenverarbeitenden Systeme, in denen Ihre personenbezogenen Daten gespeichert sind, werden durch
-      technische und organisatorische Maßnahmen gegen Verlust, Zerstörung, Zugriff, Veränderung oder Verbreitung Ihrer
-      Daten durch unbefugte Personen geschützt.
-      <br /><br />
-      Eine digitale Übertragung personenbezogener Daten erfolgt ausschließlich transportverschlüsselt. Die
-      Verschlüsselung der Datenübermittlung durch unsere Website erkennen Sie beispielsweise an dem Kürzel HTTPS
-      (Hypertext Transfer Protocol Secure) und oder dem grünen Schloss-Symbol in der URL-Leiste.
-      <br /><br />
-      Besonders vertrauliche Daten – hierunter fallen auch schutzbedürftige Daten mit Personenbezug – übertragen wir
-      nicht per E-Mail. Diese Daten werden in einer abgesicherten und verschlüsselten Dateiablage verwaltet.
-    </div>
-  </div>
-  <div class="d-flex flex-column">
-    <div class="d-flex justify-content-start p-3">
-      <h3 class="footer-list-h3">5. Rechte Betroffener</h3>
-    </div>
-    <div class="d-flex flex-column justify-content-start p-3">
-      Als Betroffener haben Sie folgende Rechte, die Sie über untenstehenden Kontakt geltend machen können:
-      <br />
-      <br />
+      <h5>{{ 'privacy-policy.sub-title.types-of-data-processed' | translate }}</h5>
       <ul>
-        <li>
-          Sie können unentgeltlich Auskunft über Ihre in unseren Systemen gespeicherten personenbezogenen Daten erhalten
-          – gemäß Artikel 15 DSGVO.
-        </li>
-        <li>Bei Vorliegen unrichtiger Daten haben Sie das Recht auf Berichtigung – gemäß Artikel 16 DSGVO.</li>
-        <li>
-          Sie haben jederzeit Anspruch auf Löschung, soweit gesetzliche Pflichten nach deutschem oder EU-Recht dies
-          nicht verbieten – gemäß Artikel 17 DSGVO.
-        </li>
-        <li>
-          Sie können die Verarbeitung Ihrer Daten einschränken oder diese vollständig widerrufen – gemäß Artikel 18
-          DSGVO.
-        </li>
-        <li>
-          Sie haben ein Recht auf Übertragung Ihrer Daten, soweit dies technisch und organisatorisch umsetzbar ist –
-          gemäß Artikel 20 DSGVO.
-        </li>
-        <li>
-          Zudem können Sie jederzeit einer getätigten Einwilligung bzw. der Verarbeitung Ihrer Daten aufgrund
-          berechtigter Interessen widerrufen – gemäß Artikel 21 DSGVO.
-        </li>
+        <li>{{ 'privacy-policy.content1.types-of-data-processed' | translate }}</li>
+        <li>{{ 'privacy-policy.content2.types-of-data-processed' | translate }}</li>
+        <li>{{ 'privacy-policy.content3.types-of-data-processed' | translate }}</li>
+        <li>{{ 'privacy-policy.content4.types-of-data-processed' | translate }}</li>
+        <li>{{ 'privacy-policy.content5.types-of-data-processed' | translate }}</li>
+        <li>{{ 'privacy-policy.content6.types-of-data-processed' | translate }}</li>
       </ul>
-      Bei schriftlicher Anfrage kommen wir Ihrem Anliegen gerne nach. Es besteht darüber hinaus für Sie ein
-      Beschwerderecht bei der Aufsichtsbehörde.
-    </div>
-  </div>
 
-  <!-- Neue Abschnitte für moderne Web-Anwendung -->
-  <div class="d-flex flex-column">
-    <div class="d-flex justify-content-start p-3">
-      <h3 class="footer-list-h3">6. Hosting und Content Delivery Networks (CDN)</h3>
-    </div>
-    <div class="d-flex justify-content-start p-3">
-      <div class="p-3">
-        <h4>6.1 Externes Hosting</h4>
-        <p>
-          Diese Website wird bei einem externen Dienstleister gehostet. Die personenbezogenen Daten, die auf dieser
-          Website erfasst werden, werden auf den Servern des Hosters gespeichert. Hierbei kann es sich v. a. um
-          IP-Adressen, Kontaktanfragen, Meta- und Kommunikationsdaten, Vertragsdaten, Kontaktdaten, Namen,
-          Webseitenzugriffe und sonstige Daten, die über eine Website generiert werden, handeln.
-        </p>
-        <p>
-          Das externe Hosting erfolgt zum Zwecke der Vertragserfüllung gegenüber unseren potenziellen und bestehenden
-          Kunden (Art. 6 Abs. 1 lit. b DSGVO) und im Interesse einer sicheren, schnellen und effizienten Bereitstellung
-          unseres Online-Angebots durch einen professionellen Anbieter (Art. 6 Abs. 1 lit. f DSGVO).
-        </p>
-      </div>
-    </div>
-  </div>
+      <h5>
+        {{ 'privacy-policy.sub-title.categories-of-affected-persons' | translate }}
+      </h5>
+      <ul>
+        <li>{{ 'privacy-policy.content1.categories-of-affected-persons' | translate }}</li>
+        <li>{{ 'privacy-policy.content2.categories-of-affected-persons' | translate }}</li>
+        <li>{{ 'privacy-policy.content3.categories-of-affected-persons' | translate }}</li>
+      </ul>
 
-  <div class="d-flex flex-column">
-    <div class="d-flex justify-content-start p-3">
-      <h3 class="footer-list-h3">7. Analyse-Tools und Werbung</h3>
+      <h5>{{ 'privacy-policy.sub-title.purpose-of-processing' | translate }}</h5>
+      <ul>
+        <li>{{ 'privacy-policy.content1.purpose-of-processing' | translate }}</li>
+        <li>{{ 'privacy-policy.content2.purpose-of-processing' | translate }}</li>
+        <li>{{ 'privacy-policy.content3.purpose-of-processing' | translate }}</li>
+        <li>{{ 'privacy-policy.content4.purpose-of-processing' | translate }}</li>
+        <li>{{ 'privacy-policy.content5.purpose-of-processing' | translate }}</li>
+      </ul>
     </div>
-    <div class="d-flex flex-column justify-content-start p-3">
-      <div class="p-3">
-        <h4>7.1 Lokale Analyse</h4>
-        <p>
-          Diese Website verwendet lokale Analyse-Tools zur Auswertung des Nutzerverhaltens. Dabei werden keine Daten an
-          externe Dienstleister übertragen. Die Analyse erfolgt anonymisiert und dient der Verbesserung unseres
-          Webangebots.
-        </p>
-      </div>
-      <div class="p-3">
-        <h4>7.2 Server-Log-Dateien</h4>
-        <p>
-          Der Provider der Seiten erhebt und speichert automatisch Informationen in so genannten Server-Log-Dateien, die
-          Ihr Browser automatisch an uns übermittelt. Dies sind:
-        </p>
-        <ul>
-          <li>Browsertyp und Browserversion</li>
-          <li>verwendetes Betriebssystem</li>
-          <li>Referrer URL</li>
-          <li>Hostname des zugreifenden Rechners</li>
-          <li>Uhrzeit der Serveranfrage</li>
-          <li>IP-Adresse (anonymisiert)</li>
-        </ul>
-        <p>
-          Eine Zusammenführung dieser Daten mit anderen Datenquellen wird nicht vorgenommen. Die Erfassung dieser Daten
-          erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO.
-        </p>
-      </div>
+    <!-- Rechtsgrundlagen -->
+    <div class="privacy-policy-slot mb-4">
+      <app-page-section-title [title]="'privacy-policy.sub-title.legal-bases'"></app-page-section-title>
+      <p>{{ 'privacy-policy.content.legal-bases' | translate }}</p>
+      <ul>
+        <li [innerHTML]="'privacy-policy.content1.legal-bases' | translate"></li>
+        <li [innerHTML]="'privacy-policy.content2.legal-bases' | translate"></li>
+        <li [innerHTML]="'privacy-policy.content3.legal-bases' | translate"></li>
+      </ul>
     </div>
-  </div>
+    <!-- Hosting und technische Infrastruktur -->
+    <div class="privacy-policy-slot mb-4">
+      <app-page-section-title [title]="'privacy-policy.title.hosting'"></app-page-section-title>
+      <h5>{{ 'privacy-policy.sub-title.strato' | translate }}</h5>
+      <p>{{ 'privacy-policy.content1.strato' | translate }}</p>
+      <p>{{ 'privacy-policy.content2.strato' | translate }}</p>
+      <ul>
+        <li>{{ 'privacy-policy.content2.list1.strato' | translate }}</li>
+        <li>{{ 'privacy-policy.content2.list2.strato' | translate }}</li>
+        <li>{{ 'privacy-policy.content2.list3.strato' | translate }}</li>
+        <li>{{ 'privacy-policy.content2.list4.strato' | translate }}</li>
+        <li>{{ 'privacy-policy.content2.list5.strato' | translate }}</li>
+        <li>{{ 'privacy-policy.content2.list6.strato' | translate }}</li>
+        <li>{{ 'privacy-policy.content2.list7.strato' | translate }}</li>
+      </ul>
+      <p>{{ 'privacy-policy.content3.strato' | translate }}</p>
+      <p class="cursive-text">{{ 'privacy-policy.content4.strato' | translate }}</p>
 
-  <div class="d-flex flex-column">
-    <div class="d-flex justify-content-start p-3">
-      <h3 class="footer-list-h3">8. Online-Registrierung und Benutzerkonto</h3>
+      <h5>{{ 'privacy-policy.sub-title.ssl' | translate }}</h5>
+      <p>{{ 'privacy-policy.content.ssl' | translate }}</p>
     </div>
-    <div class="d-flex flex-column justify-content-start p-3">
-      <div class="p-3">
-        <h4>8.1 Registrierung</h4>
-        <p>
-          Sie können sich auf unserer Website registrieren, um zusätzliche Funktionen der Seite zu nutzen. Die dazu
-          eingegebenen Daten verwenden wir nur zum Zwecke der Nutzung des jeweiligen Angebotes oder Dienstes, für den
-          Sie sich registriert haben. Die bei der Registrierung abgefragten Pflichtangaben müssen vollständig angegeben
-          werden. Anderenfalls werden wir die Registrierung ablehnen.
-        </p>
-        <p>
-          Für wichtige Änderungen etwa beim Angebotsumfang oder bei technisch notwendigen Änderungen nutzen wir die bei
-          der Registrierung angegebene E-Mail-Adresse, um Sie auf diesem Wege zu informieren.
-        </p>
-      </div>
-      <div class="p-3">
-        <h4>8.2 Benutzerkonten und Profile</h4>
-        <p>
-          Die Verarbeitung der bei der Registrierung eingegebenen Daten erfolgt zum Zwecke der Durchführung des durch
-          die Registrierung begründeten Nutzungsverhältnisses und ggf. zur Anbahnung weiterer Verträge (Art. 6 Abs. 1
-          lit. b DSGVO).
-        </p>
-        <p>
-          Die bei der Registrierung erfassten Daten werden von uns gespeichert, solange Sie auf unserer Website
-          registriert sind und werden anschließend gelöscht. Gesetzliche Aufbewahrungsfristen bleiben unberührt.
-        </p>
-      </div>
-    </div>
-  </div>
+    <!-- Benutzerkonto und Authentifizierung -->
+    <div class="privacy-policy-slot mb-4">
+      <app-page-section-title [title]="'privacy-policy.title.user-account'"></app-page-section-title>
 
-  <div class="d-flex flex-column">
-    <div class="d-flex justify-content-start p-3">
-      <h3 class="footer-list-h3">9. Social Media Integration</h3>
-    </div>
-    <div class="d-flex flex-column justify-content-start p-3">
-      <div class="p-3">
-        <h4>9.1 Social Media Links</h4>
-        <p>
-          Auf unserer Website finden Sie Links zu sozialen Netzwerken (Instagram, YouTube). Diese Links sind als
-          einfache Verlinkungen implementiert und übertragen keine Daten, bis Sie aktiv auf den Link klicken.
-        </p>
-        <p>
-          Erst wenn Sie auf einen dieser Links klicken, werden Sie zur jeweiligen Plattform weitergeleitet. Ab diesem
-          Zeitpunkt gelten die Datenschutzbestimmungen der jeweiligen Plattform.
-        </p>
-      </div>
-    </div>
-  </div>
+      <h5>{{ 'privacy-policy.sub-title.registration' | translate }}</h5>
+      <p>{{ 'privacy-policy.content1.registration' | translate }}</p>
+      <ul>
+        <li>{{ 'privacy-policy.content1.list1.registration' | translate }}</li>
+        <li>{{ 'privacy-policy.content1.list2.registration' | translate }}</li>
+        <li>{{ 'privacy-policy.content1.list3.registration' | translate }}</li>
+      </ul>
+      <p class="cursive-text">{{ 'privacy-policy.content2.registration' | translate }}</p>
 
-  <div class="d-flex flex-column">
-    <div class="d-flex justify-content-start p-3">
-      <h3 class="footer-list-h3">10. Datenübertragung und technische Sicherheit</h3>
+      <h5>{{ 'privacy-policy.sub-title.sessions' | translate }}</h5>
+      <p>{{ 'privacy-policy.content.sessions' | translate }}</p>
     </div>
-    <div class="d-flex flex-column justify-content-start p-3">
-      <div class="p-3">
-        <h4>10.1 SSL-/TLS-Verschlüsselung</h4>
-        <p>
-          Diese Seite nutzt aus Sicherheitsgründen und zum Schutz der Übertragung vertraulicher Inhalte eine
-          SSL-/TLS-Verschlüsselung. Eine verschlüsselte Verbindung erkennen Sie daran, dass die Adresszeile des Browsers
-          von „http://" auf „https://" wechselt und an dem Schloss-Symbol in Ihrer Browserzeile.
-        </p>
-      </div>
-      <div class="p-3">
-        <h4>10.2 API-Endpunkte und Datenverarbeitung</h4>
-        <p>
-          Unsere Anwendung kommuniziert über sichere API-Endpunkte mit unserem Backend-System. Alle übertragenen Daten
-          werden verschlüsselt und nur für die spezifischen Funktionen der Anwendung verwendet.
-        </p>
-      </div>
-    </div>
-  </div>
+    <!-- Event-Anmeldungen und Teamverwaltung -->
+    <div class="privacy-policy-slot mb-4">
+      <app-page-section-title [title]="'privacy-policy.title.event-registration'"></app-page-section-title>
 
-  <div class="d-flex flex-column">
-    <div class="d-flex justify-content-start p-3">
-      <h3 class="footer-list-h3">11. Änderungen der Datenschutzrichtlinien</h3>
-    </div>
-    <div class="d-flex justify-content-start p-3">
-      <div class="p-3">
-        <p>
-          Wir behalten uns vor, diese Datenschutzerklärung anzupassen, damit sie stets den aktuellen rechtlichen
-          Anforderungen entspricht oder um Änderungen unserer Leistungen in der Datenschutzerklärung umzusetzen, z.B.
-          bei der Einführung neuer Services.
-        </p>
-        <p>
-          Für Ihren erneuten Besuch gilt dann die neue Datenschutzerklärung. Wir empfehlen Ihnen, diese
-          Datenschutzerklärung regelmäßig zu lesen, um über den Schutz der von uns erfassten Informationen auf dem
-          Laufenden zu bleiben.
-        </p>
-        <p><strong>Stand dieser Datenschutzerklärung:</strong> {{ getCurrentDate() }}</p>
-      </div>
-    </div>
-  </div>
+      <h5>{{ 'privacy-policy.sub-title.event-registration' | translate }}</h5>
+      <p>{{ 'privacy-policy.content1.event-registration' | translate }}</p>
+      <ul>
+        <li>{{ 'privacy-policy.content1.list1.event-registration' | translate }}</li>
+        <li>{{ 'privacy-policy.content1.list2.event-registration' | translate }}</li>
+        <li>{{ 'privacy-policy.content1.list3.event-registration' | translate }}</li>
+        <li>{{ 'privacy-policy.content1.list4.event-registration' | translate }}</li>
+        <li>{{ 'privacy-policy.content1.list5.event-registration' | translate }}</li>
+      </ul>
+      <p [innerHTML]="'privacy-policy.content2.event-registration' | translate"></p>
+      <p class="cursive-text">{{ 'privacy-policy.content3.event-registration' | translate }}</p>
 
-  <div class="d-flex flex-column">
-    <div class="d-flex justify-content-start p-3">
-      <h3 class="footer-list-h3">12. Kontakt bei Datenschutzfragen</h3>
+      <h5>{{ 'privacy-policy.sub-title.results' | translate }}</h5>
+      <p>{{ 'privacy-policy.content.results' | translate }}</p>
     </div>
-    <div class="d-flex justify-content-start p-3">
-      <div class="p-3">
-        <p>
-          Bei Fragen zum Datenschutz, zur Ausübung Ihrer Rechte oder zu dieser Datenschutzerklärung wenden Sie sich
-          bitte an:
-        </p>
-        <p>
-          <strong>Jenaer Kanu- & Ruderverein e.V.</strong><br />
-          Datenschutz<br />
-          Am Paradies 1<br />
-          07743 Jena<br />
-          Deutschland<br /><br />
-          <!-- E-Mail: datenschutz@jkrv.de<br> -->
-          Telefon: [Telefonnummer einfügen]
-        </p>
-        <p>
-          <strong>Zuständige Aufsichtsbehörde:</strong><br />
-          Der Thüringer Landesbeauftragte für den Datenschutz und die Informationsfreiheit<br />
-          Häßlerstraße 8<br />
-          99096 Erfurt<br />
-          Deutschland<br /><br />
-          <!-- Website: https://www.tlfdi.de<br>
-          E-Mail: poststelle@datenschutz.thueringen.de -->
-        </p>
-      </div>
+    <!-- E-Mail-Kommunikation -->
+    <div class="privacy-policy-slot mb-4">
+      <app-page-section-title [title]="'privacy-policy.title.email'"></app-page-section-title>
+
+      <p>{{ 'privacy-policy.content1.email' | translate }}</p>
+      <p [innerHTML]="'privacy-policy.content2.email' | translate"></p>
+      <p class="cursive-text">{{ 'privacy-policy.content3.email' | translate }}</p>
+    </div>
+    <!--Cookies und lokale Speicherung -->
+    <div class="privacy-policy-slot mb-4">
+      <app-page-section-title [title]="'privacy-policy.title.cookies'"></app-page-section-title>
+
+      <h5>{{ 'privacy-policy.sub-title.technical-cookies' | translate }}</h5>
+      <p>{{ 'privacy-policy.content.technical-cookies' | translate }}</p>
+      <ul class="list-unstyled">
+        <li [innerHTML]="'privacy-policy.content.list1.technical-cookies' | translate"></li>
+        <li [innerHTML]="'privacy-policy.content.list2.technical-cookies' | translate"></li>
+        <li [innerHTML]="'privacy-policy.content.list3.technical-cookies' | translate"></li>
+      </ul>
+
+      <h5>{{ 'privacy-policy.sub-title.local-storage' | translate }}</h5>
+      <p>{{ 'privacy-policy.content1.local-storage' | translate }}</p>
+      <ul class="list-unstyled">
+        <li [innerHTML]="'privacy-policy.content1.list1.local-storage' | translate"></li>
+        <li [innerHTML]="'privacy-policy.content1.list2.local-storage' | translate"></li>
+        <li [innerHTML]="'privacy-policy.content1.list3.local-storage' | translate"></li>
+      </ul>
+      <p [innerHTML]="'privacy-policy.content2.local-storage' | translate"></p>
+      <p class="cursive-text">{{ 'privacy-policy.content3.local-storage' | translate }}</p>
+    </div>
+    <!-- Datenverarbeitung im Backend -->
+    <div class="privacy-policy-slot mb-4">
+      <app-page-section-title [title]="'privacy-policy.title.backend'"></app-page-section-title>
+
+      <h5>{{ 'privacy-policy.sub-title.api' | translate }}</h5>
+      <p [innerHTML]="'privacy-policy.content1.api' | translate"></p>
+      <ul>
+        <li>{{ 'privacy-policy.content1.list1.api' | translate }}</li>
+        <li>{{ 'privacy-policy.content1.list2.api' | translate }}</li>
+        <li>{{ 'privacy-policy.content1.list3.api' | translate }}</li>
+      </ul>
+      <p [innerHTML]="'privacy-policy.content2.security' | translate"></p>
+      <ul>
+        <li>{{ 'privacy-policy.content2.list1.security' | translate }}</li>
+        <li>{{ 'privacy-policy.content2.list2.security' | translate }}</li>
+        <li>{{ 'privacy-policy.content2.list3.security' | translate }}</li>
+        <li>{{ 'privacy-policy.content2.list4.security' | translate }}</li>
+      </ul>
+
+      <h5>{{ 'privacy-policy.sub-title.protocol' | translate }}</h5>
+      <p>{{ 'privacy-policy.content.protocol' | translate }}</p>
+      <ul>
+        <li>{{ 'privacy-policy.content.list1.protocol' | translate }}</li>
+        <li>{{ 'privacy-policy.content.list2.protocol' | translate }}</li>
+        <li>{{ 'privacy-policy.content.list3.protocol' | translate }}</li>
+        <li>{{ 'privacy-policy.content.list4.protocol' | translate }}</li>
+      </ul>
+    </div>
+    <!-- Datenweitergabe an Dritte -->
+    <div class="privacy-policy-slot mb-4">
+      <app-page-section-title [title]="'privacy-policy.title.data-transfer'"></app-page-section-title>
+      <p>{{ 'privacy-policy.content1.data-transfer' | translate }}</p>
+      <ul>
+        <li [innerHTML]="'privacy-policy.content1.list1.data-transfer' | translate"></li>
+        <li [innerHTML]="'privacy-policy.content1.list2.data-transfer' | translate"></li>
+      </ul>
+    </div>
+    <!-- Ihre Rechte -->
+    <div class="privacy-policy-slot mb-4">
+      <app-page-section-title [title]="'privacy-policy.title.rights'"></app-page-section-title>
+      <p>{{ 'privacy-policy.content.rights' | translate }}</p>
+      <ul class="list-unstyled">
+        <li [innerHTML]="'privacy-policy.content1.list1.rights' | translate"></li>
+        <li [innerHTML]="'privacy-policy.content1.list2.rights' | translate"></li>
+        <li [innerHTML]="'privacy-policy.content1.list3.rights' | translate"></li>
+        <li [innerHTML]="'privacy-policy.content1.list4.rights' | translate"></li>
+        <li [innerHTML]="'privacy-policy.content1.list5.rights' | translate"></li>
+        <li [innerHTML]="'privacy-policy.content1.list6.rights' | translate"></li>
+        <li [innerHTML]="'privacy-policy.content1.list7.rights' | translate"></li>
+        <li [innerHTML]="'privacy-policy.content1.list8.rights' | translate"></li>
+      </ul>
+    </div>
+    <!-- Datensicherheit -->
+    <div class="privacy-policy-slot mb-4">
+      <app-page-section-title [title]="'privacy-policy.title.data-security'"></app-page-section-title>
+      <p>{{ 'privacy-policy.content1.data-security' | translate }}</p>
+      <ul>
+        <li>{{ 'privacy-policy.content1.list1.data-security' | translate }}</li>
+        <li>{{ 'privacy-policy.content1.list2.data-security' | translate }}</li>
+        <li>{{ 'privacy-policy.content1.list3.data-security' | translate }}</li>
+        <li>{{ 'privacy-policy.content1.list4.data-security' | translate }}</li>
+      </ul>
+    </div>
+    <!-- Änderungen dieser Datenschutzerklärung -->
+    <div class="privacy-policy-slot mb-4">
+      <app-page-section-title [title]="'privacy-policy.title.change-dsgvo'"></app-page-section-title>
+      <p>{{ 'privacy-policy.content.change-dsgvo' | translate }}</p>
+    </div>
+    <!-- Kontakt -->
+    <div class="privacy-policy-slot">
+      <app-page-section-title [title]="'privacy-policy.title.contact'"></app-page-section-title>
+      <p>{{ 'privacy-policy.content.contact' | translate }}</p>
+      <a href="javascript:void(0)" (click)="openMail()" class="email-link"
+        ><i class="bi bi-envelope me-2"></i>{{ getEmail() }}</a
+      >
     </div>
   </div>
 </div>

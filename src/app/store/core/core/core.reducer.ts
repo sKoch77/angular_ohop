@@ -1,5 +1,11 @@
 import { createReducer, on } from '@ngrx/store';
 
+import { Language } from '../../../models/configurations/configurations.model';
+import { KeycloakData } from '../../../models/configurations/keycloak/keycloak.interface';
+import { HttpError } from '../../../models/http-error/http-error.model';
+import { RaceRegistration } from '../../../models/race-registrations/race-registrations.model';
+import { User } from '../../../models/users/users.model';
+import { setErrorOn, setLoadingOn, unsetLoadingAndErrorOn } from '../../../utils/ngrx-creators';
 import {
   deleteRaceRegistrationFail,
   deleteRaceRegistrationSuccessful,
@@ -22,12 +28,6 @@ import {
   updateRaceRegistrationTeamMemberListFail,
   updateRaceRegistrationTeamMemberListSuccessful,
 } from './core.actions';
-import { Language } from '../../../models/configurations/configurations.model';
-import { User } from '../../../models/users/users.model';
-import { setErrorOn, setLoadingOn, unsetLoadingAndErrorOn } from '../../../utils/ngrx-creators';
-import { HttpError } from '../../../models/http-error/http-error.model';
-import { RaceRegistration } from '../../../models/race-registrations/race-registrations.model';
-import { KeycloakData } from '../../../models/configurations/keycloak/keycloak.interface';
 
 export interface ConfigurationState {
   selectedLanguage: Language;
@@ -97,13 +97,11 @@ export const coreReducer = createReducer(
     };
   }),
   on(loadImageNameListSuccessful, (state, action): CoreState => {
-    const list = {
-      ...action.payload.list,
-    };
+    const list = action.payload.list;
 
     return {
       ...state,
-      image_name_list: list ? list : [],
+      image_name_list: list ? [...list] : [],
     };
   }),
   on(setLanguage, (state, action): CoreState => {

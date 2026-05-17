@@ -1,0 +1,18 @@
+<div class="page-header">
+  <div class="page-header-wrapper"></div>
+  <div class="top-line"></div>
+  <div class="header-content">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+          <a href="#">{{ 'nav.home' | translate }}</a>
+        </li>
+        <li class="breadcrumb-item active" aria-current="page">{{ activePage | translate }}</li>
+      </ol>
+    </nav>
+    <app-page-section-title [title]="'One Hour of Power'"></app-page-section-title>
+    <h1>{{ title | translate }}</h1>
+    <p [innerHTML]="description | translate"></p>
+    <ng-content></ng-content>
+  </div>
+</div>

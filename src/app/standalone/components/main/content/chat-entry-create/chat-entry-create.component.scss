@@ -1,0 +1,15 @@
+@import '../../../../../../assets/styles/variables.scss';
+
+.create-entry-slot {
+  background: $CORPORATE-BLUE_1;
+  color: $CORPORATE-GREY_1;
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba($CORPORATE-BLUE_GREY, 0.22);
+  border-radius: 16px;
+  padding: 32px;
+
+  &.answer-border {
+    background: lighten($CORPORATE-BLUE_1, 2%);
+    border: 1px solid $CORPORATE-PRIMARY;
+  }
+}

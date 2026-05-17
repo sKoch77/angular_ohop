@@ -7,6 +7,8 @@ import { BehaviorSubject, combineLatest, map, Observable, startWith, switchMap }
 import { RegistrationUpdateComponent } from './registration-update/registration-update.component';
 import { Race } from '../../../../../../models/races/races.model';
 import { NgbHighlight, NgbPaginationModule } from '@ng-bootstrap/ng-bootstrap';
+import { jsPDF } from 'jspdf';
+import autoTable from 'jspdf-autotable';
 
 @Component({
   selector: 'app-registrations-monitoring',
@@ -98,6 +100,40 @@ export class RegistrationsMonitoringComponent implements OnInit {
         return registrations.slice(startIndex, endIndex);
       })
     );
+  }
+
+  printMembersList(raceRegistration: RaceRegistration): void {
+    const doc = new jsPDF();
+
+    // Title
+    doc.setFontSize(18);
+    const title = this.translateService.instant('race.registration.form.member.label') + ` - ${raceRegistration.teamName}`;
+    doc.text(title, 14, 20);
+
+    if(raceRegistration.members) {
+    // Table data
+          const tableData = raceRegistration.members.map(members => [
+            members.firstName + ' ' + members.lastName,
+            members.gender || '',
+            members.age?.toString() || ''
+          ]);
+
+          // Create table
+          autoTable(doc, {
+            startY: 35,
+            head: [[
+              this.translateService.instant('general.name'),
+              this.translateService.instant('tender.param.gender'),
+              this.translateService.instant('race.registration.form.age.label')
+            ]],
+            body: tableData,
+            theme: 'striped',
+            headStyles: { fillColor: [66, 139, 202] }
+          });
+        }
+          // Download PDF
+      const fileName = `memberlist_${raceRegistration.teamName}.pdf`;
+      doc.save(fileName);
   }
 
   triggerUpdateSlot(raceRegistration: RaceRegistration) {

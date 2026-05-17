@@ -1,11 +1,11 @@
-import { TranslateModule } from '@ngx-translate/core';
 import { CommonModule } from '@angular/common';
-import { AccommodationsCreateComponent } from './accommodations-manage/accommodations-create/accommodations-create.component';
-import { Accommodations } from '../../../../../models/accommodations/accommodations.model';
-import { AccommodationsFacade } from '../../../../../core/facades/accommodations.facade';
-import { AccommodationsListComponent } from './accommodations-manage/accommodations-list/accommodations-list.component';
 import { Component, OnInit } from '@angular/core';
+import { TranslateModule } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
+import { AccommodationsFacade } from '../../../../../core/facades/accommodations.facade';
+import { Accommodations } from '../../../../../models/accommodations/accommodations.model';
+import { AccommodationsCreateComponent } from './accommodations-manage/accommodations-create/accommodations-create.component';
+import { AccommodationsListComponent } from './accommodations-manage/accommodations-list/accommodations-list.component';
 
 @Component({
   selector: 'app-accommodations-management',

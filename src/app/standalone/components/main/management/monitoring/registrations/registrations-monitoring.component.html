@@ -63,6 +63,14 @@
               >
                 <i class="bi bi-pencil-fill"></i>
               </button>
+              <button
+                type="button"
+                class="btn btn-link trash-color"
+                (click)="printMembersList(raceRegistration)"
+                title="{{ 'race.registration.select-status.title' | translate }}"
+              >
+                <i class="bi bi-filetype-pdf"></i>
+              </button>
             </td>
           </tr>
           <tr *ngIf="openUpdateSlot && currentRaceRegistration.id === raceRegistration.id">

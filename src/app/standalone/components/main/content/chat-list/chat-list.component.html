@@ -1,15 +1,13 @@
-<table *ngIf="chats$ | async" mat-table [dataSource]="dataSource" class="chat-item-container chat-table">
-  <!-- Chat entry Column -->
-  <ng-container matColumnDef="title">
-    <ng-container *ngIf="isPaddleMarket; else guestBook">
-      <th mat-header-cell *matHeaderCellDef>{{ 'chats.paddler-exchange.table.title' | translate }}</th>
-    </ng-container>
-    <ng-template #guestBook>
-      <th mat-header-cell *matHeaderCellDef>{{ 'chats.guest-book.table.title' | translate }}</th>
-    </ng-template>
-    <td mat-cell *matCellDef="let element"><app-chat-item [item]="element"></app-chat-item></td>
+@if (entryTree$ | async; as tree) {
+  @for (node of tree.roots; track node.currentNode.id) {
+    <ng-container *ngTemplateOutlet="nodeTemplate; context: { $implicit: node }"></ng-container>
+  }
+}
 
-    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-    <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
-  </ng-container>
-</table>
+<ng-template #nodeTemplate let-node>
+  <app-chat-item [item]="node.currentNode" [answerCount]="node.totalChildEntries">
+    @for (child of node.children; track child.currentNode.id) {
+      <ng-container *ngTemplateOutlet="nodeTemplate; context: { $implicit: child }"></ng-container>
+    }
+  </app-chat-item>
+</ng-template>
