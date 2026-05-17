@@ -1,5 +1,6 @@
+import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { map, Observable, of, take } from 'rxjs';
+import { catchError, map, Observable, of, take } from 'rxjs';
 import { ImageNameListData } from '../../models/configurations/configurations.interface';
 import { Email } from '../../models/emails/emails.model';
 import { ApiService } from '../api.service';
@@ -9,10 +10,31 @@ import { ApiService } from '../api.service';
  */
 @Injectable({ providedIn: 'root' })
 export class ImagesService {
-  constructor(private apiService: ApiService) {}
+  constructor(
+    private apiService: ApiService,
+    private http: HttpClient
+  ) {}
 
   getImageNameList(): Observable<string[]> {
     return this.apiService.get<ImageNameListData>('/files').pipe(map(result => result.data));
+  }
+
+  /**
+   * Loads race pictures from assets/img/${year}/index.json
+   * Returns an array of file names if the index exists, otherwise an empty array.
+   */
+  getRacePictures(year: string): Observable<{ srcUrl: string; previewUrl: string }[]> {
+    return this.http.get<string[]>(`assets/img/${year}/index.json`).pipe(
+      map(files =>
+        files
+          .filter(file => !file.endsWith('_small.jpg') && !file.endsWith('_medium.jpg'))
+          .map(file => ({
+            srcUrl: `assets/img/${year}/${file}`,
+            previewUrl: `assets/img/${year}/${file.replace('.jpg', '_small.jpg')}`,
+          }))
+      ),
+      catchError(() => of([]))
+    );
   }
 
   uploadFile(file: File): Observable<string> {

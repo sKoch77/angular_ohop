@@ -24,39 +24,97 @@ export class ChatEntryModel {
   }
 
   getFormFields() {
-    const contentField: FormlyFieldConfig = {
-      key: 'content',
-      type: 'textarea',
-      className: 'col-12',
-      props: {
-        label: this.getTranslation('chats.create.comment.label'),
-        placeholder: this.getTranslation('chats.create.comment.placeholder'),
-        required: true,
-        rows: 5,
+    const guestBookFields: FormlyFieldConfig[] = [
+      {
+        key: 'creator',
+        type: 'input',
+        props: {
+          label: this.getTranslation('chats.general.creator.label'),
+          required: true,
+        },
       },
-    };
-    const typeField: FormlyFieldConfig = {
-      key: 'type',
-      type: 'select',
-      className: 'col-6',
-      props: {
-        label: this.getTranslation('chats.create.type.label'),
-        placeholder: this.getTranslation('chats.create.type.placeholder'),
-        options: [
-          {
-            label: this.getTranslation('chats.entry.type.paddle_market_offer'),
-            value: 'PADDLE_MARKET_OFFER',
-          },
-          {
-            label: this.getTranslation('chats.entry.type.paddle_market_search'),
-            value: 'PADDLE_MARKET_SEARCH',
-          },
-        ],
-        required: true,
+      {
+        key: 'content',
+        type: 'textarea',
+        className: 'col-12',
+        props: {
+          label: this.getTranslation('chats.create.comment.label'),
+          placeholder: this.getTranslation('chats.create.comment.placeholder'),
+          required: true,
+          rows: 5,
+          maxLength: 1500,
+        },
       },
+      {
+        type: 'template',
+        expressions: {
+          template: (field: FormlyFieldConfig) => {
+            const contentField = field.parent?.get?.('content');
+            const length = contentField?.formControl?.value?.length || 0;
+            return `<div class="d-flex flex-column flex-md-row justify-content-end justify-content-md-between align-items-start align-items-md-center formly-textarea-counter"><span class="entry-note order-last order-md-first">${this.getTranslation('chats.general.entry.note.validation')}</span><span class="order-first order-md-last">${length}/1500 ${this.getTranslation('general.symbols')}</span></div>`;
+          },
+        },
+      },
+    ];
+
+    const paddleMarketFields: FormlyFieldConfig = {
+      fieldGroupClassName: 'row',
+      fieldGroup: [
+        {
+          key: 'creator',
+          type: 'input',
+          className: 'col-md-6',
+          props: {
+            label: this.getTranslation('chats.general.creator.label'),
+            required: true,
+          },
+        },
+        {
+          key: 'type',
+          type: 'select',
+          className: 'col-md-6',
+          props: {
+            label: this.getTranslation('chats.create.type.label'),
+            placeholder: this.getTranslation('chats.create.type.placeholder'),
+            options: [
+              {
+                label: this.getTranslation('chats.entry.type.paddle_market_offer'),
+                value: 'PADDLE_MARKET_OFFER',
+              },
+              {
+                label: this.getTranslation('chats.entry.type.paddle_market_search'),
+                value: 'PADDLE_MARKET_SEARCH',
+              },
+            ],
+            required: true,
+          },
+        },
+        {
+          key: 'content',
+          type: 'textarea',
+          className: 'col-12',
+          props: {
+            label: this.getTranslation('chats.create.comment.label'),
+            placeholder: this.getTranslation('chats.create.comment.placeholder'),
+            required: true,
+            rows: 5,
+            maxLength: 1500,
+          },
+        },
+        {
+          type: 'template',
+          expressions: {
+            template: (field: FormlyFieldConfig) => {
+              const contentField = field.parent?.get?.('content');
+              const length = contentField?.formControl?.value?.length || 0;
+              return `<div class="d-flex flex-column flex-md-row justify-content-end justify-content-md-between align-items-start align-items-md-center formly-textarea-counter"><span class="entry-note order-last order-md-first">${this.getTranslation('chats.general.entry.note.validation')}</span><span class="order-first order-md-last">${length}/1500 ${this.getTranslation('general.symbols')}</span></div>`;
+            },
+          },
+        },
+      ],
     };
 
-    return this.type === 'CHAT' ? [contentField] : [contentField, typeField];
+    return this.type === 'CHAT' ? guestBookFields : [paddleMarketFields];
   }
 
   getTranslation(key: string): string {

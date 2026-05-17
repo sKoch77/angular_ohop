@@ -1,0 +1,61 @@
+@import '../../../../../../assets/styles/variables.scss';
+
+.entry-slot-root {
+  background: $CORPORATE-BLUE_1;
+  color: $CORPORATE-GREY_1;
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba($CORPORATE-BLUE_GREY, 0.22);
+  border-radius: 16px;
+  padding: 32px;
+}
+
+.chat-header {
+  display: flex;
+  flex-direction: column;
+  color: $CORPORATE-PRIMARY;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 14px;
+  text-transform: uppercase;
+
+  .entry-date {
+    font-size: 12px;
+    color: $CORPORATE-BLUE_GREY;
+  }
+}
+
+.entry-slot {
+  background: $CORPORATE-BLUE_1;
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba($CORPORATE-BLUE_GREY, 0.25);
+  border-left: none;
+  border-radius: 16px;
+  padding: 28px 32px;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 4px;
+    background: linear-gradient($CORPORATE-PRIMARY, $CORPORATE-BLUE_1);
+    border-radius: 16px 0 0 16px;
+  }
+}
+
+.chat-item-context-text {
+  font-size: 16px;
+  padding-right: 100px;
+  color: $CORPORATE-WHITE;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+.answer-count {
+  font-size: 13px;
+  color: $CORPORATE-BLUE_GREY;
+  text-decoration: none;
+  padding-left: 0px !important;
+}

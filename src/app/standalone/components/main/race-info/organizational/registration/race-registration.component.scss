@@ -1,7 +1,15 @@
 @import '../../../../../../../assets/styles/variables.scss';
 
 .registration-container {
-  display: flex;
-  flex-direction: column;
-  background-color: $CORPORATE-WHITE;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  color: $CORPORATE-WHITE;
+
+  h2 {
+    padding-bottom: 14px;
+  }
+
+  p {
+    color: $CORPORATE-GREY_1;
+    font-size: 15px;
+  }
 }

@@ -7,10 +7,10 @@
 // styling header component
 @import 'theme';
 
-@import 'component/back-to-top';
+// styling pages component
+@import 'component/pages';
 
-// styling accommodations component
-@import 'component/accommodations';
+@import 'component/back-to-top';
 
 // styling results component
 @import 'component/results';
@@ -20,12 +20,6 @@
 
 // styling teams component
 @import 'component/teams';
-
-// styling chat component
-@import 'component/chat';
-
-// styling articles component
-@import 'component/articles';
 
 // styling task-board component
 @import 'component/task-board';
@@ -41,6 +35,8 @@
 
 // styling forms
 @import 'component/forms/race-registration-form';
+@import 'component/forms/chat-entry-form';
+@import 'component/forms/team-members-form';
 
 body {
   font-size: 18px;

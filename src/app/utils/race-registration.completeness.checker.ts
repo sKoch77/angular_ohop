@@ -10,7 +10,6 @@ export interface RaceRegistrationCompleteness {
 export class RaceRegistrationCompletenessChecker {
   static compute(raceRegistration: RaceRegistration): RaceRegistrationCompleteness {
     const listIncomplete = this.isIncomplete(raceRegistration.members);
-    console.log('incomplete?: ', listIncomplete);
     return {
       registrationStatus: raceRegistration.status === 'NEW' ? 1 : 2,
       memberListStatus: listIncomplete ? 1 : 2,

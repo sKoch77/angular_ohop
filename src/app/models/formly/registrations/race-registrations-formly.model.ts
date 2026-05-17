@@ -1,7 +1,7 @@
 import { TranslateService } from '@ngx-translate/core';
 import { Member, RaceRegistration, RaceRegistrationStatus } from '../../race-registrations/race-registrations.model';
-import { MembersFormlyModel } from './members-formly.model';
 import { Team } from '../../teams/teams.model';
+import { MembersFormlyModel } from './members-formly.model';
 
 export class RaceRegistrationsFormlyModel {
   team_name!: string;
@@ -12,17 +12,9 @@ export class RaceRegistrationsFormlyModel {
   id: string = '';
   acceptTerms: boolean = false;
   allowContact: boolean = false;
-  infoBox: string;
   teams: Team[] = [];
 
-  constructor(private translateService: TranslateService) {
-    this.infoBox =
-      '<div class="info-block"><i class="info-label">' +
-      this.getTranslation('info.box.label') +
-      ':</i><div>' +
-      this.getTranslation('race.registration.form.member.info-box') +
-      '</div></div>';
-  }
+  constructor(private translateService: TranslateService) {}
 
   fullFillModel(teams: Team[]): void {
     this.teams = teams;
@@ -36,12 +28,11 @@ export class RaceRegistrationsFormlyModel {
   getFormFields() {
     return [
       {
-        fieldGroupClassName: 'row',
+        fieldGroupClassName: 'race-registration-form',
         fieldGroup: [
           {
             key: 'team_name',
             type: 'input',
-            className: 'col-md-12',
             props: {
               label: this.getTranslation('race.registration.form.team-name.label'),
               placeholder: this.getTranslation('race.registration.form.team-name.placeholder'),
@@ -51,7 +42,7 @@ export class RaceRegistrationsFormlyModel {
         ],
       },
       {
-        fieldGroupClassName: 'row',
+        fieldGroupClassName: 'row race-registration-form',
         fieldGroup: [
           {
             key: 'team_leader',
@@ -79,7 +70,7 @@ export class RaceRegistrationsFormlyModel {
         ],
       },
       {
-        fieldGroupClassName: 'row',
+        fieldGroupClassName: 'row race-registration-form',
         fieldGroup: [
           {
             key: 'acceptTerms',
@@ -112,17 +103,10 @@ export class RaceRegistrationsFormlyModel {
         fieldGroupClassName: 'row px-4',
         fieldGroup: [
           {
-            className: 'section-label',
             template:
-              '<hr class="color-corporate-blue"/><div class="mb-2"><h4 class="main-content-heading">' +
-              this.getTranslation('race.registration.form.member.label') +
-              '</h4><p>' +
-              this.getTranslation('race.registration.form.member.description') +
-              '</p>' +
-              this.infoBox +
-              '<p class="required-fields-note">' +
-              this.getTranslation('race.registration.form.required-fields.note') +
-              '</p></div>',
+              '<div class="subheader-title mt-3"><div class="prefix"></div><div class="subheader-text">' +
+              this.getTranslation('race.registration.form.member.section.label') +
+              '</div></div>',
           },
           ...Array(22)
             .fill(0)

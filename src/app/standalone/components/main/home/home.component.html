@@ -1,13 +1,63 @@
-<div class="home-background">
+<div class="home-container">
+  <img class="home-background" src="../../../../../assets/img/content/background/Teaser_large.png" alt="Background Image" class="home-background">
   <!-- registration to new the race -->
-  <div class="d-flex justify-content-end top-space">
-    <div class="col-12 col-lg-4 mt-4 me-lg-4">
-      <app-home-registration></app-home-registration>
+  <div class="home-content">
+    <div class="top-space"></div>
+    <div class="main-content">
+      <div class="heading-top-line">
+        <div class="line"></div>
+        <span class="text-top-line">Drachenboot Langstreckenrennen</span>
+      </div>
+      <div class="heading-main-line">
+        <h1><span class="first">ONE HOUR OF</span><span class="last">POWER</span></h1>
+      </div>
+      <div class="heading-bottom-line">
+        <span *ngIf="race">{{ getDate(race.day, race.year.toString()) }}</span> · Kloster - Bleilochtalsperre
+      </div>
+
+      @if(race) {
+        <app-home-registration [race]="race"></app-home-registration>
+      }
     </div>
   </div>
-
-  <!-- registration to new the race positioned at 60% from top -->
-  <div class="between-space">
-    <app-article-list [articles$]="articles$"></app-article-list>
+</div>
+<div class="bottom-content">
+  <div class="box">
+    <div class="slot">
+      <div class="number">2009</div>
+      <div class="description">{{ 'general.founded' | translate }}</div>
+    </div>
+    <div class="slot">
+      <div class="number">SEZ Kloster</div>
+      <div class="description">{{ 'general.event-location' | translate }}</div>
+    </div>
+    <div *ngIf="race" class="slot">
+      <div class="number">{{ race.day + race.year.toString() }}</div>
+      <div class="description">{{ 'general.date' | translate }}</div>
+    </div>
+    <div *ngIf="attendees$ | async as attendees" class="slot">
+      <div class="number">{{ attendees }}</div>
+      <div class="description">{{ 'race.tender.participants.label' | translate }}</div>
+    </div>
   </div>
 </div>
+
+<section class="home-articles-container">
+  <div class="home-articles-content">
+    <div class="home-articles-heading">
+      <div class="spacer"></div>
+      <span>{{ 'general.news' | translate }}</span>
+      <div class="spacer"></div>
+
+    </div>
+    <app-article-list [articles$]="articles$"></app-article-list>
+  </div>
+</section>
+<section class="home-footer-container">
+  <div class="home-footer-heading">One Hour Of Power</div>
+  <div class="home-footer-links">
+    <a routerLink="/imprint">{{'general.imprint.link' | translate}}</a>
+    <a routerLink="/privacy-policy">{{'general.privacy-policy.link' | translate}}</a>
+  </div>
+  <div class="copy-right" [innerHTML]="'general.copy-right' | translate"></div>
+</section>

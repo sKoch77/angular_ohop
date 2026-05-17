@@ -1,6 +1,6 @@
 import { TranslateService } from '@ngx-translate/core';
-import { Member } from '../../race-registrations/race-registrations.model';
 import { SpecialValidators } from '../../../standalone/components/general/formly/validator/special-validators';
+import { Member } from '../../race-registrations/race-registrations.model';
 
 export interface MemberFormModel {
   firstName: string;
@@ -11,8 +11,6 @@ export interface MemberFormModel {
 
 export class MembersFormlyModel {
   members: MemberFormModel[] = [];
-
-  infoBox: string;
 
   constructor(
     private translateService: TranslateService,
@@ -37,17 +35,11 @@ export class MembersFormlyModel {
         }
       });
     }
-    this.infoBox =
-      '<div class="info-block"><i class="info-label">' +
-      this.getTranslation('info.box.label') +
-      ':</i><div>' +
-      this.getTranslation('race.registration.form.member.info-box') +
-      '</div></div>';
   }
 
   getMembersFormFields(index: number) {
     return {
-      fieldGroupClassName: 'row',
+      fieldGroupClassName: 'team-members-form',
       validators: {
         validation: [
           SpecialValidators.dependentlyRequired('firstName', 'lastName'),
@@ -56,18 +48,17 @@ export class MembersFormlyModel {
       },
       fieldGroup: [
         {
-          className: 'col-md-12',
           template:
-            '<h5 class="main-content-heading">' +
+            '<hr class="color-corporate"/>' +
+            '<span class="team-members-heading">' +
             this.getTranslation('race.registration.form.member.position.label') +
             ' ' +
             (index + 1) +
-            '</h5>',
+            '</span>',
         },
         {
           key: `firstName`,
           type: 'input',
-          className: 'offset-md-2 col-md-10',
           props: {
             placeholder: this.getTranslation('race.registration.form.first-name.placeholder'),
             label: this.getTranslation('race.registration.form.first-name.label').concat(': *'),
@@ -86,7 +77,6 @@ export class MembersFormlyModel {
         {
           key: `lastName`,
           type: 'input',
-          className: 'offset-md-2 col-md-10',
           props: {
             placeholder: this.getTranslation('race.registration.form.last-name.placeholder'),
             type: 'text',
@@ -103,7 +93,6 @@ export class MembersFormlyModel {
         {
           key: `age`,
           type: 'select',
-          className: 'offset-md-2 col-md-10',
           props: {
             label: this.getTranslation('race.registration.form.age.label').concat(':'),
             placeholder: this.getTranslation('race.registration.form.age.placeholder'),
@@ -122,7 +111,6 @@ export class MembersFormlyModel {
         {
           key: `gender`,
           type: 'checkbox',
-          className: 'offset-md-2 col-md-10',
           props: {
             title: this.getTranslation('race.registration.form.gender.label').concat(':'),
             indeterminate: false,
@@ -134,40 +122,17 @@ export class MembersFormlyModel {
           },
           wrappers: ['form-field-checkbox-horizontal'],
         },
-        {
-          template: '<hr class="color-corporate-black"/>',
-        },
       ],
     };
   }
 
   getFormFields() {
-    return [
-      {
-        fieldGroupClassName: 'row offset-md-1 col-md-10',
-        fieldGroup: [
-          {
-            className: 'section-label',
-            template:
-              '<hr class="color-corporate-blue"/><div class="mb-2"><h4 class="main-content-heading">' +
-              this.getTranslation('race.registration.form.member.label') +
-              '</h4><p>' +
-              this.getTranslation('race.registration.form.member.description') +
-              '</p>' +
-              this.infoBox +
-              '<p class="required-fields-note">' +
-              this.getTranslation('race.registration.form.required-fields.note') +
-              '</p></div>',
-          },
-          ...Array(22)
-            .fill(0)
-            .map((_, index) => ({
-              key: `members[${index}]`,
-              ...this.getMembersFormFields(index),
-            })),
-        ],
-      },
-    ];
+    return Array(22)
+      .fill(0)
+      .map((_, index) => ({
+        key: `members[${index}]`,
+        ...this.getMembersFormFields(index),
+      }));
   }
 
   toMemberArray(): Member[] {

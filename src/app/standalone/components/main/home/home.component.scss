@@ -1,15 +1,217 @@
-.home-background {
-  background-image: url('../../../../../assets/img/content/Background_large.png'); // Using absolute path from root
-  background-position: center;
-  background-size: cover;
-  background-repeat: no-repeat;
+@import '../../../../../assets/styles/variables.scss';
 
-  z-index: -1; // Ensure it is behind other content
-  padding-top: 0px !important;
-  margin-top: calc(var(--bs-navbar-height, 56px));
-  height: 100vh;
+.home-container {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+
+  .home-background {
+    position: absolute;
+    inset: 0px;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+    filter: brightness(0.55) saturate(0.85);
+    z-index: -1;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(120deg, rgba(0, 8, 70, 0.82) 0%, rgba(0, 20, 50, 0.45) 55%, rgba(0, 8, 30, 0.3) 100%),
+      linear-gradient(to bottom, transparent 50%, rgba(0, 5, 50, 0.95) 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
 }
 
-.between-space {
-  margin-top: 38vh;
+.home-content {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 0px 5%;
+
+  .top-space {
+    height: 80px;
+  }
+
+  .main-content {
+    flex: 1 1 0%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+  }
+}
+
+.heading-top-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+
+  .line {
+    width: 40px;
+    height: 2px;
+    background: $CORPORATE-PRIMARY;
+  }
+
+  .text-top-line {
+    color: $CORPORATE-PRIMARY;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+}
+
+.heading-main-line {
+  position: relative;
+  display: inline-block;
+
+  h1 {
+    position: relative;
+    color: $CORPORATE-WHITE;
+    font-size: clamp(28px, 5vw, 54px);
+    font-weight: 300;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    line-height: 1.15;
+    margin: 0px;
+
+    .first {
+      display: block;
+      color: $CORPORATE-WHITE;
+      font-weight: 200;
+    }
+
+    span.last {
+      display: inline-block;
+      font-weight: 900;
+      font-size: clamp(52px, 10vw, 110px);
+      letter-spacing: 0.04em;
+      line-height: 1;
+      background: linear-gradient(135deg, $CORPORATE-WHITE 30%, $CORPORATE-PRIMARY 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+  }
+}
+
+.heading-bottom-line {
+  color: $CORPORATE-PRIMARY;
+  font-size: clamp(12px, 2vw, 16px);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  margin: 16px 0;
+  font-weight: 400;
+}
+
+.bottom-content {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: $CORPORATE-DARK_BLUE_1;
+  border-top: 1px solid rgba($CORPORATE-PRIMARY, 0.12);
+  border-bottom: 1px solid rgba($CORPORATE-BLUE_GREY, 0.12);
+  padding: 28px 5%;
+
+  .box {
+    max-width: 900px;
+    margin: 0px auto;
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 10%;
+  }
+
+  .slot {
+    text-align: center;
+
+    .number {
+      color: $CORPORATE-PRIMARY;
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .description {
+      color: $CORPORATE-GREY_1;
+      font-size: 12px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-top: 6px;
+    }
+  }
+}
+
+.home-articles-container {
+  background: rgb(244, 247, 249);
+  padding: 60px 0px;
+}
+
+.home-articles-content {
+  max-width: 900px;
+  margin: 0px auto;
+  padding: 0px 24px;
+
+  .home-articles-heading {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
+
+    .spacer {
+      flex: 1 1 0%;
+      height: 1px;
+      background: rgba(0, 160, 185, 0.2);
+    }
+
+    span {
+      color: $CORPORATE-PRIMARY;
+      font-size: 11px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+  }
+}
+
+.home-footer-container {
+  background: rgb(6, 13, 26);
+  border-top: 1px solid rgba(0, 200, 220, 0.1);
+  padding: 36px 5%;
+  text-align: center;
+
+  .home-footer-heading {
+    color: rgb(45, 212, 232);
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .home-footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+
+    a {
+      color: $CORPORATE-SECONDARY;
+      font-size: 13px;
+      text-decoration: none;
+    }
+  }
+
+  .copy-right {
+    color: $CORPORATE-LIGHT_BROWN_5;
+    font-size: 12px;
+    margin-top: 8px;
+  }
 }

@@ -1,13 +1,13 @@
 import { Injectable } from '@angular/core';
 import { select, Store } from '@ngrx/store';
-import { CoreState } from '../../store/core/core/core.reducer';
-import { getImageNameList, getLanguages, getSelectedLanguage } from '../../store/core/core/core.selectors';
-import { Language } from '../../models/configurations/configurations.model';
-import { loadImageNameList, setLanguage } from '../../store/core/core/core.actions';
 import { Observable } from 'rxjs';
-import { successMessage } from '../../store/core/messages';
+import { Language } from '../../models/configurations/configurations.model';
 import { Email } from '../../models/emails/emails.model';
 import { ImagesService } from '../../services/images/images.services';
+import { loadImageNameList, setLanguage } from '../../store/core/core/core.actions';
+import { CoreState } from '../../store/core/core/core.reducer';
+import { getImageNameList, getLanguages, getSelectedLanguage } from '../../store/core/core/core.selectors';
+import { successMessage } from '../../store/core/messages';
 
 @Injectable({ providedIn: 'root' })
 export class AccountFacade {
@@ -19,6 +19,10 @@ export class AccountFacade {
   selectedLanguage$ = this.store.pipe(select(getSelectedLanguage));
   languages$ = this.store.pipe(select(getLanguages));
   imageNameList$ = this.store.pipe(select(getImageNameList));
+
+  getRacePictures(year: string): Observable<{ srcUrl: string; previewUrl: string }[]> {
+    return this.imageService.getRacePictures(year);
+  }
 
   setLanguage(language: Language) {
     this.store.dispatch(setLanguage({ language: language }));

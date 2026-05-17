@@ -1,17 +1,18 @@
-import { Component, OnInit } from '@angular/core';
-import { AccommodationsDetailsComponent } from './accommodations-details/accommodations-details.component';
 import { CommonModule } from '@angular/common';
+import { Component, OnInit } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { map, Observable } from 'rxjs';
-import { Accommodations } from '../../../../models/accommodations/accommodations.model';
 import { AccommodationsFacade } from '../../../../core/facades/accommodations.facade';
+import { Accommodations } from '../../../../models/accommodations/accommodations.model';
+import { PageHeaderComponent } from '../../general/page-header/page-header.component';
+import { PageSectionComponent } from '../../general/page-section/page-section.component';
+import { AccommodationsDetailsComponent } from './accommodations-details/accommodations-details.component';
 
 @Component({
   selector: 'app-accommodations',
   standalone: true,
   templateUrl: './accommodations.component.html',
-  styleUrls: ['./accommodations.component.scss'],
-  imports: [CommonModule, TranslateModule, AccommodationsDetailsComponent],
+  imports: [CommonModule, TranslateModule, AccommodationsDetailsComponent, PageHeaderComponent, PageSectionComponent],
 })
 export class AccommodationsComponent implements OnInit {
   accommodations$!: Observable<Accommodations[]>;

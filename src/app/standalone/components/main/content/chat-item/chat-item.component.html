@@ -1,57 +1,85 @@
-<div class="chat-main-container" [ngStyle]="{ 'margin-left': getPaddingValue() }">
-  <!-- heading -->
-  <div class="d-flex flex-column">
-    <div>
-      <div [ngSwitch]="item.type">
-        <strong *ngSwitchCase="'PADDLE_MARKET_OFFER'" class="offer_tag">{{
-          'chats.entry.type.paddle_market_offer' | translate
-        }}</strong>
-        <strong *ngSwitchCase="'PADDLE_MARKET_SEARCH'" class="offer_search">{{
-          'chats.entry.type.paddle_market_search' | translate
-        }}</strong>
-      </div>
-      <ng-template #searchType>
-        <strong class="offer_search">{{ 'chats.entry.type.paddle_market_search' | translate }}</strong>
-      </ng-template>
-      <span class="chat-item-heading-text">
-        {{
-          'chats.entry.created.text'
-            | translate
-              : {
-                  name: item.creator,
-                  date: transformDate(item.creationDate),
-                }
-        }}
+<div
+  [ngClass]="item.deep === 0 ? 'entry-slot-root mb-4' : 'entry-slot m-4'"
+  [style.background]="item.deep > 0 ? getBackgroundColor() : null"
+>
+  <!--header -->
+  <div class="d-flex justify-content-start">
+    <!-- header with creator and creation date -->
+    <div class="chat-header">
+      <span>{{ item.creator }}</span>
+      <span class="entry-date"><i class="bi bi-clock me-2"></i>{{ transformDate(item.creationDate) }}</span>
+    </div>
+    <!--- badges for offer/search -->
+    <div class="ms-3">
+      <span
+        class="badge"
+        [ngClass]="{
+          'bg-primary': item.type === 'PADDLE_MARKET_OFFER',
+          'bg-success': item.type === 'PADDLE_MARKET_SEARCH',
+        }"
+      >
+        @if (item.type === 'PADDLE_MARKET_OFFER') {
+          <i class="bi bi-eye me-2"></i> {{ 'chats.entry.type.paddle_market_offer' | translate }}
+        } @else if (item.type === 'PADDLE_MARKET_SEARCH') {
+          <i class="bi bi-binoculars me-2"></i> {{ 'chats.entry.type.paddle_market_search' | translate }}
+        }
       </span>
-      <div class="d-flex flex-column">
-        <div>
-          <p class="chat-item-context-text">{{ item.content }}</p>
-        </div>
-        <div *ngIf="showCreateEntry && (user$ | async) as user">
-          <app-chat-entry-create
-            [canBeCancelled]="true"
-            [parent]="item"
-            [type]="item.type"
-            [currentUser]="user"
-            (terminated)="toggleCreationSlot()"
-          ></app-chat-entry-create>
-        </div>
-      </div>
     </div>
-    <div *ngIf="user$ | async as user" class="item-border">
-      <div class="d-flex flex-row mb-2">
-        <button
-          *ngIf="!showCreateEntry"
-          class="btn btn-outline-primary me-2"
-          style="width: 150px"
-          (click)="toggleCreationSlot()"
-        >
-          {{ 'chats.create.comment.answer.button' | translate }}
-        </button>
-        <button *ngIf="user.isAdmin" class="btn btn-outline-primary" style="width: 150px" (click)="deleteChatEntry()">
-          {{ 'general.delete' | translate }}
-        </button>
-      </div>
+  </div>
+  <!-- content -->
+  <div class="d-flex flex-column mt-3">
+    <p class="chat-item-context-text">{{ item.content }}</p>
+  </div>
+  <!-- action buttons -->
+  @if (user$ | async; as user) {
+    <div class="d-flex flex-row mt-3">
+      @if (showCreateEntrySlot) {
+        <app-chat-entry-create
+          [canBeCancelled]="true"
+          [parent]="item"
+          [type]="item.type"
+          [currentUser]="user"
+          (terminated)="toggleCreationSlot()"
+        ></app-chat-entry-create>
+      } @else {
+        <div class="d-flex align-items-center">
+          <button
+            *ngIf="!showCreateEntrySlot"
+            class="btn btn-outline-primary me-2"
+            style="width: 150px"
+            (click)="toggleCreationSlot()"
+          >
+            <i class="bi bi-arrow-90deg-left me-2"></i>
+            {{ 'chats.create.comment.answer.button' | translate }}
+          </button>
+          @if (user.isAdmin) {
+            <button class="btn btn-outline-primary" style="width: 150px" (click)="deleteChatEntry()">
+              <i class="bi bi-trash me-2"></i>
+              {{ 'general.delete' | translate }}
+            </button>
+          }
+          @if (answerCount && answerCount > 0) {
+            <button class="btn btn-link answer-count" (click)="toggleShowAnswers()">
+              <i
+                class="bi"
+                [ngClass]="{
+                  'bi-arrows-expand': !showAnswers,
+                  'bi-arrows-collapse': showAnswers,
+                }"
+              ></i>
+              {{ answerCount }}
+              {{
+                answerCount === 1
+                  ? ('chats.general.entry.answer.single.label' | translate)
+                  : ('chats.general.entry.answer.label' | translate)
+              }}
+            </button>
+          }
+        </div>
+      }
     </div>
+  }
+  <div [class.d-none]="!showAnswers">
+    <ng-content></ng-content>
   </div>
 </div>

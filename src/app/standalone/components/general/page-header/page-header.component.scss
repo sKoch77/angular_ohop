@@ -1,0 +1,67 @@
+@import '../../../../../assets/styles/variables.scss';
+
+.page-header {
+  position: relative;
+  overflow: hidden;
+  padding: 56px 5% 48px;
+  background: linear-gradient(135deg, rgb(6, 13, 26) 0%, rgb(11, 26, 46) 50%, rgb(6, 13, 26) 100%);
+  border-bottom: 1px solid rgba(0, 200, 220, 0.12);
+
+  .page-header-wrapper {
+    position: absolute;
+    inset: 0px;
+    background: radial-gradient(60% 80% at 80% 50%, rgba(0, 120, 180, 0.08) 0%, transparent 70%);
+  }
+
+  .top-line {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    right: 0px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, rgb(8, 145, 178), rgb(45, 212, 232), rgb(8, 145, 178), transparent);
+  }
+
+  .header-content {
+    max-width: 1000px;
+    margin: 0px 15%;
+    position: relative;
+    z-index: 1;
+
+    h1 {
+      color: $CORPORATE-WHITE;
+      margin: 0px 0px 16px;
+      font-size: clamp(28px, 5vw, 52px);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      line-height: 1.1;
+    }
+
+    p {
+      color: $CORPORATE-GREY_1;
+      max-width: 600px;
+      font-size: 15px;
+      line-height: 1.6;
+      margin: 0px;
+    }
+  }
+}
+
+.breadcrumb-item {
+  font-size: 14px !important;
+  font-family: "Segoe UI", system-ui, sans-serif !important;
+
+  a {
+    color: $CORPORATE-PRIMARY !important;
+    text-decoration: none !important;
+  }
+
+  &.active {
+    color: #6c757d !important;
+    font-weight: bold !important;
+  }
+
+  & + &::before {
+    color: #6c757d !important;
+  }
+}

@@ -1,320 +1,218 @@
-<div class="d-flex flex-column d-flex privacy-policy-container p-2">
-  <!-- Titel -->
-  <div class="d-flex justify-content-center p-2">
-    <h1 class="main-content-heading">{{ 'privacy-policy.title' | translate }}</h1>
-  </div>
+<div class="page-container">
+  <app-page-header
+    [activePage]="'general.privacy-policy.link'"
+    [title]="'general.privacy-policy.link'"
+    [description]="'privacy-policy.content'"
+  >
+    <p class="cursive-text">Januar 2026</p>
+  </app-page-header>
 
-  <!-- 1. Verantwortlicher -->
-  <div class="d-flex flex-column p-3">
-    <div class="p-3">
-      <h2 class="main-content-heading">1. {{ 'privacy-policy.sub-title.person-in-charge' | translate }}</h2>
-      <p>{{ 'privacy-policy.content.person-in-charge' | translate }}</p>
-      <p>
-        <strong>Jenaer Kanu- und Ruderverein e.V.</strong><br />
-        Burgauerweg 13<br />
-        07745 Jena<br />
-        Deutschland<br /><br />
-        E-Mail: draco.jenensis&#64;googlemail.com
-      </p>
-    </div>
-  </div>
+  <div class="privacy-policy-container pb-4">
+    <!-- Übersicht verarbeiteter Daten -->
+    <div class="privacy-policy-slot mb-4">
+      <app-page-section-title [title]="'privacy-policy.sub-title.overview-processing'"></app-page-section-title>
+      <p>{{ 'privacy-policy.content.overview-processing' | translate }}</p>
+      <p>{{ 'imprint.subtitle2.subtitle1.content' | translate }}</p>
 
-  <!-- 2. Übersicht der Verarbeitungen -->
-  <div class="d-flex flex-column">
-    <div class="d-flex justify-content-start p-3">
-      <h3 class="main-content-heading">2. {{ 'privacy-policy.sub-title.overview-processing' | translate }}</h3>
-    </div>
-    <div class="d-flex justify-content-start p-3">
-      <div class="d-flex flex-column justify-content-start p-3">
-        <p>{{ 'privacy-policy.content.overview-processing' | translate }}</p>
+      <h5>{{ 'privacy-policy.sub-title.types-of-data-processed' | translate }}</h5>
+      <ul>
+        <li>{{ 'privacy-policy.content1.types-of-data-processed' | translate }}</li>
+        <li>{{ 'privacy-policy.content2.types-of-data-processed' | translate }}</li>
+        <li>{{ 'privacy-policy.content3.types-of-data-processed' | translate }}</li>
+        <li>{{ 'privacy-policy.content4.types-of-data-processed' | translate }}</li>
+        <li>{{ 'privacy-policy.content5.types-of-data-processed' | translate }}</li>
+        <li>{{ 'privacy-policy.content6.types-of-data-processed' | translate }}</li>
+      </ul>
 
-        <h4 class="main-content-heading">{{ 'privacy-policy.sub-title.types-of-data-processed' | translate }}</h4>
-        <ul>
-          <li>{{ 'privacy-policy.content1.types-of-data-processed' | translate }}</li>
-          <li>{{ 'privacy-policy.content2.types-of-data-processed' | translate }}</li>
-          <li>{{ 'privacy-policy.content3.types-of-data-processed' | translate }}</li>
-          <li>{{ 'privacy-policy.content4.types-of-data-processed' | translate }}</li>
-          <li>{{ 'privacy-policy.content5.types-of-data-processed' | translate }}</li>
-          <li>{{ 'privacy-policy.content6.types-of-data-processed' | translate }}</li>
-        </ul>
+      <h5>
+        {{ 'privacy-policy.sub-title.categories-of-affected-persons' | translate }}
+      </h5>
+      <ul>
+        <li>{{ 'privacy-policy.content1.categories-of-affected-persons' | translate }}</li>
+        <li>{{ 'privacy-policy.content2.categories-of-affected-persons' | translate }}</li>
+        <li>{{ 'privacy-policy.content3.categories-of-affected-persons' | translate }}</li>
+      </ul>
 
-        <h4 class="main-content-heading">{{ 'privacy-policy.sub-title.categories-of-affected-persons' | translate }}</h4>
-        <ul>
-          <li>{{ 'privacy-policy.content1.categories-of-affected-persons' | translate }}</li>
-          <li>{{ 'privacy-policy.content2.categories-of-affected-persons' | translate }}</li>
-          <li>{{ 'privacy-policy.content3.categories-of-affected-persons' | translate }}</li>
-        </ul>
+      <h5>{{ 'privacy-policy.sub-title.purpose-of-processing' | translate }}</h5>
+      <ul>
+        <li>{{ 'privacy-policy.content1.purpose-of-processing' | translate }}</li>
+        <li>{{ 'privacy-policy.content2.purpose-of-processing' | translate }}</li>
+        <li>{{ 'privacy-policy.content3.purpose-of-processing' | translate }}</li>
+        <li>{{ 'privacy-policy.content4.purpose-of-processing' | translate }}</li>
+        <li>{{ 'privacy-policy.content5.purpose-of-processing' | translate }}</li>
+      </ul>
+    </div>
+    <!-- Rechtsgrundlagen -->
+    <div class="privacy-policy-slot mb-4">
+      <app-page-section-title [title]="'privacy-policy.sub-title.legal-bases'"></app-page-section-title>
+      <p>{{ 'privacy-policy.content.legal-bases' | translate }}</p>
+      <ul>
+        <li [innerHTML]="'privacy-policy.content1.legal-bases' | translate"></li>
+        <li [innerHTML]="'privacy-policy.content2.legal-bases' | translate"></li>
+        <li [innerHTML]="'privacy-policy.content3.legal-bases' | translate"></li>
+      </ul>
+    </div>
+    <!-- Hosting und technische Infrastruktur -->
+    <div class="privacy-policy-slot mb-4">
+      <app-page-section-title [title]="'privacy-policy.title.hosting'"></app-page-section-title>
+      <h5>{{ 'privacy-policy.sub-title.strato' | translate }}</h5>
+      <p>{{ 'privacy-policy.content1.strato' | translate }}</p>
+      <p>{{ 'privacy-policy.content2.strato' | translate }}</p>
+      <ul>
+        <li>{{ 'privacy-policy.content2.list1.strato' | translate }}</li>
+        <li>{{ 'privacy-policy.content2.list2.strato' | translate }}</li>
+        <li>{{ 'privacy-policy.content2.list3.strato' | translate }}</li>
+        <li>{{ 'privacy-policy.content2.list4.strato' | translate }}</li>
+        <li>{{ 'privacy-policy.content2.list5.strato' | translate }}</li>
+        <li>{{ 'privacy-policy.content2.list6.strato' | translate }}</li>
+        <li>{{ 'privacy-policy.content2.list7.strato' | translate }}</li>
+      </ul>
+      <p>{{ 'privacy-policy.content3.strato' | translate }}</p>
+      <p class="cursive-text">{{ 'privacy-policy.content4.strato' | translate }}</p>
 
-        <h4 class="main-content-heading">{{ 'privacy-policy.sub-title.purpose-of-processing' | translate }}</h4>
-        <ul>
-          <li>{{ 'privacy-policy.content1.purpose-of-processing' | translate }}</li>
-          <li>{{ 'privacy-policy.content2.purpose-of-processing' | translate }}</li>
-          <li>{{ 'privacy-policy.content3.purpose-of-processing' | translate }}</li>
-          <li>{{ 'privacy-policy.content4.purpose-of-processing' | translate }}</li>
-          <li>{{ 'privacy-policy.content5.purpose-of-processing' | translate }}</li>
-        </ul>
-      </div>
+      <h5>{{ 'privacy-policy.sub-title.ssl' | translate }}</h5>
+      <p>{{ 'privacy-policy.content.ssl' | translate }}</p>
     </div>
-  </div>
+    <!-- Benutzerkonto und Authentifizierung -->
+    <div class="privacy-policy-slot mb-4">
+      <app-page-section-title [title]="'privacy-policy.title.user-account'"></app-page-section-title>
 
-  <!-- 3. Rechtsgrundlagen -->
-  <div class="d-flex flex-column">
-    <div class="d-flex justify-content-start p-3">
-      <h3 class="main-content-heading">3. {{ 'privacy-policy.sub-title.legal-bases' | translate }}</h3>
-    </div>
-    <div class="d-flex justify-content-start p-3">
-      <div class="p-3">
-        <p>{{ 'privacy-policy.content.legal-bases' | translate }}</p>
-        <ul>
-          <li [innerHTML]="'privacy-policy.content1.legal-bases' | translate"></li>
-          <li [innerHTML]="'privacy-policy.content2.legal-bases' | translate"></li>
-          <li [innerHTML]="'privacy-policy.content3.legal-bases' | translate"></li>
-        </ul>
-      </div>
-    </div>
-  </div>
+      <h5>{{ 'privacy-policy.sub-title.registration' | translate }}</h5>
+      <p>{{ 'privacy-policy.content1.registration' | translate }}</p>
+      <ul>
+        <li>{{ 'privacy-policy.content1.list1.registration' | translate }}</li>
+        <li>{{ 'privacy-policy.content1.list2.registration' | translate }}</li>
+        <li>{{ 'privacy-policy.content1.list3.registration' | translate }}</li>
+      </ul>
+      <p class="cursive-text">{{ 'privacy-policy.content2.registration' | translate }}</p>
 
-  <!-- 4. Hosting und technische Infrastruktur -->
-  <div class="d-flex flex-column">
-    <div class="d-flex justify-content-start p-3">
-      <h3 class="main-content-heading">4. {{ 'privacy-policy.title.hosting' | translate }}</h3>
+      <h5>{{ 'privacy-policy.sub-title.sessions' | translate }}</h5>
+      <p>{{ 'privacy-policy.content.sessions' | translate }}</p>
     </div>
-    <div class="d-flex flex-column justify-content-start p-3">
-      <div class="p-3">
-        <h4 class="main-content-heading">4.1 {{ 'privacy-policy.sub-title.strato' | translate }}</h4>
-        <p>{{ 'privacy-policy.content1.strato' | translate }}</p>
-        <p>{{ 'privacy-policy.content2.strato' | translate }}</p>
-        <ul>
-          <li>{{ 'privacy-policy.content2.list1.strato' | translate }}</li>
-          <li>{{ 'privacy-policy.content2.list2.strato' | translate }}</li>
-          <li>{{ 'privacy-policy.content2.list3.strato' | translate }}</li>
-          <li>{{ 'privacy-policy.content2.list4.strato' | translate }}</li>
-          <li>{{ 'privacy-policy.content2.list5.strato' | translate }}</li>
-          <li>{{ 'privacy-policy.content2.list6.strato' | translate }}</li>
-          <li>{{ 'privacy-policy.content2.list7.strato' | translate }}</li>
-        </ul>
-        <p>{{ 'privacy-policy.content3.strato' | translate }}</p>
-        <p><i class="color-corporate">{{ 'privacy-policy.content4.strato' | translate }}</i></p>
-      </div>
-      <div class="p-3">
-        <h4 class="main-content-heading">4.2 {{ 'privacy-policy.sub-title.ssl' | translate }}</h4>
-        <p>{{ 'privacy-policy.content.ssl' | translate }}</p>
-      </div>
-    </div>
-  </div>
+    <!-- Event-Anmeldungen und Teamverwaltung -->
+    <div class="privacy-policy-slot mb-4">
+      <app-page-section-title [title]="'privacy-policy.title.event-registration'"></app-page-section-title>
 
-  <!-- 5. Benutzerkonto und Authentifizierung -->
-  <div class="d-flex flex-column">
-    <div class="d-flex justify-content-start p-3">
-      <h3 class="main-content-heading">5. {{ 'privacy-policy.title.user-account' | translate }}</h3>
-    </div>
-    <div class="d-flex flex-column justify-content-start p-3">
-      <div class="p-3">
-        <h4 class="main-content-heading">5.1 {{ 'privacy-policy.sub-title.registration' | translate }}</h4>
-        <p>{{ 'privacy-policy.content1.registration' | translate }}</p>
-        <ul>
-          <li>{{ 'privacy-policy.content1.list1.registration' | translate }}</li>
-          <li>{{ 'privacy-policy.content1.list2.registration' | translate }}</li>
-          <li>{{ 'privacy-policy.content1.list3.registration' | translate }}</li>
-        </ul>
-        <p><i class="color-corporate">{{ 'privacy-policy.content2.registration' | translate }}</i></p>
-      </div>
-      <div class="p-3">
-        <h4 class="main-content-heading">5.2 {{ 'privacy-policy.sub-title.sessions' | translate }}</h4>
-        <p>{{ 'privacy-policy.content.sessions' | translate }}</p>
-      </div>
-    </div>
-  </div>
+      <h5>{{ 'privacy-policy.sub-title.event-registration' | translate }}</h5>
+      <p>{{ 'privacy-policy.content1.event-registration' | translate }}</p>
+      <ul>
+        <li>{{ 'privacy-policy.content1.list1.event-registration' | translate }}</li>
+        <li>{{ 'privacy-policy.content1.list2.event-registration' | translate }}</li>
+        <li>{{ 'privacy-policy.content1.list3.event-registration' | translate }}</li>
+        <li>{{ 'privacy-policy.content1.list4.event-registration' | translate }}</li>
+        <li>{{ 'privacy-policy.content1.list5.event-registration' | translate }}</li>
+      </ul>
+      <p [innerHTML]="'privacy-policy.content2.event-registration' | translate"></p>
+      <p class="cursive-text">{{ 'privacy-policy.content3.event-registration' | translate }}</p>
 
-  <!-- 6. Event-Anmeldungen und Teamverwaltung -->
-  <div class="d-flex flex-column">
-    <div class="d-flex justify-content-start p-3">
-      <h3 class="main-content-heading">6. {{ 'privacy-policy.title.event-registration' | translate }}</h3>
+      <h5>{{ 'privacy-policy.sub-title.results' | translate }}</h5>
+      <p>{{ 'privacy-policy.content.results' | translate }}</p>
     </div>
-    <div class="d-flex flex-column justify-content-start p-3">
-      <div class="p-3">
-        <h4 class="main-content-heading">6.1 {{ 'privacy-policy.sub-title.event-registration' | translate }}</h4>
-        <p>{{ 'privacy-policy.content1.event-registration' | translate }}</p>
-        <ul>
-          <li>{{ 'privacy-policy.content1.list1.event-registration' | translate }}</li>
-          <li>{{ 'privacy-policy.content1.list2.event-registration' | translate }}</li>
-          <li>{{ 'privacy-policy.content1.list3.event-registration' | translate }}</li>
-          <li>{{ 'privacy-policy.content1.list4.event-registration' | translate }}</li>
-          <li>{{ 'privacy-policy.content1.list5.event-registration' | translate }}</li>
-        </ul>
-        <p [innerHTML]="'privacy-policy.content2.event-registration' | translate"></p>
-        <p><i class="color-corporate">{{ 'privacy-policy.content3.event-registration' | translate }}</i></p>
-      </div>
-      <div class="p-3">
-        <h4 class="main-content-heading">6.2 {{ 'privacy-policy.sub-title.results' | translate }}</h4>
-        <p>{{ 'privacy-policy.content.results' | translate }}</p>
-      </div>
-    </div>
-  </div>
+    <!-- E-Mail-Kommunikation -->
+    <div class="privacy-policy-slot mb-4">
+      <app-page-section-title [title]="'privacy-policy.title.email'"></app-page-section-title>
 
-  <!-- 7. E-Mail-Kommunikation -->
-  <div class="d-flex flex-column">
-    <div class="d-flex justify-content-start p-3">
-      <h3 class="main-content-heading">7. {{ 'privacy-policy.title.email' | translate }}</h3>
+      <p>{{ 'privacy-policy.content1.email' | translate }}</p>
+      <p [innerHTML]="'privacy-policy.content2.email' | translate"></p>
+      <p class="cursive-text">{{ 'privacy-policy.content3.email' | translate }}</p>
     </div>
-    <div class="d-flex justify-content-start p-3">
-      <div class="p-3">
-        <p>{{ 'privacy-policy.content1.email' | translate }}</p>
-        <p [innerHTML]="'privacy-policy.content2.email' | translate"></p>
-        <p><i class="color-corporate">{{ 'privacy-policy.content3.email' | translate }}</i></p>
-      </div>
-    </div>
-  </div>
+    <!--Cookies und lokale Speicherung -->
+    <div class="privacy-policy-slot mb-4">
+      <app-page-section-title [title]="'privacy-policy.title.cookies'"></app-page-section-title>
 
-  <!-- 8. Cookies und lokale Speicherung -->
-  <div class="d-flex flex-column">
-    <div class="d-flex justify-content-start p-3">
-      <h3 class="main-content-heading">8. {{ 'privacy-policy.title.cookies' | translate }}</h3>
-    </div>
-    <div class="d-flex flex-column justify-content-start p-3">
-      <div class="p-3">
-        <h4 class="main-content-heading">8.1 {{ 'privacy-policy.sub-title.technical-cookies' | translate }}</h4>
-        <p>{{ 'privacy-policy.content.technical-cookies' | translate }}</p>
-        <ul class="list-unstyled">
-          <li [innerHTML]="'privacy-policy.content.list1.technical-cookies' | translate"></li>
-          <li [innerHTML]="'privacy-policy.content.list2.technical-cookies' | translate"></li>
-          <li [innerHTML]="'privacy-policy.content.list3.technical-cookies' | translate"></li>
-        </ul>
-      </div>
-      <div class="p-3">
-        <h4 class="main-content-heading">8.2 {{ 'privacy-policy.sub-title.local-storage' | translate }}</h4>
-        <p>{{ 'privacy-policy.content1.local-storage' | translate }}</p>
-        <ul class="list-unstyled">
-          <li [innerHTML]="'privacy-policy.content1.list1.local-storage' | translate"></li>
-          <li [innerHTML]="'privacy-policy.content1.list2.local-storage' | translate"></li>
-          <li [innerHTML]="'privacy-policy.content1.list3.local-storage' | translate"></li>
-        </ul>
-        <p [innerHTML]="'privacy-policy.content2.local-storage' | translate"></p>
-        <p><i class="color-corporate">{{ 'privacy-policy.content3.local-storage' | translate }}</i></p>
-      </div>
-    </div>
-  </div>
+      <h5>{{ 'privacy-policy.sub-title.technical-cookies' | translate }}</h5>
+      <p>{{ 'privacy-policy.content.technical-cookies' | translate }}</p>
+      <ul class="list-unstyled">
+        <li [innerHTML]="'privacy-policy.content.list1.technical-cookies' | translate"></li>
+        <li [innerHTML]="'privacy-policy.content.list2.technical-cookies' | translate"></li>
+        <li [innerHTML]="'privacy-policy.content.list3.technical-cookies' | translate"></li>
+      </ul>
 
-  <!-- 9. Datenverarbeitung im Backend -->
-  <div class="d-flex flex-column">
-    <div class="d-flex justify-content-start p-3">
-      <h3 class="main-content-heading">9. {{ 'privacy-policy.title.backend' | translate }}</h3>
+      <h5>{{ 'privacy-policy.sub-title.local-storage' | translate }}</h5>
+      <p>{{ 'privacy-policy.content1.local-storage' | translate }}</p>
+      <ul class="list-unstyled">
+        <li [innerHTML]="'privacy-policy.content1.list1.local-storage' | translate"></li>
+        <li [innerHTML]="'privacy-policy.content1.list2.local-storage' | translate"></li>
+        <li [innerHTML]="'privacy-policy.content1.list3.local-storage' | translate"></li>
+      </ul>
+      <p [innerHTML]="'privacy-policy.content2.local-storage' | translate"></p>
+      <p class="cursive-text">{{ 'privacy-policy.content3.local-storage' | translate }}</p>
     </div>
-    <div class="d-flex flex-column justify-content-start p-3">
-      <div class="p-3">
-        <h4 class="main-content-heading">9.1 {{ 'privacy-policy.sub-title.api' | translate }}</h4>
-        <p [innerHTML]="'privacy-policy.content1.api' | translate"></p>
-        <ul>
-          <li>{{ 'privacy-policy.content1.list1.api' | translate }}</li>
-          <li>{{ 'privacy-policy.content1.list2.api' | translate }}</li>
-          <li>{{ 'privacy-policy.content1.list3.api' | translate }}</li>
-        </ul>
-        <p [innerHTML]="'privacy-policy.content2.security' | translate"></p>
-        <ul>
-          <li>{{ 'privacy-policy.content2.list1.security' | translate }}</li>
-          <li>{{ 'privacy-policy.content2.list2.security' | translate }}</li>
-          <li>{{ 'privacy-policy.content2.list3.security' | translate }}</li>
-          <li>{{ 'privacy-policy.content2.list4.security' | translate }}</li>
-        </ul>
-      </div>
-      <div class="p-3">
-        <h4 class="main-content-heading">9.2 {{ 'privacy-policy.sub-title.protocol' | translate }}</h4>
-        <p>{{ 'privacy-policy.content.protocol' | translate }}</p>
-        <ul>
-          <li>{{ 'privacy-policy.content.list1.protocol' | translate }}</li>
-          <li>{{ 'privacy-policy.content.list2.protocol' | translate }}</li>
-          <li>{{ 'privacy-policy.content.list3.protocol' | translate }}</li>
-          <li>{{ 'privacy-policy.content.list4.protocol' | translate }}</li>
-        </ul>
-      </div>
-    </div>
-  </div>
+    <!-- Datenverarbeitung im Backend -->
+    <div class="privacy-policy-slot mb-4">
+      <app-page-section-title [title]="'privacy-policy.title.backend'"></app-page-section-title>
 
-  <!-- 10. Datenweitergabe an Dritte -->
-  <div class="d-flex flex-column">
-    <div class="d-flex justify-content-start p-3">
-      <h3 class="main-content-heading">10. {{ 'privacy-policy.title.data-transfer' | translate }}</h3>
-    </div>
-    <div class="d-flex justify-content-start p-3">
-      <div class="p-3">
-        <p>{{ 'privacy-policy.content1.data-transfer' | translate }}</p>
-        <ul>
-          <li [innerHTML]="'privacy-policy.content1.list1.data-transfer' | translate"></li>
-          <li [innerHTML]="'privacy-policy.content1.list2.data-transfer' | translate"></li>
-        </ul>
-      </div>
-    </div>
-  </div>
+      <h5>{{ 'privacy-policy.sub-title.api' | translate }}</h5>
+      <p [innerHTML]="'privacy-policy.content1.api' | translate"></p>
+      <ul>
+        <li>{{ 'privacy-policy.content1.list1.api' | translate }}</li>
+        <li>{{ 'privacy-policy.content1.list2.api' | translate }}</li>
+        <li>{{ 'privacy-policy.content1.list3.api' | translate }}</li>
+      </ul>
+      <p [innerHTML]="'privacy-policy.content2.security' | translate"></p>
+      <ul>
+        <li>{{ 'privacy-policy.content2.list1.security' | translate }}</li>
+        <li>{{ 'privacy-policy.content2.list2.security' | translate }}</li>
+        <li>{{ 'privacy-policy.content2.list3.security' | translate }}</li>
+        <li>{{ 'privacy-policy.content2.list4.security' | translate }}</li>
+      </ul>
 
-  <!-- 11. Ihre Rechte -->
-  <div class="d-flex flex-column">
-    <div class="d-flex justify-content-start p-3">
-      <h3 class="main-content-heading">11. {{ 'privacy-policy.title.rights' | translate }}</h3>
+      <h5>{{ 'privacy-policy.sub-title.protocol' | translate }}</h5>
+      <p>{{ 'privacy-policy.content.protocol' | translate }}</p>
+      <ul>
+        <li>{{ 'privacy-policy.content.list1.protocol' | translate }}</li>
+        <li>{{ 'privacy-policy.content.list2.protocol' | translate }}</li>
+        <li>{{ 'privacy-policy.content.list3.protocol' | translate }}</li>
+        <li>{{ 'privacy-policy.content.list4.protocol' | translate }}</li>
+      </ul>
     </div>
-    <div class="d-flex flex-column justify-content-start p-3">
-      <div class="p-3">
-        <p>{{ 'privacy-policy.content.rights' | translate }}</p>
-        <ul class="list-unstyled">
-          <li [innerHTML]="'privacy-policy.content1.list1.rights' | translate"></li>
-          <li [innerHTML]="'privacy-policy.content1.list2.rights' | translate"></li>
-          <li [innerHTML]="'privacy-policy.content1.list3.rights' | translate"></li>
-          <li [innerHTML]="'privacy-policy.content1.list4.rights' | translate"></li>
-          <li [innerHTML]="'privacy-policy.content1.list5.rights' | translate"></li>
-          <li [innerHTML]="'privacy-policy.content1.list6.rights' | translate"></li>
-          <li [innerHTML]="'privacy-policy.content1.list7.rights' | translate"></li>
-          <li [innerHTML]="'privacy-policy.content1.list8.rights' | translate"></li>
-        </ul>
-      </div>
+    <!-- Datenweitergabe an Dritte -->
+    <div class="privacy-policy-slot mb-4">
+      <app-page-section-title [title]="'privacy-policy.title.data-transfer'"></app-page-section-title>
+      <p>{{ 'privacy-policy.content1.data-transfer' | translate }}</p>
+      <ul>
+        <li [innerHTML]="'privacy-policy.content1.list1.data-transfer' | translate"></li>
+        <li [innerHTML]="'privacy-policy.content1.list2.data-transfer' | translate"></li>
+      </ul>
     </div>
-  </div>
-
-  <!-- 12. Datensicherheit -->
-  <div class="d-flex flex-column">
-    <div class="d-flex justify-content-start p-3">
-      <h3 class="main-content-heading">12. {{ 'privacy-policy.title.data-security' | translate }}</h3>
+    <!-- Ihre Rechte -->
+    <div class="privacy-policy-slot mb-4">
+      <app-page-section-title [title]="'privacy-policy.title.rights'"></app-page-section-title>
+      <p>{{ 'privacy-policy.content.rights' | translate }}</p>
+      <ul class="list-unstyled">
+        <li [innerHTML]="'privacy-policy.content1.list1.rights' | translate"></li>
+        <li [innerHTML]="'privacy-policy.content1.list2.rights' | translate"></li>
+        <li [innerHTML]="'privacy-policy.content1.list3.rights' | translate"></li>
+        <li [innerHTML]="'privacy-policy.content1.list4.rights' | translate"></li>
+        <li [innerHTML]="'privacy-policy.content1.list5.rights' | translate"></li>
+        <li [innerHTML]="'privacy-policy.content1.list6.rights' | translate"></li>
+        <li [innerHTML]="'privacy-policy.content1.list7.rights' | translate"></li>
+        <li [innerHTML]="'privacy-policy.content1.list8.rights' | translate"></li>
+      </ul>
     </div>
-    <div class="d-flex justify-content-start p-3">
-      <div class="p-3">
-        <p>{{ 'privacy-policy.content1.data-security' | translate }}</p>
-        <ul>
-          <li>{{ 'privacy-policy.content1.list1.data-security' | translate }}</li>
-          <li>{{ 'privacy-policy.content1.list2.data-security' | translate }}</li>
-          <li>{{ 'privacy-policy.content1.list3.data-security' | translate }}</li>
-          <li>{{ 'privacy-policy.content1.list4.data-security' | translate }}</li>
-        </ul>
-      </div>
+    <!-- Datensicherheit -->
+    <div class="privacy-policy-slot mb-4">
+      <app-page-section-title [title]="'privacy-policy.title.data-security'"></app-page-section-title>
+      <p>{{ 'privacy-policy.content1.data-security' | translate }}</p>
+      <ul>
+        <li>{{ 'privacy-policy.content1.list1.data-security' | translate }}</li>
+        <li>{{ 'privacy-policy.content1.list2.data-security' | translate }}</li>
+        <li>{{ 'privacy-policy.content1.list3.data-security' | translate }}</li>
+        <li>{{ 'privacy-policy.content1.list4.data-security' | translate }}</li>
+      </ul>
     </div>
-  </div>
-
-  <!-- 13. Änderungen dieser Datenschutzerklärung -->
-  <div class="d-flex flex-column">
-    <div class="d-flex justify-content-start p-3">
-      <h3 class="main-content-heading">13. {{ 'privacy-policy.title.change-dsgvo' | translate }}</h3>
+    <!-- Änderungen dieser Datenschutzerklärung -->
+    <div class="privacy-policy-slot mb-4">
+      <app-page-section-title [title]="'privacy-policy.title.change-dsgvo'"></app-page-section-title>
+      <p>{{ 'privacy-policy.content.change-dsgvo' | translate }}</p>
     </div>
-    <div class="d-flex justify-content-start p-3">
-      <div class="p-3">
-        <p>{{ 'privacy-policy.content.change-dsgvo' | translate }}</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- 14. Kontakt -->
-  <div class="d-flex flex-column">
-    <div class="d-flex justify-content-start p-3">
-      <h3 class="main-content-heading">14. {{ 'privacy-policy.title.contact' | translate }}</h3>
-    </div>
-    <div class="d-flex justify-content-start p-3">
-      <div class="p-3">
-        <p>{{ 'privacy-policy.content.contact' | translate }}</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- Schlussbemerkung -->
-  <div class="d-flex flex-column">
-    <div class="d-flex justify-content-center p-3">
-      <p [innerHTML]="'privacy-policy.content' | translate"></p>
-      <p class="ps-4"><small><strong>Stand:</strong> Januar 2026</small></p>
+    <!-- Kontakt -->
+    <div class="privacy-policy-slot">
+      <app-page-section-title [title]="'privacy-policy.title.contact'"></app-page-section-title>
+      <p>{{ 'privacy-policy.content.contact' | translate }}</p>
+      <a href="javascript:void(0)" (click)="openMail()" class="email-link"
+        ><i class="bi bi-envelope me-2"></i>{{ getEmail() }}</a
+      >
     </div>
   </div>
 </div>
