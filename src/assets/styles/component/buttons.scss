@@ -1,6 +1,4 @@
 .btn.btn-outline-primary {
-  font-family: $CORPORATE-FONT-SAIRA !important;
-  font-size: 20px !important;
   color: $CORPORATE-PRIMARY !important;
   border-color: $CORPORATE-PRIMARY !important;
 
@@ -13,24 +11,7 @@
   }
 }
 
-.btn.btn-outline-secondary {
-  font-family: $CORPORATE-FONT-SAIRA !important;
-  font-size: 20px !important;
-}
-
-.btn.btn-outline-danger {
-  font-family: $CORPORATE-FONT-SAIRA !important;
-  font-size: 20px !important;
-}
-
-.btn.btn-outline-success {
-  font-family: $CORPORATE-FONT-SAIRA !important;
-  font-size: 20px !important;
-}
-
 .btn.btn-primary {
-  font-family: $CORPORATE-FONT-SAIRA !important;
-  font-size: 20px !important;
   background-color: $CORPORATE-PRIMARY !important;
   border-color: $CORPORATE-PRIMARY !important;
 
@@ -44,9 +25,6 @@
 }
 
 .btn.btn-secondary {
-  font-family: $CORPORATE-FONT-SAIRA !important;
-  font-size: 20px !important;
-
   &:hover,
   &:focus,
   &:active {

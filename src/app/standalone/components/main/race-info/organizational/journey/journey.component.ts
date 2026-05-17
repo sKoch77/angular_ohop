@@ -7,6 +7,7 @@ import { ImageComponent } from '../../../../general/image/image.component';
   selector: 'app-journey',
   standalone: true,
   templateUrl: './journey.component.html',
+  styleUrls: ['./journey.component.scss'],
   imports: [ImageComponent, CommonModule, TranslateModule],
 })
 export class JourneyComponent {

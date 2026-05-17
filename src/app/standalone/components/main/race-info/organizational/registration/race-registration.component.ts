@@ -1,21 +1,19 @@
-import { Component, inject, Input, OnInit, DestroyRef, ChangeDetectorRef } from '@angular/core';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
-import { RaceRegistrationsFormlyModel } from '../../../../../../models/formly/registrations/race-registrations-formly.model';
-import { ConfirmDialogComponent } from '../../../../general/confirm-dialog/confirm-dialog.component';
 import { CommonModule } from '@angular/common';
-import { RaceRegistration } from '../../../../../../models/race-registrations/race-registrations.model';
-import { ActivatedRoute } from '@angular/router';
+import { Component, DestroyRef, inject, Input, OnInit } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { ActivatedRoute } from '@angular/router';
+import { TranslateModule } from '@ngx-translate/core';
 import { ConfigurationsFacade } from '../../../../../../core/facades/configurations.facade';
 import { RacesFacade } from '../../../../../../core/facades/races.facade';
+import { RaceRegistration } from '../../../../../../models/race-registrations/race-registrations.model';
 import { Team } from '../../../../../../models/teams/teams.model';
 import {
   RaceRegistrationCompleteness,
   RaceRegistrationCompletenessChecker,
 } from '../../../../../../utils/race-registration.completeness.checker';
-import { TeamMemberListComponent } from '../../../../general/team-member-list/team-member-list.component';
+import { RaceRegistrationFormComponent } from './form/race-registration-form/race-registration-form.component';
+import { TeamMembersFormComponent } from './form/team-members-form/team-members-form.component';
+import { RaceRegistrationInfoComponent } from './info/race-registration-info.component';
 
 @Component({
   selector: 'app-race-registration',
@@ -23,11 +21,10 @@ import { TeamMemberListComponent } from '../../../../general/team-member-list/te
   templateUrl: './race-registration.component.html',
   styleUrls: ['./race-registration.component.scss'],
   imports: [
-    ConfirmDialogComponent,
-    TeamMemberListComponent,
+    RaceRegistrationFormComponent,
+    RaceRegistrationInfoComponent,
+    TeamMembersFormComponent,
     CommonModule,
-    ReactiveFormsModule,
-    FormlyModule,
     TranslateModule,
   ],
 })
@@ -37,9 +34,6 @@ export class RaceRegistrationComponent implements OnInit {
   openTeamSlot: boolean = false;
 
   raceRegistration!: RaceRegistration;
-  raceRegistrationForm: FormGroup = new FormGroup({});
-  raceRegistrationFormlyModel!: RaceRegistrationsFormlyModel;
-  raceRegistrationFormFields!: Array<FormlyFieldConfig>;
   teams: Team[] = [];
   completenessStatus!: RaceRegistrationCompleteness;
 
@@ -48,11 +42,8 @@ export class RaceRegistrationComponent implements OnInit {
   constructor(
     private configurationsFacade: ConfigurationsFacade,
     private racesFacade: RacesFacade,
-    private route: ActivatedRoute,
-    private cdr: ChangeDetectorRef
-  ) {
-    this.raceRegistrationFormlyModel = new RaceRegistrationsFormlyModel(inject(TranslateService));
-  }
+    private route: ActivatedRoute
+  ) {}
 
   ngOnInit() {
     // Check query parameters for openForm
@@ -76,29 +67,10 @@ export class RaceRegistrationComponent implements OnInit {
           }
         });
     }
-
-    this.raceRegistrationFormFields = this.raceRegistrationFormlyModel.getFormFields() as FormlyFieldConfig[];
   }
 
-  triggerUpdateTeamMemberListSlot(): void {
+  toggleSlot(): void {
     this.openTeamSlot = !this.openTeamSlot;
-  }
-
-  openFormDialog() {
-    this.openForm = true;
-    this.raceRegistrationFormlyModel.fullFillModel(this.teams);
-  }
-
-  triggerResult(resultType: string) {
-    if (resultType === 'confirm') {
-      if (this.raceRegistrationForm.valid) {
-        const registration = this.raceRegistrationFormlyModel.toRaceRegistration();
-        registration.userId = this.userId;
-        this.racesFacade.registerTeam(registration);
-        this.openForm = false;
-        this.openTeamSlot = false;
-      }
-    }
   }
 
   getDownloadUrl(): string {
@@ -107,5 +79,14 @@ export class RaceRegistrationComponent implements OnInit {
       downloadURL = baseURL ? baseURL.concat('/files/ausschreibung.pdf') : '';
     });
     return downloadURL;
+  }
+
+  getRegistrationStatusClass(): string {
+    if (!this.completenessStatus) {
+      return 'btn-primary';
+    }
+    return this.completenessStatus.registrationStatus === 2 && this.completenessStatus.memberListStatus === 2
+      ? 'btn-success'
+      : 'btn-warning';
   }
 }

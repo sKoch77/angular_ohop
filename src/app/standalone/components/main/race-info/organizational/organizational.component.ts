@@ -12,6 +12,8 @@ import { Observable, map } from 'rxjs';
 import { Race } from '../../../../../models/races/races.model';
 import { CommonModule } from '@angular/common';
 import { TeamsFacade } from '../../../../../core/facades/teams.facade';
+import { PageHeaderComponent } from '../../../general/page-header/page-header.component';
+import { PageSectionComponent } from '../../../general/page-section/page-section.component';
 
 @Component({
   selector: 'app-race-organizational',
@@ -25,6 +27,8 @@ import { TeamsFacade } from '../../../../../core/facades/teams.facade';
     RaceRegistrationComponent,
     RulesComponent,
     TenderComponent,
+    PageHeaderComponent,
+    PageSectionComponent,
   ],
 })
 export class OrganizationalComponent implements OnInit {

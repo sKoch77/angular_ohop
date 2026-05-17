@@ -8,18 +8,18 @@ import {
 } from '../../../../../../../models/race-registrations/race-registrations.model';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { FormlyModule } from '@ngx-formly/core';
-import { TeamMemberListComponent } from '../../../../../general/team-member-list/team-member-list.component';
 import { RacesFacade } from '../../../../../../../core/facades/races.facade';
 import { TeamsFacade } from '../../../../../../../core/facades/teams.facade';
 import { Team } from '../../../../../../../models/teams/teams.model';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { TeamMembersFormComponent } from '../../../../race-info/organizational/registration/form/team-members-form/team-members-form.component';
 
 @Component({
   selector: 'app-registration-update',
   standalone: true,
   templateUrl: './registration-update.component.html',
   imports: [
-    TeamMemberListComponent,
+    TeamMembersFormComponent,
     CommonModule,
     FormsModule,
     ReactiveFormsModule,

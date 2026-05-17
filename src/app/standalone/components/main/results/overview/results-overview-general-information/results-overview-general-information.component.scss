@@ -1,0 +1,173 @@
+@import '../../../../../../../assets/styles/variables.scss';
+
+.h-lg-100 {
+  margin-bottom: 10px;
+
+  @media (min-width: 992px) {
+    height: 100% !important;
+    margin-bottom: 0px;
+  }
+}
+
+.result-text-container {
+  background: $CORPORATE-BLUE_1;
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba($CORPORATE-BLUE_GREY, 0.25);
+  border-left: none;
+  border-radius: 16px;
+  padding: 28px 32px;
+  margin-bottom: 48px;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 4px;
+    background: linear-gradient($CORPORATE-PRIMARY, $CORPORATE-BLUE_1);
+    border-radius: 16px 0 0 16px;
+  }
+
+  .result-description {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    color: $CORPORATE-WHITE;
+
+    ::ng-deep h3 {
+      color: $CORPORATE-PRIMARY;
+    }
+  }
+}
+
+.result-slot {
+  background: $CORPORATE-BLUE_1;
+  color: $CORPORATE-GREY_1;
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba($CORPORATE-BLUE_GREY, 0.135);
+  border-radius: 16px;
+  padding: 24px 24px;
+  margin-left: 10px;
+  margin-right: 10px;
+  margin-bottom: 10px;
+  width: 100%;
+  position: relative;
+  height: 120px;
+
+  &:has(.custom-select) {
+    z-index: 10;
+  }
+
+  .icon-wrapper {
+    margin-right: 10px;
+    font-size: 40px;
+  }
+
+  .description-text {
+    color: #6c757d;
+    font-size: 12px;
+  }
+}
+
+.podium-container {
+  background: rgba(0, 15, 40, 0.72);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba($CORPORATE-BLUE_GREY, 0.135);
+  border-radius: 16px;
+  padding: 32px 24px 0px;
+  position: relative;
+  margin-left: 10px;
+  width: 100%;
+  height: 350px;
+
+  @media (min-width: 992px) {
+    height: 100% !important;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, rgba(45, 212, 232, 0.3), rgba(245, 158, 11, 0.3), transparent);
+    border-radius: 0 0 16px 16px;
+  }
+
+  .podium-wrapper {
+    height: 90%;
+
+    > div {
+      width: 25%;
+    }
+
+    .podium-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .podium-slot-silver {
+      color: $CORPORATE-SILVER;
+      font-size: 24px;
+      width: 100%;
+      height: 60%;
+      border-radius: 8px 8px 0px 0px;
+      background: linear-gradient(rgba($CORPORATE-SILVER, 0.3) 0%, rgba(0, 10, 30, 0.6) 100%);
+      border-width: 1px 1px medium;
+      border-style: solid solid none;
+      border-color: rgba($CORPORATE-SILVER, 0.4) rgba($CORPORATE-SILVER, 0.4) currentcolor;
+      border-image: initial;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: rgba($CORPORATE-SILVER, 0.3) 0px -4px 24px;
+    }
+    .podium-slot-gold {
+      color: $CORPORATE-GOLD;
+      font-size: 24px;
+      width: 100%;
+      height: 70%;
+      border-radius: 8px 8px 0px 0px;
+      background: linear-gradient(rgba($CORPORATE-GOLD, 0.35) 0%, rgba(0, 10, 30, 0.6) 100%);
+      border-width: 1px 1px medium;
+      border-style: solid solid none;
+      border-color: rgba($CORPORATE-GOLD, 0.4) rgba($CORPORATE-GOLD, 0.4) currentcolor;
+      border-image: initial;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: rgba($CORPORATE-GOLD, 0.35) 0px -4px 24px;
+    }
+    .podium-slot-bronze {
+      color: $CORPORATE-BRONZE;
+      font-size: 24px;
+      width: 100%;
+      height: 50%;
+      border-radius: 8px 8px 0px 0px;
+      background: linear-gradient(rgba($CORPORATE-BRONZE, 0.3) 0%, rgba(0, 10, 30, 0.6) 100%);
+      border-width: 1px 1px medium;
+      border-style: solid solid none;
+      border-color: rgba($CORPORATE-BRONZE, 0.4) rgba($CORPORATE-BRONZE, 0.4) currentcolor;
+      border-image: initial;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: rgba($CORPORATE-BRONZE, 0.3) 0px -4px 24px;
+    }
+
+    .podium-team-name {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    .podium-time {
+      font-size: 14px;
+      color: $CORPORATE-GREY_1;
+    }
+  }
+}

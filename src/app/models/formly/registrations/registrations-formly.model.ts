@@ -1,5 +1,6 @@
 import { TranslateService } from '@ngx-translate/core';
-import { Member, Registration } from '../../registrations/registrations.model';
+
+import { Member } from '../../race-registrations/race-registrations.model';
 import { MembersFormlyModel } from './members-formly.model';
 
 export class RegistrationsFormlyModel {
@@ -173,7 +174,7 @@ export class RegistrationsFormlyModel {
     return this.translateService.instant(key);
   }
 
-  toRegistration(status: 'NEW' | 'APPROVED' | 'INCOMPLETE' | 'COMPLETE' | 'OBSOLETE' = 'NEW'): Registration {
+  toRegistration(status: 'NEW' | 'APPROVED' | 'INCOMPLETE' | 'COMPLETE' | 'OBSOLETE' = 'NEW') {
     return {
       teamName: this.team_name,
       teamLeader: this.team_leader,

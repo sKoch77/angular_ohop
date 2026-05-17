@@ -1,42 +1,36 @@
-<div class="starting-lineup-container p-2">
-  <h1 class="pt-2 main-content-heading text-center">{{ 'teams.registered.header' | translate }}</h1>
-  <p class="font_roboto" [innerHTML]="'teams.registered.content' | translate"></p>
-  <app-info [textKey]="'starting-blocks.draw.numbers'"></app-info>
-
+@if (teamStatistics$ | async; as teamStatistics) {
+  <!-- first line -->
   <div class="row">
-    <ng-container *ngIf="teamStatistics$ | async as teamStatistics">
-      <!-- first line -->
-      <div class="col-lg-6 d-none d-lg-block">
+    <div class="subheader-title my-3">
+      <div class="prefix"></div>
+      <div class="subheader-text">{{ 'teams.starting-position.row' | translate }} 1</div>
+    </div>
+    @for (team of firstLineTeams; track team.id; let i = $index) {
+      <div class="col-md-6">
         <app-teams-tile
-          *ngFor="let team of firstLineTeams"
+          [position]="i + 1"
           [team]="team"
           [teamStatistics]="teamStatistics"
           [isFirstLine]="true"
         ></app-teams-tile>
       </div>
-      <!-- second line -->
-      <div class="col-lg-6 d-none d-lg-block">
-        <app-teams-tile
-          *ngFor="let team of secondLineTeams; index as i"
-          [team]="team"
-          [teamStatistics]="teamStatistics"
-          [isFirstLine]="false"
-        ></app-teams-tile>
-      </div>
-      <div class="col-12 d-lg-none">
-        <app-teams-tile
-          *ngFor="let team of firstLineTeams"
-          [team]="team"
-          [teamStatistics]="teamStatistics"
-          [isFirstLine]="true"
-        ></app-teams-tile>
-        <app-teams-tile
-          *ngFor="let team of secondLineTeams; index as i"
-          [team]="team"
-          [teamStatistics]="teamStatistics"
-          [isFirstLine]="false"
-        ></app-teams-tile>
-      </div>
-    </ng-container>
+    }
   </div>
-</div>
+  <!-- second line -->
+  <div class="row">
+    <div class="subheader-title mb-3">
+      <div class="prefix"></div>
+      <div class="subheader-text">{{ 'teams.starting-position.row' | translate }} 2</div>
+    </div>
+    @for (secondLineTeam of secondLineTeams; track secondLineTeam.id; let i = $index) {
+      <div class="col-md-6">
+        <app-teams-tile
+          [position]="i + 1"
+          [team]="secondLineTeam"
+          [teamStatistics]="teamStatistics"
+          [isFirstLine]="false"
+        ></app-teams-tile>
+      </div>
+    }
+  </div>
+}

@@ -1,25 +1,9 @@
 @import '../../../../../../../../assets/styles/variables.scss';
 
-.registration-button-container-full {
-  font-size: 18px;
-  font-family: $CORPORATE-FONT-SAIRA;
-  color: $CORPORATE-BLACK;
-  width: 100%;
-  border: 1px solid;
-  border-radius: 0;
-  border-color: $CORPORATE-BLACK;
-  background-color: $CORPORATE-PRIMARY;
-  opacity: 0.9;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  & a {
-    color: $CORPORATE-WHITE;
-    text-decoration: none;
-
-    &:hover {
-      color: $CORPORATE-PRIMARY;
-    }
-  }
+.registration-status-info-text {
+  border: 1px solid $CORPORATE-GREY_1;
+  border-radius: 5px;
+  color: $CORPORATE-GREY_1;
+  font-size: 15px;
+  padding: 10px;
 }

@@ -1,36 +1,29 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, inject, Input, OnInit } from '@angular/core';
-import { map, Observable } from 'rxjs';
-import { ChatEntry } from '../../../../../models/chats/chat-entry.model';
-import { MatTableDataSource, MatTableModule } from '@angular/material/table';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
+import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
+import { map, Observable } from 'rxjs';
+import { getTree } from '../../../../../models/chats/chat-entry-sorting';
+import { ChatEntry, ChatEntryTree } from '../../../../../models/chats/chat-entry.model';
 import { ChatItemComponent } from '../chat-item/chat-item.component';
-import { sort } from '../../../../../models/chats/chat-entry-sorting';
 
 @Component({
   selector: 'app-chat-list',
   standalone: true,
   templateUrl: './chat-list.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule, MatTableModule, TranslateModule, ChatItemComponent],
+  imports: [CommonModule, TranslateModule, ChatItemComponent],
 })
 export class ChatListComponent implements OnInit {
   @Input() chats$!: Observable<ChatEntry[]>;
   @Input() isPaddleMarket = true;
-  displayedColumns: string[] = ['title'];
-  dataSource!: MatTableDataSource<ChatEntry>;
 
-  private destroyRef = inject(DestroyRef);
+  entryTree$?: Observable<ChatEntryTree>;
 
   ngOnInit(): void {
-    this.chats$
-      .pipe(
-        takeUntilDestroyed(this.destroyRef),
-        map(entities => sort(entities))
-      )
-      .subscribe(chatEntities => {
-        this.dataSource = new MatTableDataSource<ChatEntry>(chatEntities);
-      });
+    this.entryTree$ = this.chats$.pipe(map(entities => getTree(entities)));
+  }
+
+  transformDate(date: Date): string {
+    return new Date(date).toLocaleDateString('de-DE');
   }
 }

@@ -1,3 +1,19 @@
+@import '../../../../../assets/styles/variables.scss';
+
 ::ng-deep .picture-modal {
   --bs-modal-width: 90vw !important;
+}
+
+.image-slot {
+  background: $CORPORATE-BLUE_1;
+  color: $CORPORATE-GREY_1;
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba($CORPORATE-BLUE_GREY, 0.135);
+  border-radius: 16px;
+  padding: 14px 14px;
+  margin-left: 10px;
+  margin-right: 10px;
+  margin-bottom: 10px;
+  width: 100%;
+  position: relative;
 }

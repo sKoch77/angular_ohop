@@ -14,3 +14,14 @@ export interface ChatEntry {
   // deep of the entry
   deep: number;
 }
+
+export interface ChatEntryNode {
+  parentNode: ChatEntry;
+  currentNode: ChatEntry;
+  totalChildEntries?: number;
+  children: ChatEntryNode[];
+}
+
+export interface ChatEntryTree {
+  roots: ChatEntryNode[];
+}

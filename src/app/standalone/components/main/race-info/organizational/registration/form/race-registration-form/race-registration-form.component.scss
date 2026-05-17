@@ -1,0 +1,44 @@
+@import '../../../../../../../../../assets/styles/variables.scss';
+
+.registration-form-wrapper {
+  border: 1px solid $CORPORATE-GREY_1;
+  border-radius: 8px;
+  color: $CORPORATE-GREY_1;
+  font-size: 15px;
+  background: rgba($CORPORATE-DARK-BLUE-1, 0.72);
+  backdrop-filter: blur(18px);
+  padding: 20px;
+
+  .registration-form-info-container {
+    padding: 10px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    background-color: $CORPORATE-DARK-BLUE-2;
+    border: 1px solid $CORPORATE-GREY_1;
+    color: $CORPORATE-WHITE;
+    border-radius: 8px;
+    width: fit-content;
+  }
+
+  .btn-group-equal {
+    display: inline-flex;
+    gap: 0.25rem;
+
+    .btn {
+      min-width: 250px;
+      white-space: nowrap;
+      text-align: center;
+      font-size: 13px !important;
+      font-family: 'Segoe UI', system-ui, sans-serif !important;
+    }
+
+    @media (max-width: 880px) {
+      flex-direction: column;
+      width: 100%;
+
+      .btn {
+        min-width: 100%;
+      }
+    }
+  }
+}
