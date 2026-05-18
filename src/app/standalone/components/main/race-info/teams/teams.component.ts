@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
-import { filter, Observable, switchMap } from 'rxjs';
+import { filter, map, Observable, switchMap } from 'rxjs';
 import { RacesFacade } from '../../../../../core/facades/races.facade';
 import { StatisticsFacade } from '../../../../../core/facades/statistics.facade';
 import { TeamsFacade } from '../../../../../core/facades/teams.facade';
@@ -16,13 +16,14 @@ import { TeamsStartingLineupComponent } from './teams-starting-lineup/teams-star
   selector: 'app-teams',
   standalone: true,
   templateUrl: './teams.component.html',
-  styleUrl: './teams.component.scss',
+  styleUrls: ['./teams.component.scss'],
   imports: [CommonModule, TranslateModule, TeamsStartingLineupComponent, PageHeaderComponent, PageSectionComponent],
 })
 export class TeamsComponent implements OnInit {
   teams$!: Observable<Team[]>;
   teamStatistics$!: Observable<TeamStatistics[]>;
   currentRace$!: Observable<Race | undefined>;
+  attendees$!: Observable<number>;
 
   constructor(
     private racesFacade: RacesFacade,
@@ -40,5 +41,6 @@ export class TeamsComponent implements OnInit {
       filter(statistics => statistics.length > 0),
       switchMap(() => this.teamsFacade.teams$)
     );
+    this.attendees$ = this.teams$.pipe(map(teams => teams.filter(team => team.registered === 'true').length));
   }
 }
