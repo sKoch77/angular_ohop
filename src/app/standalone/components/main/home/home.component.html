@@ -1,5 +1,10 @@
 <div class="home-container">
-  <img class="home-background" src="../../../../../assets/img/content/background/Teaser_large.png" alt="Background Image" class="home-background">
+  <img
+    class="home-background"
+    src="../../../../../assets/img/content/background/Teaser_large.png"
+    alt="Background Image"
+    class="home-background"
+  />
   <!-- registration to new the race -->
   <div class="home-content">
     <div class="top-space"></div>
@@ -15,14 +20,14 @@
         <span *ngIf="race">{{ getDate(race.day, race.year.toString()) }}</span> · Kloster - Bleilochtalsperre
       </div>
 
-      @if(race) {
+      @if (race) {
         <app-home-registration [race]="race"></app-home-registration>
       }
     </div>
   </div>
 </div>
 <div class="bottom-content">
-  <div class="box">
+  <div class="box d-flex flex-row justify-content-center">
     <div class="slot">
       <div class="number">2009</div>
       <div class="description">{{ 'general.founded' | translate }}</div>
@@ -48,7 +53,6 @@
       <div class="spacer"></div>
       <span>{{ 'general.news' | translate }}</span>
       <div class="spacer"></div>
-
     </div>
     <app-article-list [articles$]="articles$"></app-article-list>
   </div>
@@ -56,8 +60,8 @@
 <section class="home-footer-container">
   <div class="home-footer-heading">One Hour Of Power</div>
   <div class="home-footer-links">
-    <a routerLink="/imprint">{{'general.imprint.link' | translate}}</a>
-    <a routerLink="/privacy-policy">{{'general.privacy-policy.link' | translate}}</a>
+    <a routerLink="/imprint">{{ 'general.imprint.link' | translate }}</a>
+    <a routerLink="/privacy-policy">{{ 'general.privacy-policy.link' | translate }}</a>
   </div>
   <div class="copy-right" [innerHTML]="'general.copy-right' | translate"></div>
 </section>

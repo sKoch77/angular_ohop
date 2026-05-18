@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, DestroyRef, inject, Input, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, HostListener, inject, Input, OnInit } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { concatLatestFrom } from '@ngrx/operators';
@@ -31,6 +31,7 @@ export class TeamsTileComponent implements OnInit {
   userId!: string;
   isAlreadyRegistered: boolean = false;
   linkDisabled: boolean = true;
+  isSmallScreen: boolean = this.checkIsSmallScreen();
 
   private destroyRef = inject(DestroyRef);
 
@@ -92,5 +93,14 @@ export class TeamsTileComponent implements OnInit {
 
   setLinkDisabledPropertyValue() {
     this.linkDisabled = !this.userId || this.isAlreadyRegistered;
+  }
+
+  @HostListener('window:resize')
+  onResize() {
+    this.isSmallScreen = this.checkIsSmallScreen();
+  }
+
+  private checkIsSmallScreen(): boolean {
+    return window.innerWidth <= 765;
   }
 }
