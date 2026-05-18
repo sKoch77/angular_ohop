@@ -53,7 +53,6 @@ export class ResultsOverviewComponent implements OnInit {
   ) {
     this.racesFacade.loadRaces();
     this.selectedLanguage$ = this.accountFacade.getSelectedLanguage();
-    this.accountFacade.loadImageNameList();
   }
 
   ngOnInit(): void {
@@ -71,6 +70,7 @@ export class ResultsOverviewComponent implements OnInit {
   }
 
   getRaceImages$(): Observable<{ srcUrl: string; previewUrl: string }[]> {
+    console.log('loadImages()');
     return this.accountFacade.getRacePictures(this.race?.year?.toString() || '');
   }
 

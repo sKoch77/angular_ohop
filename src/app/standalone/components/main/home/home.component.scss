@@ -124,14 +124,27 @@
   .box {
     max-width: 900px;
     margin: 0px auto;
-    display: flex;
-    justify-content: space-around;
-    flex-wrap: wrap;
-    gap: 10%;
+    // display: flex;
+    // flex-direction: row;
+    // justify-content: center;
+    // flex-wrap: wrap;
+    // gap: 10%;
+
+    @media (max-width: 900px) {
+      flex-wrap: wrap;
+      row-gap: 20px;
+
+      .slot {
+        flex: 0 0 50%;
+        box-sizing: border-box;
+      }
+    }
   }
 
   .slot {
     text-align: center;
+    margin-left: 25px;
+    margin-right: 25px;
 
     .number {
       color: $CORPORATE-PRIMARY;

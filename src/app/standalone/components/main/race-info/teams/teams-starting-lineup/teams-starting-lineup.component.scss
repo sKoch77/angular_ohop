@@ -1,0 +1,9 @@
+// styling modal component
+@import '../../../../../../../assets/styles/variables.scss';
+
+.starting-lineup-container {
+  display: flex;
+  flex-direction: column;
+  margin-top: calc(var(--bs-navbar-height, 56px));
+  background-color: $CORPORATE-WHITE;
+}
