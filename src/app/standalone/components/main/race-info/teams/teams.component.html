@@ -4,17 +4,17 @@
     [title]="'teams.registered.header'"
     [description]="'teams.registered.race.description'"
   >
-    @if (currentRace$ | async; as currentRace) {
+    @if (attendees$ | async; as attendees) {
       <div class="d-flex flex-row gap-3 mt-2">
         <div class="race-info-slot">
-          <span class="number">{{ currentRace.attendees }}</span
+          <span class="number">{{ attendees }}</span
           >{{ 'teams.registered.race.registered' | translate }}
         </div>
         <div class="race-info-slot">
-          <span class="number free">{{ 20 - (currentRace.attendees ?? 0) }}</span
+          <span class="number free">{{ 20 - attendees }}</span
           >{{ 'teams.registered.race.free' | translate }}
         </div>
-        <div class="race-info-slot">
+        <div class="race-info-slot d-none d-md-inline-flex">
           <span class="number over-all">20</span>{{ 'teams.registered.race.over-all' | translate }}
         </div>
       </div>

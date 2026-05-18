@@ -1,15 +1,18 @@
 @if (isRegisteredTeam()) {
-  <div class="position-slot mb-3">
+  <div class="position-slot mb-3" [ngClass]="isSmallScreen ? 'flex-height' : ''">
     <div class="d-flex flex-column justify-content-between gap-4">
       <div class="d-flex flex-row justify-content-between align-items-center">
         <div class="d-flex flex-column gap-0">
-          <div class="d-flex flex-row align-items-center">
-            <h5>{{ team.name }}</h5>
-            @if (team.homepage) {
-              <a href="{{ team.homepage }}" target="_blank" title="Homepage"><i class="bi bi-globe"></i></a>
-            }
-          </div>
+          <h5>{{ team.name }}</h5>
           <span>{{ team.club }}</span>
+          @if (team.homepage) {
+            <a href="{{ team.homepage }}" target="_blank"
+              ><i class="bi bi-globe me-2"></i>{{ 'teams.homepage' | translate }}</a
+            >
+          }
+          <span class="position-text"
+            >{{ 'general.position' | translate }}: <strong>{{ position }}</strong></span
+          >
         </div>
         <div class="position-circle">{{ position }}</div>
       </div>
