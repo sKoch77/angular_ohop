@@ -1,74 +1,22 @@
 // google fonts - optimized
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Righteous&family=Roboto:wght@400;500;700&family=Saira:wght@400;700&family=Sigmar&family=Special+Gothic+Expanded+One&family=Tuffy:wght@400;700&family=Bebas+Neue&family=Oi&family=Tulpen+One&family=Bruno+Ace+SC&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Righteous&family=Roboto:wght@400;500;700&family=Saira:wght@400;700&display=swap');
 
 // FONTS
 $CORPORATE-FONT-ROBOTO: 'Roboto', sans-serif;
-$CORPORATE-FONT-SIGMAR: 'Sigmar', sans-serif;
 $CORPORATE-FONT-RIGHTEOUS: 'Righteous', sans-serif;
-$CORPORATE-FONT-GOTHIC: 'Special Gothic Expanded One', sans-serif;
-$CORPORATE-FONT-CINZEL: 'Cinzel', serif;
-$CORPORATE-FONT-TUFFY: 'Tuffy', sans-serif;
 $CORPORATE-FONT-SAIRA: 'Saira', sans-serif;
-$CORPORATE-FONT-BEBAS: 'Bebas Neue', sans-serif;
-$CORPORATE-FONT-OI: 'Oi', serif;
-$CORPORATE-FONT-TULPEN: 'Tulpen One', sans-serif;
-$CORPORATE-FONT-BRUNO: 'Bruno Ace SC', sans-serif;
 
 .font_roboto {
   font-family: $CORPORATE-FONT-ROBOTO !important;
 }
-.font_sigmar {
-  font-family: $CORPORATE-FONT-SIGMAR !important;
-}
 .font_righteous {
   font-family: $CORPORATE-FONT-RIGHTEOUS !important;
 }
-.font_gothic {
-  font-family: $CORPORATE-FONT-GOTHIC !important;
-}
-.font_cinzel {
-  font-family: $CORPORATE-FONT-CINZEL !important;
-}
-.font_tuffy {
-  font-family: $CORPORATE-FONT-TUFFY !important;
-}
-.font_saira {
-  font-family: $CORPORATE-FONT-SAIRA !important;
-}
-.font_bebas {
-  font-family: $CORPORATE-FONT-BEBAS !important;
-}
-.font_oi {
-  font-family: $CORPORATE-FONT-OI !important;
-}
-.font_tulpen {
-  font-family: $CORPORATE-FONT-TULPEN !important;
-}
-.font_bruno {
-  font-family: $CORPORATE-FONT-BRUNO !important;
-}
-
-.font_small {
-  font-weight: lighter !important;
-}
-.font_medium {
-  font-weight: normal !important;
-}
-.font_bold {
-  font-weight: bold !important;
-}
 
 //CORPORATE DESIGN COLORS
-
 $CORPORATE-PRIMARY: #2aa3c1; // BLUE
-$CORPORATE-PRIMARY-LIGHT: lighten($CORPORATE-PRIMARY, 20%);
-$CORPORATE-SECONDARY: darken($CORPORATE-PRIMARY, 10%);
-$CORPORATE-LIGHT: lighten($CORPORATE-PRIMARY, 10%);
-$CORPORATE-DARK: darken($CORPORATE-PRIMARY, 20%);
-$CORPORATE-DARK-BLUE: #041d24; // dark blue
-$CORPORATE-GREY: #424242; // with alpha transparency
-$CORPORATE-GREY_1: #64748b; // with alpha transparency
-$CORPORATE-GREY_LIGHT: lighten($CORPORATE-GREY, 20%); // light grey
+$CORPORATE-SECONDARY: #00c8dc;
+
 $CORPORATE-BLACK: #000000; // black
 $CORPORATE-WHITE: #ffffff; // white
 $CORPORATE-LIGHT_BROWN_0: #e9e8e3; // light brown
@@ -87,34 +35,22 @@ $CORPORATE-GOLD: #f59e0b; // gold
 $CORPORATE-SILVER: #c0c0c0; // silver
 $CORPORATE-BRONZE: #b45309; // bronze
 
-$CORPORATE-BLUE_1: #000f28; // dark blue
-$CORPORATE-DARK-BLUE-1: #000f28; // dark blue
-$CORPORATE-DARK-BLUE-2: #060d1a; // dark blue
-$CORPORATE-BLUE_GREY: #cacadcdc; // dark blue grey
+// dark blue
+$CORPORATE-DARK-BLUE: #041d24;
+$CORPORATE-DARK-BLUE-1: #000f28;
+$CORPORATE-DARK-BLUE-2: #060d1a;
+$CORPORATE-DARK-BLUE-3: #0d141a;
+$CORPORATE-DARK-BLUE-4: #1e2e3c;
+$CORPORATE-DARK-BLUE-5: #3d6e95;
 
-.color-corporate-blue-grey {
-  color: $CORPORATE-BLUE_GREY !important;
-}
+// BLUE GREY
+$CORPORATE-BLUE_GREY_1: #000a1eb8;
+$CORPORATE-BLUE_GREY_2: #64748b;
+$CORPORATE-BLUE_GREY_3: #cacadcdc;
+$CORPORATE-BLUE_GREY_4: #ecf3ff;
+
 .color-corporate {
   color: $CORPORATE-PRIMARY !important;
-}
-.color-corporate-light {
-  color: $CORPORATE-PRIMARY-LIGHT !important;
-}
-.color-corporate-secondary {
-  color: $CORPORATE-SECONDARY !important;
-}
-.color-corporate-dark {
-  color: $CORPORATE-DARK !important;
-}
-.color-corporate-grey {
-  color: $CORPORATE-GREY !important;
-}
-.color-corporate-black {
-  color: $CORPORATE-BLACK !important;
-}
-.color-corporate-white {
-  color: $CORPORATE-WHITE !important;
 }
 .color-corporate-light-brown {
   color: $CORPORATE-LIGHT_BROWN_0 !important;
@@ -152,24 +88,6 @@ $CORPORATE-BLUE_GREY: #cacadcdc; // dark blue grey
 
 .background-color-corporate {
   background-color: $CORPORATE-PRIMARY !important;
-}
-.background-color-corporate-light {
-  background-color: $CORPORATE-PRIMARY-LIGHT !important;
-}
-.background-color-corporate-secondary {
-  background-color: $CORPORATE-SECONDARY !important;
-}
-.background-color-corporate-dark {
-  background-color: $CORPORATE-DARK !important;
-}
-.background-color-corporate-grey {
-  background-color: $CORPORATE-GREY !important;
-}
-.background-color-corporate-black {
-  background-color: $CORPORATE-BLACK !important;
-}
-.background-color-corporate-white {
-  background-color: $CORPORATE-WHITE !important;
 }
 .background-color-corporate-light-brown {
   background-color: $CORPORATE-LIGHT_BROWN_0 !important;
@@ -215,15 +133,4 @@ $CORPORATE-BLUE_GREY: #cacadcdc; // dark blue grey
 }
 .background-color-corporate-bronze {
   background-color: $CORPORATE-BRONZE !important;
-}
-
-// ICON SIZES
-.bi-small {
-  font-size: 14px;
-}
-.bi-medium {
-  font-size: 20px;
-}
-.bi-large {
-  font-size: 24px;
 }

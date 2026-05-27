@@ -1,23 +1,51 @@
-<div class="manage-teams row p-2">
-  <div class="col-12">
-    <form [formGroup]="accommodationForm">
-      <formly-form
-        [form]="accommodationForm"
-        [fields]="accommodationFormFields"
-        [model]="accommodationFormlyModel"
-      ></formly-form>
-    </form>
-    <div class="d-flex justity-content-left">
-      <div class="m-1">
-        <button type="button" class="btn btn-secondary" (click)="close()">
-          {{ 'general.cancel' | translate }}
-        </button>
-      </div>
-      <div class="m-1">
-        <button type="button" class="btn btn-primary" (click)="updateAccommodation()">
-          {{ 'general.save' | translate }}
-        </button>
-      </div>
+<div class="update-accommodation-slot">
+  <app-page-section-title [title]="'accommodations.management.update.button' | translate"></app-page-section-title>
+  <p [innerHTML]="'accommodations.management.update.description' | translate"></p>
+  <div class="d-flex align-items-center justify-content-end">
+    <div class="btn-group-equal">
+      <button type="submit" class="btn btn-primary" (click)="open(confirmation)">
+        <i class="bi bi-floppy2 me-2"></i>{{ 'general.update' | translate }}
+      </button>
+      <button type="button" class="btn btn-outline-secondary" (click)="close()">
+        {{ 'general.cancel' | translate }}
+      </button>
+    </div>
+  </div>
+
+  <form [formGroup]="accommodationForm">
+    <formly-form
+      [form]="accommodationForm"
+      [fields]="accommodationFormFields"
+      [model]="accommodationFormlyModel"
+    ></formly-form>
+  </form>
+  <div class="d-flex align-items-center">
+    <div class="btn-group-equal">
+      <button type="submit" class="btn btn-primary" (click)="open(confirmation)">
+        <i class="bi bi-floppy2 me-2"></i>{{ 'general.update' | translate }}
+      </button>
+      <button type="button" class="btn btn-outline-secondary" (click)="close()">
+        {{ 'general.cancel' | translate }}
+      </button>
     </div>
   </div>
 </div>
+
+<!-- Confirmation Modal -->
+<ng-template #confirmation let-modal>
+  <app-confirm-dialog
+    [titleLocalizationKey]="
+      accommodationForm.invalid
+        ? 'accommodations.management.update.confirmation.title.failure'
+        : 'accommodations.management.update.confirmation.title.success'
+    "
+    [errorModal]="accommodationForm.invalid ? true : false"
+    [confirmationButtonTextKey]="'general.update'"
+    (closeModal)="closeModal($event)"
+  >
+    <app-accommodations-confirmation-dialog
+      [formGroup]="accommodationForm"
+      [creationMode]="false"
+    ></app-accommodations-confirmation-dialog>
+  </app-confirm-dialog>
+</ng-template>

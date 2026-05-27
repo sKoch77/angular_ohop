@@ -1,0 +1,33 @@
+@import '../../../../../../../assets/styles/variables.scss';
+
+.create-article-slot {
+  border: 1px solid $CORPORATE-BLUE_GREY_2;
+  border-radius: 8px;
+  color: $CORPORATE-BLUE_GREY_2;
+  font-size: 15px;
+  background: rgba($CORPORATE-DARK-BLUE-1, 0.72);
+  backdrop-filter: blur(18px);
+  padding: 20px;
+
+  .btn-group-equal {
+    display: inline-flex;
+    gap: 0.25rem;
+
+    .btn {
+      min-width: 250px;
+      white-space: nowrap;
+      text-align: center;
+      font-size: 13px !important;
+      font-family: 'Segoe UI', system-ui, sans-serif !important;
+    }
+
+    @media (max-width: 880px) {
+      flex-direction: column;
+      width: 100%;
+
+      .btn {
+        min-width: 100%;
+      }
+    }
+  }
+}

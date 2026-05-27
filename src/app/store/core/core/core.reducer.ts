@@ -11,8 +11,6 @@ import {
   deleteRaceRegistrationSuccessful,
   loadConfigurations,
   loadConfigurationsSuccessful,
-  loadImageNameList,
-  loadImageNameListSuccessful,
   loadRaceRegistrationByUser,
   loadRaceRegistrationByUserFail,
   loadRaceRegistrationByUserSuccessful,
@@ -48,7 +46,6 @@ export const initialConfigurationState: ConfigurationState = {
 
 export interface CoreState {
   configuration: ConfigurationState;
-  image_name_list?: string[];
   user?: User;
   loading: boolean;
   error?: HttpError;
@@ -64,7 +61,6 @@ export const coreReducer = createReducer(
   initialState,
   setLoadingOn(
     loadConfigurations,
-    loadImageNameList,
     loadRaceRegistrations,
     loadRaceRegistrationByUser,
     updateRaceRegistration,
@@ -72,7 +68,6 @@ export const coreReducer = createReducer(
   ),
   unsetLoadingAndErrorOn(
     loadConfigurationsSuccessful,
-    loadImageNameListSuccessful,
     loadRaceRegistrationsSuccessful,
     loadRaceRegistrationByUserSuccessful,
     updateRaceRegistrationSuccessful,
@@ -94,14 +89,6 @@ export const coreReducer = createReducer(
     return {
       ...state,
       configuration: config ? (config as ConfigurationState) : initialConfigurationState,
-    };
-  }),
-  on(loadImageNameListSuccessful, (state, action): CoreState => {
-    const list = action.payload.list;
-
-    return {
-      ...state,
-      image_name_list: list ? [...list] : [],
     };
   }),
   on(setLanguage, (state, action): CoreState => {

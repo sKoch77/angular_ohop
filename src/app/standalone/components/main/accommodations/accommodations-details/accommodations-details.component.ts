@@ -12,12 +12,13 @@ import { ImageComponent } from '../../../general/image/image.component';
   imports: [CommonModule, TranslateModule, ImageComponent],
 })
 export class AccommodationsDetailsComponent {
+  readonly imagePathPrefix = 'accommodations/';
   @Input() accommodation!: Accommodations;
 
   constructor(private translateService: TranslateService) {}
 
   getDescription(): string {
-    return this.translateService.currentLang === 'en_US'
+    return this.translateService.getCurrentLang() === 'en_US'
       ? this.accommodation.description_en
       : this.accommodation.description_de;
   }

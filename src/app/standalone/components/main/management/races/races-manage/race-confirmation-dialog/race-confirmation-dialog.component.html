@@ -1,0 +1,82 @@
+<div class="d-flex flex-column justify-content-center align-items-start mt-2">
+  @if (formGroup.valid) {
+    <p
+      class="question"
+      [innerHTML]="
+        mode === 'create'
+          ? ('races.management.create.modal.description' | translate: { year: formGroup.get('year')?.value })
+          : mode === 'update'
+            ? ('races.management.update.modal.description' | translate: { year: formGroup.get('year')?.value })
+            : ('races.management.publish.modal.description' | translate: { year: formGroup.get('year')?.value })
+      "
+    ></p>
+    <h4>{{ 'races.management.form.general.subtitle' | translate }}:</h4>
+  }
+
+  <ul class="list-unstyled">
+    @if (formGroup.get('day')?.invalid) {
+      <li
+        class="text-danger list-element"
+        [innerHTML]="'general.form.invalid' | translate: { label: ('races.create.day.label' | translate) }"
+      ></li>
+    } @else {
+      @if (formGroup.get('day')?.value) {
+        <li class="list-element">
+          <strong>{{ 'races.create.day.label' | translate }}:</strong
+          ><span class="value">{{ formGroup.get('day')?.value }}</span>
+        </li>
+      }
+    }
+    @if (formGroup.get('location')?.invalid) {
+      <li
+        class="text-danger list-element"
+        [innerHTML]="'general.form.invalid' | translate: { label: ('races.create.location.label' | translate) }"
+      ></li>
+    } @else {
+      @if (formGroup.get('location')?.value) {
+        <li class="list-element">
+          <strong>{{ 'races.create.location.label' | translate }}:</strong
+          ><span class="value">{{ formGroup.get('location')?.value }}</span>
+        </li>
+      }
+    }
+
+    <!--optional values-->
+    @if (formGroup.get('createArticle')?.value) {
+      <li class="list-element">
+        <strong>{{ 'races.create.article.label' | translate }}:</strong
+        ><span class="value">{{ formGroup.get('createArticle')?.value }}</span>
+      </li>
+    }
+    @if (formGroup.get('sendAnnouncementEmail')?.value) {
+      <li class="list-element">
+        <strong>{{ 'races.create.announcement-email.label' | translate }}:</strong
+        ><span class="value">{{ formGroup.get('sendAnnouncementEmail')?.value }}</span>
+      </li>
+    }
+    @if (formGroup.get('year')?.value) {
+      <li class="list-element">
+        <strong>{{ 'races.create.year.label' | translate }}:</strong
+        ><span class="value">{{ formGroup.get('year')?.value }}</span>
+      </li>
+    }
+    @if (formGroup.get('description_de')?.value) {
+      <li class="list-element">
+        <strong>{{ 'races.create.description-de.label' | translate }}:</strong
+        ><span class="value">{{ formGroup.get('description_de')?.value }}</span>
+      </li>
+    }
+    @if (formGroup.get('description_en')?.value) {
+      <li class="list-element">
+        <strong>{{ 'races.create.description-en.label' | translate }}:</strong
+        ><span class="value">{{ formGroup.get('description_en')?.value }}</span>
+      </li>
+    }
+    @if (formGroup.get('distance')?.value) {
+      <li class="list-element">
+        <strong>{{ 'races.create.distance.label' | translate }}:</strong
+        ><span class="value">{{ formGroup.get('distance')?.value }}</span>
+      </li>
+    }
+  </ul>
+</div>

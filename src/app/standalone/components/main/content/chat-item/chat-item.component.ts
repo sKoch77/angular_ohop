@@ -40,8 +40,6 @@ export class ChatItemComponent implements OnInit {
   }
 
   getBackgroundColor(): string {
-    // lighten($CORPORATE-BLUE_1, item.deep * 5%) - HSL-basiert wie SCSS
-    // $CORPORATE-BLUE_1 = #0a1628 = hsl(216, 60%, 10%)
     const baseH = 216;
     const baseS = 60;
     const baseL = 10;

@@ -1,6 +1,6 @@
 .page-container {
   min-height: 100vh;
-  background: rgb(6, 13, 26);
+  background: $CORPORATE-DARK-BLUE-3;
   font-family: 'Segoe UI', system-ui, sans-serif;
   padding-top: 70px;
 }
@@ -9,45 +9,6 @@
   padding-left: 5%;
   padding-right: 5%;
   padding-top: 72px;
-
-  .content-wrapper {
-    max-width: 1200px;
-    margin: 0 auto;
-
-    .section-header {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 14px;
-
-      .prefix {
-        width: 32px;
-        height: 2px;
-        background: $CORPORATE-PRIMARY;
-      }
-    }
-
-    h2 {
-      color: $CORPORATE-WHITE;
-      margin: 0px;
-      font-size: clamp(22px, 4vw, 32px);
-      font-weight: 700;
-      line-height: 1.2;
-    }
-  }
-
-  .section-header {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    margin-bottom: 14px;
-
-    .prefix {
-      width: 32px;
-      height: 2px;
-      background: $CORPORATE-PRIMARY;
-    }
-  }
 
   h2 {
     color: $CORPORATE-WHITE;

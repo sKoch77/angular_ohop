@@ -1,11 +1,7 @@
-<div class="modal-body">
-  <p [innerHTML]="'projects.delete.modal.description' | translate: { title: project.title }"></p>
-</div>
-<div class="modal-footer">
-  <button type="button" class="btn btn-secondary" (click)="closeDeleteModal()">
-    {{ 'general.no' | translate }}
-  </button>
-  <button type="button" class="btn btn-primary" (click)="deleteProject()">
-    {{ 'general.yes' | translate }}
-  </button>
-</div>
+<app-confirm-dialog
+  [innerHtmlTextLocalization]="'projects.delete.modal.description' | translate: { title: project.title }"
+  [confirmationButtonTextKey]="'general.yes'"
+  [cancelButtonTextKey]="'general.no'"
+  (closeModal)="confirmProjectDeletion($event)"
+>
+</app-confirm-dialog>

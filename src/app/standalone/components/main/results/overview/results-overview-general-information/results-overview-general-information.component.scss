@@ -10,9 +10,9 @@
 }
 
 .result-text-container {
-  background: $CORPORATE-BLUE_1;
+  background: $CORPORATE-DARK-BLUE-1;
   backdrop-filter: blur(18px);
-  border: 1px solid rgba($CORPORATE-BLUE_GREY, 0.25);
+  border: 1px solid rgba($CORPORATE-BLUE_GREY_3, 0.25);
   border-left: none;
   border-radius: 16px;
   padding: 28px 32px;
@@ -27,7 +27,7 @@
     left: 0;
     bottom: 0;
     width: 4px;
-    background: linear-gradient($CORPORATE-PRIMARY, $CORPORATE-BLUE_1);
+    background: linear-gradient($CORPORATE-PRIMARY, $CORPORATE-DARK-BLUE-1);
     border-radius: 16px 0 0 16px;
   }
 
@@ -44,10 +44,10 @@
 }
 
 .result-slot {
-  background: $CORPORATE-BLUE_1;
-  color: $CORPORATE-GREY_1;
+  background: $CORPORATE-DARK-BLUE-1;
+  color: $CORPORATE-BLUE_GREY_2;
   backdrop-filter: blur(18px);
-  border: 1px solid rgba($CORPORATE-BLUE_GREY, 0.135);
+  border: 1px solid rgba($CORPORATE-BLUE_GREY_3, 0.135);
   border-radius: 16px;
   padding: 24px 24px;
   margin-left: 10px;
@@ -75,7 +75,7 @@
 .podium-container {
   background: rgba(0, 15, 40, 0.72);
   backdrop-filter: blur(18px);
-  border: 1px solid rgba($CORPORATE-BLUE_GREY, 0.135);
+  border: 1px solid rgba($CORPORATE-BLUE_GREY_3, 0.135);
   border-radius: 16px;
   padding: 32px 24px 0px;
   position: relative;
@@ -167,7 +167,7 @@
     }
     .podium-time {
       font-size: 14px;
-      color: $CORPORATE-GREY_1;
+      color: $CORPORATE-BLUE_GREY_2;
     }
   }
 }

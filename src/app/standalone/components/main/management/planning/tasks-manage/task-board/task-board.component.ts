@@ -1,32 +1,23 @@
-import { CdkDropList, CdkDragDrop, transferArrayItem } from '@angular/cdk/drag-drop';
+import { CdkDragDrop, CdkDropList, transferArrayItem } from '@angular/cdk/drag-drop';
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, TemplateRef, Input, DestroyRef } from '@angular/core';
+import { Component, DestroyRef, Input, OnInit, TemplateRef } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NgbModal, NgbOffcanvas } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateModule } from '@ngx-translate/core';
-import { TasksFacade } from '../../../../../../../core/facades/tasks.facade';
-import { Task } from '../../../../../../../models/tasks/tasks.model';
-import { TaskDeleteComponent } from '../task-delete/task-delete.component';
-import { TaskFormComponent } from '../task-form/task-form.component';
-import { TaskItemComponent } from '../task-item/task-item.component';
-import { ProjectNotesComponent } from '../../projects-manage/project-notes/project-notes.component';
 import { map, Observable } from 'rxjs';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { TasksFacade } from '../../../../../../../core/facades/tasks.facade';
 import { Project } from '../../../../../../../models/projects/projects.model';
+import { Task } from '../../../../../../../models/tasks/tasks.model';
+import { ProjectNotesComponent } from '../../projects-manage/project-notes/project-notes.component';
+import { TaskCreateComponent } from '../task-create/task-create.component';
+import { TaskItemComponent } from '../task-item/task-item.component';
 
 @Component({
   selector: 'app-task-board',
   standalone: true,
   templateUrl: './task-board.component.html',
   styleUrls: ['./task-board.component.scss'],
-  imports: [
-    CdkDropList,
-    CommonModule,
-    TranslateModule,
-    TaskDeleteComponent,
-    TaskFormComponent,
-    TaskItemComponent,
-    ProjectNotesComponent,
-  ],
+  imports: [CdkDropList, CommonModule, TranslateModule, TaskCreateComponent, TaskItemComponent, ProjectNotesComponent],
 })
 export class TaskBoardComponent implements OnInit {
   @Input() tasks$!: Observable<Task[]>;

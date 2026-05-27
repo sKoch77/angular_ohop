@@ -1,0 +1,24 @@
+<div class="create-project-slot">
+  <app-page-section-title [title]="'projects.button.create' | translate"></app-page-section-title>
+
+  <form [formGroup]="projectForm">
+    <formly-form [form]="projectForm" [fields]="projectFields" [model]="projectModel"></formly-form>
+  </form>
+  <div class="d-flex align-items-center">
+    <div class="btn-group-equal">
+      <button type="submit" class="btn btn-primary" (click)="open(confirmation)">
+        <i class="bi bi-floppy2 me-2"></i>{{ 'general.create' | translate }}
+      </button>
+      <button type="button" class="btn btn-outline-secondary" (click)="close()">
+        {{ 'general.cancel' | translate }}
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirmation Modal -->
+<ng-template #confirmation let-modal>
+  <app-confirm-dialog [confirmationButtonTextKey]="'general.create'" (closeModal)="submit($event)">
+    <p [innerHTML]="'projects.create.modal.description' | translate: { title: projectModel.title }" class="m-3"></p>
+  </app-confirm-dialog>
+</ng-template>

@@ -2,7 +2,8 @@
   <app-page-header
     [activePage]="'nav.race'"
     [title]="'race.organizational.header'"
-    [description]="'race.organizational.description'">
+    [description]="'race.organizational.description'"
+  >
   </app-page-header>
   <!-- team registration and status section -->
   <section id="registration-section" class="section-container">
@@ -22,67 +23,10 @@
       <app-rules></app-rules>
     </app-page-section>
   </section>
-   <!-- journey section -->
+  <!-- journey section -->
   <section id="journey-section" class="section-container">
     <app-page-section subtitle="general.navigation">
       <app-journey></app-journey>
     </app-page-section>
   </section>
 </div>
-<!-- <div class="organizational-container p-2">
-  <h1 class="pt-2 main-content-heading text-center">{{ 'race.organizational.header' | translate }}</h1>
-  <p class="font_roboto" [innerHTML]="'race.organizational.description' | translate"></p>
-  <hr class="div-spacer" />
-
-  <div *ngIf="race$ | async as race" class="row">
-    <div class="col-12">
-      <h4 class="main-content-heading text-center mb-3">{{ 'general.race-data' | translate }}</h4>
-    </div>
-    <div class="row">
-      <div class="col-md-4">
-        <div class="row">
-          <div class="col-6 text-end">
-            <i class="bi bi-calendar-date"></i>
-          </div>
-          <div class="col-6 text-display">
-            <ul class="list-unstyled">
-              <li>{{ race.day }}{{ race.year }}</li>
-              <li class="description-text">{{ 'general.date' | translate }}</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-4">
-        <div class="row">
-          <div class="col-6 text-end">
-            <i class="bi bi-geo-fill"></i>
-          </div>
-          <div class="col-6 text-display">
-            <ul class="list-unstyled">
-              <li>{{ race.location }}</li>
-              <li class="description-text">{{ 'general.event-location' | translate }}</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-      <div *ngIf="attendees$ | async as attendees" class="col-md-4">
-        <div class="row">
-          <div class="col-6 text-end">
-            <i class="bi bi-megaphone"></i>
-          </div>
-          <div class="col-6 text-display">
-            <ul class="list-unstyled">
-              <li>{{ attendees }}</li>
-              <li class="description-text">{{ 'race.tender.participants.label' | translate }}</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-    <hr class="div-spacer" />
-    <app-race-registration [userId]="userId" id="registration-section" [openForm]="openForm"></app-race-registration>
-  </div>
-  <app-tender id="tender-section"></app-tender>
-  <app-rules id="rules-section"></app-rules>
-  <app-journey id="journey-section"></app-journey>
-</div> -->

@@ -1,4 +1,4 @@
 <div class="subheader-title mb-3">
   <div class="prefix"></div>
-  <div class="subheader-text">{{ title | translate }}</div>
+  <div class="subheader-text" [innerHTML]="title | translate: titleAttachment"></div>
 </div>

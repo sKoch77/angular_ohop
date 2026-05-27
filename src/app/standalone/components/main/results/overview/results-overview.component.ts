@@ -70,7 +70,6 @@ export class ResultsOverviewComponent implements OnInit {
   }
 
   getRaceImages$(): Observable<{ srcUrl: string; previewUrl: string }[]> {
-    console.log('loadImages()');
     return this.accountFacade.getRacePictures(this.race?.year?.toString() || '');
   }
 

@@ -1,26 +1,38 @@
-<div class="row p-4 chat-entry-create">
-  <div>
-    <form [formGroup]="createArticlesForm">
-      <formly-form
-        [form]="createArticlesForm"
-        [fields]="createArticlesFields"
-        [model]="createArticlesModel"
-      ></formly-form>
-    </form>
+<div class="create-article-slot">
+  <app-page-section-title [title]="'articles.management.create.title' | translate"></app-page-section-title>
+  <p [innerHTML]="'articles.management.create.description' | translate"></p>
 
-    <button type="submit" class="btn btn-primary" (click)="open(confirmation)">
-      {{ 'general.create' | translate }}
-    </button>
+  <form [formGroup]="createArticlesForm">
+    <formly-form
+      [form]="createArticlesForm"
+      [fields]="createArticlesFields"
+      [model]="createArticlesModel"
+    ></formly-form>
+  </form>
+  <div class="d-flex align-items-center">
+    <div class="btn-group-equal">
+      <button type="submit" class="btn btn-primary" (click)="open(confirmation)">
+        <i class="bi bi-floppy2 me-2"></i>{{ 'general.create' | translate }}
+      </button>
+      <button type="button" class="btn btn-outline-secondary" (click)="close()">
+        {{ 'general.cancel' | translate }}
+      </button>
+    </div>
   </div>
-
-  <!-- Confirmation Modal -->
-  <ng-template #confirmation let-modal>
-    <app-confirm-dialog-new
-      [textLocalizationKey]="
-        createArticlesForm.invalid ? 'general.form.invalid.description' : 'general.confirmation.text'
-      "
-      [errorModal]="createArticlesForm.invalid ? true : false"
-      (closeModal)="submit($event)"
-    ></app-confirm-dialog-new>
-  </ng-template>
 </div>
+
+<!-- Confirmation Modal -->
+<ng-template #confirmation let-modal>
+  <app-confirm-dialog
+    [titleLocalizationKey]="
+      createArticlesForm.invalid
+        ? 'articles.management.create.confirmation.title.failure'
+        : 'articles.management.create.confirmation.title.success'
+    "
+    [errorModal]="createArticlesForm.invalid ? true : false"
+    [confirmationButtonTextKey]="'general.create'"
+    (closeModal)="closeModal($event)"
+  >
+    <app-article-create-confirmation-dialog [formGroup]="createArticlesForm"></app-article-create-confirmation-dialog>
+  </app-confirm-dialog>
+</ng-template>

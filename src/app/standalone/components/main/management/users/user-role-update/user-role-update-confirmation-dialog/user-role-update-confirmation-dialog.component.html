@@ -1,0 +1,15 @@
+<div class="d-flex flex-column justify-content-center align-items-start mt-2">
+  @if (formGroup.valid) {
+    <p [innerHTML]="'users.management.edit.confirmation.modal.question' | translate"></p>
+    <h4>{{ 'general.form.data' | translate }}:</h4>
+  }
+
+  <ul class="list-unstyled">
+    <li class="list-element">
+      <strong>Customer:</strong><span class="value">{{ formGroup.get('customer')?.value }}</span>
+    </li>
+    <li class="list-element">
+      <strong>Member:</strong><span class="value">{{ formGroup.get('member')?.value }}</span>
+    </li>
+  </ul>
+</div>

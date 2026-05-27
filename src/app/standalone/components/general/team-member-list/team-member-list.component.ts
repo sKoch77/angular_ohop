@@ -1,19 +1,19 @@
 import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Input, OnInit, Output, TemplateRef } from '@angular/core';
 import { FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { RacesFacade } from '../../../../core/facades/races.facade';
 import { MembersFormlyModel } from '../../../../models/formly/registrations/members-formly.model';
 import { RaceRegistration } from '../../../../models/race-registrations/race-registrations.model';
-import { RacesFacade } from '../../../../core/facades/races.facade';
-import { ConfirmDialogNewComponent } from '../confirm-dialog/confirm-dialog-new.component';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { ConfirmDialogComponent } from '../confirm-dialog/confirm-dialog.component';
 
 @Component({
   selector: 'app-team-member-list',
   standalone: true,
   templateUrl: './team-member-list.component.html',
-  imports: [ConfirmDialogNewComponent, CommonModule, FormsModule, ReactiveFormsModule, FormlyModule, TranslateModule],
+  imports: [ConfirmDialogComponent, CommonModule, FormsModule, ReactiveFormsModule, FormlyModule, TranslateModule],
 })
 export class TeamMemberListComponent implements OnInit {
   @Input() currentRaceRegistration!: RaceRegistration;

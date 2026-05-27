@@ -11,7 +11,7 @@
   .tender-content-wrapper {
     background: rgba($CORPORATE-DARK-BLUE-1, 0.72);
     backdrop-filter: blur(18px);
-    border: 1px solid rgba($CORPORATE-BLUE_GREY, 0.18);
+    border: 1px solid rgba($CORPORATE-BLUE_GREY_3, 0.18);
     border-radius: 5px;
     overflow: hidden;
   }
@@ -19,7 +19,7 @@
   .tender-content-row {
     display: grid;
     grid-template-columns: 25% 75%;
-    border-bottom: 1px solid rgba($CORPORATE-BLUE_GREY, 0.08);
+    border-bottom: 1px solid rgba($CORPORATE-BLUE_GREY_3, 0.08);
 
     @media (max-width: 767px) {
       grid-template-columns: 1fr;
@@ -28,7 +28,7 @@
 
   .left-column {
     padding: 16px 24px;
-    border-right: 1px solid rgba($CORPORATE-BLUE_GREY, 0.08);
+    border-right: 1px solid rgba($CORPORATE-BLUE_GREY_3, 0.08);
     background: $CORPORATE-DARK-BLUE-1;
     color: $CORPORATE-PRIMARY;
     font-size: 13px;
@@ -36,13 +36,13 @@
 
     @media (max-width: 767px) {
       border-right: none;
-      border-bottom: 1px solid rgba($CORPORATE-BLUE_GREY, 0.08);
+      border-bottom: 1px solid rgba($CORPORATE-BLUE_GREY_3, 0.08);
     }
   }
 
   .right-column {
     padding: 16px 24px;
-    color: $CORPORATE-GREY_1;
+    color: $CORPORATE-BLUE_GREY_2;
     font-size: 14px;
     line-height: 1.6;
     word-wrap: break-word;

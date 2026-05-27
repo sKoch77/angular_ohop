@@ -31,16 +31,25 @@ export class TasksModel {
           type: 'text',
           label: this.getTranslation('tasks.form.title.label'),
         },
+        validation: {
+          messages: {
+            pattern: this.getTranslation('tasks.form.title.validation-message'),
+          },
+        },
       },
       {
         key: 'content',
-        type: 'tinyMCE',
-        className: 'col-12',
+        type: 'textarea',
         props: {
           label: this.getTranslation('tasks.form.content.label'),
           placeholder: this.getTranslation('tasks.form.content.placeholder'),
           required: true,
           rows: 5,
+        },
+        validation: {
+          messages: {
+            pattern: this.getTranslation('tasks.form.content.validation-message'),
+          },
         },
       },
       {
@@ -51,6 +60,11 @@ export class TasksModel {
           required: true,
           type: 'text',
           label: this.getTranslation('tasks.form.members.label'),
+        },
+        validation: {
+          messages: {
+            pattern: this.getTranslation('tasks.form.members.validation-message'),
+          },
         },
       },
     ];

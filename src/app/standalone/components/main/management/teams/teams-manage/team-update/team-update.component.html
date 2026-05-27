@@ -1,24 +1,36 @@
-<div class="modal-header background-color-corporate-light-brown">
-  <h4
-    class="modal-title"
-    id="modal-basic-title"
-    [innerHTML]="'teams.management.component.update.title' | translate: { name: team.name }"
-  ></h4>
-</div>
+<div class="update-team-slot">
+  <app-page-section-title
+    [title]="'teams.management.component.update.title' | translate: { name: team.name }"
+  ></app-page-section-title>
+  <p [innerHTML]="'teams.management.component.update.description' | translate"></p>
 
-<div class="manage-teams row p-2">
-  <div class="col-12">
-    <form [formGroup]="teamForm">
-      <formly-form [form]="teamForm" [fields]="teamFields" [model]="teamModel"></formly-form>
-    </form>
+  <form [formGroup]="teamForm">
+    <formly-form [form]="teamForm" [fields]="teamFields" [model]="teamModel"></formly-form>
+  </form>
+  <div class="d-flex align-items-center">
+    <div class="btn-group-equal">
+      <button type="submit" class="btn btn-primary" (click)="open(confirmation)">
+        <i class="bi bi-floppy2 me-2"></i>{{ 'general.update' | translate }}
+      </button>
+      <button type="button" class="btn btn-outline-secondary" (click)="close()">
+        {{ 'general.cancel' | translate }}
+      </button>
+    </div>
   </div>
 </div>
 
-<div class="modal-footer background-color-corporate-light-brown">
-  <button type="button" class="btn btn-secondary" (click)="closeUpdateModal()">
-    {{ 'general.cancel' | translate }}
-  </button>
-  <button type="button" class="btn btn-primary" (click)="updateTeam()">
-    {{ 'general.save' | translate }}
-  </button>
-</div>
+<!-- Confirmation Modal -->
+<ng-template #confirmation let-modal>
+  <app-confirm-dialog
+    [titleLocalizationKey]="
+      teamForm.invalid
+        ? 'teams.management.update.confirmation.title.failure'
+        : 'teams.management.update.confirmation.title.success'
+    "
+    [errorModal]="teamForm.invalid ? true : false"
+    [confirmationButtonTextKey]="'general.update'"
+    (closeModal)="closeModal($event)"
+  >
+    <app-team-confirmation-dialog [formGroup]="teamForm" [creationMode]="false"></app-team-confirmation-dialog>
+  </app-confirm-dialog>
+</ng-template>

@@ -1,0 +1,78 @@
+<div class="d-flex flex-column justify-content-center align-items-start mt-2">
+  @if (formGroup.valid) {
+    <p
+      [innerHTML]="
+        creationMode
+          ? ('teams.management.create.modal.description' | translate: { name: formGroup.get('name')?.value })
+          : ('teams.management.update.modal.description' | translate: { name: formGroup.get('name')?.value })
+      "
+    ></p>
+    <h4>{{ 'general.form.data' | translate }}:</h4>
+  }
+
+  <ul class="list-unstyled">
+    @if (formGroup.get('name')?.invalid) {
+      <li
+        class="text-danger"
+        [innerHTML]="'teams.management.form.invalid' | translate: { label: ('teams.name' | translate) }"
+      ></li>
+    } @else {
+      @if (formGroup.get('name')?.value) {
+        <li>
+          <strong>{{ 'teams.name' | translate }}:</strong><span class="value">{{ formGroup.get('name')?.value }}</span>
+        </li>
+      }
+    }
+    @if (formGroup.get('club')?.invalid) {
+      <li
+        class="text-danger"
+        [innerHTML]="'teams.management.form.invalid' | translate: { label: ('teams.club' | translate) }"
+      ></li>
+    } @else {
+      @if (formGroup.get('club')?.value) {
+        <li>
+          <strong>{{ 'teams.club' | translate }}:</strong><span class="value">{{ formGroup.get('club')?.value }}</span>
+        </li>
+      }
+    }
+    @if (formGroup.get('contact')?.invalid) {
+      <li
+        class="text-danger"
+        [innerHTML]="'teams.management.form.invalid' | translate: { label: ('teams.contact' | translate) }"
+      ></li>
+    } @else {
+      @if (formGroup.get('contact')?.value) {
+        <li>
+          <strong>{{ 'teams.contact' | translate }}:</strong
+          ><span class="value">{{ formGroup.get('contact')?.value }}</span>
+        </li>
+      }
+    }
+    @if (formGroup.get('homepage')?.invalid) {
+      <li
+        class="text-danger"
+        [innerHTML]="'teams.management.form.invalid' | translate: { label: ('teams.homepage' | translate) }"
+      ></li>
+    } @else {
+      @if (formGroup.get('homepage')?.value) {
+        <li>
+          <strong>{{ 'teams.homepage' | translate }}:</strong
+          ><span class="value">{{ formGroup.get('homepage')?.value }}</span>
+        </li>
+      }
+    }
+    @if (formGroup.get('arrivalDistance')?.invalid) {
+      <li
+        class="text-danger"
+        [innerHTML]="'teams.management.form.invalid' | translate: { label: ('teams.arrivalDistance' | translate) }"
+      ></li>
+    } @else {
+      @if (formGroup.get('arrivalDistance')?.value) {
+        <li>
+          <strong>{{ 'teams.arrivalDistance' | translate }}:</strong
+          ><span class="value">{{ formGroup.get('arrivalDistance')?.value }}</span>
+        </li>
+      }
+    }
+  </ul>
+</div>

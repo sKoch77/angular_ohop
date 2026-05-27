@@ -14,11 +14,11 @@
         <tr>
           <th scope="col" class="sortable" (click)="sortBy('headline')" style="cursor: pointer">
             {{ 'articles.table.column.headline' | translate }}
-            <i class="bi" [ngClass]="getSortIcon('headline')" class="ms-1 color-corporate-grey"></i>
+            <i class="bi" [ngClass]="getSortIcon('headline')" class="sorting-icon"></i>
           </th>
           <th scope="col" class="sortable" (click)="sortBy('creationDate')" style="cursor: pointer">
             {{ 'articles.table.column.creation-date' | translate }}
-            <i class="bi" [ngClass]="getSortIcon('creationDate')" class="ms-1 color-corporate-grey"></i>
+            <i class="bi" [ngClass]="getSortIcon('creationDate')" class="sorting-icon"></i>
           </th>
           <th scope="col">{{ 'general.actions' | translate }}</th>
         </tr>
@@ -33,8 +33,8 @@
             <td>
               <button
                 type="button"
-                class="btn btn-link trash-color"
-                (click)="deleteArticle(article.id)"
+                class="btn btn-link button-icon"
+                (click)="open(deleteArticle, article)"
                 title="{{ 'general.delete' | translate }}"
               >
                 <i class="bi bi-trash3"></i>
@@ -76,3 +76,16 @@
     </div>
   </div>
 </div>
+
+<!-- Delete Modal -->
+<ng-template #deleteArticle let-modal>
+  <app-confirm-dialog
+    [innerHtmlTextLocalization]="
+      'articles.management.delete.confirmation.modal.question' | translate: { title: selectedArticle.headline_de }
+    "
+    [confirmationButtonTextKey]="'general.yes'"
+    [cancelButtonTextKey]="'general.no'"
+    (closeModal)="confirmArticleDeletion($event)"
+  >
+  </app-confirm-dialog>
+</ng-template>

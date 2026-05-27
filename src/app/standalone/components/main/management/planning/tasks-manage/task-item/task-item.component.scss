@@ -1,0 +1,44 @@
+@import '../../../../../../../../assets/styles/variables';
+
+.task-wrapper {
+  border: solid 1px $CORPORATE-PRIMARY;
+  background: $CORPORATE-LIGHT_BROWN_5;
+  border-radius: 4px;
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+
+.task-tile {
+  background-color: $CORPORATE-LIGHT_BROWN_5;
+  border: 1px solid $CORPORATE-DARK-BLUE-1;
+  border-radius: 0.25rem;
+  cursor: move;
+  margin: 2px;
+
+  h5 {
+    font-family: $CORPORATE-FONT-RIGHTEOUS;
+    color: $CORPORATE-BLACK;
+    padding: 0;
+    margin: 0;
+  }
+}
+
+.task-button-group {
+  color: $CORPORATE-PRIMARY !important;
+  font-size: 14px !important;
+
+  .btn {
+    color: inherit !important;
+    font-size: inherit !important;
+
+    &:hover {
+      color: $CORPORATE-DARK-BLUE-1 !important;
+    }
+  }
+}
+
+.badge {
+  font-size: 18px !important;
+  color: $CORPORATE-DARK-BLUE-1 !important;
+  font-weight: normal !important;
+}

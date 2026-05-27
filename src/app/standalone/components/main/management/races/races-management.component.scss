@@ -1,8 +1,5 @@
 @import '../../../../../../assets/styles/variables.scss';
 
-.race-management-container {
-  display: flex;
-  flex-direction: column;
-  margin-top: calc(var(--bs-navbar-height, 56px));
-  background-color: $CORPORATE-WHITE;
+.list-container {
+  padding-top: 20px !important;
 }

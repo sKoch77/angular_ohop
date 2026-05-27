@@ -1,22 +1,38 @@
-<div class="modal-header">
-  <h4
-    class="modal-title"
-    id="modal-basic-title"
-    [innerHTML]="'races.management.component.update.title' | translate: { year: currentRace.year }"
-  ></h4>
-</div>
-<div class="modal-body">
-  <div class="col-12">
-    <form [formGroup]="raceForm">
-      <formly-form [form]="raceForm" [fields]="raceFields" [model]="raceModel"></formly-form>
-    </form>
+<div class="publish-race-slot">
+  <app-page-section-title
+    [title]="'races.management.component.publish.title'"
+    [titleAttachment]="{ year: currentRace.year }"
+  ></app-page-section-title>
+  <p [innerHTML]="'races.management.description.publish' | translate"></p>
+
+  <form [formGroup]="raceForm">
+    <formly-form [form]="raceForm" [fields]="raceFields" [model]="raceModel"></formly-form>
+  </form>
+
+  <div class="d-flex align-items-center">
+    <div class="btn-group-equal">
+      <button type="submit" class="btn btn-primary" (click)="open(confirmation)">
+        <i class="bi bi-cake2 me-2"></i>{{ 'general.publish' | translate }}
+      </button>
+      <button type="button" class="btn btn-outline-secondary" (click)="close()">
+        {{ 'general.cancel' | translate }}
+      </button>
+    </div>
   </div>
 </div>
-<div class="modal-footer">
-  <button type="button" class="btn btn-primary" style="width: 150px" (click)="publish()" [disabled]="!validToPublish()">
-    {{ 'general.save' | translate }}
-  </button>
-  <button type="button" class="btn btn-secondary" style="width: 150px" (click)="closePublishModal()">
-    {{ 'general.cancel' | translate }}
-  </button>
-</div>
+
+<!-- Confirmation Modal -->
+<ng-template #confirmation let-modal>
+  <app-confirm-dialog
+    [titleLocalizationKey]="
+      raceForm.invalid
+        ? 'races.management.publish.confirmation.title.failure'
+        : 'races.management.publish.confirmation.title.success'
+    "
+    [errorModal]="raceForm.invalid ? true : false"
+    [confirmationButtonTextKey]="'general.publish'"
+    (closeModal)="closeModal($event)"
+  >
+    <app-race-confirmation-dialog [formGroup]="raceForm" [mode]="'publish'"></app-race-confirmation-dialog>
+  </app-confirm-dialog>
+</ng-template>

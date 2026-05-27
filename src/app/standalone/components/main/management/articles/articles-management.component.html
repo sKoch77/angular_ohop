@@ -1,52 +1,25 @@
-<div class="article-management-container p-2">
-  <h1 class="pt-2 main-content-heading text-center">{{ 'articles.management.title' | translate }}</h1>
-  <p [innerHTML]="'articles.management.description' | translate"></p>
+<div class="page-container">
+  <app-page-header
+    [activePage]="'articles.management.title'"
+    [title]="'articles.management.title'"
+    [description]="'articles.management.description'"
+  >
+    <button class="btn btn-outline-primary mt-4" type="button" (click)="toggleCreateArticlesComponent()">
+      <i class="bi bi-floppy2 me-2"></i>{{ 'articles.management.create.title' | translate }}
+    </button>
+  </app-page-header>
 
-  <ul class="nav nav-tabs">
-    <li class="nav-item">
-      <button class="nav-link" [ngClass]="{ active: isUploadTabActive }" (click)="activateUploadTab()">
-        {{ 'articles.management.file-upload.title' | translate }}
-      </button>
-    </li>
-    <li class="nav-item">
-      <button class="nav-link" [ngClass]="{ active: isDeleteTabActive }" (click)="activateDeleteTab()">
-        {{ 'articles.management.file-delete.title' | translate }}
-      </button>
-    </li>
-    <li class="nav-item">
-      <button class="nav-link" [ngClass]="{ active: isCreateTabActive }" (click)="activateCreateTab()">
-        {{ 'articles.management.create.title' | translate }}
-      </button>
-    </li>
-    <li class="nav-item">
-      <button class="nav-link" [ngClass]="{ active: isTableTabActive }" (click)="activateTableTab()">
-        {{ 'articles.management.table.title' | translate }}
-      </button>
-    </li>
-  </ul>
-
-  <ng-container *ngIf="isUploadTabActive">
-    <div class="article-content-container">
-      <p>{{ 'articles.management.file-upload.description' | translate }}</p>
-      <app-articles-file-upload></app-articles-file-upload>
-    </div>
-  </ng-container>
-  <ng-container *ngIf="isDeleteTabActive">
-    <div class="article-content-container">
-      <p>{{ 'articles.management.file-delete.description' | translate }}</p>
-      <app-articles-file-deletion></app-articles-file-deletion>
-    </div>
-  </ng-container>
-  <ng-container *ngIf="isCreateTabActive">
-    <div class="article-content-container">
-      <p>{{ 'articles.management.create.description' | translate }}</p>
-      <app-articles-create></app-articles-create>
-    </div>
-  </ng-container>
-  <ng-container *ngIf="isTableTabActive">
-    <div class="article-content-container">
-      <p>{{ 'articles.management.table.description' | translate }}</p>
+  @if (createArticlesVisible) {
+    <section class="section-container list-container">
+      <app-page-section [showDivider]="false">
+        <app-articles-create (terminated)="toggleCreateArticlesComponent()"></app-articles-create>
+      </app-page-section>
+    </section>
+  }
+  <!-- articles list section -->
+  <section class="section-container list-container">
+    <app-page-section subtitle="articles.management.table.title">
       <app-articles-list [articles$]="articles$"></app-articles-list>
-    </div>
-  </ng-container>
+    </app-page-section>
+  </section>
 </div>

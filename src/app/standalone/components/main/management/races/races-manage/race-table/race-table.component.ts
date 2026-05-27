@@ -1,16 +1,19 @@
-import { Component, Input, OnInit, TemplateRef } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
-import { BehaviorSubject, combineLatest, map, Observable, tap } from 'rxjs';
-import { Team } from '../../../../../../../models/teams/teams.model';
 import { CommonModule } from '@angular/common';
-import { NgbModal, NgbPaginationModule } from '@ng-bootstrap/ng-bootstrap';
-import { ManageTimeComponent } from './manage-time/manage-time.component';
-import { UnassignTeamComponent } from './unassign-team/unassign-team.component';
-import { ResultFacade } from '../../../../../../../core/facades/result.facade';
-import { Result } from '../../../../../../../models/results/results.model';
-import { TeamsFacade } from '../../../../../../../core/facades/teams.facade';
+import { Component, DestroyRef, Input, OnInit, TemplateRef } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormsModule } from '@angular/forms';
+import { NgbModal, NgbPaginationModule } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateModule } from '@ngx-translate/core';
+import { BehaviorSubject, combineLatest, filter, map, Observable, tap } from 'rxjs';
+import { RacesFacade } from '../../../../../../../core/facades/races.facade';
+import { ResultFacade } from '../../../../../../../core/facades/result.facade';
+import { TeamsFacade } from '../../../../../../../core/facades/teams.facade';
 import { Race } from '../../../../../../../models/races/races.model';
+import { Result } from '../../../../../../../models/results/results.model';
+import { Team } from '../../../../../../../models/teams/teams.model';
+import { ConfirmDialogComponent } from '../../../../../general/confirm-dialog/confirm-dialog.component';
+import { ManageTimeComponent } from './manage-time/manage-time.component';
+import { RaceTableHeaderComponent } from './race-table-header/race-table-header.component';
 
 @Component({
   selector: 'app-race-table',
@@ -23,7 +26,8 @@ import { Race } from '../../../../../../../models/races/races.model';
     NgbPaginationModule,
     TranslateModule,
     ManageTimeComponent,
-    UnassignTeamComponent,
+    ConfirmDialogComponent,
+    RaceTableHeaderComponent,
   ],
 })
 export class RaceTableComponent implements OnInit {
@@ -37,31 +41,37 @@ export class RaceTableComponent implements OnInit {
   filter = new FormControl('', { nonNullable: true });
   private pageSubject = new BehaviorSubject<number>(1);
 
-  selectedTeam$!: Observable<Team | undefined>;
+  selectedTeam!: Team;
   selectedResult!: Result;
   attendees: number = 0;
   results!: Result[];
   results$!: Observable<Result[]>;
 
+  openTimeSlot = false;
+
   constructor(
     private resultFacade: ResultFacade,
     private teamFacade: TeamsFacade,
-    private modalService: NgbModal
+    private racesFacade: RacesFacade,
+    private modalService: NgbModal,
+    private destroyRef: DestroyRef
   ) {}
 
   ngOnInit(): void {
-    this.results$ = this.resultFacade.results$(this.currentRace.id).pipe(
-      map(results => results.sort((a, b) => this.calculateTime(a.time) - this.calculateTime(b.time))),
-      tap(results => (this.attendees = results.length))
-    );
+    if (this.currentRace) {
+      this.results$ = this.resultFacade.results$(this.currentRace.id).pipe(
+        map(results => results.sort((a, b) => this.calculateTime(a.time) - this.calculateTime(b.time))),
+        tap(results => (this.attendees = results.length))
+      );
 
-    this.resultsOnPage$ = combineLatest([this.results$, this.pageSubject.asObservable()]).pipe(
-      map(([results, currentPage]) => {
-        const startIndex = (currentPage - 1) * this.pageSize;
-        const endIndex = currentPage * this.pageSize;
-        return results.slice(startIndex, endIndex);
-      })
-    );
+      this.resultsOnPage$ = combineLatest([this.results$, this.pageSubject.asObservable()]).pipe(
+        map(([results, currentPage]) => {
+          const startIndex = (currentPage - 1) * this.pageSize;
+          const endIndex = currentPage * this.pageSize;
+          return results.slice(startIndex, endIndex);
+        })
+      );
+    }
   }
 
   sortEntries(): void {
@@ -75,10 +85,27 @@ export class RaceTableComponent implements OnInit {
     return hours * 3600 + minutes * 60 + seconds;
   }
 
+  triggerTimeSlot(result?: Result) {
+    this.openTimeSlot = !this.openTimeSlot;
+    if (result) {
+      this.selectedResult = result;
+    }
+  }
+
   open(content: TemplateRef<unknown>, result: Result): void {
     this.selectedResult = result;
-    this.selectedTeam$ = this.teamFacade.getTeamById(result.teamId!);
-    this.modalService.open(content, { ariaLabelledBy: 'modal-basic-title', size: 'lg' });
+    this.teamFacade
+      .getTeamById(result.teamId!)
+      .pipe(
+        filter(team => !!team),
+        takeUntilDestroyed(this.destroyRef)
+      )
+      .subscribe(team => {
+        if (team) {
+          this.selectedTeam = team;
+        }
+      });
+    this.modalService.open(content, { centered: true });
   }
 
   onPageChange(page: number) {
@@ -88,5 +115,12 @@ export class RaceTableComponent implements OnInit {
   onPageSizeChange() {
     this.page = 1;
     this.pageSubject.next(1);
+  }
+
+  unassignSelectedTeam(confirmed: boolean): void {
+    if (confirmed && this.selectedResult?.id && this.selectedTeam) {
+      this.racesFacade.removeTeamFromRace(this.selectedTeam, this.selectedResult.id, this.currentRace.id);
+    }
+    this.modalService.dismissAll();
   }
 }

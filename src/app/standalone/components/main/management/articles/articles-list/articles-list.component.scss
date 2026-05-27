@@ -3,29 +3,92 @@
 .articles-list-container {
   display: flex;
   flex-direction: column;
-  background-color: $CORPORATE-LIGHT_BROWN_0;
+  background-color: $CORPORATE-DARK-BLUE-1;
+  border: 1px solid rgba($CORPORATE-BLUE_GREY_3, 0.22);
+  border-radius: 16px;
+}
+
+.table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: $CORPORATE-DARK-BLUE-1;
+  border: 1px solid rgba($CORPORATE-BLUE_GREY_3, 0.22);
+
+  --bs-table-bg: #{$CORPORATE-DARK-BLUE-1};
+  --bs-table-striped-bg: #{rgba($CORPORATE-BLUE_GREY_3, 0.1)};
+  --bs-table-border-color: #{rgba($CORPORATE-BLUE_GREY_3, 0.22)};
+
+  th,
+  td {
+    border-color: rgba($CORPORATE-BLUE_GREY_3, 0.22);
+  }
+
+  &.table-striped > tbody > tr:nth-of-type(odd) > * {
+    background-color: rgba($CORPORATE-WHITE, 0.95);
+    --bs-table-bg-type: transparent;
+    color: $CORPORATE-DARK-BLUE-1;
+    font-size: 18px;
+    vertical-align: middle;
+  }
+
+  &.table-striped > tbody > tr:nth-of-type(even) > * {
+    background-color: $CORPORATE-WHITE;
+    --bs-table-bg-type: transparent;
+    color: $CORPORATE-DARK-BLUE-1;
+    font-size: 18px;
+    vertical-align: middle;
+  }
+
+  // Border-Radius für Ecken
+  thead tr:first-child th:first-child {
+    border-top-left-radius: 16px;
+  }
+  thead tr:first-child th:last-child {
+    border-top-right-radius: 16px;
+  }
+  tbody tr:last-child td:first-child {
+    border-bottom-left-radius: 16px;
+  }
+  tbody tr:last-child td:last-child {
+    border-bottom-right-radius: 16px;
+  }
 }
 
 th {
-  font-family: $CORPORATE-FONT-BEBAS;
   color: $CORPORATE-PRIMARY;
-  font-size: 25px;
+  font-size: 20px;
   font-weight: lighter !important;
+  background: $CORPORATE-DARK-BLUE-1;
 }
 
-tr {
-  font-family: $CORPORATE-FONT-SAIRA;
-  font-size: 20px;
+.sorting-icon {
+  font-size: 18px;
+  color: $CORPORATE-BLUE_GREY_3;
+  margin-left: 2px;
+
+  &:hover {
+    color: $CORPORATE-PRIMARY;
+  }
+}
+
+.button-icon {
+  font-size: 18px;
+  color: $CORPORATE-PRIMARY;
+
+  &:hover {
+    color: $CORPORATE-BLUE_GREY_2;
+  }
 }
 
 ngb-pagination {
-  font-family: $CORPORATE-FONT-BEBAS !important;
   color: $CORPORATE-PRIMARY !important;
   font-weight: lighter !important;
 }
 
 ::ng-deep .pagination .page-item .page-link {
-  font-size: 20px !important;
+  font-size: 12px !important;
 }
 
 ::ng-deep .pagination .page-item.active .page-link {
@@ -44,26 +107,18 @@ ngb-pagination {
 
 .select-page-size {
   width: auto;
-  font-family: $CORPORATE-FONT-BEBAS;
   color: $CORPORATE-PRIMARY;
   font-weight: lighter !important;
-  font-size: 20px !important;
+  font-size: 12px !important;
 }
 
 label {
-  font-family: $CORPORATE-FONT-BEBAS;
-  font-weight: lighter !important;
+  color: $CORPORATE-BLUE_GREY_2;
+  font-size: 16px;
 }
 
 input#table-filtering-search {
-  font-family: $CORPORATE-FONT-SAIRA;
   color: $CORPORATE-PRIMARY;
-  font-size: 20px !important;
-}
-
-.trash-color {
-  color: $CORPORATE-DARK;
-  &:hover {
-    color: $CORPORATE-PRIMARY;
-  }
+  font-size: 14px !important;
+  border: 1px solid rgba($CORPORATE-BLUE_GREY_3, 0.22);
 }

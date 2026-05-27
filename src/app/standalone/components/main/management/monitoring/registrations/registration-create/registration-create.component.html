@@ -1,0 +1,40 @@
+<div class="create-registration-slot">
+  <app-page-section-title [title]="'race.registration.new.label' | translate"></app-page-section-title>
+  <p>{{ 'race.registration.form.member.description' | translate }}</p>
+
+  <form [formGroup]="raceRegistrationForm">
+    <formly-form
+      [form]="raceRegistrationForm"
+      [fields]="raceRegistrationFormFields"
+      [model]="raceRegistrationFormlyModel"
+    ></formly-form>
+  </form>
+  <div class="d-flex align-items-center">
+    <div class="btn-group-equal">
+      <button type="submit" class="btn btn-primary" (click)="open(confirmation)">
+        <i class="bi bi-floppy2 me-2"></i>{{ 'race.registration.form.submit.button' | translate }}
+      </button>
+      <button type="button" class="btn btn-outline-secondary" (click)="close()">
+        {{ 'general.cancel' | translate }}
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirmation Modal -->
+<ng-template #confirmation let-modal>
+  <app-confirm-dialog
+    [titleLocalizationKey]="
+      raceRegistrationForm.invalid
+        ? 'race.registration.confirmation.invalid.title'
+        : 'race.registration.confirmation.valid.title'
+    "
+    [errorModal]="raceRegistrationForm.invalid ? true : false"
+    [confirmationButtonTextKey]="'general.create'"
+    (closeModal)="closeModal($event)"
+  >
+    <app-registration-create-confirmation-dialog
+      [formGroup]="raceRegistrationForm"
+    ></app-registration-create-confirmation-dialog>
+  </app-confirm-dialog>
+</ng-template>

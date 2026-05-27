@@ -1,37 +1,19 @@
 // set theme specific variables
 @import 'variables';
 
-// styling header component
-@import 'component/header';
-
-// styling header component
-@import 'theme';
-
 // styling pages component
 @import 'component/pages';
 
 @import 'component/back-to-top';
 
-// styling results component
-@import 'component/results';
-
 // styling statistics component
 @import 'component/statistics';
-
-// styling teams component
-@import 'component/teams';
-
-// styling task-board component
-@import 'component/task-board';
 
 // styling cookies component
 @import 'component/cookies';
 
 // styling buttons
 @import 'component/buttons';
-
-// styling icons
-@import 'component/icons';
 
 // styling forms
 @import 'component/forms/race-registration-form';
@@ -54,17 +36,6 @@ body {
   color: $CORPORATE-BLACK;
 }
 
-.registration-info-link {
-  font-family: $CORPORATE-FONT-SAIRA;
-  text-decoration: none;
-  color: darken($CORPORATE-PRIMARY, 40%);
-
-  &:hover {
-    color: darken($CORPORATE-PRIMARY, 10%);
-    font-weight: bold;
-  }
-}
-
 .info-block {
   padding-left: 10px;
   padding-right: 10px;
@@ -78,16 +49,9 @@ body {
   width: fit-content;
 }
 
-.info-label {
-  padding-top: 10px;
-  color: $CORPORATE-PRIMARY;
-  font-size: 18px;
-  text-align: left;
-}
-
 .required-fields-note {
   font-size: 14px;
-  color: $CORPORATE-DARK;
+  color: $CORPORATE-DARK-BLUE-5;
   font-style: italic;
   font-family: $CORPORATE-FONT-SAIRA;
 }
@@ -103,16 +67,4 @@ body {
   color: $CORPORATE-PRIMARY;
   margin-top: 30px;
   margin-bottom: 30px;
-}
-
-.confirmation-dialog-header {
-  background-color: $CORPORATE-PRIMARY;
-  color: $CORPORATE-WHITE;
-  font-family: $CORPORATE-FONT-SAIRA;
-}
-
-.confirmation-dialog-validation-error-header {
-  background-color: $CORPORATE-RED;
-  font-family: $CORPORATE-FONT-SAIRA;
-  color: $CORPORATE-WHITE;
 }

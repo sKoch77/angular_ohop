@@ -1,0 +1,60 @@
+@import '../../../../../assets/styles/variables.scss';
+
+.confirmation-dialog-validation-error-header {
+  background-color: $CORPORATE-RED;
+  color: $CORPORATE-WHITE;
+}
+
+.confirmation-dialog-header {
+  background: $CORPORATE-DARK-BLUE-1;
+  color: $CORPORATE-WHITE;
+}
+
+.modal-header {
+  border-top-left-radius: 4px solid $CORPORATE-BLUE_GREY_4;
+  border-top-right-radius: 4px solid $CORPORATE-BLUE_GREY_4;
+  border-top: 1px solid $CORPORATE-BLUE_GREY_4;
+  border-left: 1px solid $CORPORATE-BLUE_GREY_4;
+  border-right: 1px solid $CORPORATE-BLUE_GREY_4;
+  border-bottom: none;
+  height: auto;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 10px;
+  overflow: hidden;
+}
+
+.modal-body {
+  background: $CORPORATE-DARK-BLUE-1;
+  border-top: none;
+  border-bottom: none;
+  border-left: 1px solid $CORPORATE-BLUE_GREY_4;
+  border-right: 1px solid $CORPORATE-BLUE_GREY_4;
+  font-size: 14px;
+  height: auto;
+  padding-left: 10px;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  margin-bottom: 0px;
+  color: $CORPORATE-BLUE_GREY_3;
+  max-height: calc(100vh - 200px);
+  overflow-y: auto;
+}
+
+.modal-footer {
+  background: $CORPORATE-DARK-BLUE-1;
+  border-bottom-left-radius: 4px solid $CORPORATE-BLUE_GREY_4;
+  border-bottom-right-radius: 4px solid $CORPORATE-BLUE_GREY_4;
+  border-top: none;
+  border-bottom: 1px solid $CORPORATE-BLUE_GREY_4;
+  border-left: 1px solid $CORPORATE-BLUE_GREY_4;
+  border-right: 1px solid $CORPORATE-BLUE_GREY_4;
+  height: auto;
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+.modal-title {
+  font-size: 19px;
+  color: $CORPORATE-WHITE;
+}

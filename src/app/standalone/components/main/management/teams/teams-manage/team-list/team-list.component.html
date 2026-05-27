@@ -1,0 +1,114 @@
+<div class="teams-list-container">
+  @if (openUpdateSlot && selectedTeam) {
+    <div class="m-2">
+      <app-update-team [team]="selectedTeam" (closeSlot)="triggerUpdateSlot()"></app-update-team>
+    </div>
+  }
+  <div class="m-2">
+    <label for="table-filtering-search" class="col-xs-3 col-sm-auto col-form-label"
+      >{{ 'teams.management.search.filter.placeholder' | translate }}:</label
+    >
+    <div class="col-xs-3 col-sm-auto">
+      <input id="table-filtering-search" class="form-control" type="text" [formControl]="filter" />
+    </div>
+  </div>
+
+  <div class="mx-2 mt-2">
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th scope="col" class="sortable" (click)="sortBy('name')" style="cursor: pointer">
+            {{ 'teams.management.table.header.name' | translate }}
+            <i class="bi" [ngClass]="getSortIcon('name')" class="sorting-icon"></i>
+          </th>
+          <th scope="col" class="sortable" (click)="sortBy('club')" style="cursor: pointer">
+            {{ 'teams.management.table.header.club' | translate }}
+            <i class="bi" [ngClass]="getSortIcon('club')" class="sorting-icon"></i>
+          </th>
+          <th scope="col" class="sortable" (click)="sortBy('coefficient')" style="cursor: pointer">
+            {{ 'teams.management.table.header.coefficient' | translate }}
+            <i class="bi" [ngClass]="getSortIcon('coefficient')" class="sorting-icon"></i>
+          </th>
+          <th scope="col" class="sortable" (click)="sortBy('arrivalDistance')" style="cursor: pointer">
+            {{ 'teams.management.table.header.arrival-distance' | translate }}
+            <i class="bi" [ngClass]="getSortIcon('arrivalDistance')" class="sorting-icon"></i>
+          </th>
+          <th scope="col">{{ 'general.actions' | translate }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (team of teamsOnPage$ | async; track team; let i = $index) {
+          <tr>
+            <td>
+              <ngb-highlight [result]="team.name" [term]="filter.value" />
+            </td>
+            <td>
+              <ngb-highlight [result]="team.club" [term]="filter.value" />
+            </td>
+            <td>{{ team.coefficient | number: '1.0-2' }}</td>
+            <td>{{ team.arrivalDistance }}</td>
+            <td>
+              <button
+                type="button"
+                class="btn btn-link button-icon"
+                (click)="open(deleteTeam, team)"
+                title="{{ 'teams.management.delete.button.tooltip' | translate }}"
+              >
+                <i class="bi bi-trash3"></i>
+              </button>
+              <button
+                type="button"
+                class="btn btn-link button-icon"
+                (click)="triggerUpdateSlot(team)"
+                title="{{ 'teams.management.edit.button.tooltip' | translate }}"
+              >
+                <i class="bi bi-pencil-fill"></i>
+              </button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="7" style="text-align: center">
+              {{ 'teams.management.search.filter.not-found' | translate }}
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <div class="row px-2">
+    <div class="col-6">
+      <ngb-pagination
+        [collectionSize]="collectionSize"
+        [(page)]="page"
+        [pageSize]="pageSize"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="onPageChange(page)"
+      >
+      </ngb-pagination>
+    </div>
+    <div class="col-6">
+      <div class="d-flex justify-content-end">
+        <select class="form-select select-page-size" [(ngModel)]="pageSize" (ngModelChange)="onPageSizeChange()">
+          <option [ngValue]="10" selected>{{ 'general.table.size.elements' | translate }}: 10</option>
+          <option [ngValue]="15">{{ 'general.table.size.elements' | translate }}: 15</option>
+          <option [ngValue]="30">{{ 'general.table.size.elements' | translate }}: 30</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Delete Modal -->
+<ng-template #deleteTeam let-modal>
+  <app-confirm-dialog
+    [innerHtmlTextLocalization]="'teams.management.delete.modal.description' | translate: { name: selectedTeam?.name }"
+    [confirmationButtonTextKey]="'general.yes'"
+    [cancelButtonTextKey]="'general.no'"
+    (closeModal)="confirmTeamDeletion($event)"
+  >
+  </app-confirm-dialog>
+</ng-template>

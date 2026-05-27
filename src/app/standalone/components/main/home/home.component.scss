@@ -112,23 +112,23 @@
   text-transform: uppercase;
   margin: 16px 0;
   font-weight: 400;
+
+  .highlight-date {
+    color: $CORPORATE-WHITE;
+    font-size: 19px;
+  }
 }
 
 .bottom-content {
   font-family: 'Segoe UI', system-ui, sans-serif;
-  background: $CORPORATE-DARK_BLUE_1;
+  background: $CORPORATE-DARK-BLUE-1;
   border-top: 1px solid rgba($CORPORATE-PRIMARY, 0.12);
-  border-bottom: 1px solid rgba($CORPORATE-BLUE_GREY, 0.12);
+  border-bottom: 1px solid rgba($CORPORATE-BLUE_GREY_3, 0.12);
   padding: 28px 5%;
 
   .box {
     max-width: 900px;
     margin: 0px auto;
-    // display: flex;
-    // flex-direction: row;
-    // justify-content: center;
-    // flex-wrap: wrap;
-    // gap: 10%;
 
     @media (max-width: 900px) {
       flex-wrap: wrap;
@@ -153,7 +153,7 @@
       line-height: 1;
     }
     .description {
-      color: $CORPORATE-GREY_1;
+      color: $CORPORATE-BLUE_GREY_2;
       font-size: 12px;
       letter-spacing: 0.15em;
       text-transform: uppercase;
@@ -181,7 +181,7 @@
     .spacer {
       flex: 1 1 0%;
       height: 1px;
-      background: rgba(0, 160, 185, 0.2);
+      background: rgba($CORPORATE-PRIMARY, 0.2);
     }
 
     span {
@@ -196,7 +196,7 @@
 
 .home-footer-container {
   background: rgb(6, 13, 26);
-  border-top: 1px solid rgba(0, 200, 220, 0.1);
+  border-top: 1px solid rgba($CORPORATE-SECONDARY, 0.1);
   padding: 36px 5%;
   text-align: center;
 

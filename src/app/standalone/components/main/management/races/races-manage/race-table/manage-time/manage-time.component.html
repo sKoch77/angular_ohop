@@ -1,22 +1,37 @@
-<div class="modal-header background-color-corporate">
-  <h4
-    class="modal-title font_cinzel"
-    id="modal-basic-title"
-    [innerHTML]="'races.management.component.time.title' | translate: { teamName: teamName }"
-  ></h4>
-</div>
-<div class="modal-body">
+<div class="update-time-slot">
+  <app-page-section-title
+    [title]="'races.management.component.time.title'"
+    [titleAttachment]="{ teamName: teamName }"
+  ></app-page-section-title>
   <p [innerHTML]="'races.management.component.time.description' | translate"></p>
-  <mat-form-field>
-    <mat-label>{{ 'general.time' | translate }}</mat-label>
-    <input matInput type="text" [(ngModel)]="time" />
-  </mat-form-field>
+
+  <form [formGroup]="timeForm">
+    <formly-form [form]="timeForm" [fields]="timeFormFields" [model]="timeFormlyModel"></formly-form>
+  </form>
+  <div class="d-flex align-items-center">
+    <div class="btn-group-equal">
+      <button type="submit" class="btn btn-primary" (click)="open(confirmation)">
+        <i class="bi bi-floppy2 me-2"></i>{{ 'general.update' | translate }}
+      </button>
+      <button type="button" class="btn btn-outline-secondary" (click)="closeTimeSlot()">
+        {{ 'general.cancel' | translate }}
+      </button>
+    </div>
+  </div>
 </div>
-<div class="modal-footer background-color-corporate-light-brown">
-  <button type="button" class="btn btn-outline-secondary" (click)="closeTimeModal()">
-    {{ 'general.cancel' | translate }}
-  </button>
-  <button type="button" class="btn btn-primary" (click)="changeTime()">
-    {{ 'general.save' | translate }}
-  </button>
-</div>
+
+<!-- Confirmation Modal -->
+<ng-template #confirmation let-modal>
+  <app-confirm-dialog
+    [innerHtmlTextLocalization]="
+      timeForm.invalid
+        ? ('races.management.component.time.confirmation.failure' | translate: { teamName: teamName })
+        : ('races.management.component.time.confirmation.success' | translate: { teamName: teamName })
+    "
+    [errorModal]="timeForm.invalid ? true : false"
+    [confirmationButtonTextKey]="'general.yes'"
+    [cancelButtonTextKey]="'general.no'"
+    (closeModal)="changeTime($event)"
+  >
+  </app-confirm-dialog>
+</ng-template>

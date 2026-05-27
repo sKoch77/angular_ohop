@@ -1,0 +1,35 @@
+<div class="change-registration-status-slot">
+  <app-page-section-title [title]="'race.registration.select-status.title' | translate"></app-page-section-title>
+  <p [innerHTML]="'race.registration.select-status.description' | translate"></p>
+
+  <div class="selected-status-label">{{ 'races.management.component.add-status.label' | translate }}:</div>
+  <div class="status-select-container">
+    <app-status-select-box
+      [currentStatus]="currentRaceRegistration.status"
+      (selectStatus)="selectStatus($event)"
+    ></app-status-select-box>
+  </div>
+  <div class="d-flex align-items-center">
+    <div class="btn-group-equal">
+      <button type="submit" class="btn btn-primary" (click)="open(confirmation)">
+        <i class="bi bi-floppy2 me-2"></i>{{ 'general.save' | translate }}
+      </button>
+      <button type="button" class="btn btn-outline-secondary" (click)="close()">
+        {{ 'general.cancel' | translate }}
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirmation Modal -->
+<ng-template #confirmation let-modal>
+  <app-confirm-dialog
+    [innerHtmlTextLocalization]="
+      'race.registration.select-status.confirmation.title' | translate: { status: selectedStatus }
+    "
+    [confirmationButtonTextKey]="'general.yes'"
+    [cancelButtonTextKey]="'general.no'"
+    (closeModal)="closeModal($event)"
+  >
+  </app-confirm-dialog>
+</ng-template>

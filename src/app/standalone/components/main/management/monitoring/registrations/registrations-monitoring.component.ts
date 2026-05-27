@@ -1,14 +1,18 @@
-import { Component, Input, OnInit } from '@angular/core';
-import { Member, RaceRegistration } from '../../../../../../models/race-registrations/race-registrations.model';
 import { CommonModule } from '@angular/common';
+import { Component, Input, OnInit, TemplateRef } from '@angular/core';
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { NgbHighlight, NgbModal, NgbPaginationModule } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { BehaviorSubject, combineLatest, map, Observable, startWith, switchMap } from 'rxjs';
-import { RegistrationUpdateComponent } from './registration-update/registration-update.component';
-import { Race } from '../../../../../../models/races/races.model';
-import { NgbHighlight, NgbPaginationModule } from '@ng-bootstrap/ng-bootstrap';
 import { jsPDF } from 'jspdf';
 import autoTable from 'jspdf-autotable';
+import { BehaviorSubject, combineLatest, map, Observable, startWith, switchMap } from 'rxjs';
+import { Member, RaceRegistration } from '../../../../../../models/race-registrations/race-registrations.model';
+import { Race } from '../../../../../../models/races/races.model';
+import { ConfirmDialogComponent } from '../../../../general/confirm-dialog/confirm-dialog.component';
+import { RegistrationDetailsComponent } from './registration-details/registration-details.component';
+import { RegistrationMemberListUpdateComponent } from './registration-member-list-update/registration-member-list-update.component';
+import { RegistrationStatusUpdateComponent } from './registration-status-update/registration-status-update.component';
+import { RegistrationTeamSwitchComponent } from './registration-team-switch/registration-team-switch.component';
 
 @Component({
   selector: 'app-registrations-monitoring',
@@ -22,7 +26,11 @@ import autoTable from 'jspdf-autotable';
     NgbHighlight,
     NgbPaginationModule,
     TranslateModule,
-    RegistrationUpdateComponent,
+    RegistrationMemberListUpdateComponent,
+    RegistrationStatusUpdateComponent,
+    RegistrationTeamSwitchComponent,
+    ConfirmDialogComponent,
+    RegistrationDetailsComponent,
   ],
 })
 export class RegistrationsMonitoringComponent implements OnInit {
@@ -30,7 +38,6 @@ export class RegistrationsMonitoringComponent implements OnInit {
   @Input() currentRace$!: Observable<Race | undefined>;
 
   currentRaceRegistration!: RaceRegistration;
-  openUpdateSlot = false;
 
   filteredRaceRegistrations$!: Observable<RaceRegistration[]>;
   raceRegistrationsOnPage$!: Observable<RaceRegistration[]>;
@@ -51,7 +58,14 @@ export class RegistrationsMonitoringComponent implements OnInit {
   sortField = '';
   sortDirection: 'asc' | 'desc' | null = null;
 
-  constructor(private translateService: TranslateService) {}
+  openRegistrationStatusUpdateSlot = false;
+  openMemberListUpdateSlot = false;
+  openTeamSwitchSlot = false;
+
+  constructor(
+    private translateService: TranslateService,
+    private modalService: NgbModal
+  ) {}
 
   ngOnInit() {
     this.filteredRaceRegistrations$ = combineLatest([
@@ -107,38 +121,36 @@ export class RegistrationsMonitoringComponent implements OnInit {
 
     // Title
     doc.setFontSize(18);
-    const title = this.translateService.instant('race.registration.form.member.label') + ` - ${raceRegistration.teamName}`;
+    const title =
+      this.translateService.instant('race.registration.form.member.label') + ` - ${raceRegistration.teamName}`;
     doc.text(title, 14, 20);
 
-    if(raceRegistration.members) {
-    // Table data
-          const tableData = raceRegistration.members.map(members => [
-            members.firstName + ' ' + members.lastName,
-            members.gender || '',
-            members.age?.toString() || ''
-          ]);
+    if (raceRegistration.members) {
+      // Table data
+      const tableData = raceRegistration.members.map(members => [
+        members.firstName + ' ' + members.lastName,
+        members.gender || '',
+        members.age?.toString() || '',
+      ]);
 
-          // Create table
-          autoTable(doc, {
-            startY: 35,
-            head: [[
-              this.translateService.instant('general.name'),
-              this.translateService.instant('tender.param.gender'),
-              this.translateService.instant('race.registration.form.age.label')
-            ]],
-            body: tableData,
-            theme: 'striped',
-            headStyles: { fillColor: [66, 139, 202] }
-          });
-        }
-          // Download PDF
-      const fileName = `memberlist_${raceRegistration.teamName}.pdf`;
-      doc.save(fileName);
-  }
-
-  triggerUpdateSlot(raceRegistration: RaceRegistration) {
-    this.openUpdateSlot = !this.openUpdateSlot;
-    this.currentRaceRegistration = raceRegistration;
+      // Create table
+      autoTable(doc, {
+        startY: 35,
+        head: [
+          [
+            this.translateService.instant('general.name'),
+            this.translateService.instant('tender.param.gender'),
+            this.translateService.instant('race.registration.form.age.label'),
+          ],
+        ],
+        body: tableData,
+        theme: 'striped',
+        headStyles: { fillColor: [66, 139, 202] },
+      });
+    }
+    // Download PDF
+    const fileName = `memberlist_${raceRegistration.teamName}.pdf`;
+    doc.save(fileName);
   }
 
   getStatusCssClass(status: string): string {
@@ -249,5 +261,38 @@ export class RegistrationsMonitoringComponent implements OnInit {
       }
       return 0;
     });
+  }
+
+  triggerRegistrationStatusUpdateSlot(registration?: RaceRegistration): void {
+    this.openRegistrationStatusUpdateSlot = !this.openRegistrationStatusUpdateSlot;
+    if (registration) {
+      this.currentRaceRegistration = registration;
+    }
+  }
+
+  triggerMemberListUpdateSlot(registration?: RaceRegistration): void {
+    this.openMemberListUpdateSlot = !this.openMemberListUpdateSlot;
+    if (registration) {
+      this.currentRaceRegistration = registration;
+    }
+  }
+
+  triggerTeamSwitchSlot(registration?: RaceRegistration): void {
+    this.openTeamSwitchSlot = !this.openTeamSwitchSlot;
+    if (registration) {
+      this.currentRaceRegistration = registration;
+    }
+  }
+
+  /** Opens a modal dialog with the given template and sets the selected registration. */
+  open(content: TemplateRef<unknown>, registration?: RaceRegistration): void {
+    this.modalService.open(content, { centered: true });
+    if (registration) {
+      this.currentRaceRegistration = registration;
+    }
+  }
+
+  closeModal(): void {
+    this.modalService.dismissAll();
   }
 }

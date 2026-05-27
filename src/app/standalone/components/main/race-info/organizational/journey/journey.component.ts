@@ -11,5 +11,5 @@ import { ImageComponent } from '../../../../general/image/image.component';
   imports: [ImageComponent, CommonModule, TranslateModule],
 })
 export class JourneyComponent {
-  imageUrl: string = 'lageplan.jpg';
+  imagePath: string = 'content/lageplan.jpg';
 }

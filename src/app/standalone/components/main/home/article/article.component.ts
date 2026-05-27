@@ -1,9 +1,9 @@
 import { CommonModule } from '@angular/common';
 import { Component, DestroyRef, inject, Input, OnInit } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { Articles } from '../../../../../models/articles/articles.model';
+import { TranslateModule } from '@ngx-translate/core';
 import { AccountFacade } from '../../../../../core/facades/account.facade';
+import { Articles } from '../../../../../models/articles/articles.model';
 import { Language } from '../../../../../models/configurations/configurations.model';
 import { ImageComponent } from '../../../general/image/image.component';
 
@@ -16,6 +16,7 @@ import { ImageComponent } from '../../../general/image/image.component';
 })
 export class ArticleComponent implements OnInit {
   @Input() article!: Articles;
+  readonly imagePathPrefix = 'content/';
 
   private destroyRef = inject(DestroyRef);
   private selectedLanguage!: Language;

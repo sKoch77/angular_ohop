@@ -1,19 +1,28 @@
-import { Component, Input, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { Component, Input, OnInit, TemplateRef } from '@angular/core';
 import { ArticlesFacade } from '../../../../../../core/facades/articles.facade';
 
-import { combineLatest, map, Observable, startWith, switchMap, BehaviorSubject } from 'rxjs';
-import { Articles } from '../../../../../../models/articles/articles.model';
-import { TranslateModule } from '@ngx-translate/core';
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { NgbHighlight, NgbPaginationModule } from '@ng-bootstrap/ng-bootstrap';
+import { NgbHighlight, NgbModal, NgbPaginationModule } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateModule } from '@ngx-translate/core';
+import { BehaviorSubject, combineLatest, map, Observable, startWith, switchMap } from 'rxjs';
+import { Articles } from '../../../../../../models/articles/articles.model';
+import { ConfirmDialogComponent } from '../../../../general/confirm-dialog/confirm-dialog.component';
 
 @Component({
   selector: 'app-articles-list',
   standalone: true,
   templateUrl: './articles-list.component.html',
   styleUrls: ['./articles-list.component.scss'],
-  imports: [CommonModule, ReactiveFormsModule, FormsModule, NgbHighlight, NgbPaginationModule, TranslateModule],
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    FormsModule,
+    NgbHighlight,
+    NgbPaginationModule,
+    ConfirmDialogComponent,
+    TranslateModule,
+  ],
 })
 export class ArticlesListComponent implements OnInit {
   @Input() articles$!: Observable<Articles[]>;
@@ -37,7 +46,12 @@ export class ArticlesListComponent implements OnInit {
   sortField = '';
   sortDirection: 'asc' | 'desc' | null = null;
 
-  constructor(private articlesFacade: ArticlesFacade) {}
+  selectedArticle!: Articles;
+
+  constructor(
+    private articlesFacade: ArticlesFacade,
+    private modalService: NgbModal
+  ) {}
 
   ngOnInit(): void {
     this.filteredArticles$ = combineLatest([
@@ -146,5 +160,18 @@ export class ArticlesListComponent implements OnInit {
       }
       return 0;
     });
+  }
+
+  /** Opens a modal dialog with the given template and sets the selected article. */
+  open(content: TemplateRef<unknown>, article: Articles): void {
+    this.modalService.open(content, { centered: true });
+    this.selectedArticle = article;
+  }
+
+  confirmArticleDeletion(confirmed: boolean): void {
+    if (confirmed && this.selectedArticle?.id) {
+      this.articlesFacade.deleteArticle(this.selectedArticle.id);
+    }
+    this.modalService.dismissAll();
   }
 }

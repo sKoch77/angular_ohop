@@ -1,40 +1,102 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { FormsModule } from '@angular/forms';
-import { MatButtonModule } from '@angular/material/button';
-import { MatIconModule } from '@angular/material/icon';
-import { MatInputModule } from '@angular/material/input';
-import { Result } from '../../../../../../../../models/results/results.model';
+import { Component, EventEmitter, inject, Input, OnInit, Output, TemplateRef } from '@angular/core';
+import { FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ResultFacade } from '../../../../../../../../core/facades/result.facade';
+import { Result } from '../../../../../../../../models/results/results.model';
+import { ConfirmDialogComponent } from '../../../../../../general/confirm-dialog/confirm-dialog.component';
+import { PageSectionTitleComponent } from '../../../../../../general/page-section/page-section-title/page-section-title.component';
+
+class RaceTimeFormlyModel {
+  time!: string;
+
+  constructor(private translateService: TranslateService) {}
+
+  fullFillModel(time: string): void {
+    this.time = time ? time : '';
+  }
+
+  getFormFields() {
+    return [
+      {
+        key: 'time',
+        type: 'input',
+        props: {
+          placeholder: 'hh:mm:ss',
+          required: true,
+          type: 'text',
+          label: this.getTranslation('general.time'),
+        },
+        validation: {
+          messages: {
+            required: this.getTranslation('accommodations.management.form.validation.name'),
+          },
+        },
+      },
+    ];
+  }
+
+  getTranslation(key: string): string {
+    return this.translateService.instant(key);
+  }
+}
 
 @Component({
   selector: 'app-race-manage-time',
   standalone: true,
   templateUrl: './manage-time.component.html',
-  imports: [MatFormFieldModule, MatInputModule, FormsModule, MatButtonModule, MatIconModule, TranslateModule],
+  styleUrls: ['./manage-time.component.scss'],
+  imports: [ReactiveFormsModule, FormlyModule, TranslateModule, ConfirmDialogComponent, PageSectionTitleComponent],
 })
 export class ManageTimeComponent implements OnInit {
   @Input() result!: Result;
   @Output() closeModal = new EventEmitter<void>();
+
+  timeForm: FormGroup;
+  timeFormlyModel: RaceTimeFormlyModel;
+  timeFormFields!: Array<FormlyFieldConfig>;
   teamName!: string;
   currentResult!: Result;
   time!: string;
 
-  constructor(private resultFacade: ResultFacade) {}
+  constructor(
+    private resultFacade: ResultFacade,
+    private modalService: NgbModal
+  ) {
+    this.timeForm = new FormGroup({});
+    this.timeFormlyModel = new RaceTimeFormlyModel(inject(TranslateService));
+  }
 
   ngOnInit(): void {
     this.currentResult = this.result;
     this.time = this.currentResult.time;
     this.teamName = this.currentResult.teamName;
+    this.initializeForm();
   }
 
-  closeTimeModal(): void {
+  private initializeForm(): void {
+    this.timeFormlyModel.fullFillModel(this.time);
+    this.timeFormFields = this.timeFormlyModel.getFormFields();
+    this.timeForm.patchValue(this.timeFormlyModel);
+  }
+
+  open(content: TemplateRef<unknown>): void {
+    if (this.timeForm.invalid) {
+      this.timeForm.markAllAsTouched();
+    }
+    this.modalService.open(content, { centered: true });
+  }
+
+  closeTimeSlot(): void {
     this.closeModal.emit();
   }
 
-  changeTime(): void {
-    this.resultFacade.setResult({ ...this.currentResult, time: this.time });
-    this.closeTimeModal();
+  changeTime(confirm: boolean): void {
+    if (confirm) {
+      this.resultFacade.setResult({ ...this.currentResult, time: this.timeForm.get('time')?.value });
+      this.closeTimeSlot();
+    }
+    this.modalService.dismissAll();
   }
 }

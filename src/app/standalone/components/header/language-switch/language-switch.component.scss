@@ -6,16 +6,16 @@
 
   & select {
     background-color: $CORPORATE-DARK-BLUE;
-    color: #6c757d;
+    color: $CORPORATE-BLUE_GREY_2;
 
     &:focus {
-      background-color: $CORPORATE-GREY;
+      background-color: $CORPORATE-BLUE_GREY_1;
       color: $CORPORATE-WHITE;
     }
   }
 }
 
 .form-select {
-  border: 1px solid #6c757d !important;
-  font-family: "Segoe UI", system-ui, sans-serif !important;
+  border: 1px solid $CORPORATE-BLUE_GREY_2 !important;
+  font-family: 'Segoe UI', system-ui, sans-serif !important;
 }

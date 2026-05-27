@@ -4,13 +4,18 @@
   position: relative;
   overflow: hidden;
   padding: 56px 5% 48px;
-  background: linear-gradient(135deg, rgb(6, 13, 26) 0%, rgb(11, 26, 46) 50%, rgb(6, 13, 26) 100%);
-  border-bottom: 1px solid rgba(0, 200, 220, 0.12);
+  background: linear-gradient(
+    135deg,
+    $CORPORATE-DARK-BLUE-4 0%,
+    $CORPORATE-DARK-BLUE-2 50%,
+    $CORPORATE-DARK-BLUE-4 100%
+  );
+  border-bottom: 1px solid rgba($CORPORATE-SECONDARY, 0.3);
 
   .page-header-wrapper {
     position: absolute;
     inset: 0px;
-    background: radial-gradient(60% 80% at 80% 50%, rgba(0, 120, 180, 0.08) 0%, transparent 70%);
+    background: radial-gradient(60% 80% at 80% 50%, rgba($CORPORATE-BLUE, 0.08) 0%, transparent 70%);
   }
 
   .top-line {
@@ -19,7 +24,14 @@
     left: 0px;
     right: 0px;
     height: 3px;
-    background: linear-gradient(90deg, transparent, rgb(8, 145, 178), rgb(45, 212, 232), rgb(8, 145, 178), transparent);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      $CORPORATE-PRIMARY,
+      $CORPORATE-SECONDARY,
+      $CORPORATE-PRIMARY,
+      transparent
+    );
   }
 
   .header-content {
@@ -38,7 +50,7 @@
     }
 
     p {
-      color: $CORPORATE-GREY_1;
+      color: $CORPORATE-BLUE_GREY_2;
       max-width: 600px;
       font-size: 15px;
       line-height: 1.6;
@@ -49,7 +61,7 @@
 
 .breadcrumb-item {
   font-size: 14px !important;
-  font-family: "Segoe UI", system-ui, sans-serif !important;
+  font-family: 'Segoe UI', system-ui, sans-serif !important;
 
   a {
     color: $CORPORATE-PRIMARY !important;

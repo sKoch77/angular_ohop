@@ -80,6 +80,13 @@ export class TeamModel {
               type: 'email',
               label: this.getTranslation('teams.contact'),
             },
+            validators: {
+              email: {
+                expression: (control: { value: string }) =>
+                  !control.value || /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(control.value),
+                message: this.getTranslation('general.form.validation.email.invalid'),
+              },
+            },
           },
           {
             key: 'homepage',
@@ -89,6 +96,13 @@ export class TeamModel {
               placeholder: 'https://example.com',
               type: 'text',
               label: this.getTranslation('teams.homepage'),
+            },
+            validators: {
+              url: {
+                expression: (control: { value: string }) =>
+                  !control.value || /^(https?:\/\/)?([\w-]+\.)+[\w-]+(\/[\w\-./?%&=]*)?$/.test(control.value),
+                message: this.getTranslation('general.form.validation.url.invalid'),
+              },
             },
           },
         ],
@@ -102,8 +116,14 @@ export class TeamModel {
             className: 'col-md-6',
             props: {
               placeholder: this.getTranslation('teams.coefficient'),
-              type: 'string',
+              type: 'text',
               label: this.getTranslation('teams.coefficient'),
+            },
+            validators: {
+              decimal: {
+                expression: (control: { value: string }) => !control.value || /^-?\d+([.,]\d+)?$/.test(control.value),
+                message: this.getTranslation('general.form.validation.decimal.invalid'),
+              },
             },
           },
           {

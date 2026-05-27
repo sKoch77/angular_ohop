@@ -1,23 +1,16 @@
 import { createAction } from '@ngrx/store';
-import { payload } from '../../../utils/ngrx-creators';
 import { Configurations, Language } from '../../../models/configurations/configurations.model';
-import { User } from '../../../models/users/users.model';
-import { RaceRegistration, RaceRegistrationStatus } from '../../../models/race-registrations/race-registrations.model';
 import { HttpError } from '../../../models/http-error/http-error.model';
+import { RaceRegistration, RaceRegistrationStatus } from '../../../models/race-registrations/race-registrations.model';
 import { Team } from '../../../models/teams/teams.model';
+import { User } from '../../../models/users/users.model';
+import { payload } from '../../../utils/ngrx-creators';
 
 export const loadConfigurations = createAction('[DB Event Action] LoadConfigurations');
 
 export const loadConfigurationsSuccessful = createAction(
   '[DB Event Action] LoadConfigurations Successful',
   payload<{ config: Configurations }>()
-);
-
-export const loadImageNameList = createAction('[DB Event Action] Load Image Name List');
-
-export const loadImageNameListSuccessful = createAction(
-  '[DB Event Action] Load Image Name List Successful',
-  payload<{ list: string[] }>()
 );
 
 export const setLanguage = createAction('[DB Event Action] Set Language', payload<{ language: Language }>());

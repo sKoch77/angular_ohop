@@ -6,9 +6,9 @@
   align-items: center;
   gap: 6px;
   background: $CORPORATE-DARK-BLUE-1;
-  color: $CORPORATE-GREY_1;
+  color: $CORPORATE-BLUE_GREY_2;
   backdrop-filter: blur(18px);
-  border: 1px solid rgba($CORPORATE-BLUE_GREY, 0.22);
+  border: 1px solid rgba($CORPORATE-BLUE_GREY_3, 0.22);
   border-radius: 16px;
   padding: 9px;
   font-size: 13px;
@@ -23,21 +23,21 @@
     }
 
     &.over-all {
-      color: $CORPORATE-GREY_1;
+      color: $CORPORATE-BLUE_GREY_2;
     }
   }
 }
 
 .section-container {
   font-size: 14px;
-  color: $CORPORATE-GREY_1;
+  color: $CORPORATE-BLUE_GREY_2;
 
   .race-info-container {
     padding: 10px;
     margin-top: 10px;
     margin-bottom: 10px;
     background-color: $CORPORATE-DARK-BLUE-2;
-    border: 1px solid $CORPORATE-GREY_1;
+    border: 1px solid $CORPORATE-BLUE_GREY_2;
     color: $CORPORATE-WHITE;
     border-radius: 8px;
     width: fit-content;
@@ -66,7 +66,7 @@
 .example-slot {
   background: rgba($CORPORATE-DARK-BLUE-1, 0.72);
   backdrop-filter: blur(18px);
-  border: 1px solid rgba($CORPORATE-BLUE_GREY, 0.18);
+  border: 1px solid rgba($CORPORATE-BLUE_GREY_3, 0.18);
   border-image: initial;
   border-radius: 16px;
   padding: 20px 22px;
