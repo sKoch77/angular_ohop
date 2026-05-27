@@ -1,14 +1,14 @@
-import { Component, Input, OnInit, TemplateRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { Component, Input, OnInit, TemplateRef } from '@angular/core';
 
-import { combineLatest, map, Observable, startWith, switchMap, BehaviorSubject } from 'rxjs';
+import { BehaviorSubject, combineLatest, map, Observable, startWith, switchMap } from 'rxjs';
 
-import { TranslateModule } from '@ngx-translate/core';
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NgbHighlight, NgbModal, NgbPaginationModule } from '@ng-bootstrap/ng-bootstrap';
-import { Accommodations } from '../../../../../../../models/accommodations/accommodations.model';
+import { TranslateModule } from '@ngx-translate/core';
 import { AccommodationsFacade } from '../../../../../../../core/facades/accommodations.facade';
-import { AccommodationsDeleteComponent } from '../accommodations-delete/accommodations-delete.component';
+import { Accommodations } from '../../../../../../../models/accommodations/accommodations.model';
+import { ConfirmDialogComponent } from '../../../../../general/confirm-dialog/confirm-dialog.component';
 import { AccommodationsUpdateComponent } from '../accommodations-update/accommodations-update.component';
 
 @Component({
@@ -23,8 +23,8 @@ import { AccommodationsUpdateComponent } from '../accommodations-update/accommod
     NgbHighlight,
     NgbPaginationModule,
     TranslateModule,
-    AccommodationsDeleteComponent,
     AccommodationsUpdateComponent,
+    ConfirmDialogComponent,
   ],
 })
 export class AccommodationsListComponent implements OnInit {
@@ -48,12 +48,12 @@ export class AccommodationsListComponent implements OnInit {
   // Sorting state
   sortField = '';
   sortDirection: 'asc' | 'desc' | null = null;
-  selectedAccommodation!: Accommodations;
+  selectedAccommodation?: Accommodations;
   openUpdateSlot = false;
 
   constructor(
-    private accommodationsFacade: AccommodationsFacade,
-    private modalService: NgbModal
+    private modalService: NgbModal,
+    private accommodationsFacade: AccommodationsFacade
   ) {}
 
   ngOnInit(): void {
@@ -101,10 +101,6 @@ export class AccommodationsListComponent implements OnInit {
     return new Date(date).toLocaleDateString('de-DE');
   }
 
-  deleteAccommodation(id: string) {
-    this.accommodationsFacade.deleteAccommodation(id);
-  }
-
   onPageChange(page: number) {
     this.pageSubject.next(page);
   }
@@ -142,11 +138,11 @@ export class AccommodationsListComponent implements OnInit {
   }
 
   open(content: TemplateRef<unknown>, accommodation: Accommodations): void {
-    this.modalService.open(content, { ariaLabelledBy: 'modal-basic-title', size: 'sm' });
+    this.modalService.open(content, { centered: true });
     this.selectedAccommodation = accommodation;
   }
 
-  triggerUpdateSlot(accommodation: Accommodations) {
+  triggerUpdateSlot(accommodation?: Accommodations) {
     this.openUpdateSlot = !this.openUpdateSlot;
     this.selectedAccommodation = accommodation;
   }
@@ -178,5 +174,12 @@ export class AccommodationsListComponent implements OnInit {
       }
       return 0;
     });
+  }
+
+  confirmAccommodationDeletion(confirmed: boolean): void {
+    if (confirmed && this.selectedAccommodation) {
+      this.accommodationsFacade.deleteAccommodation(this.selectedAccommodation.id);
+    }
+    this.modalService.dismissAll();
   }
 }

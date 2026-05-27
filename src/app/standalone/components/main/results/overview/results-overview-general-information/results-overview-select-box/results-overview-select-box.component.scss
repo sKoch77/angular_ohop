@@ -28,8 +28,8 @@
     left: -24px;
     right: -24px;
     margin-top: 8px;
-    background: $CORPORATE-BLUE_1;
-    border: 1px solid rgba($CORPORATE-BLUE_GREY, 0.135);
+    background: $CORPORATE-DARK-BLUE-1;
+    border: 1px solid rgba($CORPORATE-BLUE_GREY_3, 0.135);
     border-radius: 4px;
     overflow: hidden;
     z-index: 100;
@@ -37,11 +37,11 @@
     .custom-option {
       padding: 12px 24px;
       font-size: 18px;
-      color: $CORPORATE-GREY_1;
+      color: $CORPORATE-BLUE_GREY_2;
       transition: background 0.2s ease;
 
       &:hover {
-        background: rgba($CORPORATE-BLUE_GREY, 0.2);
+        background: rgba($CORPORATE-BLUE_GREY_3, 0.2);
         border-left: 3px solid $CORPORATE-PRIMARY;
       }
 

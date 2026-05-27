@@ -1,0 +1,35 @@
+@if (selectableStatuses) {
+  <div
+    class="custom-select"
+    tabindex="0"
+    role="combobox"
+    aria-controls="status-select-options"
+    [attr.aria-expanded]="isDropdownOpen"
+    (click)="toggleDropdown()"
+    (keydown.enter)="toggleDropdown()"
+    (keydown.space)="toggleDropdown(); $event.preventDefault()"
+  >
+    <div class="custom-select-trigger">
+      <span>{{ getLocalizedStatus(selectedStatus) }}</span>
+      <i class="bi bi-chevron-down" [class.open]="isDropdownOpen"></i>
+    </div>
+    @if (isDropdownOpen) {
+      <div class="custom-options" role="listbox" id="status-select-options">
+        @for (status of selectableStatuses; track status) {
+          <div
+            class="custom-option"
+            role="option"
+            tabindex="0"
+            [class.selected]="status.value === selectedStatus"
+            [attr.aria-selected]="status.value === selectedStatus"
+            (click)="selectStatusOption(status, $event)"
+            (keydown.enter)="selectStatusOption(status, $event)"
+            (keydown.space)="selectStatusOption(status, $event); $event.preventDefault()"
+          >
+            {{ status.label }}
+          </div>
+        }
+      </div>
+    }
+  </div>
+}

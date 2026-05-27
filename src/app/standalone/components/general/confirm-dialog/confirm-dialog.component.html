@@ -1,20 +1,33 @@
-<div class="row">
-  <div class="d-flex align-items-center justify-content-left mb-2">
-    <div class="me-1" [ngClass]="cssClass">
-      <button
-        type="submit"
-        class="btn btn-primary"
-        [ngClass]="cssButtonClass"
-        [disabled]="isFormInvalid"
-        (click)="openDialog($event)"
-      >
-        {{ getButtonText() }}
-      </button>
-    </div>
-    <div *ngIf="canBeCanceled" class="me-1">
-      <button type="button" class="btn btn-outline-secondary" [ngClass]="cssButtonClass" (click)="cancel()">
-        {{ 'general.cancel' | translate }}
-      </button>
-    </div>
+@if (errorModal) {
+  <div class="modal-header confirmation-dialog-validation-error-header">
+    <span class="modal-title" id="modal-basic-title">
+      {{ 'general.form.invalid.title' | translate }}
+    </span>
   </div>
+} @else {
+  <div class="modal-header confirmation-dialog-header">
+    <span class="modal-title" id="modal-basic-title">
+      {{ titleLocalizationKey ? (titleLocalizationKey | translate) : ('general.confirmation.header' | translate) }}
+    </span>
+  </div>
+}
+<div class="modal-body">
+  @if (innerHtmlTextLocalization) {
+    <p [innerHTML]="innerHtmlTextLocalization" class="mb-0"></p>
+  } @else if (textLocalization) {
+    <p>{{ textLocalization }}</p>
+  }
+  <ng-content></ng-content>
+</div>
+<div class="modal-footer">
+  @if (canBeCanceled) {
+    <button type="button" class="btn btn-outline-secondary" (click)="closeConfirmationModal()">
+      {{ getCancelButtonText() }}
+    </button>
+  }
+  @if (!errorModal) {
+    <button type="button" class="btn btn-primary" (click)="submit()">
+      {{ getConfirmationButtonText() }}
+    </button>
+  }
 </div>

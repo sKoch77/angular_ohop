@@ -5,7 +5,7 @@
   backdrop-filter: blur(18px);
   border-width: 1px 1px 1px 3px;
   border-style: solid;
-  border-color: rgba($CORPORATE-BLUE_GREY, 0.18);
+  border-color: rgba($CORPORATE-BLUE_GREY_3, 0.18);
   border-image: initial;
   border-radius: 16px;
   padding: 20px 22px;
@@ -26,7 +26,7 @@
   }
 
   a {
-    color: $CORPORATE-BLUE_GREY;
+    color: $CORPORATE-BLUE_GREY_3;
     font-size: 14px;
     font-weight: 600;
     text-decoration: none;
@@ -51,7 +51,7 @@
     justify-content: center;
     font-size: 14px;
     font-weight: 700;
-    color: $CORPORATE-BLUE_GREY;
+    color: $CORPORATE-BLUE_GREY_3;
 
     @media (max-width: 576px), (min-width: 768px) and (max-width: 968px) {
       display: none;
@@ -88,9 +88,9 @@
 }
 
 .position-slot-empty {
-  background: rgba($CORPORATE-GREY, 0.32);
+  background: rgba($CORPORATE-BLUE_GREY_1, 0.32);
   backdrop-filter: blur(18px);
-  border: 1px dashed $CORPORATE-GREY_1;
+  border: 1px dashed $CORPORATE-BLUE_GREY_2;
   border-image: initial;
   border-radius: 16px;
   padding: 20px 22px;
@@ -118,7 +118,7 @@
 
   .registration-button-container {
     .registration-button {
-      border: 1px dotted $CORPORATE-GREY_1 !important;
+      border: 1px dotted $CORPORATE-BLUE_GREY_2 !important;
       border-radius: 8px !important;
     }
     .link-text-primary {

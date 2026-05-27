@@ -1,18 +1,19 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, OnInit, TemplateRef } from '@angular/core';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { TasksFacade } from '../../../../../core/facades/tasks.facade';
-import { ProjectsFacade } from '../../../../../core/facades/projects.facade';
-import { Observable } from 'rxjs';
-import { Project } from '../../../../../models/projects/projects.model';
-import { TaskBoardComponent } from './tasks-manage/task-board/task-board.component';
-import { FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
-import { ProjectsModel } from '../../../../../models/formly/projects/projects-formly.model';
-import { ProjectDeleteComponent } from './projects-manage/project-delete/project-delete.component';
+import { Component, OnInit, TemplateRef } from '@angular/core';
+import { ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { FormlyModule } from '@ngx-formly/core';
+import { TranslateModule } from '@ngx-translate/core';
+import { Observable } from 'rxjs';
+import { ProjectsFacade } from '../../../../../core/facades/projects.facade';
+import { TasksFacade } from '../../../../../core/facades/tasks.facade';
+import { Project } from '../../../../../models/projects/projects.model';
 import { Task } from '../../../../../models/tasks/tasks.model';
-import { ConfirmDialogNewComponent } from '../../../general/confirm-dialog/confirm-dialog-new.component';
+import { PageHeaderComponent } from '../../../general/page-header/page-header.component';
+import { PageSectionComponent } from '../../../general/page-section/page-section.component';
+import { ProjectCreateComponent } from './projects-manage/project-create/project-create.component';
+import { ProjectDeleteComponent } from './projects-manage/project-delete/project-delete.component';
+import { TaskBoardComponent } from './tasks-manage/task-board/task-board.component';
 
 @Component({
   selector: 'app-planning-management',
@@ -24,17 +25,16 @@ import { ConfirmDialogNewComponent } from '../../../general/confirm-dialog/confi
     TranslateModule,
     ReactiveFormsModule,
     FormlyModule,
-    ConfirmDialogNewComponent,
     TaskBoardComponent,
     ProjectDeleteComponent,
+    PageHeaderComponent,
+    PageSectionComponent,
+    ProjectCreateComponent,
   ],
 })
 export class PlanningManagementComponent implements OnInit {
   projects$!: Observable<Project[]>;
   tasks$!: Observable<Task[]>;
-  projectForm: FormGroup;
-  projectModel: ProjectsModel;
-  projectFields!: Array<FormlyFieldConfig>;
   createProjectVisible = false;
   selectedProjectId!: string;
   selectedProject$!: Observable<Project | undefined>;
@@ -46,9 +46,6 @@ export class PlanningManagementComponent implements OnInit {
   ) {
     this.projectFacade.loadProjects();
     this.tasksFacade.loadAllTasks();
-    this.projectModel = new ProjectsModel(inject(TranslateService));
-    this.projectForm = new FormGroup({});
-    this.projectFields = this.projectModel.getFormFields();
   }
   ngOnInit(): void {
     this.projects$ = this.projectFacade.projects$;
@@ -67,23 +64,11 @@ export class PlanningManagementComponent implements OnInit {
   }
 
   open(content: TemplateRef<unknown>): void {
-    if (this.projectForm.invalid) {
-      this.projectForm.markAllAsTouched();
-    }
-    this.modalService.open(content, { ariaLabelledBy: 'modal-basic-title' });
+    this.modalService.open(content, { centered: true });
   }
 
   closeDeleteModal(): void {
     this.modalService.dismissAll();
     this.selectedProjectId = '';
-  }
-
-  submit(confirmed: boolean) {
-    if (confirmed) {
-      this.projectFacade.createProject(this.projectModel.toProject());
-      this.projectForm.reset();
-      this.toggleCreateProjectComponent();
-    }
-    this.modalService.dismissAll();
   }
 }

@@ -1,0 +1,32 @@
+<div class="assign-team-slot">
+  <app-page-section-title [title]="'race.registration.assign-team.title' | translate"></app-page-section-title>
+  <p [innerHTML]="'race.registration.assign-team.description' | translate"></p>
+
+  <div class="selected-team-label">{{ 'races.management.component.add-team.label' | translate }}:</div>
+  <div class="team-select-container">
+    <app-add-team-select-box [teams]="teams" (selectedTeamId)="selectTeam($event)"></app-add-team-select-box>
+  </div>
+  <div class="d-flex align-items-center">
+    <div class="btn-group-equal">
+      <button type="submit" class="btn btn-primary" (click)="open(confirmation)">
+        <i class="bi bi-floppy2 me-2"></i>{{ 'general.save' | translate }}
+      </button>
+      <button type="button" class="btn btn-outline-secondary" (click)="close()">
+        {{ 'general.cancel' | translate }}
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirmation Modal -->
+<ng-template #confirmation let-modal>
+  <app-confirm-dialog
+    [innerHtmlTextLocalization]="
+      'race.registration.assign-team.confirmation.title' | translate: { teamName: selectedTeam.name }
+    "
+    [confirmationButtonTextKey]="'general.yes'"
+    [cancelButtonTextKey]="'general.no'"
+    (closeModal)="closeModal($event)"
+  >
+  </app-confirm-dialog>
+</ng-template>

@@ -1,0 +1,15 @@
+@import '../../../../../../../../assets/styles/variables.scss';
+
+div {
+  font-size: 16px;
+  color: $CORPORATE-BLUE_GREY_3;
+}
+
+.list-element {
+  margin-bottom: 2px;
+}
+
+.value {
+  padding-left: 3px;
+  color: $CORPORATE-PRIMARY;
+}

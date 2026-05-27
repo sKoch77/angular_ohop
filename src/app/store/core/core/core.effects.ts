@@ -1,7 +1,13 @@
 import { Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
-import { switchMap, map, EMPTY, mergeMap, iif, withLatestFrom, filter, of } from 'rxjs';
+import { EMPTY, filter, iif, map, mergeMap, of, switchMap, withLatestFrom } from 'rxjs';
+import { TeamsFacade } from '../../../core/facades/teams.facade';
+import { Team } from '../../../models/teams/teams.model';
 import { ConfigurationService } from '../../../services/configurations/configurations.services';
+import { ImagesService } from '../../../services/images/images.services';
+import { KeycloakService } from '../../../services/keycloak/keycloak.service';
+import { RacesService } from '../../../services/races/races.services';
+import { mapErrorToAction } from '../../../utils/operators';
 import {
   deleteRaceRegistrationFail,
   deleteRaceRegistrationSuccessful,
@@ -10,8 +16,6 @@ import {
   handleTeamAfterRaceRegistrationDeletion,
   loadConfigurations,
   loadConfigurationsSuccessful,
-  loadImageNameList,
-  loadImageNameListSuccessful,
   loadRaceRegistrationByUser,
   loadRaceRegistrationByUserFail,
   loadRaceRegistrationByUserSuccessful,
@@ -30,15 +34,9 @@ import {
   updateRaceRegistrationTeamMemberListFail,
   updateRaceRegistrationTeamMemberListSuccessful,
 } from '../core/core.actions';
-import { KeycloakService } from '../../../services/keycloak/keycloak.service';
-import { RacesService } from '../../../services/races/races.services';
-import { mapErrorToAction } from '../../../utils/operators';
 import { successMessage } from '../messages';
-import { TeamsFacade } from '../../../core/facades/teams.facade';
 import { addTeamToRace, removeTeamFromCurrentRace } from '../races';
 import { createTeam } from '../team/team.actions';
-import { Team } from '../../../models/teams/teams.model';
-import { ImagesService } from '../../../services/images/images.services';
 
 @Injectable()
 export class CoreEffects {
@@ -57,13 +55,6 @@ export class CoreEffects {
       switchMap(() =>
         this.configurationService.getConfigurations().pipe(map(config => loadConfigurationsSuccessful({ config })))
       )
-    )
-  );
-
-  loadImageNameList$ = createEffect(() =>
-    this.actions$.pipe(
-      ofType(loadImageNameList),
-      switchMap(() => this.imagesService.getImageNameList().pipe(map(list => loadImageNameListSuccessful({ list }))))
     )
   );
 

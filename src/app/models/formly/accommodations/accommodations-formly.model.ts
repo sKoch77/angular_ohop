@@ -40,6 +40,9 @@ export class AccommodationFormlyModel {
       label: imageName,
       value: imageName,
     }));
+    if (this.image_url && !imageNameList.includes(this.image_url)) {
+      this.image_url_options.unshift({ label: this.image_url, value: this.image_url });
+    }
   }
 
   getFormFields() {
@@ -58,6 +61,11 @@ export class AccommodationFormlyModel {
           type: 'text',
           label: this.getTranslation('accommodations.create.name.label'),
         },
+        validation: {
+          messages: {
+            required: this.getTranslation('accommodations.management.form.validation.name'),
+          },
+        },
       },
       {
         key: 'description_de',
@@ -69,6 +77,11 @@ export class AccommodationFormlyModel {
           required: true,
           rows: 5,
         },
+        validation: {
+          messages: {
+            required: this.getTranslation('accommodations.management.form.validation.description_de'),
+          },
+        },
       },
       {
         key: 'description_en',
@@ -79,6 +92,11 @@ export class AccommodationFormlyModel {
           placeholder: this.getTranslation('accommodations.create.description-en.placeholder'),
           required: true,
           rows: 5,
+        },
+        validation: {
+          messages: {
+            required: this.getTranslation('accommodations.management.form.validation.description_en'),
+          },
         },
       },
       {
@@ -94,6 +112,11 @@ export class AccommodationFormlyModel {
               required: true,
               label: this.getTranslation('accommodations.create.distance.label'),
             },
+            validation: {
+              messages: {
+                required: this.getTranslation('accommodations.management.form.validation.distanceToLocation'),
+              },
+            },
           },
           {
             key: 'guestsNumber',
@@ -104,6 +127,11 @@ export class AccommodationFormlyModel {
               type: 'number',
               required: true,
               label: this.getTranslation('accommodations.create.guests-number.label'),
+            },
+            validation: {
+              messages: {
+                required: this.getTranslation('accommodations.management.form.validation.guestsNumber'),
+              },
             },
           },
         ],
@@ -142,6 +170,11 @@ export class AccommodationFormlyModel {
               placeholder: this.getTranslation('accommodations.create.homepage.placeholder'),
               type: 'text',
               required: true,
+            },
+            validation: {
+              messages: {
+                required: this.getTranslation('accommodations.management.form.validation.homepage'),
+              },
             },
           },
         ],
@@ -184,6 +217,11 @@ export class AccommodationFormlyModel {
           type: 'text',
           required: true,
         },
+        validation: {
+          messages: {
+            required: this.getTranslation('accommodations.management.form.validation.addressLine'),
+          },
+        },
       },
       {
         fieldGroupClassName: 'row',
@@ -197,6 +235,11 @@ export class AccommodationFormlyModel {
               placeholder: this.getTranslation('accommodations.create.postal-code.placeholder'),
               type: 'text',
               required: true,
+              validation: {
+                messages: {
+                  required: this.getTranslation('accommodations.management.form.validation.postalCode'),
+                },
+              },
             },
           },
           {
@@ -208,6 +251,11 @@ export class AccommodationFormlyModel {
               placeholder: this.getTranslation('accommodations.create.city.placeholder'),
               type: 'text',
               required: true,
+            },
+            validation: {
+              messages: {
+                required: this.getTranslation('accommodations.management.form.validation.city'),
+              },
             },
           },
         ],

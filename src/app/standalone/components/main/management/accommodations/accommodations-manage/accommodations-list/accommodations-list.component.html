@@ -1,4 +1,12 @@
 <div class="accommodations-list-container">
+  @if (openUpdateSlot && selectedAccommodation) {
+    <div class="m-2">
+      <app-update-accommodations
+        [accommodation]="selectedAccommodation"
+        (closeSlot)="triggerUpdateSlot()"
+      ></app-update-accommodations>
+    </div>
+  }
   <div class="m-2">
     <label for="table-filtering-search" class="col-xs-3 col-sm-auto col-form-label"
       >{{ 'accommodations.management.search.filter.placeholder' | translate }}:</label
@@ -14,11 +22,11 @@
         <tr>
           <th scope="col" class="sortable" (click)="sortBy('name')" style="cursor: pointer">
             {{ 'accommodations.management.table.header.name' | translate }}
-            <i class="bi" [ngClass]="getSortIcon('name')" class="ms-1 color-corporate-grey"></i>
+            <i class="bi" [ngClass]="getSortIcon('name')" class="sorting-icon"></i>
           </th>
           <th scope="col" class="sortable" (click)="sortBy('address')" style="cursor: pointer">
             {{ 'accommodations.management.table.header.city' | translate }}
-            <i class="bi" [ngClass]="getSortIcon('address')" class="ms-1 color-corporate-grey"></i>
+            <i class="bi" [ngClass]="getSortIcon('address')" class="sorting-icon"></i>
           </th>
           <th scope="col">{{ 'general.actions' | translate }}</th>
         </tr>
@@ -35,7 +43,7 @@
             <td>
               <button
                 type="button"
-                class="btn btn-link"
+                class="btn btn-link button-icon"
                 (click)="open(deleteAccommodation, accommodation)"
                 title="{{ 'accommodations.management.delete.button.tooltip' | translate }}"
               >
@@ -43,19 +51,13 @@
               </button>
               <button
                 type="button"
-                class="btn btn-link"
+                class="btn btn-link button-icon"
                 (click)="triggerUpdateSlot(accommodation)"
                 title="{{ 'accommodations.management.edit.button.tooltip' | translate }}"
               >
-                <i class="bi bi-pencil-fill"></i>
+                <i class="bi bi-pencil"></i>
               </button>
             </td>
-          </tr>
-          <tr *ngIf="openUpdateSlot && selectedAccommodation?.id === accommodation.id">
-            <app-update-accommodations
-              [accommodation]="selectedAccommodation"
-              (closeSlot)="triggerUpdateSlot(accommodation)"
-            ></app-update-accommodations>
           </tr>
         } @empty {
           <tr>
@@ -95,8 +97,13 @@
 
 <!-- Delete Modal -->
 <ng-template #deleteAccommodation let-modal>
-  <app-accommodations-delete
-    [accommodation]="selectedAccommodation"
-    (closeModal)="modal.close()"
-  ></app-accommodations-delete>
+  <app-confirm-dialog
+    [innerHtmlTextLocalization]="
+      'accommodations.management.delete.modal.description' | translate: { name: selectedAccommodation?.name }
+    "
+    [confirmationButtonTextKey]="'general.yes'"
+    [cancelButtonTextKey]="'general.no'"
+    (closeModal)="confirmAccommodationDeletion($event)"
+  >
+  </app-confirm-dialog>
 </ng-template>

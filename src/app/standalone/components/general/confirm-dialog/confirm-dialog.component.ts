@@ -1,53 +1,48 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
-import { ConfirmDialogContentComponent } from './confirm-dialog-content/confirm-dialog-content.component';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { CommonModule } from '@angular/common';
+import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-confirm-dialog',
   templateUrl: './confirm-dialog.component.html',
+  styleUrls: ['./confirm-dialog.component.scss'],
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CommonModule, TranslateModule],
 })
 export class ConfirmDialogComponent {
+  @Input() titleLocalizationKey: string = 'general.confirmation.header';
+  @Input() textLocalization!: string;
+  @Input() innerHtmlTextLocalization!: string;
+  @Input() errorModal: boolean = false;
   @Input() buttonText!: string;
-  @Input() isFormInvalid!: boolean;
+  @Input() confirmationButtonTextKey!: string;
+  @Input() cancelButtonTextKey!: string;
   @Input() canBeCanceled: boolean = true;
-  @Input() cssClass!: string;
-  @Input() cssButtonClass!: string;
-  @Output() dialogResult = new EventEmitter<string>();
 
-  constructor(
-    private dialog: MatDialog,
-    private translateService: TranslateService
-  ) {}
+  @Output() closeModal = new EventEmitter<boolean>();
 
-  openDialog(event: Event): void {
-    event.preventDefault();
-    const dialogRef = this.dialog.open(ConfirmDialogContentComponent, {
-      width: '250px',
-      enterAnimationDuration: '200ms',
-      exitAnimationDuration: '200ms',
-    });
+  constructor(private translateService: TranslateService) {}
 
-    dialogRef.afterClosed().subscribe(() => {
-      const result = dialogRef.componentInstance.resultType;
-      if (result === 'confirm') {
-        this.dialogResult.emit(result);
-      }
-    });
-  }
-
-  getButtonText(): string {
-    if (this.buttonText) {
-      return this.translateService.instant(this.buttonText);
+  getConfirmationButtonText(): string {
+    if (this.confirmationButtonTextKey) {
+      return this.translateService.instant(this.confirmationButtonTextKey);
     }
-    return this.translateService.instant('general.execute');
+    return this.translateService.instant('general.save');
   }
 
-  cancel() {
-    this.dialogResult.emit('cancel');
+  getCancelButtonText(): string {
+    if (this.cancelButtonTextKey) {
+      return this.translateService.instant(this.cancelButtonTextKey);
+    }
+    return this.translateService.instant('general.cancel');
+  }
+
+  closeConfirmationModal(submit: boolean = false): void {
+    this.closeModal.emit(submit);
+  }
+
+  submit(): void {
+    this.closeConfirmationModal(true);
   }
 }

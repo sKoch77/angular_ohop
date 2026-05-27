@@ -1,9 +1,7 @@
-import { Component, OnInit, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatSelectModule } from '@angular/material/select';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { NgxChartsModule } from '@swimlane/ngx-charts';
 
 import { TeamStatistics } from '../../../../../../models/statistics/teams/team-statistics.model';
@@ -13,9 +11,9 @@ import { Team } from '../../../../../../models/teams/teams.model';
   selector: 'app-team-average-speed',
   templateUrl: './team-average-speed.component.html',
   standalone: true,
-  imports: [CommonModule, MatFormFieldModule, MatSelectModule, FormsModule, NgxChartsModule, TranslateModule],
+  imports: [CommonModule, FormsModule, NgxChartsModule, TranslateModule],
 })
-export class TeamAverageSpeedComponent implements OnInit {
+export class TeamAverageSpeedComponent implements OnInit, OnChanges {
   @Input() teamStatistics!: TeamStatistics[];
   @Input() teams!: Team[];
   selectedTeamId!: string;
@@ -25,12 +23,19 @@ export class TeamAverageSpeedComponent implements OnInit {
   constructor(private translateService: TranslateService) {}
 
   ngOnInit(): void {
-    if (this.teams && this.teams.length > 0) {
-      // Select first team by default if none selected
-      if (!this.selectedTeamId) {
-        this.selectedTeamId = this.teams[0].id;
-        this.updateChartData();
-      }
+    this.selectFirstTeam();
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['teams'] && this.teams?.length > 0) {
+      this.selectFirstTeam();
+    }
+  }
+
+  private selectFirstTeam(): void {
+    if (this.teams && this.teams.length > 0 && !this.selectedTeamId) {
+      this.selectedTeamId = this.teams[0].id;
+      this.onTeamSelected();
     }
   }
 

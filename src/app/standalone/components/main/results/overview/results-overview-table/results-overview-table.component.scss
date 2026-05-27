@@ -1,9 +1,9 @@
 @import '../../../../../../../assets/styles/variables.scss';
 
 .result-table {
-  background: $CORPORATE-BLUE_1;
+  background: $CORPORATE-DARK-BLUE-1;
   backdrop-filter: blur(18px);
-  border: 1px solid rgba($CORPORATE-BLUE_GREY, 0.135);
+  border: 1px solid rgba($CORPORATE-BLUE_GREY_3, 0.135);
   border-radius: 16px;
   overflow: hidden;
 
@@ -21,7 +21,7 @@
 
 .result-table-header {
   background: rgba($CORPORATE-BLUE, 0.07);
-  border-bottom: 1px solid rgba($CORPORATE-BLUE_GREY, 0.2);
+  border-bottom: 1px solid rgba($CORPORATE-BLUE_GREY_3, 0.2);
   padding: 14px 24px;
   font-size: 11px;
   letter-spacing: 0.2em;
@@ -35,13 +35,13 @@
 }
 
 .result-table-row {
-  border-bottom: 1px solid rgba(0, 200, 220, 0.07);
+  border-bottom: 1px solid rgba($CORPORATE-SECONDARY, 0.07);
   transition: background 0.15s;
   cursor: default;
   background: rgba(245, 158, 11, 0.08);
 
   .position-text {
-    color: $CORPORATE-BLUE_GREY;
+    color: $CORPORATE-BLUE_GREY_3;
     font-size: 14px;
     font-weight: 900;
   }
@@ -80,7 +80,7 @@
     }
 
     .team-name {
-      color: $CORPORATE-BLUE_GREY;
+      color: $CORPORATE-BLUE_GREY_3;
       font-size: 15px;
       font-weight: 700;
       letter-spacing: 0.01em 0.15px;
@@ -88,7 +88,7 @@
   }
 
   .team-time {
-    color: $CORPORATE-BLUE_GREY;
+    color: $CORPORATE-BLUE_GREY_3;
     font-size: 15px;
     font-weight: 700;
     font-variant-numeric: tabular-nums;

@@ -28,8 +28,6 @@ export const getLanguages = createSelector(getConfigurationState, (state: Config
 
 export const getUser = createSelector(getCoreState, (state: CoreState) => state.user);
 
-export const getImageNameList = createSelector(getCoreState, (state: CoreState) => state.image_name_list);
-
 export const getRaceRegistrations = createSelector(
   getCoreState,
   (state: CoreState) => state.configuration.raceRegistrations

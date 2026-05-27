@@ -20,14 +20,13 @@
 
 <!-- Confirmation Modal -->
 <ng-template #confirmation let-modal>
-  <ng-container *ngIf="membersForm.invalid; else confirmDialog">
-    <app-confirm-dialog-new
-      [textLocalizationKey]="'race.registration.form.member.invalid'"
+  @if (membersForm.invalid) {
+    <app-confirm-dialog
+      [textLocalization]="'race.registration.form.member.invalid' | translate"
       [errorModal]="true"
       (closeModal)="closeModal(false)"
-    ></app-confirm-dialog-new>
-  </ng-container>
-  <ng-template #confirmDialog>
-    <app-confirm-dialog-new (closeModal)="closeModal($event)"></app-confirm-dialog-new>
-  </ng-template>
+    ></app-confirm-dialog>
+  } @else {
+    <app-confirm-dialog (closeModal)="closeModal($event)"></app-confirm-dialog>
+  }
 </ng-template>

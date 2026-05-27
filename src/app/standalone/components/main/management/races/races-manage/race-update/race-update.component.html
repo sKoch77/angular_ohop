@@ -1,27 +1,38 @@
-<div class="row p-2">
-  <div class="col-12">
-    <h4
-      class="modal-title"
-      id="modal-basic-title"
-      [innerHTML]="'races.management.component.update.title' | translate: { year: currentRace.year }"
-    ></h4>
+<div class="update-race-slot">
+  <app-page-section-title
+    [title]="'races.management.component.update.title'"
+    [titleAttachment]="{ year: currentRace.year }"
+  ></app-page-section-title>
+  <p [innerHTML]="'races.management.description.update' | translate"></p>
 
-    <form [formGroup]="raceForm">
-      <formly-form [form]="raceForm" [fields]="raceFields" [model]="raceModel"></formly-form>
-    </form>
-  </div>
-  <div class="col-12">
-    <ul class="list-unstyled list-group list-group-horizontal">
-      <li>
-        <button type="button" class="btn btn-primary" (click)="updateRace()">
-          {{ 'general.save' | translate }}
-        </button>
-      </li>
-      <li class="ms-1">
-        <button type="button" class="btn btn-outline-secondary" (click)="closeUpdateModal()">
-          {{ 'general.cancel' | translate }}
-        </button>
-      </li>
-    </ul>
+  <form [formGroup]="raceForm">
+    <formly-form [form]="raceForm" [fields]="raceFields" [model]="raceModel"></formly-form>
+  </form>
+
+  <div class="d-flex align-items-center">
+    <div class="btn-group-equal">
+      <button type="submit" class="btn btn-primary" (click)="open(confirmation)">
+        <i class="bi bi-floppy2 me-2"></i>{{ 'general.update' | translate }}
+      </button>
+      <button type="button" class="btn btn-outline-secondary" (click)="close()">
+        {{ 'general.cancel' | translate }}
+      </button>
+    </div>
   </div>
 </div>
+
+<!-- Confirmation Modal -->
+<ng-template #confirmation let-modal>
+  <app-confirm-dialog
+    [titleLocalizationKey]="
+      raceForm.invalid
+        ? 'races.management.update.confirmation.title.failure'
+        : 'races.management.update.confirmation.title.success'
+    "
+    [errorModal]="raceForm.invalid ? true : false"
+    [confirmationButtonTextKey]="'general.update'"
+    (closeModal)="closeModal($event)"
+  >
+    <app-race-confirmation-dialog [formGroup]="raceForm" [mode]="'update'"></app-race-confirmation-dialog>
+  </app-confirm-dialog>
+</ng-template>

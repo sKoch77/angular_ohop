@@ -1,9 +1,5 @@
-<div *ngIf="project" class="mx-2 p-3 task-wrapper">
+<div *ngIf="project" class="mx-2 p-3 task-board-container">
   <div class="d-flex justify-content-between me-2 mt-2">
-    <h3 class="main-content-heading">
-      {{ project.title }}
-    </h3>
-
     <div class="d-flex flex-row">
       <!-- all tasks-->
       <div class="row d-flex-row align-items-center">
@@ -47,84 +43,69 @@
     </button>
   </div>
   <hr class="div-spacer" />
-  <div class="col-4 task-container">
-    <h2>{{ 'tasks.status.new' | translate }}</h2>
-    <ng-container *ngIf="newTasks">
-      <div
-        cdkDropList
-        id="New"
-        [cdkDropListData]="newTasks"
-        [cdkDropListConnectedTo]="['InProgress', 'Resolved']"
-        class="task-list"
-        (cdkDropListDropped)="drop($event)"
-      >
-        <button type="button" class="btn btn-outline-primary m-1" (click)="open(openFormModal)">
-          <i class="bi bi-bookmark-plus">{{ 'tasks.status.new' | translate }}</i>
-        </button>
+  <div class="row">
+    <div class="col-4 task-container">
+      <h2 class="mb-2">{{ 'tasks.status.new' | translate }}</h2>
+      <ng-container *ngIf="newTasks">
+        <div
+          cdkDropList
+          id="New"
+          [cdkDropListData]="newTasks"
+          [cdkDropListConnectedTo]="['InProgress', 'Resolved']"
+          class="task-list"
+          (cdkDropListDropped)="drop($event)"
+        >
+          <button type="button" class="btn btn-outline-primary m-1" (click)="open(createModal)">
+            <i class="bi bi-bookmark-plus">{{ 'tasks.status.new' | translate }}</i>
+          </button>
 
-        @for (task of newTasks; track task) {
-          <app-task-item
-            [task]="task"
-            (update)="open(openFormModal, $event)"
-            (delete)="open(deleteModal, $event)"
-          ></app-task-item>
-        }
-      </div>
-    </ng-container>
+          @for (task of newTasks; track task) {
+            <app-task-item [task]="task"></app-task-item>
+          }
+        </div>
+      </ng-container>
+    </div>
+
+    <div class="col-4 task-container">
+      <h2 class="mb-2">{{ 'tasks.status.active' | translate }}</h2>
+      <ng-container *ngIf="inProgressTasks">
+        <div
+          cdkDropList
+          id="InProgress"
+          [cdkDropListData]="inProgressTasks"
+          [cdkDropListConnectedTo]="['New', 'Resolved']"
+          class="task-list"
+          (cdkDropListDropped)="drop($event)"
+        >
+          @for (task of inProgressTasks; track task) {
+            <app-task-item [task]="task"></app-task-item>
+          }
+        </div>
+      </ng-container>
+    </div>
+
+    <div class="col-4 task-container">
+      <h2 class="mb-2">{{ 'tasks.status.resolved' | translate }}</h2>
+      <ng-container *ngIf="resolvedTasks">
+        <div
+          cdkDropList
+          id="Resolved"
+          [cdkDropListData]="resolvedTasks"
+          [cdkDropListConnectedTo]="['New', 'InProgress']"
+          class="task-list"
+          (cdkDropListDropped)="drop($event)"
+        >
+          @for (task of resolvedTasks; track task) {
+            <app-task-item [task]="task"></app-task-item>
+          }
+        </div>
+      </ng-container>
+    </div>
   </div>
 
-  <div class="col-4 task-container">
-    <h2>{{ 'tasks.status.active' | translate }}</h2>
-    <ng-container *ngIf="inProgressTasks">
-      <div
-        cdkDropList
-        id="InProgress"
-        [cdkDropListData]="inProgressTasks"
-        [cdkDropListConnectedTo]="['New', 'Resolved']"
-        class="task-list"
-        (cdkDropListDropped)="drop($event)"
-      >
-        @for (task of inProgressTasks; track task) {
-          <app-task-item
-            [task]="task"
-            (update)="open(openFormModal, $event)"
-            (delete)="open(deleteModal, $event)"
-          ></app-task-item>
-        }
-      </div>
-    </ng-container>
-  </div>
-
-  <div class="col-4 task-container">
-    <h2>{{ 'tasks.status.resolved' | translate }}</h2>
-    <ng-container *ngIf="resolvedTasks">
-      <div
-        cdkDropList
-        id="Resolved"
-        [cdkDropListData]="resolvedTasks"
-        [cdkDropListConnectedTo]="['New', 'InProgress']"
-        class="task-list"
-        (cdkDropListDropped)="drop($event)"
-      >
-        @for (task of resolvedTasks; track task) {
-          <app-task-item
-            [task]="task"
-            (update)="open(openFormModal, $event)"
-            (delete)="open(deleteModal, $event)"
-          ></app-task-item>
-        }
-      </div>
-    </ng-container>
-  </div>
-
-  <!-- Task Form Modal -->
-  <ng-template #openFormModal let-modal>
-    <app-task-form [task]="selectedTask" [projectId]="project.id" (closeModal)="modal.close()"></app-task-form>
-  </ng-template>
-
-  <!-- Delete Modal -->
-  <ng-template #deleteModal let-modal>
-    <app-task-delete [task]="selectedTask!" (closeModal)="modal.close()"></app-task-delete>
+  <!-- Create Modal -->
+  <ng-template #createModal let-modal>
+    <app-task-create [projectId]="project.id" (closeModal)="modal.close()"></app-task-create>
   </ng-template>
 
   <!-- Notes Modal -->

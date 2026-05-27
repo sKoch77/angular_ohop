@@ -1,36 +1,33 @@
-<div class="row p-2">
-  <div class="col-12">
-    <h4>{{ 'races.management.component.add-team.title' | translate }}</h4>
-    <p>{{ 'races.management.component.add-team.description' | translate }}</p>
-    <ul class="list-unstyled list-group">
-      <li>
-        <mat-label>{{ 'races.add-team.checkbox.label' | translate }}</mat-label>
-        <mat-checkbox [(ngModel)]="checked"></mat-checkbox>
-      </li>
-      <li>
-        <mat-form-field>
-          <mat-label>{{ 'races.add-team.select.label' | translate }}</mat-label>
-          <mat-select (selectionChange)="selectTeam($event)">
-            @for (team of teams; track team) {
-              <mat-option [value]="team.id">{{ team.name }}</mat-option>
-            }
-          </mat-select>
-        </mat-form-field>
-      </li>
-    </ul>
+<div class="add-team-slot">
+  <app-page-section-title [title]="'races.management.component.add-team.title'"></app-page-section-title>
+  <p [innerHTML]="'races.management.component.add-team.description' | translate"></p>
+
+  <div class="selected-team-label">{{ 'races.management.component.add-team.label' | translate }}:</div>
+  <div class="team-select-container">
+    <app-add-team-select-box [teams]="teams" (selectedTeamId)="selectTeam($event)"></app-add-team-select-box>
   </div>
-  <div class="col-12">
-    <ul class="list-unstyled list-group list-group-horizontal">
-      <li>
-        <button type="button" class="btn btn-primary" (click)="submit()">
-          {{ 'general.save' | translate }}
-        </button>
-      </li>
-      <li class="ms-1">
-        <button type="button" class="btn btn-outline-secondary" (click)="close()">
-          {{ 'general.cancel' | translate }}
-        </button>
-      </li>
-    </ul>
+
+  <div class="d-flex align-items-center">
+    <div class="btn-group-equal">
+      <button type="submit" class="btn btn-primary" (click)="open(confirmation)">
+        <i class="bi bi-node-plus me-2"></i>{{ 'general.add' | translate }}
+      </button>
+      <button type="button" class="btn btn-outline-secondary" (click)="close()">
+        {{ 'general.cancel' | translate }}
+      </button>
+    </div>
   </div>
 </div>
+
+<!-- Confirmation Modal -->
+<ng-template #confirmation let-modal>
+  <app-confirm-dialog
+    [innerHtmlTextLocalization]="
+      'races.management.component.add-team.confirmation.title' | translate: { teamName: selectedTeam.name }
+    "
+    [errorModal]="selectedTeamId ? false : true"
+    [confirmationButtonTextKey]="'general.add'"
+    (closeModal)="closeModal($event)"
+  >
+  </app-confirm-dialog>
+</ng-template>

@@ -1,8 +1,18 @@
 @import '../../../../../../assets/styles/variables.scss';
 
-.planning-container {
-  display: flex;
-  flex-direction: column;
-  margin-top: calc(var(--bs-navbar-height, 56px));
-  background-color: $CORPORATE-WHITE;
+.list-container {
+  padding-top: 20px !important;
+}
+
+.projects-select-box {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 16px;
+  color: $CORPORATE-WHITE;
+  border-color: $CORPORATE-PRIMARY;
+  background-color: $CORPORATE-DARK-BLUE-1;
+  width: 240px;
+}
+
+.buttons-container {
+  width: 240px;
 }

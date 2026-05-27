@@ -1,7 +1,11 @@
 <div class="card accommodation-card mb-3">
   <div class="row g-0">
     <div class="col-md-4">
-      <app-image cssClass="img-fluid rounded-start" height="100%" [imageName]="accommodation.image_url" />
+      <app-image
+        cssClass="img-fluid rounded-start"
+        height="100%"
+        [imagePath]="imagePathPrefix.concat(accommodation.image_url)"
+      />
     </div>
     <div class="col-md-8">
       <div class="card-body">

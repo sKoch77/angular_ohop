@@ -1,7 +1,5 @@
 @import '../../../../../../../assets/styles/variables';
 
 .list-container {
-  display: flex;
-  flex-direction: column;
-  background-color: $CORPORATE-LIGHT_BROWN_0;
+  padding-top: 30px !important;
 }

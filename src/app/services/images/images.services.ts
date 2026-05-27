@@ -37,14 +37,12 @@ export class ImagesService {
     );
   }
 
-  uploadFile(file: File): Observable<string> {
-    const formData = new FormData();
-    formData.append('file', new File([file], file.name.toLowerCase(), { type: file.type }));
-    return this.apiService.post<string>('/files', formData);
+  getAccommodationsPictures(): Observable<string[]> {
+    return this.http.get<string[]>(`assets/img/accommodations/index.json`);
   }
 
-  deleteFile(fileName: string): Observable<string> {
-    return this.apiService.delete<string>('/files/'.concat(fileName));
+  getContentPictures(): Observable<string[]> {
+    return this.http.get<string[]>(`assets/img/content/index.json`);
   }
 
   sendEmail(email: Email): Observable<string> {

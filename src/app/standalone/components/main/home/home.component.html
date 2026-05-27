@@ -1,7 +1,7 @@
 <div class="home-container">
   <img
     class="home-background"
-    src="../../../../../assets/img/content/background/Teaser_large.png"
+    src="../../../../../assets/img/content/Teaser_large.png"
     alt="Background Image"
     class="home-background"
   />
@@ -17,7 +17,8 @@
         <h1><span class="first">ONE HOUR OF</span><span class="last">POWER</span></h1>
       </div>
       <div class="heading-bottom-line">
-        <span *ngIf="race">{{ getDate(race.day, race.year.toString()) }}</span> · Kloster - Bleilochtalsperre
+        <span *ngIf="race" class="highlight-date">{{ getDate(race.day, race.year.toString()) }}</span> · Kloster -
+        Bleilochtalsperre
       </div>
 
       @if (race) {
@@ -28,7 +29,7 @@
 </div>
 <div class="bottom-content">
   <div class="box d-flex flex-row justify-content-center">
-    <div class="slot">
+    <div class="slot d-none d-md-flex flex-column justify-content-center">
       <div class="number">2009</div>
       <div class="description">{{ 'general.founded' | translate }}</div>
     </div>

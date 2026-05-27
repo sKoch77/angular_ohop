@@ -1,3 +1,4 @@
+import { FormlyFieldConfig } from '@ngx-formly/core';
 import { TranslateService } from '@ngx-translate/core';
 import { Member, RaceRegistration, RaceRegistrationStatus } from '../../race-registrations/race-registrations.model';
 import { Team } from '../../teams/teams.model';
@@ -25,7 +26,35 @@ export class RaceRegistrationsFormlyModel {
     return team?.contact || '';
   }
 
-  getFormFields() {
+  getFormFields(registrationOnly: boolean = false): FormlyFieldConfig[] {
+    return registrationOnly
+      ? this.getRaceRegistrationFormFields()
+      : [
+          ...this.getRaceRegistrationFormFields(),
+          {
+            fieldGroupClassName: 'row px-4',
+            fieldGroup: [
+              {
+                template:
+                  '<div class="subheader-title mt-3"><div class="prefix"></div><div class="subheader-text">' +
+                  this.getTranslation('race.registration.form.member.section.label') +
+                  '</div></div>',
+              },
+              ...Array(22)
+                .fill(0)
+                .map((_, index) => ({
+                  key: `members[${index}]`,
+                  props: {
+                    required: false,
+                  },
+                  ...new MembersFormlyModel(this.translateService).getMembersFormFields(index),
+                })),
+            ],
+          },
+        ];
+  }
+
+  getRaceRegistrationFormFields(): FormlyFieldConfig[] {
     return [
       {
         fieldGroupClassName: 'race-registration-form',
@@ -97,26 +126,6 @@ export class RaceRegistrationsFormlyModel {
               description: this.getTranslation('race.registration.form.accept-contact.description'),
             },
           },
-        ],
-      },
-      {
-        fieldGroupClassName: 'row px-4',
-        fieldGroup: [
-          {
-            template:
-              '<div class="subheader-title mt-3"><div class="prefix"></div><div class="subheader-text">' +
-              this.getTranslation('race.registration.form.member.section.label') +
-              '</div></div>',
-          },
-          ...Array(22)
-            .fill(0)
-            .map((_, index) => ({
-              key: `members[${index}]`,
-              props: {
-                required: false,
-              },
-              ...new MembersFormlyModel(this.translateService).getMembersFormFields(index),
-            })),
         ],
       },
     ];

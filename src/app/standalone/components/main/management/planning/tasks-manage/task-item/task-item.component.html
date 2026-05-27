@@ -1,13 +1,11 @@
 <div class="p-2 task-tile" cdkDrag>
-  <div class="d-flex justify-content-between">
-    <div>
-      <h5 class="font_righteous">{{ task.title }}</h5>
-    </div>
-    <div>
+  <div class="d-flex justify-content-between align-items-center">
+    <h5>{{ task.title }}</h5>
+    <div class="task-button-group">
       <button
         type="button"
         class="btn btn-link pe-1"
-        (click)="openFormModal()"
+        (click)="open(updateTask)"
         title="{{ 'tasks.button.update' | translate }}"
       >
         <i class="bi bi-pencil-fill"></i>
@@ -15,7 +13,7 @@
       <button
         type="button"
         class="btn btn-link"
-        (click)="openDeleteModal()"
+        (click)="open(deleteTask)"
         title="{{ 'tasks.button.delete' | translate }}"
       >
         <i class="bi bi-trash3"></i>
@@ -25,6 +23,24 @@
 
   <p [innerHTML]="task.content"></p>
   <p>
-    <small class="text-muted color-corporate-green">{{ task.members }}</small>
+    @for (member of task.members; track member) {
+      <span class="badge text-bg-warning me-1">{{ member }}</span>
+    }
   </p>
 </div>
+
+<!-- Update Modal -->
+<ng-template #updateTask let-modal>
+  <app-task-update [task]="task" [projectId]="projectId" (closeModal)="modal.close()"></app-task-update>
+</ng-template>
+
+<!-- Delete Modal -->
+<ng-template #deleteTask let-modal>
+  <app-confirm-dialog
+    [innerHtmlTextLocalization]="'tasks.delete.modal.description' | translate: { id: task.id }"
+    [confirmationButtonTextKey]="'general.yes'"
+    [cancelButtonTextKey]="'general.no'"
+    (closeModal)="confirmTaskDeletion($event)"
+  >
+  </app-confirm-dialog>
+</ng-template>

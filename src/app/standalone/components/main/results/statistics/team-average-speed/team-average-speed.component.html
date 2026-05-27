@@ -3,14 +3,12 @@
     <p>{{ 'statistics.team-average-speed.description' | translate }}</p>
 
     <div class="select-container">
-      <mat-form-field>
-        <mat-label>{{ 'teams.search.filter.placeholder' | translate }}</mat-label>
-        <mat-select [(ngModel)]="selectedTeamId" (selectionChange)="onTeamSelected()">
-          <mat-option *ngFor="let team of teams" [value]="team.id">
-            {{ team.name }}
-          </mat-option>
-        </mat-select>
-      </mat-form-field>
+      <select class="form-select" [(ngModel)]="selectedTeamId" (ngModelChange)="onTeamSelected()">
+        <option value="" disabled>{{ 'teams.search.filter.placeholder' | translate }}</option>
+        <option *ngFor="let team of teams" [value]="team.id">
+          {{ team.name }}
+        </option>
+      </select>
     </div>
 
     <div class="chart-container" *ngIf="chartData">

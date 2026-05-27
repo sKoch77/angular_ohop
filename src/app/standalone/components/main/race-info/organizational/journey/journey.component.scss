@@ -26,9 +26,9 @@
 }
 
 .journey-slot {
-  background: $CORPORATE-BLUE_1;
+  background: $CORPORATE-DARK-BLUE-1;
   backdrop-filter: blur(18px);
-  border: 1px solid rgba($CORPORATE-BLUE_GREY, 0.135);
+  border: 1px solid rgba($CORPORATE-BLUE_GREY_3, 0.135);
   border-radius: 16px;
   padding: 24px 24px;
   margin-left: 10px;
@@ -39,19 +39,19 @@
   p {
     font-size: 14px;
     line-height: 1.6;
-    color: $CORPORATE-GREY_1;
+    color: $CORPORATE-BLUE_GREY_2;
   }
 }
 
 address {
-  color: $CORPORATE-GREY_1;
+  color: $CORPORATE-BLUE_GREY_2;
   font-size: 14px;
   line-height: 1.6;
 }
 
 .image-wrapper {
   flex: 1 1 340px;
-  border: 1px solid rgba($CORPORATE-BLUE_GREY, 0.18);
+  border: 1px solid rgba($CORPORATE-BLUE_GREY_3, 0.18);
   border-radius: 16px;
   overflow: hidden;
 

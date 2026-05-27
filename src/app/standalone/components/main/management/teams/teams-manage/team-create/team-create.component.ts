@@ -1,35 +1,34 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  EventEmitter,
-  inject,
-  Input,
-  OnInit,
-  Output,
-  TemplateRef,
-} from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { ChangeDetectionStrategy, Component, EventEmitter, inject, Output, TemplateRef } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { TeamModel } from '../../../../../../../models/formly/teams/teams-formly.model';
 import { TeamsFacade } from '../../../../../../../core/facades/teams.facade';
-import { CommonModule } from '@angular/common';
-import { Team } from '../../../../../../../models/teams/teams.model';
-import { ConfirmDialogNewComponent } from '../../../../../general/confirm-dialog/confirm-dialog-new.component';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { TeamModel } from '../../../../../../../models/formly/teams/teams-formly.model';
+import { ConfirmDialogComponent } from '../../../../../general/confirm-dialog/confirm-dialog.component';
+import { PageSectionTitleComponent } from '../../../../../general/page-section/page-section-title/page-section-title.component';
+import { TeamConfirmationDialogComponent } from '../team-confirmation-dialog/team-confirmation-dialog.component';
 
 @Component({
   selector: 'app-create-team',
   templateUrl: './team-create.component.html',
+  styleUrls: ['./team-create.component.scss'],
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Default,
-  imports: [ConfirmDialogNewComponent, CommonModule, ReactiveFormsModule, FormlyModule, TranslateModule],
+  imports: [
+    ConfirmDialogComponent,
+    CommonModule,
+    ReactiveFormsModule,
+    FormlyModule,
+    TranslateModule,
+    PageSectionTitleComponent,
+    TeamConfirmationDialogComponent,
+  ],
 })
-export class TeamCreateComponent implements OnInit {
-  @Input() isModal: boolean = false;
-  @Input() team!: Team;
-  @Output() terminated = new EventEmitter<boolean>();
-  @Output() closeModal = new EventEmitter<void>();
+export class TeamCreateComponent {
+  @Output() terminated = new EventEmitter<void>();
+
   teamForm: FormGroup;
   teamModel: TeamModel;
   teamFields!: Array<FormlyFieldConfig>;
@@ -43,31 +42,9 @@ export class TeamCreateComponent implements OnInit {
     this.teamFields = this.teamModel.getFormFields();
   }
 
-  ngOnInit(): void {
-    if (this.team) {
-      this.teamModel.fullFillModel(this.team);
-      this.teamForm.patchValue(this.teamModel);
-    }
-  }
-
-  closeCreationModal(): void {
-    this.closeModal.emit();
-  }
-
-  createTeam(): void {
-    if (this.team) {
-      this.teamsFacade.createTeam(this.teamModel.toTeam());
-    }
-    this.closeCreationModal();
-  }
-
-  submit(confirmed: boolean) {
-    if (confirmed) {
-      this.teamsFacade.createTeam(this.teamModel.toTeam());
-      this.teamForm.reset();
-      this.terminated.emit(true);
-    }
-    this.modalService.dismissAll();
+  submit() {
+    this.teamsFacade.createTeam(this.teamModel.toTeam());
+    this.terminated.emit();
   }
 
   open(content: TemplateRef<unknown>): void {
@@ -79,5 +56,12 @@ export class TeamCreateComponent implements OnInit {
 
   close(): void {
     this.terminated.emit();
+  }
+
+  closeModal(confirmed: boolean): void {
+    if (confirmed) {
+      this.submit();
+    }
+    this.modalService.dismissAll();
   }
 }

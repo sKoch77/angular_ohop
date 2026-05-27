@@ -1,0 +1,67 @@
+<div class="d-flex flex-column justify-content-center align-items-start mt-2">
+  @if (formGroup.valid) {
+    <p [innerHTML]="'race.registration.confirmation.valid.question' | translate"></p>
+    <h4>{{ 'general.form.data' | translate }}:</h4>
+  }
+
+  <ul class="list-unstyled">
+    @if (formGroup.get('team_name')?.invalid) {
+      <li
+        class="text-danger list-element"
+        [innerHTML]="
+          'general.form.invalid' | translate: { label: ('race.registration.form.team-name.label' | translate) }
+        "
+      ></li>
+    } @else {
+      @if (formGroup.get('team_name')?.value) {
+        <li class="list-element">
+          <strong>{{ 'race.registration.form.team-name.label' | translate }}:</strong
+          ><span class="value">{{ formGroup.get('team_name')?.value }}</span>
+        </li>
+      }
+    }
+    @if (formGroup.get('team_leader')?.invalid) {
+      <li
+        class="text-danger list-element"
+        [innerHTML]="
+          'general.form.invalid' | translate: { label: ('race.registration.form.team-leader.label' | translate) }
+        "
+      ></li>
+    } @else {
+      @if (formGroup.get('team_leader')?.value) {
+        <li class="list-element">
+          <strong>{{ 'race.registration.form.team-leader.label' | translate }}:</strong
+          ><span class="value">{{ formGroup.get('team_leader')?.value }}</span>
+        </li>
+      }
+    }
+    @if (formGroup.get('contact')?.invalid) {
+      <li
+        class="text-danger list-element"
+        [innerHTML]="
+          'general.form.invalid' | translate: { label: ('race.registration.form.contact.label' | translate) }
+        "
+      ></li>
+    } @else {
+      @if (formGroup.get('contact')?.value) {
+        <li class="list-element">
+          <strong>{{ 'race.registration.form.contact.label' | translate }}:</strong
+          ><span class="value">{{ formGroup.get('contact')?.value }}</span>
+        </li>
+      }
+    }
+
+    @if (formGroup.get('acceptTerms')?.value) {
+      <li class="list-element">
+        <strong>{{ 'race.registration.form.accept-terms.label' | translate }}:</strong
+        ><span class="value">{{ formGroup.get('acceptTerms')?.value }}</span>
+      </li>
+    }
+    @if (formGroup.get('allowContact')?.value) {
+      <li class="list-element">
+        <strong>{{ 'race.registration.form.accept-contact.label' | translate }}:</strong
+        ><span class="value">{{ formGroup.get('allowContact')?.value }}</span>
+      </li>
+    }
+  </ul>
+</div>

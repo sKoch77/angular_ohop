@@ -1,28 +1,44 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, Input, Output, EventEmitter, inject } from '@angular/core';
+import { Component, EventEmitter, inject, Input, OnInit, Output, TemplateRef } from '@angular/core';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { RaceObject } from '../../../../../../../models/races/races.interface';
 
-import { RacesFacade } from '../../../../../../../core/facades/races.facade';
-import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
+import { RacesFacade } from '../../../../../../../core/facades/races.facade';
 import { RacesModel } from '../../../../../../../models/formly/races/races-formly.model';
+import { ConfirmDialogComponent } from '../../../../../general/confirm-dialog/confirm-dialog.component';
+import { PageSectionTitleComponent } from '../../../../../general/page-section/page-section-title/page-section-title.component';
+import { RaceConfirmationDialogComponent } from '../race-confirmation-dialog/race-confirmation-dialog.component';
 
 @Component({
   selector: 'app-race-publish',
   templateUrl: './race-publish.component.html',
+  styleUrls: ['./race-publish.component.scss'],
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, FormlyModule, TranslateModule],
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    FormlyModule,
+    TranslateModule,
+    ConfirmDialogComponent,
+    PageSectionTitleComponent,
+    RaceConfirmationDialogComponent,
+  ],
 })
 export class RacePublishComponent implements OnInit {
   @Input() currentRace!: RaceObject;
-  @Output() closeModal = new EventEmitter<void>();
+  @Output() closeComponent = new EventEmitter<void>();
 
   raceForm: FormGroup;
   raceModel: RacesModel;
   raceFields!: Array<FormlyFieldConfig>;
 
-  constructor(private racesFacade: RacesFacade) {
+  constructor(
+    private racesFacade: RacesFacade,
+    private modalService: NgbModal
+  ) {
     this.raceModel = new RacesModel(inject(TranslateService));
     this.raceForm = new FormGroup({});
     this.raceFields = this.raceModel.getMainFormFields();
@@ -33,18 +49,27 @@ export class RacePublishComponent implements OnInit {
     this.raceForm.patchValue(this.raceModel);
   }
 
-  closePublishModal(): void {
-    this.closeModal.emit();
-  }
-
-  validToPublish(): boolean {
-    return this.raceForm.valid;
-  }
-
-  publish(): void {
-    if (this.currentRace) {
-      this.racesFacade.updateRace({ ...this.raceModel.toRace(), status: 'FINISHED' });
+  open(content: TemplateRef<unknown>): void {
+    // Mark all fields as touched to show validation errors if form is invalid
+    if (this.raceForm.invalid) {
+      this.raceForm.markAllAsTouched();
     }
-    this.closePublishModal();
+    this.modalService.open(content, { centered: true, scrollable: true });
+  }
+
+  close(): void {
+    this.closeComponent.emit();
+  }
+
+  closeModal(confirmed: boolean): void {
+    this.publish(confirmed);
+    this.modalService.dismissAll();
+  }
+
+  publish(confirmed: boolean): void {
+    if (confirmed && this.currentRace) {
+      this.racesFacade.updateRace({ ...this.raceModel.toRace(), status: 'FINISHED' });
+      this.close();
+    }
   }
 }

@@ -24,7 +24,7 @@
 }
 
 .nav-menu-button {
-  border: 1px solid #6c757d !important;
+  border: 1px solid $CORPORATE-BLUE_GREY_3 !important;
 
   .navbar-toggler-icon {
     background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%236c757d' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
@@ -32,27 +32,36 @@
 }
 
 .heading-header {
-  font-family: "Segoe UI", system-ui, sans-serif !important;
-  color: #6c757d;
+  font-family: 'Segoe UI', system-ui, sans-serif !important;
+  color: $CORPORATE-BLUE_GREY_3;
   font-size: 22px;
   font-weight: bold;
   text-transform: uppercase;
 
   ~ div {
     font-size: small;
-    color: #6c757d;
+    color: $CORPORATE-BLUE_GREY_3;
   }
 }
 
 .sidebar {
-  color: #6c757d;
-  // background:
-  //     linear-gradient(120deg, rgba(0, 8, 70, 0.82) 0%, rgba(0, 20, 50, 0.45) 55%, rgba(0, 8, 30, 0.3) 100%),
-  //     linear-gradient(to bottom, transparent 50%, rgba(0, 5, 50, 0.95) 100%);
-  background-color: rgba(4, 29, 36, 0.8) !important;
-  font-family: "Segoe UI", system-ui, sans-serif !important;
+  color: $CORPORATE-BLUE_GREY_3;
+  background-color: $CORPORATE-DARK-BLUE-4 !important;
+  font-family: 'Segoe UI', system-ui, sans-serif !important;
 
   .btn-close {
     background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23fff'%3e%3cpath d='M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414'/%3e%3c/svg%3e");
+  }
+}
+
+.vertical-list {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+
+  > li {
+    margin: 5px;
   }
 }

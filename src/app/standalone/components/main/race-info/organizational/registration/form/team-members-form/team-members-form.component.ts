@@ -7,7 +7,7 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { RacesFacade } from '../../../../../../../../core/facades/races.facade';
 import { MembersFormlyModel } from '../../../../../../../../models/formly/registrations/members-formly.model';
 import { RaceRegistration } from '../../../../../../../../models/race-registrations/race-registrations.model';
-import { ConfirmDialogNewComponent } from '../../../../../../general/confirm-dialog/confirm-dialog-new.component';
+import { ConfirmDialogComponent } from '../../../../../../general/confirm-dialog/confirm-dialog.component';
 import { PageSectionTitleComponent } from '../../../../../../general/page-section/page-section-title/page-section-title.component';
 
 @Component({
@@ -16,7 +16,7 @@ import { PageSectionTitleComponent } from '../../../../../../general/page-sectio
   styleUrls: ['./team-members-form.component.scss'],
   templateUrl: './team-members-form.component.html',
   imports: [
-    ConfirmDialogNewComponent,
+    ConfirmDialogComponent,
     CommonModule,
     PageSectionTitleComponent,
     FormsModule,

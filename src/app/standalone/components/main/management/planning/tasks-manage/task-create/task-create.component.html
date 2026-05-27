@@ -1,0 +1,20 @@
+<div class="modal-header create-dialog-header">
+  <span class="modal-title" id="modal-basic-title">
+    {{ 'tasks.button.create' | translate }}
+  </span>
+</div>
+
+<div class="modal-body">
+  <form [formGroup]="taskForm">
+    <formly-form [form]="taskForm" [fields]="taskFields" [model]="taskModel"></formly-form>
+  </form>
+</div>
+<div class="modal-footer">
+  <button type="button" class="btn btn-outline-secondary" (click)="closeFormModal()">
+    {{ 'general.cancel' | translate }}
+  </button>
+
+  <button type="button" class="btn btn-primary" [disabled]="taskForm.invalid" (click)="createTask()">
+    {{ 'general.save' | translate }}
+  </button>
+</div>

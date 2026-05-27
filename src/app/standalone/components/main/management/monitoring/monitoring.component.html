@@ -1,15 +1,38 @@
-<div class="monitoring-container p-2">
-  <h1 class="pt-2 main-content-heading text-center">{{ 'monitoring.title' | translate }}</h1>
-  <p [innerHTML]="'monitoring.description' | translate"></p>
+<div class="page-container">
+  <app-page-header
+    [activePage]="'monitoring.title'"
+    [title]="'monitoring.title'"
+    [description]="'monitoring.description'"
+  >
+    <app-metrics-monitoring></app-metrics-monitoring>
+    <button class="btn btn-outline-primary mt-4" type="button" (click)="toggleCreateRegistrationComponent()">
+      {{ 'race.registration.button.online.start' | translate }}
+    </button>
+  </app-page-header>
 
-  <app-metrics-monitoring></app-metrics-monitoring>
-  <app-registrations-monitoring
-    class="pt-4"
-    [raceRegistrations$]="raceRegistrations$"
-    [currentRace$]="currentRace$"
-  ></app-registrations-monitoring>
-  <app-chats-monitoring
-    [paddleMarketChats$]="paddleMarketChats$"
-    [guestBookChats$]="guestBookChats$"
-  ></app-chats-monitoring>
+  @if (createRegistrationVisible) {
+    <section class="section-container list-container">
+      <app-page-section [showDivider]="false">
+        <app-registration-create (terminated)="toggleCreateRegistrationComponent()"></app-registration-create>
+      </app-page-section>
+    </section>
+  }
+
+  <!-- registration list section -->
+  <section class="section-container list-container">
+    <app-page-section subtitle="race.registration.table.subtitle">
+      <app-registrations-monitoring
+        [raceRegistrations$]="raceRegistrations$"
+        [currentRace$]="currentRace$"
+      ></app-registrations-monitoring>
+    </app-page-section>
+  </section>
+
+  <!-- chat list section -->
+  <section class="section-container list-container">
+    <app-chats-monitoring
+      [paddleMarketChats$]="paddleMarketChats$"
+      [guestBookChats$]="guestBookChats$"
+    ></app-chats-monitoring>
+  </section>
 </div>

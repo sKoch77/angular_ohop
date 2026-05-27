@@ -1,0 +1,197 @@
+services:
+  # Angular Frontend Application
+  angular-app:
+    image: ${ANGULAR_IMAGE}
+    container_name: ohop_frontend
+    pull_policy: always
+    environment:
+      - DATA_SERVER_BASE_URL=${DATA_SERVER_BASE_URL}
+      - LOCALES=${LOCALES}
+      - DEFAULT_LOCALE=${DEFAULT_LOCALE}
+      - SENDER_MAIL_ADDRESSES=${SENDER_MAIL_ADDRESSES}
+      - KEYCLOAK_BASE_URL=${KEYCLOAK_BASE_URL}
+      - KEYCLOAK_REALM=${KEYCLOAK_REALM}
+      - KEYCLOAK_CLIENT=${KEYCLOAK_CLIENT}
+      - KEYCLOAK_PKCE_METHOD=${KEYCLOAK_PKCE_METHOD}
+    volumes:
+      - ./angular/nginx-custom.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./files:/usr/share/nginx/html/assets/files:ro
+    networks:
+      - one_hour_of_power-network
+    restart: unless-stopped
+
+  # Nginx Reverse Proxy
+  nginx:
+    image: nginx:alpine
+    container_name: ohop_nginx_frontend
+    ports:
+      - "${NGINX_PORT}:80" # HTTP - Apache ProxyPass zeigt auf 8081
+      # SSL wird von Apache/Plesk terminiert, kein SSL-Port nötig
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+      - ./nginx/ssl:/etc/nginx/ssl:ro
+      - ./cert:/etc/nginx/cert:ro # SSL Certificates
+    depends_on:
+      - angular-app
+    networks:
+      - one_hour_of_power-network
+    restart: unless-stopped
+
+  # Shared Database for Quarkus and Keycloak
+  database_server:
+    image: ${DB_IMAGE}
+    container_name: ohop_db_shared
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      QUARKUS_DB_SCHEMA: ${DB_QUARKUS_SCHEMA}
+      KEYCLOAK_DB_SCHEMA: ${DB_KEYCLOAK_SCHEMA}
+    # Port nur intern verfügbar (Sicherheit) - für externen Zugriff temporär einkommentieren
+    # ports:
+    #   - "${DB_PORT}:5432"
+    volumes:
+      - database_data:/var/lib/postgresql/data
+      - ./database/init-scripts:/docker-entrypoint-initdb.d:ro
+    restart: unless-stopped
+    healthcheck:
+      test:
+        ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME} || pg_isready"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - one_hour_of_power-network
+  # Keycloak Application
+  keycloak:
+    image: "${KC_IMAGE}"
+    container_name: ohop_keycloak
+    hostname: keycloak
+    depends_on:
+      database_server:
+        condition: service_healthy
+    environment:
+      KC_DB: "${KEYCLOAK_DB_TYPE}"
+      KC_DB_URL: "jdbc:${DB_TYPE}://database_server:5432/${DB_NAME}?currentSchema=${DB_KEYCLOAK_SCHEMA}"
+      KC_DB_USERNAME: "${DB_USER}"
+      KC_DB_PASSWORD: "${DB_PASSWORD}"
+
+      KC_HOSTNAME: one-hour-of-power.de
+      KC_HOSTNAME_PORT: 443
+      KC_HOSTNAME_PATH: /keycloak
+      KC_HOSTNAME_ADMIN_URL: https://one-hour-of-power.de/keycloak
+      KC_HOSTNAME_STRICT: true
+      KC_HOSTNAME_STRICT_HTTPS: true
+      KC_HTTP_RELATIVE_PATH: /keycloak
+      KC_PROXY_HEADERS: xforwarded
+      KC_HTTP_ENABLED: true
+
+      KC_LOG_LEVEL: info
+      KC_METRICS_ENABLED: false
+      KC_HEALTH_ENABLED: true
+      KEYCLOAK_ADMIN: "${KEYCLOAK_ADMIN}"
+      KEYCLOAK_ADMIN_PASSWORD: "${KEYCLOAK_ADMIN_PASSWORD}"
+
+      # Java Heap Size für 4GB VPS (erhöht von 512m auf 768m)
+      JAVA_OPTS_APPEND: "-Xms384m -Xmx768m -XX:MaxMetaspaceSize=192m"
+    command: ["start-dev", "--import-realm"]
+    # Port 8082 für direkten Zugriff (Debugging), nginx nutzt internen Port 8080
+    ports:
+      - "8082:8080"
+    volumes:
+      - ./keycloak_init/import:/opt/keycloak/data/import:ro
+      - ./keycloak_init/themes:/opt/keycloak/themes:ro
+    # Ressourcenlimits für 4GB VPS (erhöht)
+    deploy:
+      resources:
+        limits:
+          memory: 1200M
+        reservations:
+          memory: 512M
+    networks:
+      - one_hour_of_power-network
+
+  quarkus_server:
+    image: ${QUARKUS_IMAGE}
+    container_name: ohop_quarkus
+    environment:
+      # Database Configuration
+      DB_JDBC_URL: jdbc:${DB_TYPE}://database_server:5432/${DB_NAME}?currentSchema=${DB_QUARKUS_SCHEMA}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_TYPE: ${DB_TYPE}
+
+      # Hibernate Configuration
+      DB_SCHEMA: ${DB_QUARKUS_SCHEMA}
+
+      # HTTP Configuration
+      HTTP_PORT: 9080
+      HTTP_CORS: ${QUARKUS_HTTP_CORS}
+      HTTP_CORS_ORIGINS: ${QUARKUS_HTTP_CORS_ORIGINS}
+
+      # OIDC Configuration - Keycloak Kommunikation
+      # Intern: Quarkus -> Keycloak (Docker-Netzwerk)
+      QUARKUS_OIDC_AUTH_SERVER_URL: http://keycloak:8080/keycloak/realms/${KEYCLOAK_REALM}
+      QUARKUS_OIDC_CLIENT_ID: ${KEYCLOAK_QUARKUS_CLIENT}
+      # Extern: Token-Issuer muss mit der URL übereinstimmen, die Angular/Browser sieht
+      QUARKUS_OIDC_TOKEN_ISSUER: https://one-hour-of-power.de/keycloak/realms/${KEYCLOAK_REALM}
+      QUARKUS_OIDC_DISCOVERY_ENABLED: false
+      QUARKUS_OIDC_CLIENT_SECRET: ${KEYCLOAK_QUARKUS_CLIENT_SECRET}
+      QUARKUS_OIDC_JWKS_PATH: http://keycloak:8080/keycloak/realms/${KEYCLOAK_REALM}/protocol/openid-connect/certs
+
+      # OpenAPI Configuration
+      # QUARKUS_SMALLRYE_OPENAPI_PATH: /swagger
+
+      # Mail Configuration
+      QUARKUS_MAILER_FROM: ${MAIL_FROM}
+      QUARKUS_MAILER_HOST: ${MAIL_HOST}
+      QUARKUS_MAILER_PORT: ${MAIL_PORT}
+      QUARKUS_MAILER_MOCK: ${MAIL_MOCK}
+      QUARKUS_MAILER_USERNAME: ${MAIL_USERNAME}
+      QUARKUS_MAILER_PASSWORD: ${MAIL_PASSWORD}
+      QUARKUS_MAILER_START_TLS: ${MAIL_START_TLS}
+      QUARKUS_MAILER_AUTH_METHODS: "DIGEST-MD5 CRAM-SHA256 CRAM-SHA1 CRAM-MD5 PLAIN LOGIN"
+
+      # Micrometer Configuration
+      QUARKUS_MICROMETER_ENABLED: ${QUARKUS_MICROMETER_ENABLED}
+      QUARKUS_MICROMETER_REGISTRY_ENABLED_DEFAULT: ${QUARKUS_MICROMETER_REGISTRY_ENABLED_DEFAULT}
+      QUARKUS_MICROMETER_EXPORT_PROMETHEUS_ENABLED: ${QUARKUS_MICROMETER_EXPORT_PROMETHEUS_ENABLED}
+      QUARKUS_MICROMETER_EXPORT_PROMETHEUS_PATH: ${QUARKUS_MICROMETER_EXPORT_PROMETHEUS_PATH}
+      QUARKUS_MICROMETER_BINDER_HTTP_SERVER_ENABLED: ${QUARKUS_MICROMETER_BINDER_HTTP_SERVER_ENABLED}
+      QUARKUS_MICROMETER_BINDER_HTTP_CLIENT_ENABLED: ${QUARKUS_MICROMETER_BINDER_HTTP_CLIENT_ENABLED}
+
+      # File Storage Import Configuration
+      QUARKUS_FILE_STORAGE_DIRECT_IMPORT_ENABLED: ${QUARKUS_FILE_STORAGE_DIRECT_IMPORT_ENABLED}
+      QUARKUS_FILE_STORAGE_DIRECT_IMPORT_SOURCE_PATH: ${QUARKUS_FILE_STORAGE_DIRECT_IMPORT_SOURCE_PATH}
+      QUARKUS_FILE_STORAGE_DIRECT_IMPORT_DELAY_SECONDS: ${QUARKUS_FILE_STORAGE_DIRECT_IMPORT_DELAY_SECONDS}
+
+      # Java Heap Size für 4GB VPS - verhindert OutOfMemoryError bei Bildverarbeitung
+      JAVA_OPTS: "-Xms384m -Xmx768m -XX:MaxMetaspaceSize=128m -XX:+UseG1GC -XX:MaxGCPauseMillis=200"
+
+    ports:
+      - "9081:9080"
+      - "${QUARKUS_DEBUG_PORT}:9787" # Debug Port (optional)
+    volumes:
+      - ./quarkus/file_storage:${QUARKUS_FILE_STORAGE_DIRECT_IMPORT_SOURCE_PATH}:ro
+      - ./logs:/app/logs
+    depends_on:
+      database_server:
+        condition: service_healthy
+    # Ressourcenlimits für 4GB VPS
+    deploy:
+      resources:
+        limits:
+          memory: 1024M
+        reservations:
+          memory: 512M
+    networks:
+      - one_hour_of_power-network
+
+volumes:
+  database_data:
+    driver: local
+
+networks:
+  one_hour_of_power-network:
+    driver: bridge

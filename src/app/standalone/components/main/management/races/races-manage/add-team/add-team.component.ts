@@ -1,38 +1,44 @@
-import { Component, EventEmitter, Output, OnInit, DestroyRef, inject, model, Input } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { TeamsFacade } from '../../../../../../../core/facades/teams.facade';
-import { Team } from '../../../../../../../models/teams/teams.model';
-import { MatSelectChange, MatSelectModule } from '@angular/material/select';
-import { MatFormFieldModule } from '@angular/material/form-field';
 import { CommonModule } from '@angular/common';
+import { Component, DestroyRef, EventEmitter, Input, OnInit, Output, TemplateRef } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { FormsModule } from '@angular/forms';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateModule } from '@ngx-translate/core';
 import { RacesFacade } from '../../../../../../../core/facades/races.facade';
-import { MatCheckboxModule } from '@angular/material/checkbox';
-import { Articles } from '../../../../../../../models/articles/articles.model';
-import { ArticlesFacade } from '../../../../../../../core/facades/articles.facade';
+import { TeamsFacade } from '../../../../../../../core/facades/teams.facade';
 import { RaceObject } from '../../../../../../../models/races/races.interface';
+import { Team } from '../../../../../../../models/teams/teams.model';
+import { ConfirmDialogComponent } from '../../../../../general/confirm-dialog/confirm-dialog.component';
+import { PageSectionTitleComponent } from '../../../../../general/page-section/page-section-title/page-section-title.component';
+import { AddTeamSelectBoxComponent } from './add-team-select-box/add-team-select-box.component';
 
 @Component({
   selector: 'app-add-team',
   standalone: true,
   templateUrl: './add-team.component.html',
-  imports: [CommonModule, MatFormFieldModule, MatCheckboxModule, MatSelectModule, FormsModule, TranslateModule],
+  styleUrls: ['./add-team.component.scss'],
+  imports: [
+    CommonModule,
+    FormsModule,
+    TranslateModule,
+    ConfirmDialogComponent,
+    PageSectionTitleComponent,
+    AddTeamSelectBoxComponent,
+  ],
 })
 export class AddTeamComponent implements OnInit {
   @Input() currentRace!: RaceObject;
-  @Input() attendees!: number;
   @Output() closeComponent = new EventEmitter<void>();
-  readonly checked = model(false);
-  private destroyRef = inject(DestroyRef);
+
   teams!: Team[];
+  selectedTeam!: Team;
   selectedTeamId!: string;
 
   constructor(
-    private articlesFacade: ArticlesFacade,
+    private modalService: NgbModal,
     private racesFacade: RacesFacade,
     private teamsFacade: TeamsFacade,
-    private translateService: TranslateService
+    private destroyRef: DestroyRef
   ) {
     this.teamsFacade.loadTeams();
   }
@@ -40,60 +46,38 @@ export class AddTeamComponent implements OnInit {
   ngOnInit(): void {
     this.teamsFacade.teams$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((teams: Team[]) => {
       this.teams = teams;
-      this.attendees = teams.filter(team => team.registered === 'true').length;
+      if (this.teams?.length > 0) {
+        this.selectedTeam = this.teams[0];
+        this.selectedTeamId = this.selectedTeam.id;
+      }
     });
+  }
+
+  selectTeam(teamId: string): void {
+    this.selectedTeamId = teamId;
+    this.selectedTeam = this.teams.find(team => team.id === teamId)!;
+  }
+
+  submit(): void {
+    if (this.selectedTeam) {
+      // update the team to mark it as registered
+      this.racesFacade.addTeamToRace({ ...this.selectedTeam, registered: 'true' }, this.currentRace.id);
+    }
+    this.close();
+  }
+
+  open(content: TemplateRef<unknown>): void {
+    this.modalService.open(content, { centered: true, scrollable: true });
   }
 
   close(): void {
     this.closeComponent.emit();
   }
 
-  selectTeam(data: MatSelectChange): void {
-    this.selectedTeamId = data.value;
-  }
-
-  submit(): void {
-    if (this.selectedTeamId) {
-      const foundTeam = this.teams.find(team => team.id === this.selectedTeamId);
-      if (foundTeam) {
-        const article = {
-          headline_en: this.getTranslation(
-            'races.add-team.checkbox.article.headline',
-            { number: this.attendees + 1, year: this.currentRace.year } as unknown as Record<string, undefined>,
-            'en_US'
-          ),
-          headline_de: this.getTranslation(
-            'races.add-team.checkbox.article.headline',
-            { number: this.attendees + 1, year: this.currentRace.year } as unknown as Record<string, undefined>,
-            'de_DE'
-          ),
-          description_en: this.getTranslation(
-            'races.add-team.checkbox.article.description',
-            { teamName: foundTeam.name, year: this.currentRace.year } as unknown as Record<string, undefined>,
-            'en_US'
-          ),
-          description_de: this.getTranslation(
-            'races.add-team.checkbox.article.description',
-            { teamName: foundTeam.name, year: this.currentRace.year } as unknown as Record<string, undefined>,
-            'de_DE'
-          ),
-        } as Articles;
-        // update the team to mark it as registered
-        this.racesFacade.addTeamToRace({ ...foundTeam, registered: 'true' }, this.currentRace.id);
-        // create the article with the team information
-        if (this.checked()) {
-          this.articlesFacade.createArticle(article);
-        }
-      }
+  closeModal(confirmed: boolean): void {
+    if (confirmed) {
+      this.submit();
     }
-    this.close();
-  }
-
-  getTranslation(key: string, params: Record<string, undefined>, locale: string): string {
-    const currentLang = this.translateService.currentLang;
-    this.translateService.use(locale);
-    const translatedText = this.translateService.instant(key, params);
-    this.translateService.use(currentLang); // Restore the original language
-    return translatedText;
+    this.modalService.dismissAll();
   }
 }

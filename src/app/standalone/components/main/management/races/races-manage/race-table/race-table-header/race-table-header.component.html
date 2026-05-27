@@ -1,0 +1,67 @@
+<div class="d-flex flex-wrap justify-content-between m-4 mb-0">
+  <div class="text-center">
+    <span class="span-label">{{ 'races.management.component.details.day.label' | translate }}</span
+    ><br />
+    @if (currentRace) {
+      <span class="span-value">{{ currentRace.day }}{{ currentRace.year }}</span>
+    }
+  </div>
+  <div class="text-center">
+    <span class="span-label">{{ 'races.management.component.details.attendees.label' | translate }}</span
+    ><br />
+    @if (attendees) {
+      <span class="span-value">{{ attendees }}</span>
+    }
+  </div>
+  <div class="text-center">
+    <div class="d-flex flex-column">
+      <div class="d-flex justify-content-center">
+        <span class="span-label">{{ 'races.management.component.details.distance.label' | translate }}</span
+        ><br />
+      </div>
+      @if (currentRace) {
+        <div class="d-flex justify-content-center">
+          <ul class="list-unstyled li-value">
+            @for (team of currentRace.teamsWithTheLongestJourney; track team; let i = $index) {
+              <li class="text-start">{{ i + 1 }}: {{ team.teamName }} ({{ team.distance }} km)</li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+  </div>
+  <div class="text-center">
+    <div class="d-flex flex-column">
+      <div class="d-flex justify-content-center">
+        <span class="span-label">{{ 'races.management.component.details.female.label' | translate }}</span
+        ><br />
+      </div>
+      @if (currentRace) {
+        <div class="d-flex justify-content-center">
+          <ul class="list-unstyled li-value">
+            @for (team of currentRace.teamsWithTheMostWoman; track team; let i = $index) {
+              <li class="text-start">{{ i + 1 }}: {{ team.teamName }} ({{ team.womanCount }})</li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+  </div>
+  <div class="text-center">
+    <div class="d-flex flex-column">
+      <div class="d-flex justify-content-center">
+        <span class="span-label">{{ 'races.management.component.details.age.label' | translate }}</span
+        ><br />
+      </div>
+      @if (currentRace) {
+        <div class="d-flex justify-content-center">
+          <ul class="list-unstyled li-value">
+            @for (team of currentRace.teamsWithTheHighestAverageAge; track team; let i = $index) {
+              <li class="text-start">{{ i + 1 }}: {{ team.teamName }} ({{ team.averageAge }} Jahre)</li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+  </div>
+</div>

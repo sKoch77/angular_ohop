@@ -1,0 +1,53 @@
+@import '../../../../../../../../../assets/styles/variables.scss';
+
+.custom-select {
+  position: relative;
+  width: 100%;
+  cursor: pointer;
+
+  .custom-select-trigger {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    color: $CORPORATE-PRIMARY;
+
+    i {
+      transition: transform 0.2s ease;
+
+      &.open {
+        transform: rotate(180deg);
+      }
+    }
+  }
+
+  .custom-options {
+    position: absolute;
+    top: 100%;
+    left: -24px;
+    right: -24px;
+    margin-top: 8px;
+    background: $CORPORATE-DARK-BLUE-1;
+    border: 1px solid rgba($CORPORATE-BLUE_GREY_3, 0.135);
+    border-radius: 4px;
+    overflow: hidden;
+    z-index: 100;
+
+    .custom-option {
+      padding: 12px 24px;
+      font-size: 14px;
+      color: $CORPORATE-BLUE_GREY_2;
+      transition: background 0.2s ease;
+
+      &:hover {
+        background: rgba($CORPORATE-BLUE_GREY_3, 0.2);
+        border-left: 3px solid $CORPORATE-PRIMARY;
+      }
+
+      &.selected {
+        color: $CORPORATE-PRIMARY;
+        background: rgba($CORPORATE-PRIMARY, 0.1);
+      }
+    }
+  }
+}

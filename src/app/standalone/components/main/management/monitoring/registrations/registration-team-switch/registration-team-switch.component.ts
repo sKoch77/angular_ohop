@@ -1,0 +1,73 @@
+import { CommonModule } from '@angular/common';
+import { Component, DestroyRef, EventEmitter, Input, OnInit, Output, TemplateRef } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateModule } from '@ngx-translate/core';
+import { RacesFacade } from '../../../../../../../core/facades/races.facade';
+import { TeamsFacade } from '../../../../../../../core/facades/teams.facade';
+import { RaceRegistration } from '../../../../../../../models/race-registrations/race-registrations.model';
+import { Team } from '../../../../../../../models/teams/teams.model';
+import { ConfirmDialogComponent } from '../../../../../general/confirm-dialog/confirm-dialog.component';
+import { PageSectionTitleComponent } from '../../../../../general/page-section/page-section-title/page-section-title.component';
+import { AddTeamSelectBoxComponent } from './add-team-select-box/add-team-select-box.component';
+
+@Component({
+  selector: 'app-registration-team-switch',
+  standalone: true,
+  templateUrl: './registration-team-switch.component.html',
+  styleUrls: ['./registration-team-switch.component.scss'],
+  imports: [
+    CommonModule,
+    TranslateModule,
+    AddTeamSelectBoxComponent,
+    PageSectionTitleComponent,
+    ConfirmDialogComponent,
+  ],
+})
+export class RegistrationTeamSwitchComponent implements OnInit {
+  @Input({ required: true }) registration!: RaceRegistration;
+  @Output() closeSlot = new EventEmitter<boolean>();
+
+  teams!: Team[];
+  selectedTeam!: Team;
+
+  constructor(
+    private racesFacade: RacesFacade,
+    private teamsFacade: TeamsFacade,
+    private modalService: NgbModal,
+    private destroyRef: DestroyRef
+  ) {}
+
+  ngOnInit(): void {
+    this.teamsFacade.teams$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(teams => {
+      this.teams = teams;
+      if (this.teams.length > 0) {
+        this.selectedTeam = this.teams[0];
+      }
+    });
+  }
+
+  selectTeam(teamId: string): void {
+    this.selectedTeam = this.teams.find(team => team.id === teamId) as Team;
+  }
+
+  assignTeam(): void {
+    this.racesFacade.updateRaceRegistration(this.registration, this.selectedTeam);
+    this.close();
+  }
+
+  open(content: TemplateRef<unknown>): void {
+    this.modalService.open(content, { centered: true });
+  }
+
+  close(): void {
+    this.closeSlot.emit();
+  }
+
+  closeModal(confirmed?: boolean): void {
+    if (confirmed) {
+      this.assignTeam();
+    }
+    this.modalService.dismissAll();
+  }
+}

@@ -6,7 +6,7 @@ import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { RacesFacade } from '../../../../../../../../core/facades/races.facade';
 import { RaceRegistrationsFormlyModel } from '../../../../../../../../models/formly/registrations/race-registrations-formly.model';
-import { ConfirmDialogNewComponent } from '../../../../../../general/confirm-dialog/confirm-dialog-new.component';
+import { ConfirmDialogComponent } from '../../../../../../general/confirm-dialog/confirm-dialog.component';
 import { PageSectionTitleComponent } from '../../../../../../general/page-section/page-section-title/page-section-title.component';
 
 @Component({
@@ -15,7 +15,7 @@ import { PageSectionTitleComponent } from '../../../../../../general/page-sectio
   templateUrl: './race-registration-form.component.html',
   styleUrls: ['./race-registration-form.component.scss'],
   imports: [
-    ConfirmDialogNewComponent,
+    ConfirmDialogComponent,
     CommonModule,
     PageSectionTitleComponent,
     FormsModule,
@@ -47,7 +47,6 @@ export class RaceRegistrationFormComponent {
   }
 
   submitResult() {
-    console.log('FORM: ', this.raceRegistrationForm.value);
     if (this.raceRegistrationForm.valid) {
       const registration = this.raceRegistrationFormlyModel.toRaceRegistration();
       registration.userId = this.userId;

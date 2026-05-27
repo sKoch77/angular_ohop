@@ -1,18 +1,20 @@
 import { CommonModule } from '@angular/common';
 import { Component, DestroyRef, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
-import { TasksFacade } from '../../../../../../../core/facades/tasks.facade';
-import { Task } from '../../../../../../../models/tasks/tasks.model';
-import { ProjectsFacade } from '../../../../../../../core/facades/projects.facade';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { Project } from '../../../../../../../models/projects/projects.model';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateModule } from '@ngx-translate/core';
 import { withLatestFrom } from 'rxjs';
+import { ProjectsFacade } from '../../../../../../../core/facades/projects.facade';
+import { TasksFacade } from '../../../../../../../core/facades/tasks.facade';
+import { Project } from '../../../../../../../models/projects/projects.model';
+import { Task } from '../../../../../../../models/tasks/tasks.model';
+import { ConfirmDialogComponent } from '../../../../../general/confirm-dialog/confirm-dialog.component';
 
 @Component({
   selector: 'app-project-delete',
   standalone: true,
   templateUrl: './project-delete.component.html',
-  imports: [CommonModule, TranslateModule],
+  imports: [CommonModule, TranslateModule, ConfirmDialogComponent],
 })
 export class ProjectDeleteComponent implements OnInit {
   @Input() projectId!: string;
@@ -22,6 +24,7 @@ export class ProjectDeleteComponent implements OnInit {
 
   constructor(
     private destroyRef: DestroyRef,
+    private modalService: NgbModal,
     private projectFacade: ProjectsFacade,
     private taskFacade: TasksFacade
   ) {}
@@ -54,5 +57,12 @@ export class ProjectDeleteComponent implements OnInit {
       this.projectFacade.deleteProject(this.project.id);
     }
     this.closeDeleteModal();
+  }
+
+  confirmProjectDeletion(confirmed: boolean): void {
+    if (confirmed && this.project?.id) {
+      this.deleteProject();
+    }
+    this.modalService.dismissAll();
   }
 }

@@ -6,15 +6,15 @@
   padding: 10px;
   padding-bottom: 50px;
   background-color: $CORPORATE-WHITE;
-  font-family: "Segoe UI", system-ui, sans-serif;
+  font-family: 'Segoe UI', system-ui, sans-serif;
   font-size: 16px;
 
   .date {
     font-size: 14px;
-    color: $CORPORATE-GREY;
+    color: $CORPORATE-BLUE_GREY_2;
   }
 
   .btn-link {
-    color:  $CORPORATE-PRIMARY !important;
+    color: $CORPORATE-PRIMARY !important;
   }
 }

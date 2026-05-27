@@ -1,0 +1,28 @@
+<div class="d-flex flex-column justify-content-center align-items-start mt-2">
+  <ul class="list-unstyled">
+    <li class="list-element">
+      <strong>{{ 'race.registration.table.header.name' | translate }}:</strong
+      ><span class="value">{{ registration.teamName ? registration.teamName : '' }}</span>
+    </li>
+    <li class="list-element">
+      <strong>{{ 'race.registration.table.header.manager' | translate }}:</strong
+      ><span class="value">{{ registration.teamLeader ? registration.teamLeader : '' }}</span>
+    </li>
+    <li class="list-element">
+      <strong>{{ 'race.registration.table.header.contact' | translate }}:</strong
+      ><span class="value">{{ registration.contact ? registration.contact : '' }}</span>
+    </li>
+    <li class="list-element">
+      <strong>{{ 'race.registration.form.accept-contact.label' | translate }}:</strong
+      ><span class="value">{{ registration.allowContact ? registration.allowContact : '' }}</span>
+    </li>
+    <li class="list-element">
+      <strong>{{ 'race.registration.table.header.status' | translate }}:</strong
+      ><span class="value">{{ registration.status ? registration.status : '' }}</span>
+    </li>
+    <li class="list-element">
+      <strong>{{ 'race.registration.table.header.members.status' | translate }}:</strong
+      ><span class="value">{{ memberListStatus ? memberListStatus : '' }}</span>
+    </li>
+  </ul>
+</div>

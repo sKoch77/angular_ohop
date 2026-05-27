@@ -75,6 +75,17 @@ export class RacesModel {
               required: true,
               label: this.getTranslation('races.create.day.label'),
             },
+            validators: {
+              dateFormat: {
+                expression: (control: { value: string }) => !control.value || /^\d{2}\.\d{2}\.$/.test(control.value),
+                message: this.getTranslation('races.create.validation.day.format'),
+              },
+            },
+            validation: {
+              messages: {
+                required: this.getTranslation('races.create.validation.day.required'),
+              },
+            },
           },
           {
             key: 'year',
@@ -120,6 +131,11 @@ export class RacesModel {
               type: 'text',
               required: true,
               label: this.getTranslation('races.create.location.label'),
+            },
+            validation: {
+              messages: {
+                required: this.getTranslation('races.create.validation.location.required'),
+              },
             },
           },
           {

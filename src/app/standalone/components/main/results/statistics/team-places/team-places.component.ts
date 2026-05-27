@@ -1,9 +1,7 @@
-import { Component, OnInit, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatSelectModule } from '@angular/material/select';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { NgxChartsModule } from '@swimlane/ngx-charts';
 
 import { TeamStatistics } from '../../../../../../models/statistics/teams/team-statistics.model';
@@ -13,7 +11,7 @@ import { Team } from '../../../../../../models/teams/teams.model';
   selector: 'app-team-places',
   templateUrl: './team-places.component.html',
   standalone: true,
-  imports: [CommonModule, MatFormFieldModule, MatSelectModule, FormsModule, NgxChartsModule, TranslateModule],
+  imports: [CommonModule, FormsModule, NgxChartsModule, TranslateModule],
 })
 export class TeamPlacesComponent implements OnInit {
   @Input() teamStatistics!: TeamStatistics[];

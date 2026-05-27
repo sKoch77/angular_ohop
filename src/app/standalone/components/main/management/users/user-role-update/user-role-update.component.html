@@ -1,0 +1,27 @@
+<div class="user-role-update-slot">
+  <app-page-section-title
+    [title]="'users.management.edit.modal.title' | translate: { name: getCurrentUserName() }"
+  ></app-page-section-title>
+  <p [innerHTML]="'users.management.edit.modal.description' | translate"></p>
+
+  <form [formGroup]="userRoleForm">
+    <formly-form [form]="userRoleForm" [fields]="userRoleFields" [model]="userRoleModel"></formly-form>
+  </form>
+  <div class="d-flex align-items-center">
+    <div class="btn-group-equal">
+      <button type="submit" class="btn btn-primary" (click)="open(confirmation)">
+        <i class="bi bi-floppy2 me-2"></i>{{ 'general.update' | translate }}
+      </button>
+      <button type="button" class="btn btn-outline-secondary" (click)="close()">
+        {{ 'general.cancel' | translate }}
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirmation Modal -->
+<ng-template #confirmation let-modal>
+  <app-confirm-dialog [confirmationButtonTextKey]="'general.update'" (closeModal)="close($event)">
+    <app-user-role-update-confirmation-dialog [formGroup]="userRoleForm"></app-user-role-update-confirmation-dialog>
+  </app-confirm-dialog>
+</ng-template>

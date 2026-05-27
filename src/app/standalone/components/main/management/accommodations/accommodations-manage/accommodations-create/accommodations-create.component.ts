@@ -1,21 +1,32 @@
-import { Component, DestroyRef, EventEmitter, inject, OnInit, Output, TemplateRef } from '@angular/core';
-import { FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
-import { AccommodationFormlyModel } from '../../../../../../../models/formly/accommodations/accommodations-formly.model';
-import { AccommodationsFacade } from '../../../../../../../core/facades/accommodations.facade';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { Accommodations } from '../../../../../../../models/accommodations/accommodations.model';
-import { AccountFacade } from '../../../../../../../core/facades/account.facade';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { ConfirmDialogNewComponent } from '../../../../../general/confirm-dialog/confirm-dialog-new.component';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { CommonModule } from '@angular/common';
+import { Component, DestroyRef, EventEmitter, inject, OnInit, Output, TemplateRef } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { AccommodationsFacade } from '../../../../../../../core/facades/accommodations.facade';
+import { AccountFacade } from '../../../../../../../core/facades/account.facade';
+import { Accommodations } from '../../../../../../../models/accommodations/accommodations.model';
+import { AccommodationFormlyModel } from '../../../../../../../models/formly/accommodations/accommodations-formly.model';
+import { ConfirmDialogComponent } from '../../../../../general/confirm-dialog/confirm-dialog.component';
+import { PageSectionTitleComponent } from '../../../../../general/page-section/page-section-title/page-section-title.component';
+import { AccommodationsConfirmationDialogComponent } from '../accommodations-confirmation-dialog/accommodations-confirmation-dialog.component';
 
 @Component({
   selector: 'app-accommodations-create',
   standalone: true,
   templateUrl: './accommodations-create.component.html',
-  imports: [ConfirmDialogNewComponent, CommonModule, ReactiveFormsModule, FormlyModule, TranslateModule],
+  styleUrls: ['./accommodations-create.component.scss'],
+  imports: [
+    ConfirmDialogComponent,
+    CommonModule,
+    ReactiveFormsModule,
+    FormlyModule,
+    TranslateModule,
+    PageSectionTitleComponent,
+    AccommodationsConfirmationDialogComponent,
+  ],
 })
 export class AccommodationsCreateComponent implements OnInit {
   @Output() terminated = new EventEmitter<void>();
@@ -36,14 +47,18 @@ export class AccommodationsCreateComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.accountFacade.imageNameList$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(list => {
-      if (list) {
-        for (let i = 0; i < Object.keys(list).length; i++) {
-          this.imageNameList.push(list[i]);
+    this.accountFacade
+      .getAccommodationsPictures()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(list => {
+        if (list) {
+          this.imageNameList = [];
+          for (let i = 0; i < Object.keys(list).length; i++) {
+            this.imageNameList.push(list[i]);
+          }
         }
-      }
-    });
-    this.initializeForm();
+        this.initializeForm();
+      });
   }
 
   private initializeForm(): void {
