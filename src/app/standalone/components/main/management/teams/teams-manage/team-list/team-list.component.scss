@@ -88,7 +88,7 @@ ngb-pagination {
 }
 
 ::ng-deep .pagination .page-item .page-link {
-  font-size: 12px !important;
+  font-size: 18px !important;
 }
 
 ::ng-deep .pagination .page-item.active .page-link {
@@ -109,7 +109,7 @@ ngb-pagination {
   width: auto;
   color: $CORPORATE-PRIMARY;
   font-weight: lighter !important;
-  font-size: 12px !important;
+  font-size: 18px !important;
 }
 
 label {
@@ -119,6 +119,6 @@ label {
 
 input#table-filtering-search {
   color: $CORPORATE-PRIMARY;
-  font-size: 14px !important;
+  font-size: 16px !important;
   border: 1px solid rgba($CORPORATE-BLUE_GREY_3, 0.22);
 }

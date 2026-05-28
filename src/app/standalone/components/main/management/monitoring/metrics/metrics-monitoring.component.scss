@@ -3,3 +3,39 @@
 .list-container {
   padding-top: 30px !important;
 }
+
+.number-display {
+  font-family: $CORPORATE-FONT-SAIRA !important;
+  font-size: 30px !important;
+  color: $CORPORATE-DARK-BLUE !important;
+}
+
+.description-text {
+  font-family: $CORPORATE-FONT-SAIRA !important;
+  font-size: 15px !important;
+  color: $CORPORATE-BLUE_GREY_3 !important;
+}
+
+.bi.bi-person-circle {
+  font-size: 35px !important;
+  line-height: 35px !important;
+  color: $CORPORATE-PRIMARY !important;
+}
+
+.bi.bi-download {
+  font-size: 35px !important;
+  line-height: 35px !important;
+  color: $CORPORATE-PRIMARY !important;
+}
+
+.bi.bi-question-circle {
+  font-size: 35px !important;
+  line-height: 35px !important;
+  color: $CORPORATE-PRIMARY !important;
+}
+
+.bi.bi-check-square {
+  font-size: 35px !important;
+  line-height: 35px !important;
+  color: $CORPORATE-PRIMARY !important;
+}

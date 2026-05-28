@@ -4,6 +4,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateModule } from '@ngx-translate/core';
+import { map } from 'rxjs';
 import { RacesFacade } from '../../../../../../../core/facades/races.facade';
 import { TeamsFacade } from '../../../../../../../core/facades/teams.facade';
 import { RaceObject } from '../../../../../../../models/races/races.interface';
@@ -44,13 +45,18 @@ export class AddTeamComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.teamsFacade.teams$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((teams: Team[]) => {
-      this.teams = teams;
-      if (this.teams?.length > 0) {
-        this.selectedTeam = this.teams[0];
-        this.selectedTeamId = this.selectedTeam.id;
-      }
-    });
+    this.teamsFacade.teams$
+      .pipe(
+        map(teams => teams.sort((a, b) => a.name.localeCompare(b.name))),
+        takeUntilDestroyed(this.destroyRef)
+      )
+      .subscribe((teams: Team[]) => {
+        this.teams = teams;
+        if (this.teams?.length > 0) {
+          this.selectedTeam = this.teams[0];
+          this.selectedTeamId = this.selectedTeam.id;
+        }
+      });
   }
 
   selectTeam(teamId: string): void {

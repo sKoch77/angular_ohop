@@ -6,7 +6,6 @@ export class UserRoleUpdateFormlyModel {
   admin!: boolean;
 
   fullFillModel(roles: KeycloakRealmRole[]): void {
-    console.log('Filling model with roles:', roles);
     const roleNames = roles.map(role => role.name.toLowerCase());
     this.customer = roleNames.includes('customer');
     this.member = roleNames.includes('member');

@@ -3,3 +3,8 @@
 .list-container {
   padding-top: 20px !important;
 }
+
+app-add-team {
+  position: relative;
+  z-index: 10;
+}

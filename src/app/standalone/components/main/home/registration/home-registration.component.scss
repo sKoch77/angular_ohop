@@ -7,7 +7,7 @@
   align-items: flex-start;
 
   .countdown-container {
-    background: rgba(0, 10, 30, 0.72);
+    background: rgba($CORPORATE-DARK-BLUE-1, 0.72);
     backdrop-filter: blur(18px);
     border: 1px solid rgba($CORPORATE-SECONDARY, 0.2);
     border-radius: 14px;
@@ -16,7 +16,7 @@
     width: 100%;
 
     .countdown-heading {
-      color: rgb(226, 248, 251);
+      color: $CORPORATE-BLUE_GREY_4;
       font-size: 13px;
       letter-spacing: 0.12em;
       text-align: center;
@@ -24,7 +24,7 @@
       text-transform: uppercase;
     }
     .countdown-slot {
-      background: rgba(0, 0, 0, 0.35);
+      background: rgba($CORPORATE-BLACK, 0.35);
       border: 1px solid rgba($CORPORATE-SECONDARY, 0.3);
       border-radius: 8px;
       padding: 10px 14px;
@@ -51,7 +51,7 @@
   }
 
   .registration-info-container {
-    background: $CORPORATE-BLUE_GREY_1;
+    background: rgba($CORPORATE-DARK-BLUE-1, 0.72);
     backdrop-filter: blur(18px);
     border: 1px solid rgba($CORPORATE-SECONDARY, 0.2);
     border-radius: 14px;

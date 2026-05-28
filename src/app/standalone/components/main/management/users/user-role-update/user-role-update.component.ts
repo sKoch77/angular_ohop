@@ -56,8 +56,6 @@ export class UserRoleUpdateComponent implements OnInit {
       .pipe(map(roles => roles || []))
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe(roles => (this.keycloakRealmRoles = roles));
-
-    console.log('Current User in Role Update Component:', this.currentUser);
   }
 
   open(content: TemplateRef<unknown>): void {

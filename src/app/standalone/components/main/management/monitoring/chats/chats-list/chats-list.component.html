@@ -12,11 +12,11 @@
     <table class="table table-striped">
       <thead>
         <tr>
-          <th scope="col" class="sortable" (click)="sortBy('headline')" style="cursor: pointer">
+          <th scope="col" class="sortable col-content" (click)="sortBy('headline')" style="cursor: pointer">
             {{ 'articles.table.column.headline' | translate }}
             <i class="bi" [ngClass]="getSortIcon('headline')" class="sorting-icon"></i>
           </th>
-          <th scope="col" class="sortable" (click)="sortBy('creationDate')" style="cursor: pointer">
+          <th scope="col" class="sortable col-date" (click)="sortBy('creationDate')" style="cursor: pointer">
             {{ 'articles.table.column.creation-date' | translate }}
             <i class="bi" [ngClass]="getSortIcon('creationDate')" class="sorting-icon"></i>
           </th>
@@ -28,7 +28,9 @@
             <td>
               <ngb-highlight [result]="chat.content" [term]="filter.value" />
             </td>
-            <td><ngb-highlight [result]="transformDate(chat.creationDate)" [term]="filter.value" /></td>
+            <td class="col-date">
+              <ngb-highlight [result]="transformDate(chat.creationDate)" [term]="filter.value" />
+            </td>
           </tr>
         } @empty {
           <tr>

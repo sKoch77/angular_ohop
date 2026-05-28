@@ -22,8 +22,13 @@
     position: absolute;
     inset: 0;
     background:
-      linear-gradient(120deg, rgba(0, 8, 70, 0.82) 0%, rgba(0, 20, 50, 0.45) 55%, rgba(0, 8, 30, 0.3) 100%),
-      linear-gradient(to bottom, transparent 50%, rgba(0, 5, 50, 0.95) 100%);
+      linear-gradient(
+        120deg,
+        rgba($CORPORATE-DARK-BLUE-5, 0.82) 0%,
+        rgba($CORPORATE-DARK-BLUE-1, 0.45) 55%,
+        rgba($CORPORATE-DARK-BLUE-5, 0.3) 100%
+      ),
+      linear-gradient(to bottom, transparent 50%, rgba($CORPORATE-DARK-BLUE-1, 0.95) 100%);
     pointer-events: none;
     z-index: 0;
   }
