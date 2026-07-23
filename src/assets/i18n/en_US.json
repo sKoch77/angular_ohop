@@ -321,6 +321,8 @@
   "race.tender.boat-material.description": "European standard dragon boat, teams use their own boat material. No boats are provided.",
   "race.tender.honor.label": "Honor",
   "race.tender.honor.description": "The winner and places 2 and 3 receive a trophy. In addition, special prizes are awarded.",
+  "race.tender.entry-fee.label": "Entry fee",
+  "race.tender.entry-fee.description": "120,- € (150,- € for late registrations), This fee must be paid before the start.",
   "race.rules.label": "Conditions of participation and safety instructions",
   "race.rules.team-lead.description": "Each team provides a team representative. This person must take part in the briefing by the race management.",
   "race.rules.registration-list.description": "The completed and signed team lists must be submitted to the race management one hour before the first start. In the case of online registration, the team list must be completed in full. If these lists are not available, the team is not authorized to start.",
