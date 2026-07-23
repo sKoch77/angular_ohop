@@ -40,16 +40,16 @@ export class TeamsStartingLineupComponent implements OnInit {
           .sort((a, b) => {
             return (b.coefficient ?? 0) - (a.coefficient ?? 0);
           });
-        this.firstLineTeams = this.filteredTeams.slice(0, 9);
-        this.secondLineTeams = this.filteredTeams.slice(9);
+        this.firstLineTeams = this.filteredTeams.slice(0, 10);
+        this.secondLineTeams = this.filteredTeams.slice(10);
 
-        if (this.firstLineTeams.length < 10) {
+        if (this.firstLineTeams.length <= 10) {
           const openPlaces = 10 - this.firstLineTeams.length;
           for (let i = 0; i < openPlaces; i++) {
             this.firstLineTeams.push(this.EMPTY_TEAM);
           }
         }
-        if (this.secondLineTeams.length < 10) {
+        if (this.secondLineTeams.length <= 10) {
           const openPlaces = 10 - this.secondLineTeams.length;
           for (let i = 0; i < openPlaces; i++) {
             this.secondLineTeams.push(this.EMPTY_TEAM);
