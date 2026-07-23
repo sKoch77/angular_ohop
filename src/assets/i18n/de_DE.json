@@ -357,6 +357,8 @@
   "race.tender.boat-material.description": "Europa-Standarddrachenboot, Die Teams nutzen ihr mitgebrachtes Bootsmaterial. Es werden keine Boote gestellt.",
   "race.tender.honor.label": "Ehrung",
   "race.tender.honor.description": "Der Sieger und Platz 2 und 3 erhalten einen Pokal. Weiterhin werden Sonderpreise vergeben.",
+  "race.tender.entry-fee.label": "Teilnahmegebühr",
+  "race.tender.entry-fee.description": "120,- € (150,- € für Nachmeldungen), Diese Gebühr ist vor dem Start zu entrichten.",
   "race.rules.label": "Teilnahmebedingungen und Sicherheitsbelehrung",
   "race.rules.team-lead.description": "Jedes Team stellt einen Teamverantwortlichen. Dieser hat an der Einweisung durch die Rennleitung teilzunehmen.",
   "race.rules.registration-list.description": "Die ausgefüllten und unterschriebenen Teamlisten sind eine Stunde vor dem ersten Start der Rennleitung vorzulegen. Im Fall einer Online Anmeldung muss die Teamliste vollständig ausgefüllt sein. Liegen diese Listen nicht vor, ist das Team nicht startberechtigt.",
