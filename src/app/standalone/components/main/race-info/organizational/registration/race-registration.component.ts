@@ -73,14 +73,6 @@ export class RaceRegistrationComponent implements OnInit {
     this.openTeamSlot = !this.openTeamSlot;
   }
 
-  getDownloadUrl(): string {
-    let downloadURL = '';
-    this.configurationsFacade.baseURL$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(baseURL => {
-      downloadURL = baseURL ? baseURL.concat('/files/ausschreibung.pdf') : '';
-    });
-    return downloadURL;
-  }
-
   getRegistrationStatusClass(): string {
     if (!this.completenessStatus) {
       return 'btn-primary';
