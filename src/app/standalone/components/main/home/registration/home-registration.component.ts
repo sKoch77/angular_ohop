@@ -121,12 +121,4 @@ export class HomeRegistrationComponent implements OnInit {
     }
     return this.translateService.instant('race.registration.info.complete');
   }
-
-  getDownloadUrl(): string {
-    let downloadURL = '';
-    this.configurationsFacade.baseURL$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(baseURL => {
-      downloadURL = baseURL ? baseURL.concat('/files/ausschreibung.pdf') : '';
-    });
-    return downloadURL;
-  }
 }
