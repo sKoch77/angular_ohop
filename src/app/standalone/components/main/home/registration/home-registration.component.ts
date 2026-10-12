@@ -45,15 +45,14 @@ export class HomeRegistrationComponent implements OnInit {
         this.targetDate.setDate(parseInt(date[0], 10));
         this.targetDate.setMonth(parseInt(date[1], 10));
         this.targetDate.setHours(11, 0, 0);
+        this.targetDate.setFullYear(this.race.year);
       }
     }
 
     this.counter = new Observable<number>(observer => {
-      const targetDate = new Date('2026-10-10T11:00:00');
-
       const calculateDifference = () => {
         const currentDate = new Date();
-        const timeDifference = targetDate.getTime() - currentDate.getTime();
+        const timeDifference = this.targetDate.getTime() - currentDate.getTime();
         observer.next(timeDifference);
       };
 
