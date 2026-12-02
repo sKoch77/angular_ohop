@@ -75,7 +75,7 @@ export class EmailsModel {
       },
       {
         key: 'content',
-        type: 'tinyMCE',
+        type: 'textarea',
         className: 'col-12',
         props: {
           label: this.getTranslation('email.create.content.label'),

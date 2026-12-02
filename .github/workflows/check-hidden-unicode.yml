@@ -1,0 +1,44 @@
+name: Check for hidden Unicode characters
+
+# Detects invisible characters (zero-width, bidi overrides, BOM) that can hide
+# prompt injections or malicious code from human reviewers.
+
+on:
+  pull_request:
+  push:
+    branches: [develop, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  hidden-unicode:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Scan tracked files
+        env:
+          LC_ALL: C.UTF-8
+          PATTERN: '[\x{200B}-\x{200F}\x{202A}-\x{202E}\x{2060}-\x{2064}\x{2066}-\x{2069}\x{FEFF}]'
+        run: |
+          # Self-test: make sure grep -P detects a known zero-width space, otherwise the scan would silently pass.
+          if ! printf 'a\xe2\x80\x8bb\n' | grep -qP "$PATTERN"; then
+            echo "::error::grep -P self-test failed, scan cannot be trusted."
+            exit 1
+          fi
+
+          matches=$(git ls-files -z | xargs -0 grep -nIP "$PATTERN" -- || true)
+
+          if [ -n "$matches" ]; then
+            echo "::error::Hidden Unicode characters found:"
+            echo "$matches" | cat -A
+            exit 1
+          fi
+
+          echo "No hidden Unicode characters found."

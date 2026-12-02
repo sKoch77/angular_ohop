@@ -32,6 +32,7 @@
 .nsprc
 package*.json
 Dockerfile*
+CODEOWNERS
 .browserslistrc
 node_modules
 /cache

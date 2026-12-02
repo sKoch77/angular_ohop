@@ -32,7 +32,6 @@ import { keycloakReducer } from './store/core/keycloak/keycloak.reducer';
 import { KeycloakEffects } from './store/core/keycloak/keycloak.effects';
 import { resultsReducer } from './store/core/results/results.reducer';
 import { raceReducer } from './store/core/races/races.reducer';
-import { TinyMceFieldComponent } from './standalone/components/general/formly/field-type/tiny-mce-field/tiny-mce-field.component';
 import { statisticsReducer } from './store/core/statistics/statistics.reducer';
 import { StatisticsEffects } from './store/core/statistics/statistics.effects';
 import { accommodationsReducer } from './store/core/accommodations/accommodations.reducer';
@@ -69,7 +68,6 @@ export const appConfig: ApplicationConfig = {
         { name: 'form-field-checkbox-horizontal', component: HorizontalCheckboxWrapperComponent },
         { name: 'validation', component: ValidationWrapperComponent },
       ],
-      types: [{ name: 'tinyMCE', component: TinyMceFieldComponent }],
     }),
     importProvidersFrom(OAuthModule.forRoot()),
     provideStore({

@@ -1,0 +1,154 @@
+name: Release
+
+# Manually triggered release:
+# 1. merge the latest develop into master (the merge commit is the release base)
+# 2. build and push the Docker image to GHCR
+# 3. push master + tag and create the GitHub release
+# 4. bring develop up to date with master (fast-forward, merge commit as fallback – never a force push)
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release version in SemVer format (e.g. 1.2.3 or v1.2.3)'
+        required: true
+        type: string
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: ${{ github.repository }}/angular-ohop
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    # Environment secrets are only available on master (deployment branch rule of the "release" environment).
+    environment: release
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Validate trigger and version
+        id: version
+        env:
+          VERSION: ${{ inputs.version }}
+          REF: ${{ github.ref }}
+        run: |
+          if [[ "$REF" != "refs/heads/master" ]]; then
+            echo "::error::Releases must be started from master (was: $REF)."
+            exit 1
+          fi
+          if [[ ! "$VERSION" =~ ^v?[0-9]+\.[0-9]+\.[0-9]+([-+][0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::Invalid version '$VERSION'. Expected SemVer, e.g. 1.2.3 or v1.2.3."
+            exit 1
+          fi
+          tag="v${VERSION#v}"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          if [[ "$tag" == *-* ]]; then
+            echo "prerelease=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "prerelease=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Create GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+
+      - name: Checkout master
+        uses: actions/checkout@v4
+        with:
+          ref: master
+          fetch-depth: 0
+          token: ${{ steps.app-token.outputs.token }}
+
+      - name: Configure git identity
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          APP_SLUG: ${{ steps.app-token.outputs.app-slug }}
+        run: |
+          user_id=$(gh api "/users/${APP_SLUG}[bot]" --jq .id)
+          git config user.name "${APP_SLUG}[bot]"
+          git config user.email "${user_id}+${APP_SLUG}[bot]@users.noreply.github.com"
+
+      - name: Merge develop into master
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          if git rev-parse -q --verify "refs/tags/$TAG" >/dev/null; then
+            echo "::error::Tag $TAG already exists."
+            exit 1
+          fi
+          git fetch origin develop
+          if git merge-base --is-ancestor origin/develop HEAD; then
+            echo "::error::develop has no changes that are not already on master."
+            exit 1
+          fi
+          git merge --no-ff origin/develop -m "chore(release): $TAG"
+          git tag -a "$TAG" -m "Release $TAG"
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract metadata (tags, labels)
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          # Use the local merge commit (not the commit the workflow was started from) for the sha tag and labels.
+          context: git
+          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+          tags: |
+            type=semver,pattern={{version}},value=${{ steps.version.outputs.tag }}
+            type=semver,pattern={{major}}.{{minor}},value=${{ steps.version.outputs.tag }}
+            type=semver,pattern={{major}},value=${{ steps.version.outputs.tag }}
+            type=sha
+
+      - name: Build and push Docker image
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          file: ./docker/Dockerfile
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+
+      - name: Push master and tag
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+        run: git push --atomic origin HEAD:master "refs/tags/$TAG"
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          TAG: ${{ steps.version.outputs.tag }}
+          PRERELEASE: ${{ steps.version.outputs.prerelease }}
+        run: |
+          args=(--verify-tag --generate-notes --title "$TAG")
+          if [[ "$PRERELEASE" == "true" ]]; then
+            args+=(--prerelease)
+          fi
+          gh release create "$TAG" "${args[@]}"
+
+      - name: Sync develop with master
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          git fetch origin develop
+          git checkout -B develop origin/develop
+          if git merge --ff-only master; then
+            echo "develop fast-forwarded to $TAG."
+          else
+            echo "develop received new commits during the release, merging master back."
+            git merge --no-ff master -m "chore: merge $TAG back into develop"
+          fi
+          git push origin develop
