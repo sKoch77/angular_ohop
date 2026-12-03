@@ -70,7 +70,7 @@ export class CookiesService {
     this.put('cookieConsent', JSON.stringify({ enabledOptions: options, version: cookieConsentVersion }), {
       expires: new Date(new Date().setFullYear(new Date().getFullYear() + 1)),
     });
-    window.location.reload();
+    this.document.defaultView?.location.reload();
   }
 
   setCookiesConsentForAll() {

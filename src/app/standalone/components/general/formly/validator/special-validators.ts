@@ -33,7 +33,7 @@ export class SpecialValidators {
    *
    */
   static dependentlyRequired(requiredControlName: string, relatedControlName: string) {
-    return (group: FormGroup): ValidationErrors => {
+    return (group: FormGroup): ValidationErrors | null => {
       const requiredControl = group.get(requiredControlName);
       const relatedControl = group.get(relatedControlName);
       const otherErrorKeys = Object.keys(requiredControl?.errors || {}).filter(x => x !== 'dependentlyRequired');
@@ -43,7 +43,8 @@ export class SpecialValidators {
           !relatedControl?.value || requiredControl.value ? null : { dependentlyRequired: { valid: false } }
         );
       }
-      return [];
+      // the error is set on the dependent control, the group itself stays valid
+      return null;
     };
   }
 }

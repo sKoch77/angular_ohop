@@ -50,11 +50,11 @@
   <app-confirm-dialog
     [titleLocalizationKey]="
       raceForm.invalid
-        ? 'accommodations.management.create.confirmation.title.failure'
-        : 'accommodations.management.create.confirmation.title.success'
+        ? 'races.management.create.confirmation.title.failure'
+        : 'races.management.create.confirmation.title.success'
     "
     [errorModal]="raceForm.invalid ? true : false"
-    [buttonText]="'general.create'"
+    [confirmationButtonTextKey]="'general.create'"
     (closeModal)="closeModal($event)"
   >
     <app-race-confirmation-dialog [formGroup]="raceForm"></app-race-confirmation-dialog>

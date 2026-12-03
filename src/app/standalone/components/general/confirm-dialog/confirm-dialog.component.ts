@@ -15,7 +15,6 @@ export class ConfirmDialogComponent {
   @Input() textLocalization!: string;
   @Input() innerHtmlTextLocalization!: string;
   @Input() errorModal: boolean = false;
-  @Input() buttonText!: string;
   @Input() confirmationButtonTextKey!: string;
   @Input() cancelButtonTextKey!: string;
   @Input() canBeCanceled: boolean = true;

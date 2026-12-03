@@ -1,0 +1,108 @@
+import { Component } from '@angular/core';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter, Router, UrlTree } from '@angular/router';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { PageHeaderComponent } from './page-header.component';
+
+@Component({
+  standalone: true,
+  imports: [PageHeaderComponent],
+  template: `
+    <app-page-header activePage="nav.races" title="races.title" description="races.description">
+      <button type="button" class="projected">Anmelden</button>
+    </app-page-header>
+  `,
+})
+class HostComponent {}
+
+describe('PageHeaderComponent', () => {
+  let fixture: ComponentFixture<PageHeaderComponent>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [PageHeaderComponent, HostComponent, TranslateModule.forRoot()],
+      providers: [provideRouter([])],
+    }).compileComponents();
+
+    const translateService = TestBed.inject(TranslateService);
+    translateService.setTranslation('de_DE', {
+      'nav.home': 'Home',
+      'nav.races': 'Rennen',
+      'races.title': 'Rennen & Ergebnisse',
+      'races.description': 'Alle Rennen im <b>Überblick</b>',
+    });
+    translateService.use('de_DE');
+
+    fixture = TestBed.createComponent(PageHeaderComponent);
+    fixture.componentRef.setInput('activePage', 'nav.races');
+    fixture.componentRef.setInput('title', 'races.title');
+    fixture.componentRef.setInput('description', 'races.description');
+    fixture.detectChanges();
+  });
+
+  function element(): HTMLElement {
+    return fixture.nativeElement;
+  }
+
+  it('should show the translated title as page heading', () => {
+    expect(element().querySelector('h1')?.textContent).toBe('Rennen & Ergebnisse');
+  });
+
+  it('should render the translated description as html', () => {
+    const description = element().querySelector('.header-content > p');
+
+    expect(description?.textContent).toBe('Alle Rennen im Überblick');
+    expect(description?.querySelector('b')?.textContent).toBe('Überblick');
+  });
+
+  it('should show the event name above the heading', () => {
+    expect(element().querySelector('app-page-section-title .subheader-text')?.textContent).toBe('One Hour of Power');
+  });
+
+  describe('breadcrumb', () => {
+    function items(): HTMLElement[] {
+      return Array.from(element().querySelectorAll<HTMLElement>('nav[aria-label="breadcrumb"] .breadcrumb-item'));
+    }
+
+    it('should link to the home page first', () => {
+      const home = items()[0].querySelector('a');
+
+      expect(home?.textContent).toBe('Home');
+      expect(home?.getAttribute('href')).toBe('/home');
+    });
+
+    it('should navigate to the home page within the application', async () => {
+      const router = TestBed.inject(Router);
+      const navigateByUrl = spyOn(router, 'navigateByUrl').and.resolveTo(true);
+
+      items()[0].querySelector('a')?.click();
+
+      expect(navigateByUrl).toHaveBeenCalledTimes(1);
+      expect(router.serializeUrl(navigateByUrl.calls.mostRecent().args[0] as UrlTree)).toBe('/home');
+    });
+
+    it('should show the translated active page as current page', () => {
+      const active = items()[1];
+
+      expect(active.textContent).toBe('Rennen');
+      expect(active.classList).toContain('active');
+      expect(active.getAttribute('aria-current')).toBe('page');
+    });
+
+    it('should follow changes of the active page', () => {
+      fixture.componentRef.setInput('activePage', 'nav.home');
+      fixture.detectChanges();
+
+      expect(items()[1].textContent).toBe('Home');
+    });
+  });
+
+  it('should show projected content below the description', () => {
+    const hostFixture = TestBed.createComponent(HostComponent);
+    hostFixture.detectChanges();
+
+    const content = hostFixture.nativeElement.querySelector('.header-content');
+    expect(content.lastElementChild?.classList).toContain('projected');
+    expect(content.querySelector('.projected')?.textContent).toBe('Anmelden');
+  });
+});
