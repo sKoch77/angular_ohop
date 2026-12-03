@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { forkJoin, map, Observable } from 'rxjs';
+import { forkJoin, map, Observable, of } from 'rxjs';
 import { Task } from '../../models/tasks/tasks.model';
 import { TasksMapper } from '../../models/tasks/tasks.mapper';
 import { TaskData, TasksData } from '../../models/tasks/tasks.interface';
@@ -54,17 +54,7 @@ export class TasksService {
    * returns an observable of deleted task ids.
    */
   deleteAllTasks(ids: string[]): Observable<string[]> {
-    const deleteObservables = ids.map(id => this.deleteTask(id));
-    return new Observable<string[]>(subscriber => {
-      forkJoin(deleteObservables).subscribe({
-        next: results => {
-          subscriber.next(results);
-          subscriber.complete();
-        },
-        error: err => {
-          subscriber.error(err);
-        },
-      });
-    });
+    // forkJoin completes without emitting for an empty list, so emit the empty result explicitly
+    return ids.length ? forkJoin(ids.map(id => this.deleteTask(id))) : of([]);
   }
 }
