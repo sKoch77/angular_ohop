@@ -37,6 +37,10 @@ yarn-error.log
 testem.log
 /typings
 
+# Environment files with local or sensitive values
+.env*
+!.env.example
+
 # System files
 .DS_Store
 Thumbs.db
