@@ -11,8 +11,8 @@ export const authGuard: CanActivateFn = async () => {
     await oauthService.init();
   }
 
-  // Prüfen ob Benutzer eingeloggt ist und Token gültig
-  if (!oauthService.isLoggedIn() || oauthService.isTokenExpired()) {
+  // Prüfen ob Benutzer eingeloggt ist, abgelaufenes Token wird dabei erneuert
+  if (!(await oauthService.ensureValidToken())) {
     router.navigate(['/login']);
     return false;
   }

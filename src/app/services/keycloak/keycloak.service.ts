@@ -21,6 +21,9 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
   providedIn: 'root',
 })
 export class KeycloakService {
+  /** Puffer in Sekunden, ab dem ein bald ablaufendes Token erneuert wird */
+  static readonly MIN_TOKEN_VALIDITY_SECONDS = 30;
+
   private _keycloak: Keycloak | undefined;
   private _profile!: User;
   private keyCloakConfig!: KeycloakData;
@@ -78,6 +81,13 @@ export class KeycloakService {
     // Neue Initialisierung starten
     this.initPromise = (async () => {
       this.configureKeycloak();
+      // keycloak-js erneuert Tokens nicht selbstständig. Muss vor init() gesetzt sein,
+      // damit der Timer bereits für das erste Token geplant wird.
+      this.keycloak.onTokenExpired = () => {
+        this.keycloak.updateToken(KeycloakService.MIN_TOKEN_VALIDITY_SECONDS).catch(() => {
+          // Session abgelaufen - der nächste Request bzw. authGuard leitet zum Login
+        });
+      };
       const authenticated: boolean = await this.keycloak.init({
         onLoad: 'check-sso',
         checkLoginIframe: false,
@@ -120,11 +130,20 @@ export class KeycloakService {
     return !!this.keycloak.token;
   }
 
-  isTokenExpired(): boolean {
-    if (!this.initialized || !this._keycloak) {
-      return true;
+  /**
+   * Stellt ein gültiges Access Token sicher und erneuert es bei Bedarf über das Refresh Token.
+   * @returns false, wenn der Benutzer nicht eingeloggt ist oder die Erneuerung fehlschlägt
+   */
+  async ensureValidToken(): Promise<boolean> {
+    if (!this.isLoggedIn()) {
+      return false;
     }
-    return this.keycloak.isTokenExpired(30); // 30 Sekunden Puffer
+    try {
+      await this.keycloak.updateToken(KeycloakService.MIN_TOKEN_VALIDITY_SECONDS);
+      return true;
+    } catch {
+      return false;
+    }
   }
 
   login() {

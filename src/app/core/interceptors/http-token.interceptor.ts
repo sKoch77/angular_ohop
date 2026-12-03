@@ -1,60 +1,48 @@
 import { Injectable } from '@angular/core';
-import { HttpEvent, HttpHandler, HttpHeaders, HttpInterceptor, HttpRequest } from '@angular/common/http';
-import { catchError, from, Observable, switchMap, throwError } from 'rxjs';
+import { HttpErrorResponse, HttpEvent, HttpHandler, HttpInterceptor, HttpRequest } from '@angular/common/http';
+import { catchError, defer, Observable, switchMap, throwError } from 'rxjs';
 import { KeycloakService } from '../../services/keycloak/keycloak.service';
+
+// -1 erzwingt bei keycloak-js eine Erneuerung, auch wenn das Token noch gültig erscheint
+const FORCE_TOKEN_REFRESH = -1;
 
 @Injectable()
 export class HttpTokenInterceptor implements HttpInterceptor {
   constructor(private oauthService: KeycloakService) {}
 
   intercept(request: HttpRequest<unknown>, next: HttpHandler): Observable<HttpEvent<unknown>> {
-    // Prüfen ob Benutzer eingeloggt ist
+    // Nicht eingeloggt, Request ohne Token durchführen
     if (!this.oauthService.isLoggedIn()) {
-      // Nicht eingeloggt, Request ohne Token durchführen
       return next.handle(request);
     }
 
-    const token = this.oauthService.keycloak.token;
-    let authReq = request;
-
-    if (token) {
-      // Token zum Request hinzufügen
-      authReq = request.clone({
-        headers: new HttpHeaders({
-          Authorization: `Bearer ${token}`,
-        }),
-      });
-    }
-
-    return next.handle(authReq).pipe(
+    // Token vor dem Request erneuern, falls es bald abläuft
+    return this.updateToken(KeycloakService.MIN_TOKEN_VALIDITY_SECONDS).pipe(
+      switchMap(() => next.handle(this.addToken(request))),
       catchError(error => {
-        if (error.status === 401) {
-          // Token abgelaufen - versuche Refresh
-          return from(this.oauthService.keycloak.updateToken(30)).pipe(
-            switchMap(() => {
-              // Neues Token holen
-              const newToken = this.oauthService.keycloak.token;
-
-              // Request mit neuem Token wiederholen
-              const newAuthReq = request.clone({
-                headers: new HttpHeaders({
-                  Authorization: `Bearer ${newToken}`,
-                }),
-              });
-
-              return next.handle(newAuthReq);
-            }),
-            catchError(refreshError => {
-              // Refresh fehlgeschlagen - Benutzer ausloggen
-              this.oauthService.logout();
-              return throwError(() => refreshError);
-            })
-          );
+        if (!(error instanceof HttpErrorResponse) || error.status !== 401) {
+          return throwError(() => error);
         }
 
-        // Andere Fehler durchreichen
-        return throwError(() => error);
+        // Token vom Server abgelehnt - einmalig erneuern und Request wiederholen.
+        // Fehler der Wiederholung werden unverändert an den Aufrufer weitergereicht.
+        return this.updateToken(FORCE_TOKEN_REFRESH).pipe(switchMap(() => next.handle(this.addToken(request))));
       })
     );
+  }
+
+  private updateToken(minValidity: number): Observable<boolean> {
+    return defer(() => this.oauthService.keycloak.updateToken(minValidity)).pipe(
+      catchError(refreshError => {
+        // Refresh fehlgeschlagen (z.B. Session abgelaufen) - Benutzer ausloggen
+        this.oauthService.logout();
+        return throwError(() => refreshError);
+      })
+    );
+  }
+
+  private addToken(request: HttpRequest<unknown>): HttpRequest<unknown> {
+    const token = this.oauthService.keycloak.token;
+    return token ? request.clone({ setHeaders: { Authorization: `Bearer ${token}` } }) : request;
   }
 }

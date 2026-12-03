@@ -1,0 +1,6 @@
+npx lint-staged --concurrent false
+
+# lint-staged has no files to process when a commit only deletes files
+if [ -z "$(git diff --cached --name-only --diff-filter=ACMR)" ]; then
+  node scripts/run-related-tests.mjs
+fi

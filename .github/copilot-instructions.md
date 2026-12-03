@@ -116,6 +116,7 @@ Component → Facade → NgRx Store (Actions → Effects → Service → ApiServ
 - Tests: `npm test`
 - Lint: `npm run lint`
 - Format: `npm run format`
+- Pre-commit hook (husky + lint-staged, `.husky/pre-commit`): ESLint and Prettier on the staged files, then the affected unit tests via `scripts/run-related-tests.mjs` (`--list` shows them). Do not bypass it with `--no-verify`.
 
 ## Git
 
