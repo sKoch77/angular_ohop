@@ -59,10 +59,7 @@ export class CookiesModalComponent implements OnInit {
   }
 
   submit() {
-    this.cookiesService.setCookiesConsentFor(
-      ['sadsa']
-      // Object.keys(this.selectedIds).reduce((acc, x) => (this.selectedIds[x] ? acc.push(x) && acc : acc), [])
-    );
+    this.cookiesService.setCookiesConsentFor(Object.keys(this.selectedIds).filter(id => this.selectedIds[id]));
     this.closeModal.emit();
   }
 

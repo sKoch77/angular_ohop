@@ -159,7 +159,6 @@
   "chats.create.comment.answer.button": "Antworten",
   "chats.create.type.placeholder": "Typ auswählen",
   "chats.delete.success": "Der Chateintrag wurde erfolgreich gelöscht!",
-  "chats.entry.created.text": "Erstellt durch {{name}} am {{date}}",
   "chats.entry.type.paddle_market_offer": "Angebot",
   "chats.entry.type.paddle_market_search": "Suche",
   "chats.general.table.search.label": "Suche nach Gästebuch & Paddlerbörsen Einträgen",

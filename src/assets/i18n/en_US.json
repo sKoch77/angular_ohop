@@ -119,7 +119,6 @@
   "chats.create.type.label": "Type",
   "chats.create.type.placeholder": "Select type",
   "chats.delete.success": "The chat entry was successfully deleted!",
-  "chats.entry.created.text": "Created by {{name}} on {{date}}",
   "chats.entry.type.paddle_market_offer": "Offer",
   "chats.entry.type.paddle_market_search": "Search",
   "chats.general.table.search.label": "Search for guestbook & paddler exchange entries",
