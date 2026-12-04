@@ -97,10 +97,6 @@ export class AccommodationsListComponent implements OnInit {
     );
   }
 
-  transformDate(date: Date): string {
-    return new Date(date).toLocaleDateString('de-DE');
-  }
-
   onPageChange(page: number) {
     this.pageSubject.next(page);
   }

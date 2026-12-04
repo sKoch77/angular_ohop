@@ -3,10 +3,7 @@
 
   @if (openTimeSlot && selectedResult) {
     <div class="m-2">
-      <app-race-manage-time
-        [result]="selectedResult"
-        (closeModal)="triggerTimeSlot(); sortEntries()"
-      ></app-race-manage-time>
+      <app-race-manage-time [result]="selectedResult" (closeModal)="triggerTimeSlot()"></app-race-manage-time>
     </div>
   }
 
@@ -29,7 +26,7 @@
       <tbody>
         @for (result of resultsOnPage$ | async; track result; let i = $index) {
           <tr>
-            <td>{{ i + 1 }}</td>
+            <td>{{ (page - 1) * pageSize + i + 1 }}</td>
             <td>
               {{ result.teamName }}
             </td>
@@ -90,7 +87,7 @@
   <app-confirm-dialog
     [innerHtmlTextLocalization]="
       'races.management.component.unassign-team.description'
-        | translate: { teamName: selectedTeam.name, year: currentRace.year }
+        | translate: { teamName: selectedTeam?.name ?? selectedResult.teamName, year: currentRace.year }
     "
     [confirmationButtonTextKey]="'general.yes'"
     [cancelButtonTextKey]="'general.no'"

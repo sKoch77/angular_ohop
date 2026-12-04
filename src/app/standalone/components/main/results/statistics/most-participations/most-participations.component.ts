@@ -23,15 +23,13 @@ export class MostParticipationsComponent implements OnInit {
   ngOnInit(): void {
     this.statistics$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(statistics => {
       if (statistics) {
-        statistics
+        this.participations = [...statistics]
           .sort((a, b) => b.participation - a.participation)
           .slice(0, 10) // Limit to top 10 teams
-          .forEach(statistic => {
-            this.participations.push({
-              name: this.teams.find(t => t.id === statistic.teamId)?.name ?? statistic.teamId,
-              value: statistic.participation,
-            });
-          });
+          .map(statistic => ({
+            name: this.teams.find(t => t.id === statistic.teamId)?.name ?? statistic.teamId,
+            value: statistic.participation,
+          }));
       }
     });
   }

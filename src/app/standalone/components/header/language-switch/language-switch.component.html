@@ -4,7 +4,7 @@
       <option
         *ngFor="let language of languages$ | async"
         [value]="language.id"
-        selected="language.id === currentLang.id"
+        [selected]="language.id === currentLang.id"
       >
         {{ language.id | translate }}
       </option>

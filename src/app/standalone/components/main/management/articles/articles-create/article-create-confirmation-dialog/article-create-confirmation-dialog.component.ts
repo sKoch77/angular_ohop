@@ -12,5 +12,4 @@ import { TranslateModule } from '@ngx-translate/core';
 })
 export class ArticleCreateConfirmationDialogComponent {
   @Input({ required: true }) formGroup!: FormGroup;
-  @Input() creationMode: boolean = true;
 }

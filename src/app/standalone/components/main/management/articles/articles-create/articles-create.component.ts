@@ -51,6 +51,7 @@ export class ArticlesCreateComponent implements OnInit {
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe(list => {
         if (list) {
+          this.imageNameList = [];
           for (let i = 0; i < Object.keys(list).length; i++) {
             this.imageNameList.push(list[i]);
           }

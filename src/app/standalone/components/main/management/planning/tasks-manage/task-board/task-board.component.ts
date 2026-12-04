@@ -22,10 +22,12 @@ import { TaskItemComponent } from '../task-item/task-item.component';
 export class TaskBoardComponent implements OnInit {
   @Input() tasks$!: Observable<Task[]>;
   @Input() project!: Project;
-  selectedTask?: Task;
   newTasks!: Task[];
   inProgressTasks!: Task[];
   resolvedTasks!: Task[];
+  allTasksCount$!: Observable<number>;
+  activeTasksCount$!: Observable<number>;
+  resolvedTasksCount$!: Observable<number>;
 
   constructor(
     private destroyRef: DestroyRef,
@@ -40,18 +42,9 @@ export class TaskBoardComponent implements OnInit {
       this.inProgressTasks = tasks ? tasks.filter(task => task.status === 'InProgress') : [];
       this.resolvedTasks = tasks ? tasks.filter(task => task.status === 'Resolved') : [];
     });
-  }
-
-  getAllTasks(): Observable<number> {
-    return this.tasks$.pipe(map(tasks => (tasks.length ? tasks.length : 0)));
-  }
-
-  getActiveTasks(): Observable<number> {
-    return this.tasks$.pipe(map(tasks => tasks.filter(task => task.status === 'InProgress').length));
-  }
-
-  getResolvedTasks(): Observable<number> {
-    return this.tasks$.pipe(map(tasks => tasks.filter(task => task.status === 'Resolved').length));
+    this.allTasksCount$ = this.tasks$.pipe(map(tasks => (tasks.length ? tasks.length : 0)));
+    this.activeTasksCount$ = this.tasks$.pipe(map(tasks => tasks.filter(task => task.status === 'InProgress').length));
+    this.resolvedTasksCount$ = this.tasks$.pipe(map(tasks => tasks.filter(task => task.status === 'Resolved').length));
   }
 
   drop(event: CdkDragDrop<Task[]>) {
@@ -62,9 +55,8 @@ export class TaskBoardComponent implements OnInit {
     }
   }
 
-  open(content: TemplateRef<unknown>, task?: Task): void {
+  open(content: TemplateRef<unknown>): void {
     this.modalService.open(content, { ariaLabelledBy: 'modal-basic-title' });
-    this.selectedTask = task;
   }
 
   openNotes(content: TemplateRef<unknown>) {

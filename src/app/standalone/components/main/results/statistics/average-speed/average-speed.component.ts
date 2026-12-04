@@ -21,26 +21,28 @@ export class AverageSpeedComponent implements OnInit {
   constructor(private translateService: TranslateService) {}
 
   ngOnInit(): void {
-    this.speedSeries = [
+    this.speedSeries = this.createSpeedSeries([]);
+    this.statistics$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(statistics => {
+      this.speedSeries = this.createSpeedSeries(statistics);
+    });
+  }
+
+  private createSpeedSeries(
+    statistics: RaceStatistics[]
+  ): { name: string; series: Array<{ name: string; value: number }> }[] {
+    return [
       {
         name: this.translateService.instant('statistics.average-speed.title'),
-        series: new Array<{ name: string; value: number }>(),
+        series: statistics.map(statistic => ({ name: statistic.year.toString(), value: statistic.averageSpeed })),
       },
       {
         name: this.translateService.instant('statistics.average-speed.winner.title'),
-        series: new Array<{ name: string; value: number }>(),
+        series: statistics.map(statistic => ({ name: statistic.year.toString(), value: statistic.speedFirst })),
       },
       {
         name: this.translateService.instant('statistics.average-speed.last.title'),
-        series: new Array<{ name: string; value: number }>(),
+        series: statistics.map(statistic => ({ name: statistic.year.toString(), value: statistic.speedLast })),
       },
     ];
-    this.statistics$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(statistics => {
-      statistics.forEach(statistic => {
-        this.speedSeries[0].series.push({ name: statistic.year.toString(), value: statistic.averageSpeed });
-        this.speedSeries[1].series.push({ name: statistic.year.toString(), value: statistic.speedFirst });
-        this.speedSeries[2].series.push({ name: statistic.year.toString(), value: statistic.speedLast });
-      });
-    });
   }
 }

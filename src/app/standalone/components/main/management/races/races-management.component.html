@@ -22,12 +22,12 @@
           </button>
         </li>
         <li class="ms-1">
-          <button class="btn btn-outline-warning" type="button" (click)="printRace()">
+          <button class="btn btn-outline-warning" type="button" [disabled]="!currentRace" (click)="printRace()">
             {{ 'races.management.button.print' | translate }}
           </button>
         </li>
         <li class="ms-1">
-          <button class="btn btn-danger" type="button" (click)="open(deleteRace)">
+          <button class="btn btn-danger" type="button" [disabled]="!currentRace" (click)="open(deleteRace)">
             {{ 'races.management.button.delete' | translate }}
           </button>
         </li>
@@ -86,7 +86,7 @@
 <ng-template #deleteRace let-modal>
   <app-confirm-dialog
     [innerHtmlTextLocalization]="
-      'races.management.component.delete.description' | translate: { year: currentRace.year }
+      'races.management.component.delete.description' | translate: { year: currentRace ? currentRace.year : '' }
     "
     [confirmationButtonTextKey]="'general.yes'"
     [cancelButtonTextKey]="'general.no'"

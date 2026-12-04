@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Input, OnInit, Output, TemplateRef } from '@angular/core';
-import { FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
@@ -19,7 +19,6 @@ import { PageSectionTitleComponent } from '../../../../../general/page-section/p
     ConfirmDialogComponent,
     CommonModule,
     PageSectionTitleComponent,
-    FormsModule,
     ReactiveFormsModule,
     FormlyModule,
     TranslateModule,

@@ -6,10 +6,12 @@
 
   <ul class="list-unstyled">
     <li class="list-element">
-      <strong>Customer:</strong><span class="value">{{ formGroup.get('customer')?.value }}</span>
+      <strong>{{ 'users.management.edit.role.customer.label' | translate }}:</strong
+      ><span class="value">{{ (formGroup.get('customer')?.value ? 'general.yes' : 'general.no') | translate }}</span>
     </li>
     <li class="list-element">
-      <strong>Member:</strong><span class="value">{{ formGroup.get('member')?.value }}</span>
+      <strong>{{ 'users.management.edit.role.member.label' | translate }}:</strong
+      ><span class="value">{{ (formGroup.get('member')?.value ? 'general.yes' : 'general.no') | translate }}</span>
     </li>
   </ul>
 </div>

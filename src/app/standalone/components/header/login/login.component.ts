@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 
 import { Observable } from 'rxjs';
 
@@ -15,7 +15,6 @@ import { AuthFacade } from '../../../../core/facades/auth.facade';
   imports: [CommonModule, TranslateModule],
 })
 export class LoginComponent implements OnInit {
-  @Input() isMobile: boolean = false;
   user$!: Observable<User | undefined>;
 
   constructor(private authFacade: AuthFacade) {}
@@ -31,9 +30,5 @@ export class LoginComponent implements OnInit {
 
   logout(): void {
     this.authFacade.logoutUser();
-  }
-
-  getCSSClass(): string {
-    return this.isMobile ? 'btn-outline-light' : 'btn-outline-secondary';
   }
 }

@@ -21,7 +21,7 @@ export class AddTeamSelectBoxComponent implements OnInit {
 
   ngOnInit(): void {
     if (this.teams?.length > 0) {
-      this.teams = this.teams.sort((a, b) => a.name.localeCompare(b.name));
+      this.teams = [...this.teams].sort((a, b) => a.name.localeCompare(b.name));
       this.selectedTeam = this.teams[0];
     }
   }

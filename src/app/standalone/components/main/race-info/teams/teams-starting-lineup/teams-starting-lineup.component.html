@@ -5,14 +5,10 @@
       <div class="prefix"></div>
       <div class="subheader-text">{{ 'teams.starting-position.row' | translate }} 1</div>
     </div>
-    @for (team of firstLineTeams; track team.id; let i = $index) {
+    <!-- free places share an empty id, so they are tracked by their index -->
+    @for (team of firstLineTeams; track team.id || i; let i = $index) {
       <div class="col-md-6">
-        <app-teams-tile
-          [position]="i + 1"
-          [team]="team"
-          [teamStatistics]="teamStatistics"
-          [isFirstLine]="true"
-        ></app-teams-tile>
+        <app-teams-tile [position]="i + 1" [team]="team" [teamStatistics]="teamStatistics"></app-teams-tile>
       </div>
     }
   </div>
@@ -22,14 +18,9 @@
       <div class="prefix"></div>
       <div class="subheader-text">{{ 'teams.starting-position.row' | translate }} 2</div>
     </div>
-    @for (secondLineTeam of secondLineTeams; track secondLineTeam.id; let i = $index) {
+    @for (secondLineTeam of secondLineTeams; track secondLineTeam.id || i; let i = $index) {
       <div class="col-md-6">
-        <app-teams-tile
-          [position]="i + 1"
-          [team]="secondLineTeam"
-          [teamStatistics]="teamStatistics"
-          [isFirstLine]="false"
-        ></app-teams-tile>
+        <app-teams-tile [position]="i + 1" [team]="secondLineTeam" [teamStatistics]="teamStatistics"></app-teams-tile>
       </div>
     }
   </div>

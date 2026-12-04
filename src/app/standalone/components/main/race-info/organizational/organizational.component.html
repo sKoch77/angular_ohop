@@ -8,7 +8,12 @@
   <!-- team registration and status section -->
   <section id="registration-section" class="section-container">
     <app-page-section subtitle="teams.registration.header.subtitle">
-      <app-race-registration [userId]="userId" [openForm]="openForm"></app-race-registration>
+      <!-- the registration reads the user id only on initialization, so it is re-created once the user is known -->
+      @if (userId) {
+        <app-race-registration [userId]="userId"></app-race-registration>
+      } @else {
+        <app-race-registration></app-race-registration>
+      }
     </app-page-section>
   </section>
   <!-- tender section -->

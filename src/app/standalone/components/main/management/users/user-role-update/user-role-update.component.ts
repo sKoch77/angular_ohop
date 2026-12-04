@@ -4,7 +4,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { map } from 'rxjs';
 import { AuthFacade } from '../../../../../../core/facades/auth.facade';
 import { KeycloakRealmRoleData } from '../../../../../../models/keycloak/keycloak-realm-role.model';
@@ -41,9 +41,10 @@ export class UserRoleUpdateComponent implements OnInit {
   constructor(
     private authFacade: AuthFacade,
     private destroyRef: DestroyRef,
-    private modalService: NgbModal
+    private modalService: NgbModal,
+    private translateService: TranslateService
   ) {
-    this.userRoleModel = new UserRoleUpdateFormlyModel();
+    this.userRoleModel = new UserRoleUpdateFormlyModel(this.translateService);
     this.userRoleForm = new FormGroup({});
     this.userRoleFields = this.userRoleModel.getFormFields();
   }
@@ -72,12 +73,17 @@ export class UserRoleUpdateComponent implements OnInit {
 
   updateUser(confirmed: boolean): void {
     if (confirmed) {
-      const selectedRoles = Object.keys(this.userRoleForm.value).filter(role => this.userRoleForm.value[role] === true);
+      // Only the roles offered as checkboxes are changed; all other roles (e.g. admin, Keycloak defaults) stay untouched
+      const managedRoles = this.userRoleFields.map(field => String(field.key));
+      const currentManagedRoles = (this.currentUser.roles ?? []).filter(role =>
+        managedRoles.includes(role.name.toLowerCase())
+      );
+      const selectedRoles = managedRoles.filter(role => this.userRoleForm.value[role] === true);
 
-      const rolesToUnassign = this.currentUser.roles?.filter(role => !selectedRoles.includes(role.name)) || [];
+      const rolesToUnassign = currentManagedRoles.filter(role => !selectedRoles.includes(role.name.toLowerCase()));
 
       const rolesToAdd = selectedRoles
-        .filter(role => !this.currentUser.roles?.map(role => role.name).includes(role))
+        .filter(roleName => !currentManagedRoles.some(role => role.name.toLowerCase() === roleName))
         .map(roleName => this.getRoleByName(roleName));
 
       if (this.currentUser?.id) {

@@ -9,6 +9,21 @@ export interface MemberFormModel {
   gender?: boolean;
 }
 
+/**
+ * Maps the form members to domain members: incomplete members are skipped and the
+ * gender checkbox ("male") is converted to 'Male' / 'Female'.
+ */
+export function toMembers(members: (MemberFormModel | undefined)[]): Member[] {
+  return members
+    .filter((member): member is MemberFormModel => !!member?.firstName && !!member.lastName)
+    .map(member => ({
+      firstName: member.firstName,
+      lastName: member.lastName,
+      gender: member.gender ? 'Male' : 'Female',
+      age: member.age,
+    }));
+}
+
 export class MembersFormlyModel {
   members: MemberFormModel[] = [];
 
@@ -136,17 +151,7 @@ export class MembersFormlyModel {
   }
 
   toMemberArray(): Member[] {
-    return this.members
-      .filter(member => member.firstName && member.lastName)
-      .map(member => {
-        return {
-          firstName: member.firstName,
-          lastName: member.lastName,
-          // in case gender is undefined set to default true => Male
-          gender: member.gender ? 'Male' : 'Female',
-          age: member.age,
-        };
-      });
+    return toMembers(this.members);
   }
 
   getTranslation(key: string, interpolateParams?: object): string {

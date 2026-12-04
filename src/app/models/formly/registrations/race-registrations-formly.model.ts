@@ -1,13 +1,13 @@
 import { FormlyFieldConfig } from '@ngx-formly/core';
 import { TranslateService } from '@ngx-translate/core';
-import { Member, RaceRegistration, RaceRegistrationStatus } from '../../race-registrations/race-registrations.model';
+import { RaceRegistration, RaceRegistrationStatus } from '../../race-registrations/race-registrations.model';
 import { Team } from '../../teams/teams.model';
-import { MembersFormlyModel } from './members-formly.model';
+import { MemberFormModel, MembersFormlyModel, toMembers } from './members-formly.model';
 
 export class RaceRegistrationsFormlyModel {
   team_name!: string;
   team_leader!: string;
-  members: Member[] = [];
+  members: MemberFormModel[] = [];
   contact!: string;
   useExistingTeam: boolean = false;
   id: string = '';
@@ -140,7 +140,7 @@ export class RaceRegistrationsFormlyModel {
       teamName: this.team_name,
       teamLeader: this.team_leader,
       contact: this.contact,
-      members: this.members,
+      members: toMembers(this.members),
       status,
       allowContact: this.allowContact,
     };
