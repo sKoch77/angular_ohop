@@ -47,7 +47,7 @@ export class ProjectCreateComponent {
   }
 
   submit(confirmed: boolean) {
-    if (confirmed) {
+    if (confirmed && this.projectForm.valid) {
       this.projectFacade.createProject(this.projectModel.toProject());
       this.projectForm.reset();
       this.modalService.dismissAll();

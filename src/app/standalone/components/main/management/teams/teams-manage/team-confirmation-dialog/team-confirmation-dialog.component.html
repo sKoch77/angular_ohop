@@ -64,12 +64,12 @@
     @if (formGroup.get('arrivalDistance')?.invalid) {
       <li
         class="text-danger"
-        [innerHTML]="'teams.management.form.invalid' | translate: { label: ('teams.arrivalDistance' | translate) }"
+        [innerHTML]="'teams.management.form.invalid' | translate: { label: ('teams.arrivaldistance' | translate) }"
       ></li>
     } @else {
       @if (formGroup.get('arrivalDistance')?.value) {
         <li>
-          <strong>{{ 'teams.arrivalDistance' | translate }}:</strong
+          <strong>{{ 'teams.arrivaldistance' | translate }}:</strong
           ><span class="value">{{ formGroup.get('arrivalDistance')?.value }}</span>
         </li>
       }

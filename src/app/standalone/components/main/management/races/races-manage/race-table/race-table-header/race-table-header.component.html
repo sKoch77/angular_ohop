@@ -9,7 +9,7 @@
   <div class="text-center">
     <span class="span-label">{{ 'races.management.component.details.attendees.label' | translate }}</span
     ><br />
-    @if (attendees) {
+    @if (attendees !== undefined && attendees !== null) {
       <span class="span-value">{{ attendees }}</span>
     }
   </div>
@@ -57,7 +57,11 @@
         <div class="d-flex justify-content-center">
           <ul class="list-unstyled li-value">
             @for (team of currentRace.teamsWithTheHighestAverageAge; track team; let i = $index) {
-              <li class="text-start">{{ i + 1 }}: {{ team.teamName }} ({{ team.averageAge }} Jahre)</li>
+              <li class="text-start">
+                {{ i + 1 }}: {{ team.teamName }} ({{
+                  'races.management.component.details.age.value' | translate: { age: team.averageAge }
+                }})
+              </li>
             }
           </ul>
         </div>

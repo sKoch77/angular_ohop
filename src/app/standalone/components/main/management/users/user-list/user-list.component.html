@@ -113,7 +113,7 @@
 <ng-template #deleteUser let-modal>
   <app-confirm-dialog
     [innerHtmlTextLocalization]="
-      'users.management.delete.modal.description' | translate: { name: getCurrentUserName() }
+      'users.management.delete.modal.description' | translate: { name: getSelectedUserName() }
     "
     [confirmationButtonTextKey]="'general.yes'"
     [cancelButtonTextKey]="'general.no'"

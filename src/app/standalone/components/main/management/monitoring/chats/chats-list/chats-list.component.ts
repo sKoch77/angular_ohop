@@ -17,7 +17,6 @@ import { ChatEntry } from '../../../../../../../models/chats/chat-entry.model';
 })
 export class ChatsListComponent implements OnInit {
   @Input() chats$!: Observable<ChatEntry[]>;
-  @Input() type: string = 'guestbook';
 
   filteredChats$!: Observable<ChatEntry[]>;
   chatsOnPage$!: Observable<ChatEntry[]>;

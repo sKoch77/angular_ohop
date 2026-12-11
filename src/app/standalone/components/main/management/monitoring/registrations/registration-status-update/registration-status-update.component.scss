@@ -1,11 +1,11 @@
 @import '../../../../../../../../assets/styles/variables.scss';
 
 .change-registration-status-slot {
-  border: 1px solid $CORPORATE-BLUE_GREY_2;
+  border: 1px solid theme-color('blue-grey-2', 'line');
   border-radius: 8px;
-  color: $CORPORATE-BLUE_GREY_2;
+  color: theme-color('blue-grey-2', 'text');
   font-size: 15px;
-  background: rgba($CORPORATE-DARK-BLUE-1, 0.72);
+  background: theme-color('dark-blue-1', 'surface', 0.72);
   backdrop-filter: blur(18px);
   padding: 20px;
 
@@ -33,7 +33,7 @@
 }
 
 .status-select-container {
-  border: 1px solid $CORPORATE-BLUE_GREY_2;
+  border: 1px solid theme-color('blue-grey-2', 'line');
   border-radius: 8px;
   padding: 4px;
   margin-bottom: 20px;
@@ -42,6 +42,6 @@
 
 .selected-status-label {
   font-size: 12px;
-  color: $CORPORATE-BLUE_GREY_2;
+  color: theme-color('blue-grey-2', 'text');
   margin-bottom: 2px;
 }

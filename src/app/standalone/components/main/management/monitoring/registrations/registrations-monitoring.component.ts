@@ -129,7 +129,7 @@ export class RegistrationsMonitoringComponent implements OnInit {
       // Table data
       const tableData = raceRegistration.members.map(members => [
         members.firstName + ' ' + members.lastName,
-        members.gender || '',
+        this.getTranslatedGender(members.gender),
         members.age?.toString() || '',
       ]);
 
@@ -176,17 +176,37 @@ export class RegistrationsMonitoringComponent implements OnInit {
   }
 
   getTranslatedMemberListStatus(members: Member[]): string {
-    if (members.length > 14 && members.filter(member => member.gender !== 'MALE').length > 5) {
+    if (this.isMemberListComplete(members)) {
       return this.translateService.instant('race.registration.status.complete');
     }
     return this.translateService.instant('race.registration.status.incomplete');
   }
 
   getMemberListStatusCssClass(members: Member[]): string {
-    if (members.length > 14 && members.filter(member => member.gender !== 'MALE').length > 5) {
+    if (this.isMemberListComplete(members)) {
       return 'color-corporate-green';
     }
     return 'color-corporate-orange';
+  }
+
+  // The member form stores the gender as 'Male'/'Female'
+  private isMale(gender?: string): boolean {
+    return gender?.toLowerCase() === 'male';
+  }
+
+  private isMemberListComplete(members: Member[]): boolean {
+    return members.length > 14 && members.filter(member => !this.isMale(member.gender)).length > 5;
+  }
+
+  private getTranslatedGender(gender?: string): string {
+    switch (gender?.toLowerCase()) {
+      case 'male':
+        return this.translateService.instant('race.registration.gender.male');
+      case 'female':
+        return this.translateService.instant('race.registration.gender.female');
+      default:
+        return gender || '';
+    }
   }
 
   onPageChange(page: number) {

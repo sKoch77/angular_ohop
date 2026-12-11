@@ -12,12 +12,12 @@
     <table class="table table-striped">
       <thead>
         <tr>
-          <th scope="col" class="sortable col-content" (click)="sortBy('headline')" style="cursor: pointer">
-            {{ 'articles.table.column.headline' | translate }}
-            <i class="bi" [ngClass]="getSortIcon('headline')" class="sorting-icon"></i>
+          <th scope="col" class="sortable col-content" (click)="sortBy('content')" style="cursor: pointer">
+            {{ 'chats.general.table.column.content' | translate }}
+            <i class="bi" [ngClass]="getSortIcon('content')" class="sorting-icon"></i>
           </th>
           <th scope="col" class="sortable col-date" (click)="sortBy('creationDate')" style="cursor: pointer">
-            {{ 'articles.table.column.creation-date' | translate }}
+            {{ 'chats.general.table.column.creation-date' | translate }}
             <i class="bi" [ngClass]="getSortIcon('creationDate')" class="sorting-icon"></i>
           </th>
         </tr>
@@ -34,7 +34,7 @@
           </tr>
         } @empty {
           <tr>
-            <td colspan="4" style="text-align: center">
+            <td colspan="2" style="text-align: center">
               {{ 'general.table.elements.not-found' | translate }}
             </td>
           </tr>

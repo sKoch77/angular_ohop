@@ -3,8 +3,8 @@
 .articles-list-container {
   display: flex;
   flex-direction: column;
-  background-color: $CORPORATE-DARK-BLUE-1;
-  border: 1px solid rgba($CORPORATE-BLUE_GREY_3, 0.22);
+  background-color: theme-color('dark-blue-1', 'surface');
+  border: 1px solid theme-color('blue-grey-3', 'line', 0.22);
   border-radius: 16px;
 }
 
@@ -13,30 +13,30 @@
   border-spacing: 0;
   border-radius: 16px;
   overflow: hidden;
-  background-color: $CORPORATE-DARK-BLUE-1;
-  border: 1px solid rgba($CORPORATE-BLUE_GREY_3, 0.22);
+  background-color: theme-color('dark-blue-1', 'surface');
+  border: 1px solid theme-color('blue-grey-3', 'line', 0.22);
 
-  --bs-table-bg: #{$CORPORATE-DARK-BLUE-1};
-  --bs-table-striped-bg: #{rgba($CORPORATE-BLUE_GREY_3, 0.1)};
-  --bs-table-border-color: #{rgba($CORPORATE-BLUE_GREY_3, 0.22)};
+  --bs-table-bg: #{theme-color('dark-blue-1', 'surface')};
+  --bs-table-striped-bg: #{theme-color('blue-grey-3', 'surface', 0.1)};
+  --bs-table-border-color: #{theme-color('blue-grey-3', 'line', 0.22)};
 
   th,
   td {
-    border-color: rgba($CORPORATE-BLUE_GREY_3, 0.22);
+    border-color: theme-color('blue-grey-3', 'line', 0.22);
   }
 
   &.table-striped > tbody > tr:nth-of-type(odd) > * {
-    background-color: rgba($CORPORATE-WHITE, 0.95);
+    background-color: theme-color('white', 'surface', 0.95);
     --bs-table-bg-type: transparent;
-    color: $CORPORATE-DARK-BLUE-1;
+    color: theme-color('dark-blue-1', 'text');
     font-size: 18px;
     vertical-align: middle;
   }
 
   &.table-striped > tbody > tr:nth-of-type(even) > * {
-    background-color: $CORPORATE-WHITE;
+    background-color: theme-color('white', 'surface');
     --bs-table-bg-type: transparent;
-    color: $CORPORATE-DARK-BLUE-1;
+    color: theme-color('dark-blue-1', 'text');
     font-size: 18px;
     vertical-align: middle;
   }
@@ -57,33 +57,33 @@
 }
 
 th {
-  color: $CORPORATE-PRIMARY;
+  color: theme-color('primary', 'text');
   font-size: 20px;
   font-weight: lighter !important;
-  background: $CORPORATE-DARK-BLUE-1;
+  background: theme-color('dark-blue-1', 'surface');
 }
 
 .sorting-icon {
   font-size: 18px;
-  color: $CORPORATE-BLUE_GREY_3;
+  color: theme-color('blue-grey-3', 'text');
   margin-left: 2px;
 
   &:hover {
-    color: $CORPORATE-PRIMARY;
+    color: theme-color('primary', 'text');
   }
 }
 
 .button-icon {
   font-size: 18px;
-  color: $CORPORATE-PRIMARY;
+  color: theme-color('primary', 'text');
 
   &:hover {
-    color: $CORPORATE-BLUE_GREY_2;
+    color: theme-color('blue-grey-2', 'text');
   }
 }
 
 ngb-pagination {
-  color: $CORPORATE-PRIMARY !important;
+  color: theme-color('primary', 'text') !important;
   font-weight: lighter !important;
 }
 
@@ -92,33 +92,33 @@ ngb-pagination {
 }
 
 ::ng-deep .pagination .page-item.active .page-link {
-  background-color: $CORPORATE-PRIMARY !important;
-  border-color: $CORPORATE-PRIMARY !important;
-  color: $CORPORATE-WHITE !important;
+  background-color: theme-color('primary', 'surface') !important;
+  border-color: theme-color('primary', 'control') !important;
+  color: theme-color('white', 'text') !important;
 }
 
 ::ng-deep .pagination .page-item .page-link {
-  color: $CORPORATE-PRIMARY !important;
+  color: theme-color('primary', 'text') !important;
 }
 
 ::ng-deep .ngb-highlight {
-  color: lighten($CORPORATE-GREEN, 10%) !important;
+  color: theme-color('green-light', 'text') !important;
 }
 
 .select-page-size {
   width: auto;
-  color: $CORPORATE-PRIMARY;
+  color: theme-color('primary', 'text');
   font-weight: lighter !important;
   font-size: 18px !important;
 }
 
 label {
-  color: $CORPORATE-BLUE_GREY_2;
+  color: theme-color('blue-grey-2', 'text');
   font-size: 16px;
 }
 
 input#table-filtering-search {
-  color: $CORPORATE-PRIMARY;
+  color: theme-color('primary', 'text');
   font-size: 16px !important;
-  border: 1px solid rgba($CORPORATE-BLUE_GREY_3, 0.22);
+  border: 1px solid theme-color('blue-grey-3', 'line', 0.22);
 }

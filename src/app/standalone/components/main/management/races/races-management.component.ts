@@ -68,6 +68,9 @@ export class RacesManagementComponent implements OnInit {
   }
 
   printRace(): void {
+    if (!this.currentRace) {
+      return;
+    }
     this.resultFacade
       .results$(this.currentRace.id)
       .pipe(first())
@@ -77,7 +80,7 @@ export class RacesManagementComponent implements OnInit {
         // Title
         doc.setFontSize(18);
         const raceTitle = `${this.currentRace.year} - ${this.currentRace.location || ''}`;
-        doc.text(raceTitle || this.translateService.instant('nav.results'), 14, 20);
+        doc.text(raceTitle, 14, 20);
 
         // Date
         doc.setFontSize(10);

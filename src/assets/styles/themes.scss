@@ -1,0 +1,145 @@
+// Theme definitions (UC-001 Theme wählen).
+//
+// Components never use a palette colour directly but name it together with the role in which they use it:
+// `color: theme-color('white', 'text')`, `background: theme-color('dark-blue-1', 'surface', 0.72)`.
+// `line` is a border or rule that only structures the page; `control` is the border of a control (button, form
+// field, selection, active page), which NFR-004 holds to 3:1.
+// Every theme maps palette colour and role to the colour shown in that theme; the CSS custom properties are
+// emitted once by `theme-definitions.scss`. A further theme only adds an entry to `$ohop-themes` (NFR-007).
+// This file emits no CSS, so it can be imported by every component through `variables.scss`.
+
+$ohop-default-theme: 'dark';
+
+$ohop-theme-roles: ('text', 'surface', 'line', 'control');
+
+// The colours of the site as they were before themes existed; Theme Dark uses them unchanged (C-003).
+$ohop-palette: (
+  'primary': $CORPORATE-PRIMARY,
+  'primary-dark': darken($CORPORATE-PRIMARY, 10%),
+  'secondary': $CORPORATE-SECONDARY,
+  'black': $CORPORATE-BLACK,
+  'white': $CORPORATE-WHITE,
+  'light-brown-0': $CORPORATE-LIGHT_BROWN_0,
+  'light-brown-5': $CORPORATE-LIGHT_BROWN_5,
+  'light-brown-10': $CORPORATE-LIGHT_BROWN_10,
+  'light-brown-15': $CORPORATE-LIGHT_BROWN_15,
+  'light-brown-darken': $CORPORATE-LIGHT_BROWN_DARKEN,
+  'red': $CORPORATE-RED,
+  'red-light': $CORPORATE-RED-LIGHT,
+  'dark-red': $CORPORATE-DARK-RED,
+  'green': $CORPORATE-GREEN,
+  'green-light': lighten($CORPORATE-GREEN, 10%),
+  'blue': $CORPORATE-BLUE,
+  'orange': $CORPORATE-ORANGE,
+  'yellow': $CORPORATE-YELLOW,
+  'gold': $CORPORATE-GOLD,
+  'silver': $CORPORATE-SILVER,
+  'bronze': $CORPORATE-BRONZE,
+  'dark-blue': $CORPORATE-DARK-BLUE,
+  'dark-blue-1': $CORPORATE-DARK-BLUE-1,
+  'dark-blue-1-light': lighten($CORPORATE-DARK-BLUE-1, 2%),
+  'dark-blue-2': $CORPORATE-DARK-BLUE-2,
+  'dark-blue-3': $CORPORATE-DARK-BLUE-3,
+  'dark-blue-4': $CORPORATE-DARK-BLUE-4,
+  'dark-blue-5': $CORPORATE-DARK-BLUE-5,
+  'blue-grey-1': $CORPORATE-BLUE_GREY_1,
+  'blue-grey-2': $CORPORATE-BLUE_GREY_2,
+  'blue-grey-3': $CORPORATE-BLUE_GREY_3,
+  'blue-grey-4': $CORPORATE-BLUE_GREY_4,
+  'grey': #6c757d,
+  'slate': #94a3b8,
+  'cyan': #2dd4e8,
+  'nav': #1d3339,
+);
+
+// Per theme: the colours that differ from the palette, per role, and the theme's non-colour tokens.
+$ohop-themes: (
+  'dark': (
+    'tokens': (
+      'btn-close-filter': invert(1) grayscale(100%) brightness(200%),
+      'hero-image-filter': brightness(0.55) saturate(0.85),
+      'reply-lightness-base': 10%,
+      'reply-lightness-step': 2%,
+    ),
+  ),
+  'light': (
+    // C-004: every dark tone is replaced by a light colour (OQ-010, OQ-014).
+    'surface': (
+        'black': #ffffff,
+        'dark-blue': #ffffff,
+        'dark-blue-1': #ffffff,
+        'dark-blue-1-light': #eef2f6,
+        'dark-blue-2': #eef2f6,
+        'dark-blue-3': #f4f7fa,
+        'dark-blue-4': #dde5ec,
+        'blue-grey-1': #ffffff,
+        'nav': #eef2f6,
+      ),
+    // NFR-002/003: light text becomes dark (OQ-010), accent colours as text are darkened (OQ-011, OQ-013).
+    'text': (
+        'white': #0d141a,
+        'light-brown-0': #334155,
+        'light-brown-5': #334155,
+        'blue-grey-2': #475569,
+        'blue-grey-3': #334155,
+        'blue-grey-4': #334155,
+        'primary': #1d6f83,
+        'primary-dark': darken(#1d6f83, 10%),
+        'secondary': #00788a,
+        'gold': #8a5a00,
+        'silver': #6b7280,
+        'cyan': #00788a,
+        'grey': #475569,
+        'slate': #475569,
+      ),
+    // NFR-004: lines follow the text colours of light colours and the surfaces of dark tones.
+    'line': (
+        'white': #0d141a,
+        'light-brown-0': #334155,
+        'light-brown-5': #334155,
+        'blue-grey-2': #475569,
+        'blue-grey-3': #334155,
+        'blue-grey-4': #334155,
+        'black': #ffffff,
+        'dark-blue': #ffffff,
+        'dark-blue-1': #ffffff,
+        'dark-blue-1-light': #eef2f6,
+        'dark-blue-2': #eef2f6,
+        'dark-blue-3': #f4f7fa,
+        'dark-blue-4': #dde5ec,
+        'blue-grey-1': #ffffff,
+        'nav': #eef2f6,
+      ),
+    // C-004, NFR-004: controls keep Primärblau #2aa3c1 as surface, their border is #1d6f83 (OQ-016).
+    'control': (
+        'primary': #1d6f83,
+      ),
+    'tokens': (
+      'btn-close-filter': none,
+      'hero-image-filter': brightness(1.05) saturate(0.85),
+      'reply-lightness-base': 97%,
+      'reply-lightness-step': -2%,
+    ),
+  ),
+);
+
+// Colour of a palette entry in a role, resolved at runtime for the active theme. `$alpha` defaults to the
+// palette colour's own alpha.
+@function theme-color($name, $role, $alpha: null) {
+  @if not map-has-key($ohop-palette, $name) {
+    @error "Unknown theme colour '#{$name}'.";
+  }
+  @if not index($ohop-theme-roles, $role) {
+    @error "Unknown theme colour role '#{$role}'.";
+  }
+  $a: if($alpha == null, alpha(map-get($ohop-palette, $name)), $alpha);
+  @if $a == 1 {
+    @return unquote('rgb(var(--ohop-#{$name}-#{$role}))');
+  }
+  @return unquote('rgba(var(--ohop-#{$name}-#{$role}), #{$a})');
+}
+
+// Non-colour value of the active theme, e.g. a filter.
+@function theme-token($name) {
+  @return unquote('var(--ohop-#{$name})');
+}

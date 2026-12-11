@@ -25,12 +25,14 @@ class RaceTimeFormlyModel {
         props: {
           placeholder: 'hh:mm:ss',
           required: true,
+          pattern: '^\\d{2}:[0-5]\\d:[0-5]\\d$',
           type: 'text',
           label: this.getTranslation('general.time'),
         },
         validation: {
           messages: {
-            required: this.getTranslation('accommodations.management.form.validation.name'),
+            required: this.getTranslation('races.management.component.time.validation.required'),
+            pattern: this.getTranslation('races.management.component.time.validation.pattern'),
           },
         },
       },

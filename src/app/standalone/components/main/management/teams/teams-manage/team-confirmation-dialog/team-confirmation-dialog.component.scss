@@ -2,15 +2,15 @@
 
 div {
   font-size: 16px;
-  color: $CORPORATE-BLUE_GREY_3;
+  color: theme-color('blue-grey-3', 'text');
 
   h4 {
     font-size: 16px;
-    color: $CORPORATE-WHITE;
+    color: theme-color('white', 'text');
   }
 }
 
 .value {
   padding-left: 3px;
-  color: $CORPORATE-PRIMARY;
+  color: theme-color('primary', 'text');
 }

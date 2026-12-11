@@ -5,6 +5,7 @@ import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { catchError, combineLatest, distinctUntilChanged, map, of, startWith } from 'rxjs';
 import { AccountFacade } from '../../../../../../../core/facades/account.facade';
 import { ArticlesFacade } from '../../../../../../../core/facades/articles.facade';
 import { ConfigurationsFacade } from '../../../../../../../core/facades/configurations.facade';
@@ -17,6 +18,9 @@ import { RacesModel } from '../../../../../../../models/formly/races/races-forml
 import { ConfirmDialogComponent } from '../../../../../general/confirm-dialog/confirm-dialog.component';
 import { PageSectionTitleComponent } from '../../../../../general/page-section/page-section-title/page-section-title.component';
 import { RaceConfirmationDialogComponent } from '../race-confirmation-dialog/race-confirmation-dialog.component';
+
+const sameEntries = (previous: string[], current: string[]): boolean =>
+  previous.length === current.length && previous.every((entry, index) => entry === current[index]);
 
 @Component({
   selector: 'app-race-create',
@@ -46,7 +50,7 @@ export class RaceCreateComponent implements OnInit {
   articleFields!: Array<FormlyFieldConfig>;
   emailFields!: Array<FormlyFieldConfig>;
   fileNameList: Array<string> = new Array<string>();
-  recipientEmailList!: string[];
+  recipientEmailList: string[] = [];
   senderEmailList: string[] = [];
 
   private destroyRef = inject(DestroyRef);
@@ -66,54 +70,63 @@ export class RaceCreateComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.configurationsFacade.configurations$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(config => {
-      if (config && config.sender_email_address) {
-        this.senderEmailList = config.sender_email_address.split(',').map(email => email.trim());
-      }
-    });
-    this.accountFacade
-      .getContentPictures()
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe(list => {
-        if (list) {
-          for (let i = 0; i < Object.keys(list).length; i++) {
-            this.fileNameList.push(list[i]);
-          }
-        }
-      });
-    this.teamsFacade.contactList$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(list => {
-      this.recipientEmailList = list
-        .map(team => team.contact)
-        .filter((contact): contact is string => contact !== undefined);
-    });
-    this.initForms();
-  }
-
-  initForms(): void {
     this.mainRaceFields = this.raceModel.getMainFormFields();
     this.preparingFormFields = this.raceModel.getPreparingFormFields();
-    this.articleModel.fullFillModel(this.fileNameList);
+
+    const senderEmailList$ = this.configurationsFacade.configurations$.pipe(
+      map(config =>
+        config && config.sender_email_address ? config.sender_email_address.split(',').map(email => email.trim()) : []
+      ),
+      distinctUntilChanged(sameEntries)
+    );
+    const fileNameList$ = this.accountFacade.getContentPictures().pipe(
+      map(list => list ?? []),
+      catchError(() => of<string[]>([])),
+      startWith<string[]>([])
+    );
+    const recipientEmailList$ = this.teamsFacade.contactList$.pipe(
+      map(list => list.map(team => team.contact).filter((contact): contact is string => contact !== undefined)),
+      distinctUntilChanged(sameEntries)
+    );
+
+    combineLatest([senderEmailList$, fileNameList$, recipientEmailList$])
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(([senderEmailList, fileNameList, recipientEmailList]) => {
+        this.senderEmailList = senderEmailList;
+        this.fileNameList = fileNameList;
+        this.recipientEmailList = recipientEmailList;
+        this.initForms();
+      });
+  }
+
+  /**
+   * (Re)builds the article and email fields with the current option lists. Values already entered by the user are
+   * passed back into the models, so later emissions of the option sources do not reset the input.
+   */
+  initForms(): void {
+    this.articleModel.fullFillModel(this.fileNameList, this.articleModel.toArticle() as Articles);
     this.articleFields = this.articleModel.getFormFields();
-    this.emailModel.fullFillModel(this.recipientEmailList, this.senderEmailList, undefined, this.fileNameList);
+    this.emailModel.fullFillModel(
+      this.recipientEmailList,
+      this.senderEmailList,
+      this.emailModel.toEmail(),
+      this.fileNameList
+    );
     this.emailFields = this.emailModel.getFormFields();
   }
 
   triggerResult(confirmed: boolean) {
-    if (confirmed) {
-      if (this.raceForm.valid) {
-        if (this.articleForm.valid) {
-          this.articlesFacade.createArticle(this.articleModel.toArticle() as Articles);
-          this.articleForm.reset();
-        }
-        if (this.emailForm.valid) {
-          this.accountFacade.sendEmail(this.emailModel.toEmail());
-          this.emailForm.reset();
-        }
-        this.racesFacade.createRace(this.raceModel.toRace());
-        this.raceForm.reset();
-        this.terminated.emit(true);
+    if (confirmed && this.raceForm.valid) {
+      if (this.articleForm.valid) {
+        this.articlesFacade.createArticle(this.articleModel.toArticle() as Articles);
+        this.articleForm.reset();
       }
-    } else {
+      if (this.emailForm.valid) {
+        this.accountFacade.sendEmail(this.emailModel.toEmail());
+        this.emailForm.reset();
+      }
+      this.racesFacade.createRace(this.raceModel.toRace());
+      this.raceForm.reset();
       this.terminated.emit(true);
     }
   }

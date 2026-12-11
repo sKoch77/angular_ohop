@@ -24,7 +24,13 @@ export class HomeComponent implements OnInit {
   race!: Race | undefined;
   attendees$!: Observable<number | undefined>;
 
-  constructor(private articlesFacade: ArticlesFacade, private racesFacade: RacesFacade, private teamsFacade: TeamsFacade, private translateService: TranslateService, private destroyRef: DestroyRef) {
+  constructor(
+    private articlesFacade: ArticlesFacade,
+    private racesFacade: RacesFacade,
+    private teamsFacade: TeamsFacade,
+    private translateService: TranslateService,
+    private destroyRef: DestroyRef
+  ) {
     this.articlesFacade.loadArticles();
     this.racesFacade.loadRaces();
     this.teamsFacade.loadTeams();
@@ -42,7 +48,7 @@ export class HomeComponent implements OnInit {
     if (!date) {
       return '';
     }
-    const [day, month] = date.split('.'); // Assuming date format is "dd.MM.yyyy"
-    return day.concat('.', this.translateService.instant(`general.month.${month}`), ' ', year);
+    const [day, month] = date.split('.'); // date format is "dd.MM."
+    return day.concat('. ', this.translateService.instant(`general.month.${parseInt(month, 10)}`), ' ', year);
   }
 }

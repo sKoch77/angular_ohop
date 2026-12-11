@@ -40,7 +40,8 @@ export class RegistrationTeamSwitchComponent implements OnInit {
 
   ngOnInit(): void {
     this.teamsFacade.teams$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(teams => {
-      this.teams = teams;
+      // sort a copy to keep the store data untouched and to match the order of the select box
+      this.teams = [...teams].sort((a, b) => a.name.localeCompare(b.name));
       if (this.teams.length > 0) {
         this.selectedTeam = this.teams[0];
       }

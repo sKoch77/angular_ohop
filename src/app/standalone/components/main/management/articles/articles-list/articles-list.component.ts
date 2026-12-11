@@ -97,10 +97,6 @@ export class ArticlesListComponent implements OnInit {
     return new Date(date).toLocaleDateString('de-DE');
   }
 
-  deleteArticle(id: string) {
-    this.articlesFacade.deleteArticle(id);
-  }
-
   onPageChange(page: number) {
     this.pageSubject.next(page);
   }

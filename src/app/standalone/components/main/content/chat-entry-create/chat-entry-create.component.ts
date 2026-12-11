@@ -34,24 +34,28 @@ export class ChatEntryCreateComponent implements OnInit {
   }
 
   private initializeForm(): void {
-    this.createEntryModel.fullFillModel(
-      this.parent,
-      this.type,
-      this.currentUser ? this.currentUser.username : 'anonym'
-    );
+    this.createEntryModel.fullFillModel(this.parent, this.type, this.initialCreator());
     this.createEntryFields = this.createEntryModel.getFormFields();
+  }
+
+  private initialCreator(): string | undefined {
+    return this.currentUser ? this.currentUser.username : 'anonym';
+  }
+
+  private resetForm(): void {
+    this.createEntryForm.reset({ creator: this.initialCreator(), type: this.type });
   }
 
   submit() {
     if (this.createEntryForm.valid) {
       this.chatsFacade.createChatEntry(this.createEntryModel.toChatEntry());
       this.terminated.emit(true);
-      this.createEntryForm.reset();
+      this.resetForm();
     }
   }
 
   close() {
     this.terminated.emit(true);
-    this.createEntryForm.reset();
+    this.resetForm();
   }
 }

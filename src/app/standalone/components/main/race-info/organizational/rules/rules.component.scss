@@ -2,14 +2,14 @@
 
 .rules-container {
   font-family: 'Segoe UI', system-ui, sans-serif;
-  color: $CORPORATE-WHITE;
+  color: theme-color('white', 'text');
 
   h2 {
     padding-bottom: 14px;
   }
 
   .rules-text {
-    color: $CORPORATE-BLUE_GREY_2;
+    color: theme-color('blue-grey-2', 'text');
     font-size: 14px;
     line-height: 1.7;
   }

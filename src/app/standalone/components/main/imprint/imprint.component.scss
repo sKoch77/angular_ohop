@@ -6,27 +6,27 @@
 }
 
 .imprint-slot {
-  background: $CORPORATE-DARK-BLUE-1;
-  color: $CORPORATE-BLUE_GREY_2;
+  background: theme-color('dark-blue-1', 'surface');
+  color: theme-color('blue-grey-2', 'text');
   backdrop-filter: blur(18px);
-  border: 1px solid rgba($CORPORATE-BLUE_GREY_3, 0.22);
+  border: 1px solid theme-color('blue-grey-3', 'line', 0.22);
   border-radius: 16px;
   padding: 32px;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   font-size: 14px;
 
   h5 {
-    color: $CORPORATE-PRIMARY;
+    color: theme-color('primary', 'text');
     font-size: 20px;
     margin-bottom: 16px;
   }
 
   .email-link {
-    color: $CORPORATE-PRIMARY;
+    color: theme-color('primary', 'text');
     text-decoration: none;
 
     &:hover {
-      color: darken($CORPORATE-PRIMARY, 10%);
+      color: theme-color('primary-dark', 'text');
       font-weight: bold;
     }
   }

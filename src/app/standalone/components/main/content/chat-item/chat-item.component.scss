@@ -1,10 +1,10 @@
 @import '../../../../../../assets/styles/variables.scss';
 
 .entry-slot-root {
-  background: $CORPORATE-DARK-BLUE-1;
-  color: $CORPORATE-BLUE_GREY_2;
+  background: theme-color('dark-blue-1', 'surface');
+  color: theme-color('blue-grey-2', 'text');
   backdrop-filter: blur(18px);
-  border: 1px solid rgba($CORPORATE-BLUE_GREY_3, 0.22);
+  border: 1px solid theme-color('blue-grey-3', 'line', 0.22);
   border-radius: 16px;
   padding: 32px;
 }
@@ -12,21 +12,21 @@
 .chat-header {
   display: flex;
   flex-direction: column;
-  color: $CORPORATE-PRIMARY;
+  color: theme-color('primary', 'text');
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   font-size: 14px;
   text-transform: uppercase;
 
   .entry-date {
     font-size: 12px;
-    color: $CORPORATE-BLUE_GREY_3;
+    color: theme-color('blue-grey-3', 'text');
   }
 }
 
 .entry-slot {
-  background: $CORPORATE-DARK-BLUE-1;
+  background: theme-color('dark-blue-1', 'surface');
   backdrop-filter: blur(18px);
-  border: 1px solid rgba($CORPORATE-BLUE_GREY_3, 0.25);
+  border: 1px solid theme-color('blue-grey-3', 'line', 0.25);
   border-left: none;
   border-radius: 16px;
   padding: 28px 32px;
@@ -40,7 +40,7 @@
     left: 0;
     bottom: 0;
     width: 4px;
-    background: linear-gradient($CORPORATE-PRIMARY, $CORPORATE-DARK-BLUE-1);
+    background: linear-gradient(theme-color('primary', 'surface'), theme-color('dark-blue-1', 'surface'));
     border-radius: 16px 0 0 16px;
   }
 }
@@ -48,14 +48,14 @@
 .chat-item-context-text {
   font-size: 16px;
   padding-right: 100px;
-  color: $CORPORATE-WHITE;
+  color: theme-color('white', 'text');
   word-break: break-word;
   overflow-wrap: break-word;
 }
 
 .answer-count {
   font-size: 13px;
-  color: $CORPORATE-BLUE_GREY_3;
+  color: theme-color('blue-grey-3', 'text');
   text-decoration: none;
   padding-left: 0px !important;
 }

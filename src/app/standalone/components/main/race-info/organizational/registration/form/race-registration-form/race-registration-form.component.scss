@@ -1,11 +1,11 @@
 @import '../../../../../../../../../assets/styles/variables.scss';
 
 .registration-form-wrapper {
-  border: 1px solid $CORPORATE-BLUE_GREY_2;
+  border: 1px solid theme-color('blue-grey-2', 'line');
   border-radius: 8px;
-  color: $CORPORATE-BLUE_GREY_2;
+  color: theme-color('blue-grey-2', 'text');
   font-size: 15px;
-  background: rgba($CORPORATE-DARK-BLUE-1, 0.72);
+  background: theme-color('dark-blue-1', 'surface', 0.72);
   backdrop-filter: blur(18px);
   padding: 20px;
 
@@ -13,9 +13,9 @@
     padding: 10px;
     margin-top: 10px;
     margin-bottom: 10px;
-    background-color: $CORPORATE-DARK-BLUE-2;
-    border: 1px solid $CORPORATE-BLUE_GREY_2;
-    color: $CORPORATE-WHITE;
+    background-color: theme-color('dark-blue-2', 'surface');
+    border: 1px solid theme-color('blue-grey-2', 'line');
+    color: theme-color('white', 'text');
     border-radius: 8px;
     width: fit-content;
   }

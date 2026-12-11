@@ -6,11 +6,11 @@ export interface Team {
   // id of the team
   id: string;
   // distance
-  arrivalDistance?: number;
+  arrivalDistance?: number | null;
   // registered
   registered: string;
   // coefficient of the team
-  coefficient?: number;
+  coefficient?: number | null;
   // contact => email
   contact?: string;
   // homepage

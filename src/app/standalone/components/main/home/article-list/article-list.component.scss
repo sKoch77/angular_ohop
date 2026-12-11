@@ -2,10 +2,10 @@
 
 .carousel-indicators {
   button {
-    background-color:$CORPORATE-SECONDARY !important;
+    background-color: theme-color('secondary', 'surface') !important;
 
     &.active {
-      background-color: $CORPORATE-PRIMARY !important;
+      background-color: theme-color('primary', 'surface') !important;
     }
   }
 }

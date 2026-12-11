@@ -8,7 +8,7 @@ export class TeamModel {
   id?: string;
   registered: string;
   contact?: string;
-  arrivalDistance?: number;
+  arrivalDistance?: number | null;
   homepage?: string;
   coefficient?: string;
 
@@ -26,7 +26,7 @@ export class TeamModel {
     this.contact = team.contact;
     this.arrivalDistance = team.arrivalDistance;
     this.homepage = team.homepage;
-    this.coefficient = team.coefficient ? team.coefficient.toString() : '';
+    this.coefficient = team.coefficient != null ? team.coefficient.toString() : '';
   }
 
   getFormFields() {
@@ -152,9 +152,10 @@ export class TeamModel {
       id: this.id ? this.id : '',
       registered: this.registered,
       contact: this.contact ? this.contact : '',
-      arrivalDistance: this.arrivalDistance,
+      // cleared values are sent as null, otherwise they would be dropped from the PATCH body and not reset
+      arrivalDistance: this.arrivalDistance ?? null,
       homepage: this.homepage ? this.homepage : '',
-      coefficient: this.coefficient ? parseFloat(this.coefficient) : undefined,
+      coefficient: this.coefficient ? parseFloat(this.coefficient.replace(',', '.')) : null,
     };
   }
 }

@@ -5,16 +5,16 @@
   border-radius: 12px;
   padding: 10px;
   padding-bottom: 50px;
-  background-color: $CORPORATE-WHITE;
+  background-color: theme-color('white', 'surface');
   font-family: 'Segoe UI', system-ui, sans-serif;
   font-size: 16px;
 
   .date {
     font-size: 14px;
-    color: $CORPORATE-BLUE_GREY_2;
+    color: theme-color('blue-grey-2', 'text');
   }
 
   .btn-link {
-    color: $CORPORATE-PRIMARY !important;
+    color: theme-color('primary', 'text') !important;
   }
 }

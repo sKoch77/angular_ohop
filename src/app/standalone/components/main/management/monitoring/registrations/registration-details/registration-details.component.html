@@ -14,11 +14,14 @@
     </li>
     <li class="list-element">
       <strong>{{ 'race.registration.form.accept-contact.label' | translate }}:</strong
-      ><span class="value">{{ registration.allowContact ? registration.allowContact : '' }}</span>
+      ><span class="value">{{
+        (registration.allowContact === true ? 'general.yes' : registration.allowContact === false ? 'general.no' : '')
+          | translate
+      }}</span>
     </li>
     <li class="list-element">
       <strong>{{ 'race.registration.table.header.status' | translate }}:</strong
-      ><span class="value">{{ registration.status ? registration.status : '' }}</span>
+      ><span class="value">{{ registration.status ? (statusLabelKeys[registration.status] | translate) : '' }}</span>
     </li>
     <li class="list-element">
       <strong>{{ 'race.registration.table.header.members.status' | translate }}:</strong

@@ -132,4 +132,51 @@ describe('CookiesService', () => {
     const value = decodeURIComponent(consentCookie.split(';')[0].substring('cookieConsent='.length));
     expect(JSON.parse(value).enabledOptions).toEqual(['required', 'functional', 'tracking']);
   });
+
+  describe('UC-001: Theme wählen', () => {
+    const functionalConsent = `cookieConsent=${encodeURIComponent(
+      JSON.stringify({ enabledOptions: ['required', 'functional'], version: 1 })
+    )}`;
+
+    function revocations(): string[] {
+      const events: string[] = [];
+      service.functionalConsentRevoked$.subscribe(() => events.push(reload.calls.count() === 0 ? 'before reload' : ''));
+      return events;
+    }
+
+    it('BR-006: should report the revocation of the functional consent before the page reloads', () => {
+      cookieString = `${functionalConsent}; preferredTheme=light`;
+      const events = revocations();
+
+      service.setCookiesConsentFor(['required']);
+
+      expect(events).toEqual(['before reload']);
+    });
+
+    it('BR-006: should report no revocation when the functional consent is kept', () => {
+      cookieString = `${functionalConsent}; preferredTheme=light`;
+      const events = revocations();
+
+      service.setCookiesConsentFor(['required', 'functional', 'tracking']);
+
+      expect(events).toEqual([]);
+    });
+
+    it('BR-006: should report no revocation when no functional consent was given before', () => {
+      const events = revocations();
+
+      service.setCookiesConsentFor(['required']);
+
+      expect(events).toEqual([]);
+    });
+
+    it('BR-004: should keep the persistent theme choice when the consent is saved again with functional cookies', () => {
+      cookieString = `${functionalConsent}; preferredTheme=light; tracking=1`;
+
+      service.setCookiesConsentFor(['required', 'functional']);
+
+      const deleted = writtenCookies.filter(cookie => /^[^=]+=;/.test(cookie)).map(cookie => cookie.split('=')[0]);
+      expect(deleted).not.toContain('preferredTheme');
+    });
+  });
 });

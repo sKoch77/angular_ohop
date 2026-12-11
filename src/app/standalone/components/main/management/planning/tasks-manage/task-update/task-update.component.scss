@@ -1,16 +1,16 @@
 @import '../../../../../../../../assets/styles/variables.scss';
 
 .update-dialog-header {
-  background: $CORPORATE-DARK-BLUE-1;
-  color: $CORPORATE-WHITE;
+  background: theme-color('dark-blue-1', 'surface');
+  color: theme-color('white', 'text');
 }
 
 .modal-header {
-  border-top-left-radius: 4px solid $CORPORATE-BLUE_GREY_4;
-  border-top-right-radius: 4px solid $CORPORATE-BLUE_GREY_4;
-  border-top: 1px solid $CORPORATE-BLUE_GREY_4;
-  border-left: 1px solid $CORPORATE-BLUE_GREY_4;
-  border-right: 1px solid $CORPORATE-BLUE_GREY_4;
+  border-top-left-radius: 4px solid theme-color('blue-grey-4', 'line');
+  border-top-right-radius: 4px solid theme-color('blue-grey-4', 'line');
+  border-top: 1px solid theme-color('blue-grey-4', 'line');
+  border-left: 1px solid theme-color('blue-grey-4', 'line');
+  border-right: 1px solid theme-color('blue-grey-4', 'line');
   border-bottom: none;
   height: auto;
   padding-top: 4px;
@@ -20,30 +20,30 @@
 }
 
 .modal-body {
-  background: $CORPORATE-DARK-BLUE-1;
+  background: theme-color('dark-blue-1', 'surface');
   border-top: none;
   border-bottom: none;
-  border-left: 1px solid $CORPORATE-BLUE_GREY_4;
-  border-right: 1px solid $CORPORATE-BLUE_GREY_4;
+  border-left: 1px solid theme-color('blue-grey-4', 'line');
+  border-right: 1px solid theme-color('blue-grey-4', 'line');
   font-size: 14px;
   height: auto;
   padding-left: 10px;
   padding-top: 4px;
   padding-bottom: 4px;
   margin-bottom: 0px;
-  color: $CORPORATE-BLUE_GREY_3;
+  color: theme-color('blue-grey-3', 'text');
   max-height: calc(100vh - 200px);
   overflow-y: auto;
 }
 
 .modal-footer {
-  background: $CORPORATE-DARK-BLUE-1;
-  border-bottom-left-radius: 4px solid $CORPORATE-BLUE_GREY_4;
-  border-bottom-right-radius: 4px solid $CORPORATE-BLUE_GREY_4;
+  background: theme-color('dark-blue-1', 'surface');
+  border-bottom-left-radius: 4px solid theme-color('blue-grey-4', 'line');
+  border-bottom-right-radius: 4px solid theme-color('blue-grey-4', 'line');
   border-top: none;
-  border-bottom: 1px solid $CORPORATE-BLUE_GREY_4;
-  border-left: 1px solid $CORPORATE-BLUE_GREY_4;
-  border-right: 1px solid $CORPORATE-BLUE_GREY_4;
+  border-bottom: 1px solid theme-color('blue-grey-4', 'line');
+  border-left: 1px solid theme-color('blue-grey-4', 'line');
+  border-right: 1px solid theme-color('blue-grey-4', 'line');
   height: auto;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -51,5 +51,5 @@
 
 .modal-title {
   font-size: 19px;
-  color: $CORPORATE-WHITE;
+  color: theme-color('white', 'text');
 }

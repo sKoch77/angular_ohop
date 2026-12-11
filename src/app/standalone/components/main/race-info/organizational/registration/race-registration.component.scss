@@ -2,14 +2,14 @@
 
 .registration-container {
   font-family: 'Segoe UI', system-ui, sans-serif;
-  color: $CORPORATE-WHITE;
+  color: theme-color('white', 'text');
 
   h2 {
     padding-bottom: 14px;
   }
 
   p {
-    color: $CORPORATE-BLUE_GREY_2;
+    color: theme-color('blue-grey-2', 'text');
     font-size: 15px;
   }
 }

@@ -2,7 +2,7 @@
 
 div {
   font-size: 16px;
-  color: $CORPORATE-BLUE_GREY_3;
+  color: theme-color('blue-grey-3', 'text');
 }
 
 .list-element {
@@ -11,5 +11,5 @@ div {
 
 .value {
   padding-left: 3px;
-  color: $CORPORATE-PRIMARY;
+  color: theme-color('primary', 'text');
 }

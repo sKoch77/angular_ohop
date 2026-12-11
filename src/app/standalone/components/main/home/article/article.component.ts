@@ -20,7 +20,6 @@ export class ArticleComponent implements OnInit {
 
   private destroyRef = inject(DestroyRef);
   private selectedLanguage!: Language;
-  height: string = '150px';
   moreDetailed: boolean = false;
 
   constructor(private accountFacade: AccountFacade) {}

@@ -131,4 +131,58 @@ describe('ConfirmDialogComponent', () => {
       expect(values).toEqual([false]);
     });
   });
+
+  describe('UC-001: Theme wählen', () => {
+    const initialTheme = document.documentElement.getAttribute('data-theme');
+
+    afterEach(() => {
+      if (initialTheme) {
+        document.documentElement.setAttribute('data-theme', initialTheme);
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+      }
+    });
+
+    function styleIn(
+      theme: string,
+      selector: string,
+      inputs: Partial<Record<keyof ConfirmDialogComponent, unknown>> = {}
+    ) {
+      document.documentElement.setAttribute('data-theme', theme);
+      return getComputedStyle(render(inputs).querySelector(selector) as HTMLElement);
+    }
+
+    function rgb(color: string): number[] {
+      return (color.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number);
+    }
+
+    function luminance([r, g, b]: number[]): number {
+      const channel = (value: number) => {
+        const c = value / 255;
+        return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+      };
+      return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+    }
+
+    it('BR-003: should show the dialog in Theme Light with a light surface and dark text (C-004, OQ-010)', () => {
+      const body = styleIn('light', '.modal-body');
+
+      expect(rgb(body.backgroundColor)).toEqual([255, 255, 255]);
+      expect(rgb(body.color)).toEqual([51, 65, 85]);
+    });
+
+    it('BR-003: should show the dialog in Theme Dark with its previous colours (C-003)', () => {
+      const body = styleIn('dark', '.modal-body');
+
+      expect(rgb(body.backgroundColor)).toEqual([0, 15, 40]);
+      expect(rgb(body.color)).toEqual([202, 202, 220]);
+    });
+
+    it('NFR-002: should show the title of the error dialog in Theme Light with at least 4.5:1', () => {
+      const header = styleIn('light', '.confirmation-dialog-validation-error-header', { errorModal: true });
+      const [text, background] = [luminance(rgb(header.color)), luminance(rgb(header.backgroundColor))];
+
+      expect((Math.max(text, background) + 0.05) / (Math.min(text, background) + 0.05)).toBeGreaterThanOrEqual(4.5);
+    });
+  });
 });

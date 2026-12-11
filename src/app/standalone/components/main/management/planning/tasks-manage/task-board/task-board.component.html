@@ -7,7 +7,7 @@
           <i class="bi bi-card-list"></i>
         </div>
         <div class="col-6 number-display">
-          {{ getAllTasks() | async }}
+          {{ allTasksCount$ | async }}
         </div>
         <div class="col-12 description-text text-center ps-2">
           {{ 'tasks.number.all' | translate }}
@@ -19,7 +19,7 @@
           <i class="bi bi-bookmarks"></i>
         </div>
         <div class="col-6 number-display">
-          {{ getActiveTasks() | async }}
+          {{ activeTasksCount$ | async }}
         </div>
         <div class="col-12 description-text text-center ps-2">
           {{ 'tasks.status.active' | translate }}
@@ -31,7 +31,7 @@
           <i class="bi bi-bookmark-check-fill"></i>
         </div>
         <div class="col-6 number-display">
-          {{ getResolvedTasks() | async }}
+          {{ resolvedTasksCount$ | async }}
         </div>
         <div class="col-12 description-text text-center ps-2">
           {{ 'tasks.status.resolved' | translate }}
@@ -60,7 +60,7 @@
           </button>
 
           @for (task of newTasks; track task) {
-            <app-task-item [task]="task"></app-task-item>
+            <app-task-item [task]="task" [projectId]="project.id"></app-task-item>
           }
         </div>
       </ng-container>
@@ -78,7 +78,7 @@
           (cdkDropListDropped)="drop($event)"
         >
           @for (task of inProgressTasks; track task) {
-            <app-task-item [task]="task"></app-task-item>
+            <app-task-item [task]="task" [projectId]="project.id"></app-task-item>
           }
         </div>
       </ng-container>
@@ -96,7 +96,7 @@
           (cdkDropListDropped)="drop($event)"
         >
           @for (task of resolvedTasks; track task) {
-            <app-task-item [task]="task"></app-task-item>
+            <app-task-item [task]="task" [projectId]="project.id"></app-task-item>
           }
         </div>
       </ng-container>
