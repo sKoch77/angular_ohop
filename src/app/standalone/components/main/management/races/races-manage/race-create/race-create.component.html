@@ -15,7 +15,7 @@
   <form [formGroup]="raceForm" (ngSubmit)="triggerResult(true)">
     <formly-form [form]="raceForm" [fields]="preparingFormFields" [model]="raceModel"></formly-form>
 
-    <div *ngIf="raceForm.get('createArticle')?.value" class="article-form-section" class="row">
+    <div *ngIf="raceForm.get('createArticle')?.value" class="article-form-section row">
       <div class="offset-1 col-10 chat-entry-create background-color-corporate-lighter-brown mb-2">
         <h3>{{ 'articles.management.create.title' | translate }}</h3>
         <p [innerHTML]="'articles.management.create.description' | translate"></p>
@@ -23,7 +23,7 @@
       </div>
     </div>
 
-    <div *ngIf="raceForm.get('sendAnnouncementEmail')?.value" class="article-form-section" class="row">
+    <div *ngIf="raceForm.get('sendAnnouncementEmail')?.value" class="article-form-section row">
       <div class="offset-1 col-10 chat-entry-create background-color-corporate-lighter-brown mb-2">
         <h3>{{ 'email.create.title' | translate }}</h3>
         <p [innerHTML]="'email.create.description' | translate"></p>

@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, Output, TemplateRef } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, TemplateRef } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateModule } from '@ngx-translate/core';
 import { RacesFacade } from '../../../../../../../core/facades/races.facade';
@@ -18,17 +18,27 @@ import { StatusSelectBoxComponent } from './status-select-box/status-select-box.
   styleUrls: ['./registration-status-update.component.scss'],
   imports: [CommonModule, TranslateModule, StatusSelectBoxComponent, PageSectionTitleComponent, ConfirmDialogComponent],
 })
-export class RegistrationStatusUpdateComponent {
+export class RegistrationStatusUpdateComponent implements OnInit {
   @Input() currentRaceRegistration!: RaceRegistration;
   @Input() currentRaceId!: string;
   @Output() closeSlot = new EventEmitter<void>();
 
   selectedStatus!: RaceRegistrationStatus;
 
+  readonly statusLabelKeys: Record<RaceRegistrationStatus, string> = {
+    NEW: 'race.registration.status.new',
+    APPROVED: 'race.registration.status.approved',
+    OBSOLETE: 'race.registration.status.obsolete',
+  };
+
   constructor(
     private racesFacade: RacesFacade,
     private modalService: NgbModal
   ) {}
+
+  ngOnInit(): void {
+    this.selectedStatus = this.currentRaceRegistration.status;
+  }
 
   updateRegistration(): void {
     this.racesFacade.updateRaceRegistration(

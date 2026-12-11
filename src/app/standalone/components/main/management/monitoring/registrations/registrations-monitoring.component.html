@@ -106,7 +106,7 @@
                 type="button"
                 class="btn btn-link button-icon"
                 (click)="printMembersList(raceRegistration)"
-                title="{{ 'race.registration.select-status.title' | translate }}"
+                title="{{ 'race.registration.table.action.print.tooltip' | translate }}"
               >
                 <i class="bi bi-filetype-pdf"></i>
               </button>
@@ -151,7 +151,7 @@
 <!-- Details Modal -->
 <ng-template #registrationDetails let-modal>
   <app-confirm-dialog
-    [titleLocalizationKey]="'race.registration.details.description'"
+    [titleLocalizationKey]="'race.registration.details.title'"
     [confirmationButtonTextKey]="'general.close'"
     [canBeCanceled]="false"
     (closeModal)="closeModal()"

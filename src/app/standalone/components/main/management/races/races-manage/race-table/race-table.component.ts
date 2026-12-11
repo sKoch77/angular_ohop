@@ -1,10 +1,10 @@
 import { CommonModule } from '@angular/common';
 import { Component, DestroyRef, Input, OnInit, TemplateRef } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { FormControl, FormsModule } from '@angular/forms';
+import { FormsModule } from '@angular/forms';
 import { NgbModal, NgbPaginationModule } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateModule } from '@ngx-translate/core';
-import { BehaviorSubject, combineLatest, filter, map, Observable, tap } from 'rxjs';
+import { BehaviorSubject, combineLatest, filter, map, Observable, Subscription, take, tap } from 'rxjs';
 import { RacesFacade } from '../../../../../../../core/facades/races.facade';
 import { ResultFacade } from '../../../../../../../core/facades/result.facade';
 import { TeamsFacade } from '../../../../../../../core/facades/teams.facade';
@@ -38,13 +38,12 @@ export class RaceTableComponent implements OnInit {
   pageSize = 10;
   collectionSize = 0;
 
-  filter = new FormControl('', { nonNullable: true });
   private pageSubject = new BehaviorSubject<number>(1);
 
-  selectedTeam!: Team;
+  selectedTeam?: Team;
   selectedResult!: Result;
+  private selectedTeamSubscription?: Subscription;
   attendees: number = 0;
-  results!: Result[];
   results$!: Observable<Result[]>;
 
   openTimeSlot = false;
@@ -55,13 +54,18 @@ export class RaceTableComponent implements OnInit {
     private racesFacade: RacesFacade,
     private modalService: NgbModal,
     private destroyRef: DestroyRef
-  ) {}
+  ) {
+    this.teamFacade.loadTeams();
+  }
 
   ngOnInit(): void {
     if (this.currentRace) {
       this.results$ = this.resultFacade.results$(this.currentRace.id).pipe(
-        map(results => results.sort((a, b) => this.calculateTime(a.time) - this.calculateTime(b.time))),
-        tap(results => (this.attendees = results.length))
+        map(results => [...results].sort((a, b) => this.calculateTime(a.time) - this.calculateTime(b.time))),
+        tap(results => {
+          this.attendees = results.length;
+          this.collectionSize = results.length;
+        })
       );
 
       this.resultsOnPage$ = combineLatest([this.results$, this.pageSubject.asObservable()]).pipe(
@@ -72,12 +76,6 @@ export class RaceTableComponent implements OnInit {
         })
       );
     }
-  }
-
-  sortEntries(): void {
-    this.results$ = this.results$.pipe(
-      map(entries => entries.sort((a, b) => this.calculateTime(a.time) - this.calculateTime(b.time)))
-    );
   }
 
   calculateTime(time: string): number {
@@ -94,17 +92,16 @@ export class RaceTableComponent implements OnInit {
 
   open(content: TemplateRef<unknown>, result: Result): void {
     this.selectedResult = result;
-    this.teamFacade
+    this.selectedTeam = undefined;
+    this.selectedTeamSubscription?.unsubscribe();
+    this.selectedTeamSubscription = this.teamFacade
       .getTeamById(result.teamId!)
       .pipe(
-        filter(team => !!team),
+        filter((team): team is Team => !!team),
+        take(1),
         takeUntilDestroyed(this.destroyRef)
       )
-      .subscribe(team => {
-        if (team) {
-          this.selectedTeam = team;
-        }
-      });
+      .subscribe(team => (this.selectedTeam = team));
     this.modalService.open(content, { centered: true });
   }
 

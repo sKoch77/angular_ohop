@@ -3,10 +3,8 @@ import { Component, DestroyRef, inject, Input, OnInit } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
-import { ConfigurationsFacade } from '../../../../../../core/facades/configurations.facade';
 import { RacesFacade } from '../../../../../../core/facades/races.facade';
 import { RaceRegistration } from '../../../../../../models/race-registrations/race-registrations.model';
-import { Team } from '../../../../../../models/teams/teams.model';
 import {
   RaceRegistrationCompleteness,
   RaceRegistrationCompletenessChecker,
@@ -30,17 +28,14 @@ import { RaceRegistrationInfoComponent } from './info/race-registration-info.com
 })
 export class RaceRegistrationComponent implements OnInit {
   @Input() userId?: string;
-  @Input() openForm: boolean = false;
   openTeamSlot: boolean = false;
 
   raceRegistration!: RaceRegistration;
-  teams: Team[] = [];
   completenessStatus!: RaceRegistrationCompleteness;
 
   private destroyRef = inject(DestroyRef);
 
   constructor(
-    private configurationsFacade: ConfigurationsFacade,
     private racesFacade: RacesFacade,
     private route: ActivatedRoute
   ) {}

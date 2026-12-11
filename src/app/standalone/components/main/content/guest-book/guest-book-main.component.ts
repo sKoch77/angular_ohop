@@ -1,7 +1,5 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { NgbAccordionModule } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import { AuthFacade } from '../../../../../core/facades/auth.facade';
 import { ChatsFacade } from '../../../../../core/facades/chats.facade';
@@ -16,15 +14,7 @@ import { ChatListComponent } from '../chat-list/chat-list.component';
   selector: 'app-guest-book-main',
   standalone: true,
   templateUrl: './guest-book-main.component.html',
-  imports: [
-    CommonModule,
-    NgbAccordionModule,
-    TranslateModule,
-    ChatEntryCreateComponent,
-    ChatListComponent,
-    PageHeaderComponent,
-    PageSectionComponent,
-  ],
+  imports: [CommonModule, ChatEntryCreateComponent, ChatListComponent, PageHeaderComponent, PageSectionComponent],
 })
 export class GuestBookMainComponent implements OnInit {
   chats$!: Observable<ChatEntry[]>;

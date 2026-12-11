@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
+import { Component, inject } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { PageHeaderComponent } from '../../general/page-header/page-header.component';
 import { PageSectionTitleComponent } from '../../general/page-section/page-section-title/page-section-title.component';
@@ -11,6 +12,7 @@ import { PageSectionTitleComponent } from '../../general/page-section/page-secti
   imports: [TranslateModule, PageHeaderComponent, PageSectionTitleComponent],
 })
 export class ImprintComponent {
+  private document = inject(DOCUMENT);
   // E-Mail-Teile getrennt speichern (gegen Spam-Bots)
   private emailParts = ['info', 'one-hour-of-power', 'de'];
   private chairmanEmailParts = ['vorsitzender', 'jkrv', 'de'];
@@ -25,6 +27,6 @@ export class ImprintComponent {
 
   openMail(emailType: 'general' | 'chairman' = 'general'): void {
     const email = emailType === 'general' ? this.getEmail() : this.getChairmanEmail();
-    window.location.href = `mailto:${email}`;
+    this.document.location.href = `mailto:${email}`;
   }
 }

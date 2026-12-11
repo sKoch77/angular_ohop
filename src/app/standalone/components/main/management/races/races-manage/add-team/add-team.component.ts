@@ -1,7 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, DestroyRef, EventEmitter, Input, OnInit, Output, TemplateRef } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { FormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateModule } from '@ngx-translate/core';
 import { map } from 'rxjs';
@@ -20,7 +19,6 @@ import { AddTeamSelectBoxComponent } from './add-team-select-box/add-team-select
   styleUrls: ['./add-team.component.scss'],
   imports: [
     CommonModule,
-    FormsModule,
     TranslateModule,
     ConfirmDialogComponent,
     PageSectionTitleComponent,
@@ -32,8 +30,8 @@ export class AddTeamComponent implements OnInit {
   @Output() closeComponent = new EventEmitter<void>();
 
   teams!: Team[];
-  selectedTeam!: Team;
-  selectedTeamId!: string;
+  selectedTeam?: Team;
+  selectedTeamId?: string;
 
   constructor(
     private modalService: NgbModal,
@@ -47,15 +45,14 @@ export class AddTeamComponent implements OnInit {
   ngOnInit(): void {
     this.teamsFacade.teams$
       .pipe(
-        map(teams => teams.sort((a, b) => a.name.localeCompare(b.name))),
+        map(teams => [...teams].sort((a, b) => a.name.localeCompare(b.name))),
         takeUntilDestroyed(this.destroyRef)
       )
       .subscribe((teams: Team[]) => {
         this.teams = teams;
-        if (this.teams?.length > 0) {
-          this.selectedTeam = this.teams[0];
-          this.selectedTeamId = this.selectedTeam.id;
-        }
+        // keep the choice shown in the select box, which only preselects the first team on its creation
+        this.selectedTeam = teams.find(team => team.id === this.selectedTeamId) ?? teams[0];
+        this.selectedTeamId = this.selectedTeam?.id;
       });
   }
 

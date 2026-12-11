@@ -18,7 +18,18 @@
 
 <!-- Confirmation Modal -->
 <ng-template #confirmation let-modal>
-  <app-confirm-dialog [confirmationButtonTextKey]="'general.create'" (closeModal)="submit($event)">
-    <p [innerHTML]="'projects.create.modal.description' | translate: { title: projectModel.title }" class="m-3"></p>
+  <app-confirm-dialog
+    [errorModal]="projectForm.invalid"
+    [confirmationButtonTextKey]="'general.create'"
+    (closeModal)="submit($event)"
+  >
+    @if (projectForm.invalid) {
+      <p
+        [innerHTML]="'general.form.invalid' | translate: { label: ('projects.form.title.label' | translate) }"
+        class="m-3 text-danger"
+      ></p>
+    } @else {
+      <p [innerHTML]="'projects.create.modal.description' | translate: { title: projectModel.title }" class="m-3"></p>
+    }
   </app-confirm-dialog>
 </ng-template>

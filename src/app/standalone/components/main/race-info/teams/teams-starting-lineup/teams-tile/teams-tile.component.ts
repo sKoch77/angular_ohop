@@ -2,12 +2,10 @@ import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, DestroyRef, HostListener, inject, Input, OnInit } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
-import { concatLatestFrom } from '@ngrx/operators';
 import { TranslateModule } from '@ngx-translate/core';
-import { distinctUntilChanged, filter } from 'rxjs';
+import { combineLatest, distinctUntilChanged, filter, of, switchMap } from 'rxjs';
 import { AuthFacade } from '../../../../../../../core/facades/auth.facade';
 import { RacesFacade } from '../../../../../../../core/facades/races.facade';
-import { Race } from '../../../../../../../models/races/races.model';
 import { TeamStatistics } from '../../../../../../../models/statistics/teams/team-statistics.model';
 import { Team } from '../../../../../../../models/teams/teams.model';
 
@@ -21,13 +19,11 @@ import { Team } from '../../../../../../../models/teams/teams.model';
 })
 export class TeamsTileComponent implements OnInit {
   @Input() team!: Team;
-  @Input() isFirstLine: boolean = true;
   @Input() position!: number;
   @Input() teamStatistics!: TeamStatistics[];
   statistics: TeamStatistics | null = null;
   yearOfLastRace: string = '';
   placeOfLastRace: number = 0;
-  races: Race[] = [];
   userId!: string;
   isAlreadyRegistered: boolean = false;
   linkDisabled: boolean = true;
@@ -50,9 +46,6 @@ export class TeamsTileComponent implements OnInit {
 
   ngOnInit(): void {
     if (this.teamStatistics) {
-      this.racesFacade.races$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(races => {
-        this.races = races;
-      });
       if (this.teamStatistics.length) {
         this.statistics = this.getTeamStatistics(this.team);
 
@@ -66,7 +59,7 @@ export class TeamsTileComponent implements OnInit {
       .pipe(
         distinctUntilChanged(),
         filter(user => !!user && !!user.id),
-        concatLatestFrom(user => this.racesFacade.raceRegistration$(user!.id!)),
+        switchMap(user => combineLatest([of(user), this.racesFacade.raceRegistration$(user!.id!)])),
         takeUntilDestroyed(this.destroyRef)
       )
       .subscribe(([user, raceRegistration]) => {
@@ -85,10 +78,6 @@ export class TeamsTileComponent implements OnInit {
       return this.teamStatistics.find(stat => stat.teamId === team.id) || null;
     }
     return null;
-  }
-
-  getRow() {
-    return this.isFirstLine ? 1 : 2;
   }
 
   setLinkDisabledPropertyValue() {

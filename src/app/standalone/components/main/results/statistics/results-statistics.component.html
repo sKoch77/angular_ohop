@@ -37,10 +37,7 @@
         <!-- general travel distance statistics section -->
         <section class="section-container">
           <app-page-section subtitle="statistics.travel-distance.title">
-            <app-statistics-travel-distance
-              [statistics$]="teamStatistics$"
-              [teams]="teams"
-            ></app-statistics-travel-distance>
+            <app-statistics-travel-distance [teams]="teams"></app-statistics-travel-distance>
           </app-page-section>
         </section>
         <!-- general average speed statistics section -->

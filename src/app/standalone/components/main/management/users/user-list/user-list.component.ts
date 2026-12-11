@@ -32,7 +32,6 @@ export class UserListComponent implements OnInit {
   faSortUp = 'bi-arrow-up';
   faSortDown = 'bi-arrow-down';
 
-  currentUser!: KeycloakUser;
   selectedUser!: KeycloakUser | null;
   filteredUsers$!: Observable<KeycloakUser[]>;
   usersOnPage$!: Observable<KeycloakUser[]>;
@@ -56,9 +55,7 @@ export class UserListComponent implements OnInit {
   constructor(
     private authFacade: AuthFacade,
     private modalService: NgbModal
-  ) {
-    this.authFacade.loadKeycloakUsers();
-  }
+  ) {}
 
   ngOnInit(): void {
     this.filteredUsers$ = combineLatest([
@@ -145,8 +142,8 @@ export class UserListComponent implements OnInit {
       let valueB: string;
 
       if (field === 'name') {
-        valueA = a.username?.toLowerCase() + ' ' + a.lastName?.toLowerCase();
-        valueB = b.username?.toLowerCase() + ' ' + b.lastName?.toLowerCase();
+        valueA = this.getDisplayedName(a);
+        valueB = this.getDisplayedName(b);
       } else if (field === 'email') {
         valueA = a.email ? a.email?.toLowerCase() : '';
         valueB = b.email ? b.email?.toLowerCase() : '';
@@ -167,6 +164,11 @@ export class UserListComponent implements OnInit {
     });
   }
 
+  /** Name as shown in the name column ("firstName lastName"), lower case for sorting. */
+  private getDisplayedName(user: KeycloakUser): string {
+    return `${user.firstName ?? ''} ${user.lastName ?? ''}`.trim().toLowerCase();
+  }
+
   triggerRoleUpdateSlot(user?: KeycloakUser) {
     this.openRoleUpdateSlot = !this.openRoleUpdateSlot;
     if (user) {
@@ -176,8 +178,8 @@ export class UserListComponent implements OnInit {
 
   /** Opens a modal dialog with the given template and sets the selected user. */
   open(content: TemplateRef<unknown>, user: KeycloakUser): void {
-    this.modalService.open(content, { centered: true });
     this.selectedUser = user;
+    this.modalService.open(content, { centered: true });
   }
 
   confirmUserDeletion(confirmed: boolean): void {
@@ -194,11 +196,11 @@ export class UserListComponent implements OnInit {
     this.modalService.dismissAll();
   }
 
-  getCurrentUserName(): string {
-    return this.currentUser
-      ? this.currentUser.firstName && this.currentUser.lastName
-        ? `${this.currentUser.firstName} ${this.currentUser.lastName}`
-        : `${this.currentUser.username}`
+  getSelectedUserName(): string {
+    return this.selectedUser
+      ? this.selectedUser.firstName && this.selectedUser.lastName
+        ? `${this.selectedUser.firstName} ${this.selectedUser.lastName}`
+        : `${this.selectedUser.username}`
       : '';
   }
 }

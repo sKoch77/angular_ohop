@@ -35,7 +35,6 @@ export class AccommodationFormlyModel {
     this.city = accommodation?.address?.city ? accommodation.address.city : '';
     this.firstName = accommodation?.address?.firstName ? accommodation.address.firstName : '';
     this.lastName = accommodation?.address?.lastName ? accommodation.address.lastName : '';
-    this.image_url = accommodation?.image_url ? accommodation.image_url : '';
     this.image_url_options = imageNameList.map(imageName => ({
       label: imageName,
       value: imageName,
@@ -143,7 +142,6 @@ export class AccommodationFormlyModel {
             key: 'image_url',
             type: 'select',
             className: 'col-12',
-            defaultValue: 'this.image_url',
             props: {
               label: this.getTranslation('accommodations.create.image.label'),
               placeholder: this.getTranslation('accommodations.create.image.placeholder'),

@@ -53,7 +53,7 @@ export class ResultsStatisticsComponent implements OnInit {
 
   ngOnInit(): void {
     this.raceStatistics$ = this.statisticsFacade.raceStatistics$.pipe(
-      map(statistics => statistics.sort((a, b) => a.year - b.year))
+      map(statistics => [...statistics].sort((a, b) => a.year - b.year))
     );
     this.teamStatistics$ = this.statisticsFacade.teamStatistics$;
     this.teams$ = this.teamsFacade.teams$;

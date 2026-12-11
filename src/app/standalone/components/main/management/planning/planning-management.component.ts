@@ -1,8 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, TemplateRef } from '@angular/core';
-import { ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { FormlyModule } from '@ngx-formly/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import { ProjectsFacade } from '../../../../../core/facades/projects.facade';
@@ -23,8 +21,6 @@ import { TaskBoardComponent } from './tasks-manage/task-board/task-board.compone
   imports: [
     CommonModule,
     TranslateModule,
-    ReactiveFormsModule,
-    FormlyModule,
     TaskBoardComponent,
     ProjectDeleteComponent,
     PageHeaderComponent,

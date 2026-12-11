@@ -2,23 +2,25 @@
   <div class="countdown-container">
     <div class="countdown-heading">{{ 'race.registration.countdown-title' | translate }}</div>
     <div class="d-flex align-items-start justify-content-center gap-4">
-      @if (counter | async; as timeLeft) {
-        <div class="d-flex flex-column align-items-center">
-          <div class="countdown-slot">{{ getTimeLeft(timeLeft, 'days') }}</div>
-          <span class="slot-description">{{ 'general.days' | translate }}</span>
-        </div>
-        <div class="d-flex flex-column align-items-center">
-          <div class="countdown-slot">{{ getTimeLeft(timeLeft, 'hours') }}</div>
-          <span class="slot-description">{{ 'general.hours' | translate }}</span>
-        </div>
-        <div class="d-flex flex-column align-items-center">
-          <div class="countdown-slot">{{ getTimeLeft(timeLeft, 'minutes') }}</div>
-          <span class="slot-description">{{ 'general.minutes' | translate }}</span>
-        </div>
-        <div class="d-flex flex-column align-items-center">
-          <div class="countdown-slot">{{ getTimeLeft(timeLeft, 'seconds') }}</div>
-          <span class="slot-description">{{ 'general.seconds' | translate }}</span>
-        </div>
+      @if ({ timeLeft: counter | async }; as countdown) {
+        @if (countdown.timeLeft !== null && countdown.timeLeft !== undefined) {
+          <div class="d-flex flex-column align-items-center">
+            <div class="countdown-slot">{{ getTimeLeft(countdown.timeLeft, 'days') }}</div>
+            <span class="slot-description">{{ 'general.days' | translate }}</span>
+          </div>
+          <div class="d-flex flex-column align-items-center">
+            <div class="countdown-slot">{{ getTimeLeft(countdown.timeLeft, 'hours') }}</div>
+            <span class="slot-description">{{ 'general.hours' | translate }}</span>
+          </div>
+          <div class="d-flex flex-column align-items-center">
+            <div class="countdown-slot">{{ getTimeLeft(countdown.timeLeft, 'minutes') }}</div>
+            <span class="slot-description">{{ 'general.minutes' | translate }}</span>
+          </div>
+          <div class="d-flex flex-column align-items-center">
+            <div class="countdown-slot">{{ getTimeLeft(countdown.timeLeft, 'seconds') }}</div>
+            <span class="slot-description">{{ 'general.seconds' | translate }}</span>
+          </div>
+        }
       }
     </div>
   </div>

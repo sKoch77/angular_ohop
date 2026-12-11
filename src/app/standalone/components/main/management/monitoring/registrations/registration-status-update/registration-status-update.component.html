@@ -25,7 +25,8 @@
 <ng-template #confirmation let-modal>
   <app-confirm-dialog
     [innerHtmlTextLocalization]="
-      'race.registration.select-status.confirmation.title' | translate: { status: selectedStatus }
+      'race.registration.select-status.confirmation.title'
+        | translate: { status: (statusLabelKeys[selectedStatus] | translate) }
     "
     [confirmationButtonTextKey]="'general.yes'"
     [cancelButtonTextKey]="'general.no'"

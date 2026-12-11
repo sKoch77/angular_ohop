@@ -1,10 +1,10 @@
 <ng-container *ngIf="user$ | async as user; else notLoggedIn">
-  <button class="btn" [ngClass]="getCSSClass()" (click)="logout()">
+  <button class="btn btn-outline-secondary" (click)="logout()">
     <span class="me-2"><i class="bi bi-box-arrow-left"></i></span>{{ 'general.logout' | translate }}
   </button>
 </ng-container>
 <ng-template #notLoggedIn>
-  <button class="btn" [ngClass]="getCSSClass()" (click)="loginSSO()">
+  <button class="btn btn-outline-secondary" (click)="loginSSO()">
     <span class="me-2"><i class="bi bi-box-arrow-in-right"></i></span>{{ 'general.login' | translate }}
   </button>
 </ng-template>

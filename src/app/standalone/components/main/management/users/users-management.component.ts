@@ -17,7 +17,6 @@ import { UserListComponent } from './user-list/user-list.component';
 })
 export class UsersManagementComponent implements OnInit {
   users$!: Observable<KeycloakUser[]>;
-  currentUser!: KeycloakUser;
 
   constructor(private authFacade: AuthFacade) {
     this.authFacade.loadKeycloakUsers();

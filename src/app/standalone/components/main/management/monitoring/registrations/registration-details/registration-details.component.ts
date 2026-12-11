@@ -1,7 +1,10 @@
 import { CommonModule } from '@angular/common';
 import { Component, Input } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
-import { RaceRegistration } from '../../../../../../../models/race-registrations/race-registrations.model';
+import {
+  RaceRegistration,
+  RaceRegistrationStatus,
+} from '../../../../../../../models/race-registrations/race-registrations.model';
 
 @Component({
   selector: 'app-registration-details',
@@ -13,4 +16,10 @@ import { RaceRegistration } from '../../../../../../../models/race-registrations
 export class RegistrationDetailsComponent {
   @Input({ required: true }) registration!: RaceRegistration;
   @Input({ required: true }) memberListStatus!: string;
+
+  readonly statusLabelKeys: Record<RaceRegistrationStatus, string> = {
+    NEW: 'race.registration.status.new',
+    APPROVED: 'race.registration.status.approved',
+    OBSOLETE: 'race.registration.status.obsolete',
+  };
 }

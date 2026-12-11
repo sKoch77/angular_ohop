@@ -1,15 +1,16 @@
+import { TranslateService } from '@ngx-translate/core';
 import { KeycloakRealmRole } from '../../../../../../../models/keycloak/keycloak-realm-role.interface';
 
 export class UserRoleUpdateFormlyModel {
   customer!: boolean;
   member!: boolean;
-  admin!: boolean;
+
+  constructor(private translateService: TranslateService) {}
 
   fullFillModel(roles: KeycloakRealmRole[]): void {
     const roleNames = roles.map(role => role.name.toLowerCase());
     this.customer = roleNames.includes('customer');
     this.member = roleNames.includes('member');
-    this.admin = roleNames.includes('admin');
   }
 
   getFormFields() {
@@ -18,16 +19,20 @@ export class UserRoleUpdateFormlyModel {
         key: 'customer',
         type: 'checkbox',
         props: {
-          label: 'Customer',
+          label: this.getTranslation('users.management.edit.role.customer.label'),
         },
       },
       {
         key: 'member',
         type: 'checkbox',
         props: {
-          label: 'Member',
+          label: this.getTranslation('users.management.edit.role.member.label'),
         },
       },
     ];
+  }
+
+  private getTranslation(key: string): string {
+    return this.translateService.instant(key);
   }
 }

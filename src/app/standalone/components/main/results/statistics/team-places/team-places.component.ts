@@ -27,7 +27,7 @@ export class TeamPlacesComponent implements OnInit {
       // Select first team by default if none selected
       if (!this.selectedTeamId) {
         this.selectedTeamId = this.teams[0].id;
-        this.updateChartData();
+        this.onTeamSelected();
       }
     }
   }
@@ -40,15 +40,14 @@ export class TeamPlacesComponent implements OnInit {
   }
 
   updateChartData(): void {
-    if (!this.selectedTeamId || !this.teamStatistics.length) return;
+    if (!this.selectedTeamId || !this.teamStatistics?.length) return;
 
-    // Find selected team statistics
+    // A team without statistics gets an empty chart instead of keeping the previous team's data
     const selectedTeamStats = this.teamStatistics.find(stats => stats.teamId === this.selectedTeamId);
-    if (!selectedTeamStats) return;
 
     const seriesData: { name: string; value: number }[] = [];
 
-    if (selectedTeamStats.places) {
+    if (selectedTeamStats?.places) {
       selectedTeamStats.places.forEach(raceData => {
         seriesData.push({
           name: raceData.year,

@@ -15,7 +15,6 @@
       }
       <app-results-overview-general-information
         [results]="(results$ | async) ?? []"
-        [selectedLanguage]="selectedLanguage$ | async"
         (selectedRace)="getCurrentRaceResults($event)"
       ></app-results-overview-general-information>
     </app-page-section>
@@ -39,5 +38,5 @@
 </div>
 
 <ng-template #updateRace let-modal>
-  <app-race-publish [currentRace]="race" (closeModal)="modal.close()"></app-race-publish>
+  <app-race-publish [currentRace]="race" (closeComponent)="modal.close()"></app-race-publish>
 </ng-template>

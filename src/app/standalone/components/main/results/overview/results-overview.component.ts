@@ -1,6 +1,5 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, TemplateRef } from '@angular/core';
-import { ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateModule } from '@ngx-translate/core';
 import { distinctUntilChanged, filter, Observable } from 'rxjs';
@@ -8,7 +7,6 @@ import { AccountFacade } from '../../../../../core/facades/account.facade';
 import { AuthFacade } from '../../../../../core/facades/auth.facade';
 import { RacesFacade } from '../../../../../core/facades/races.facade';
 import { ResultFacade } from '../../../../../core/facades/result.facade';
-import { Language } from '../../../../../models/configurations/configurations.model';
 import { Race } from '../../../../../models/races/races.model';
 import { Result } from '../../../../../models/results/results.model';
 import { User } from '../../../../../models/users/users.model';
@@ -25,7 +23,6 @@ import { ResultsOverviewTableComponent } from './results-overview-table/results-
   templateUrl: './results-overview.component.html',
   imports: [
     CommonModule,
-    ReactiveFormsModule,
     TranslateModule,
     PicturesComponent,
     RacePublishComponent,
@@ -36,7 +33,6 @@ import { ResultsOverviewTableComponent } from './results-overview-table/results-
   ],
 })
 export class ResultsOverviewComponent implements OnInit {
-  selectedLanguage$!: Observable<Language>;
   races$!: Observable<Race[]>;
   results$!: Observable<Result[]>;
   imageNameList$!: Observable<{ srcUrl: string; previewUrl: string }[]>;
@@ -52,7 +48,6 @@ export class ResultsOverviewComponent implements OnInit {
     private resultFacade: ResultFacade
   ) {
     this.racesFacade.loadRaces();
-    this.selectedLanguage$ = this.accountFacade.getSelectedLanguage();
   }
 
   ngOnInit(): void {

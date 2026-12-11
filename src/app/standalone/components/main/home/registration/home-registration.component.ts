@@ -3,9 +3,8 @@ import { Component, DestroyRef, Input, OnInit } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { distinctUntilChanged, filter, Observable, switchMap, tap } from 'rxjs';
+import { distinctUntilChanged, EMPTY, filter, interval, map, Observable, of, startWith, switchMap, tap } from 'rxjs';
 import { AuthFacade } from '../../../../../core/facades/auth.facade';
-import { ConfigurationsFacade } from '../../../../../core/facades/configurations.facade';
 import { RacesFacade } from '../../../../../core/facades/races.facade';
 import { RaceRegistration } from '../../../../../models/race-registrations/race-registrations.model';
 import { Race } from '../../../../../models/races/races.model';
@@ -23,7 +22,7 @@ import {
 })
 export class HomeRegistrationComponent implements OnInit {
   @Input() race!: Race;
-  counter!: Observable<number>;
+  counter: Observable<number> = EMPTY;
   userId!: string;
   raceRegistration!: RaceRegistration | undefined;
   targetDate: Date = new Date();
@@ -32,7 +31,6 @@ export class HomeRegistrationComponent implements OnInit {
 
   constructor(
     private authFacade: AuthFacade,
-    private configurationsFacade: ConfigurationsFacade,
     private racesFacade: RacesFacade,
     private translateService: TranslateService,
     private destroyRef: DestroyRef
@@ -42,26 +40,16 @@ export class HomeRegistrationComponent implements OnInit {
     if (this.race?.day) {
       const date = this.race.day.split('.');
       if (date.length > 1) {
-        this.targetDate.setDate(parseInt(date[0], 10));
-        this.targetDate.setMonth(parseInt(date[1], 10));
-        this.targetDate.setHours(11, 0, 0);
-        this.targetDate.setFullYear(this.race.year);
+        this.targetDate = new Date(this.race.year, parseInt(date[1], 10) - 1, parseInt(date[0], 10), 11, 0, 0);
+        // emit the remaining time immediately and then every second, never below zero
+        this.counter = interval(1000).pipe(
+          startWith(0),
+          map(() => Math.max(this.targetDate.getTime() - Date.now(), 0)),
+          takeUntilDestroyed(this.destroyRef)
+        );
       }
     }
 
-    this.counter = new Observable<number>(observer => {
-      const calculateDifference = () => {
-        const currentDate = new Date();
-        const timeDifference = this.targetDate.getTime() - currentDate.getTime();
-        observer.next(timeDifference);
-      };
-
-      // Emit initial difference immediately
-      calculateDifference();
-
-      // Then emit updated difference every second
-      setInterval(calculateDifference, 1000);
-    });
     this.authFacade.user$
       .pipe(
         distinctUntilChanged(),
@@ -71,16 +59,21 @@ export class HomeRegistrationComponent implements OnInit {
             this.racesFacade.loadRaceRegistration(this.userId);
           }
         }),
-        filter(
-          (user): user is NonNullable<typeof user> & { id: string } => user !== undefined && user.id !== undefined
+        switchMap(user =>
+          user?.id
+            ? this.racesFacade.raceRegistration$(user.id).pipe(
+                distinctUntilChanged(),
+                filter(raceRegistration => !!raceRegistration)
+              )
+            : of(undefined)
         ),
-        switchMap(user => this.racesFacade.raceRegistration$(user.id).pipe(distinctUntilChanged())),
-        filter(raceRegistration => !!raceRegistration),
         takeUntilDestroyed(this.destroyRef)
       )
       .subscribe(raceRegistration => {
         this.raceRegistration = raceRegistration;
-        this.registrationStatus = RaceRegistrationCompletenessChecker.compute(raceRegistration!);
+        if (raceRegistration) {
+          this.registrationStatus = RaceRegistrationCompletenessChecker.compute(raceRegistration);
+        }
         this.registrationInfoText = this.getRegistrationInfoText();
       });
   }
@@ -90,19 +83,19 @@ export class HomeRegistrationComponent implements OnInit {
       case 'days':
         return Math.floor(timeDifference / (1000 * 60 * 60 * 24))
           .toString()
-          .padStart(1, '0');
+          .padStart(2, '0');
       case 'hours':
         return Math.floor((timeDifference / (1000 * 60 * 60)) % 24)
           .toString()
-          .padStart(1, '0');
+          .padStart(2, '0');
       case 'minutes':
         return Math.floor((timeDifference / (1000 * 60)) % 60)
           .toString()
-          .padStart(1, '0');
+          .padStart(2, '0');
       case 'seconds':
         return Math.floor((timeDifference / 1000) % 60)
           .toString()
-          .padStart(1, '0');
+          .padStart(2, '0');
       default:
         return '';
     }

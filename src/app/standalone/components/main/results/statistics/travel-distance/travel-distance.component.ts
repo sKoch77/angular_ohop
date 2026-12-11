@@ -2,8 +2,6 @@ import { CommonModule } from '@angular/common';
 import { Component, Input, OnInit } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { NgxChartsModule } from '@swimlane/ngx-charts';
-import { Observable } from 'rxjs';
-import { TeamStatistics } from '../../../../../../models/statistics/teams/team-statistics.model';
 import { Team } from '../../../../../../models/teams/teams.model';
 
 @Component({
@@ -13,7 +11,6 @@ import { Team } from '../../../../../../models/teams/teams.model';
   imports: [CommonModule, NgxChartsModule, TranslateModule],
 })
 export class TravelDistanceComponent implements OnInit {
-  @Input() statistics$!: Observable<TeamStatistics[]>;
   @Input() teams!: Team[];
 
   travelDistanceSeries = new Array<{ name: string; value: number }>();

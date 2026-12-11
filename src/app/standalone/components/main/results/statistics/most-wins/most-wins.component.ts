@@ -23,14 +23,12 @@ export class MostWinsComponent implements OnInit {
   ngOnInit(): void {
     this.statistics$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(statistics => {
       if (statistics) {
-        statistics
+        this.wins = statistics
           .filter(statistics => this.hasWins(statistics.places))
-          .forEach(statistic => {
-            this.wins.push({
-              name: this.teams.find(t => t.id === statistic.teamId)?.name ?? statistic.teamId,
-              value: this.numberOfWins(statistic.places),
-            });
-          });
+          .map(statistic => ({
+            name: this.teams.find(t => t.id === statistic.teamId)?.name ?? statistic.teamId,
+            value: this.numberOfWins(statistic.places),
+          }));
       }
     });
   }

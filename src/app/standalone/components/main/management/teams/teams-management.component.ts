@@ -1,6 +1,5 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { NgbPaginationModule } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateModule } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import { TeamsFacade } from '../../../../../core/facades/teams.facade';
@@ -19,7 +18,6 @@ import { TeamListComponent } from './teams-manage/team-list/team-list.component'
     CommonModule,
     TranslateModule,
     TeamListComponent,
-    NgbPaginationModule,
     TeamCreateComponent,
     PageHeaderComponent,
     PageSectionComponent,

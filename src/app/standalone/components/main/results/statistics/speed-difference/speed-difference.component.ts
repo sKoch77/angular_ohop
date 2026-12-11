@@ -21,35 +21,37 @@ export class SpeedDifferenceComponent implements OnInit {
   constructor(private translateService: TranslateService) {}
 
   ngOnInit(): void {
-    this.speedDifferenceSeries = [
+    this.speedDifferenceSeries = this.createSpeedDifferenceSeries([]);
+    this.statistics$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(statistics => {
+      this.speedDifferenceSeries = this.createSpeedDifferenceSeries(statistics);
+    });
+  }
+
+  private createSpeedDifferenceSeries(
+    statistics: RaceStatistics[]
+  ): { name: string; series: Array<{ name: string; value: number }> }[] {
+    return [
       {
         name: this.translateService.instant('statistics.speed-difference.first.title'),
-        series: new Array<{ name: string; value: number }>(),
+        series: statistics.map(statistic => ({
+          name: statistic.year.toString(),
+          value: statistic.speedDifferenceFirstSecond,
+        })),
       },
       {
         name: this.translateService.instant('statistics.speed-difference.last.title'),
-        series: new Array<{ name: string; value: number }>(),
+        series: statistics.map(statistic => ({
+          name: statistic.year.toString(),
+          value: statistic.speedDifferenceFirstLast,
+        })),
       },
       {
         name: this.translateService.instant('statistics.speed-difference.average.title'),
-        series: new Array<{ name: string; value: number }>(),
-      },
-    ];
-    this.statistics$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(statistics => {
-      statistics.forEach(statistic => {
-        this.speedDifferenceSeries[0].series.push({
-          name: statistic.year.toString(),
-          value: statistic.speedDifferenceFirstSecond,
-        });
-        this.speedDifferenceSeries[1].series.push({
-          name: statistic.year.toString(),
-          value: statistic.speedDifferenceFirstLast,
-        });
-        this.speedDifferenceSeries[2].series.push({
+        series: statistics.map(statistic => ({
           name: statistic.year.toString(),
           value: statistic.speedDifferenceFirstAverage,
-        });
-      });
-    });
+        })),
+      },
+    ];
   }
 }

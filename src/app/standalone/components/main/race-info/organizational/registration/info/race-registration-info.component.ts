@@ -31,8 +31,8 @@ export class RaceRegistrationInfoComponent implements OnChanges {
     if (!this.completenessStatus) {
       return 'bi-question-circle-fill';
     }
-    if (this.completenessStatus.registrationStatus === 0) {
-      return 'bi-plus-circle-fill';
+    if (this.completenessStatus.registrationStatus !== 2) {
+      return 'bi-exclamation-circle-fill';
     }
     return 'bi-check-circle-fill';
   }

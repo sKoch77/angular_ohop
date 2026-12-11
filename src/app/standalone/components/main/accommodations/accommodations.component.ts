@@ -1,6 +1,5 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
 import { map, Observable } from 'rxjs';
 import { AccommodationsFacade } from '../../../../core/facades/accommodations.facade';
 import { Accommodations } from '../../../../models/accommodations/accommodations.model';
@@ -12,7 +11,7 @@ import { AccommodationsDetailsComponent } from './accommodations-details/accommo
   selector: 'app-accommodations',
   standalone: true,
   templateUrl: './accommodations.component.html',
-  imports: [CommonModule, TranslateModule, AccommodationsDetailsComponent, PageHeaderComponent, PageSectionComponent],
+  imports: [CommonModule, AccommodationsDetailsComponent, PageHeaderComponent, PageSectionComponent],
 })
 export class AccommodationsComponent implements OnInit {
   accommodations$!: Observable<Accommodations[]>;
@@ -24,7 +23,7 @@ export class AccommodationsComponent implements OnInit {
   ngOnInit(): void {
     this.accommodations$ = this.accommodationsFacade.accommodations$.pipe(
       map((accommodations: Accommodations[]) =>
-        accommodations.sort((a, b) => a.distanceToLocation - b.distanceToLocation)
+        [...accommodations].sort((a, b) => a.distanceToLocation - b.distanceToLocation)
       )
     );
   }
