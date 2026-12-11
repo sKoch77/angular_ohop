@@ -1,3 +1,7 @@
+// google fonts - imported once globally; variables.scss is imported by every component style and must not
+// contain it, otherwise the production build downloads and inlines the fonts once per component
+@import url('https://fonts.googleapis.com/css2?family=Righteous&family=Roboto:wght@400;500;700&family=Saira:wght@400;700&display=swap');
+
 // set theme specific variables
 @import 'variables';
 
