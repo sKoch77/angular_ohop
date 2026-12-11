@@ -2,7 +2,7 @@
 
 .journey-container {
   font-family: 'Segoe UI', system-ui, sans-serif;
-  color: $CORPORATE-WHITE;
+  color: theme-color('white', 'text');
 
   h2 {
     padding-bottom: 14px;
@@ -11,24 +11,24 @@
   h3 {
     font-size: 14px;
     text-transform: uppercase;
-    color: $CORPORATE-PRIMARY;
+    color: theme-color('primary', 'text');
   }
 
   a {
     text-decoration: none;
-    color: $CORPORATE-SECONDARY;
+    color: theme-color('secondary', 'text');
     font-size: 16px;
 
     &:hover {
-      color: $CORPORATE-PRIMARY;
+      color: theme-color('primary', 'text');
     }
   }
 }
 
 .journey-slot {
-  background: $CORPORATE-DARK-BLUE-1;
+  background: theme-color('dark-blue-1', 'surface');
   backdrop-filter: blur(18px);
-  border: 1px solid rgba($CORPORATE-BLUE_GREY_3, 0.135);
+  border: 1px solid theme-color('blue-grey-3', 'line', 0.135);
   border-radius: 16px;
   padding: 24px 24px;
   margin-left: 10px;
@@ -39,19 +39,19 @@
   p {
     font-size: 14px;
     line-height: 1.6;
-    color: $CORPORATE-BLUE_GREY_2;
+    color: theme-color('blue-grey-2', 'text');
   }
 }
 
 address {
-  color: $CORPORATE-BLUE_GREY_2;
+  color: theme-color('blue-grey-2', 'text');
   font-size: 14px;
   line-height: 1.6;
 }
 
 .image-wrapper {
   flex: 1 1 340px;
-  border: 1px solid rgba($CORPORATE-BLUE_GREY_3, 0.18);
+  border: 1px solid theme-color('blue-grey-3', 'line', 0.18);
   border-radius: 16px;
   overflow: hidden;
 

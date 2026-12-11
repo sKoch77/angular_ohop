@@ -10,9 +10,9 @@
 }
 
 .result-text-container {
-  background: $CORPORATE-DARK-BLUE-1;
+  background: theme-color('dark-blue-1', 'surface');
   backdrop-filter: blur(18px);
-  border: 1px solid rgba($CORPORATE-BLUE_GREY_3, 0.25);
+  border: 1px solid theme-color('blue-grey-3', 'line', 0.25);
   border-left: none;
   border-radius: 16px;
   padding: 28px 32px;
@@ -27,7 +27,7 @@
     left: 0;
     bottom: 0;
     width: 4px;
-    background: linear-gradient($CORPORATE-PRIMARY, $CORPORATE-DARK-BLUE-1);
+    background: linear-gradient(theme-color('primary', 'surface'), theme-color('dark-blue-1', 'surface'));
     border-radius: 16px 0 0 16px;
   }
 
@@ -35,19 +35,19 @@
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     font-size: 14px;
     line-height: 1.6;
-    color: $CORPORATE-WHITE;
+    color: theme-color('white', 'text');
 
     ::ng-deep h3 {
-      color: $CORPORATE-PRIMARY;
+      color: theme-color('primary', 'text');
     }
   }
 }
 
 .result-slot {
-  background: $CORPORATE-DARK-BLUE-1;
-  color: $CORPORATE-BLUE_GREY_2;
+  background: theme-color('dark-blue-1', 'surface');
+  color: theme-color('blue-grey-2', 'text');
   backdrop-filter: blur(18px);
-  border: 1px solid rgba($CORPORATE-BLUE_GREY_3, 0.135);
+  border: 1px solid theme-color('blue-grey-3', 'line', 0.135);
   border-radius: 16px;
   padding: 24px 24px;
   margin-left: 10px;
@@ -67,15 +67,15 @@
   }
 
   .description-text {
-    color: #6c757d;
+    color: theme-color('grey', 'text');
     font-size: 12px;
   }
 }
 
 .podium-container {
-  background: rgba(0, 15, 40, 0.72);
+  background: theme-color('dark-blue-1', 'surface', 0.72);
   backdrop-filter: blur(18px);
-  border: 1px solid rgba($CORPORATE-BLUE_GREY_3, 0.135);
+  border: 1px solid theme-color('blue-grey-3', 'line', 0.135);
   border-radius: 16px;
   padding: 32px 24px 0px;
   position: relative;
@@ -94,7 +94,13 @@
     left: 0;
     right: 0;
     height: 3px;
-    background: linear-gradient(90deg, transparent, rgba(45, 212, 232, 0.3), rgba(245, 158, 11, 0.3), transparent);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      theme-color('cyan', 'surface', 0.3),
+      theme-color('gold', 'surface', 0.3),
+      transparent
+    );
     border-radius: 0 0 16px 16px;
   }
 
@@ -113,15 +119,18 @@
     }
 
     .podium-slot-silver {
-      color: $CORPORATE-SILVER;
+      color: theme-color('silver', 'text');
       font-size: 24px;
       width: 100%;
       height: 60%;
       border-radius: 8px 8px 0px 0px;
-      background: linear-gradient(rgba($CORPORATE-SILVER, 0.3) 0%, rgba(0, 10, 30, 0.6) 100%);
+      background: linear-gradient(
+        theme-color('silver', 'surface', 0.3) 0%,
+        theme-color('blue-grey-1', 'surface', 0.6) 100%
+      );
       border-width: 1px 1px medium;
       border-style: solid solid none;
-      border-color: rgba($CORPORATE-SILVER, 0.4) rgba($CORPORATE-SILVER, 0.4) currentcolor;
+      border-color: theme-color('silver', 'line', 0.4) theme-color('silver', 'line', 0.4) currentcolor;
       border-image: initial;
       display: flex;
       align-items: center;
@@ -129,15 +138,18 @@
       box-shadow: rgba($CORPORATE-SILVER, 0.3) 0px -4px 24px;
     }
     .podium-slot-gold {
-      color: $CORPORATE-GOLD;
+      color: theme-color('gold', 'text');
       font-size: 24px;
       width: 100%;
       height: 70%;
       border-radius: 8px 8px 0px 0px;
-      background: linear-gradient(rgba($CORPORATE-GOLD, 0.35) 0%, rgba(0, 10, 30, 0.6) 100%);
+      background: linear-gradient(
+        theme-color('gold', 'surface', 0.35) 0%,
+        theme-color('blue-grey-1', 'surface', 0.6) 100%
+      );
       border-width: 1px 1px medium;
       border-style: solid solid none;
-      border-color: rgba($CORPORATE-GOLD, 0.4) rgba($CORPORATE-GOLD, 0.4) currentcolor;
+      border-color: theme-color('gold', 'line', 0.4) theme-color('gold', 'line', 0.4) currentcolor;
       border-image: initial;
       display: flex;
       align-items: center;
@@ -145,15 +157,18 @@
       box-shadow: rgba($CORPORATE-GOLD, 0.35) 0px -4px 24px;
     }
     .podium-slot-bronze {
-      color: $CORPORATE-BRONZE;
+      color: theme-color('bronze', 'text');
       font-size: 24px;
       width: 100%;
       height: 50%;
       border-radius: 8px 8px 0px 0px;
-      background: linear-gradient(rgba($CORPORATE-BRONZE, 0.3) 0%, rgba(0, 10, 30, 0.6) 100%);
+      background: linear-gradient(
+        theme-color('bronze', 'surface', 0.3) 0%,
+        theme-color('blue-grey-1', 'surface', 0.6) 100%
+      );
       border-width: 1px 1px medium;
       border-style: solid solid none;
-      border-color: rgba($CORPORATE-BRONZE, 0.4) rgba($CORPORATE-BRONZE, 0.4) currentcolor;
+      border-color: theme-color('bronze', 'line', 0.4) theme-color('bronze', 'line', 0.4) currentcolor;
       border-image: initial;
       display: flex;
       align-items: center;
@@ -167,7 +182,7 @@
     }
     .podium-time {
       font-size: 14px;
-      color: $CORPORATE-BLUE_GREY_2;
+      color: theme-color('blue-grey-2', 'text');
     }
   }
 }

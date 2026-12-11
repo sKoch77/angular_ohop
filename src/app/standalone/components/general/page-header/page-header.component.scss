@@ -6,16 +6,16 @@
   padding: 56px 5% 48px;
   background: linear-gradient(
     135deg,
-    $CORPORATE-DARK-BLUE-3 0%,
-    $CORPORATE-DARK-BLUE-5 50%,
-    $CORPORATE-DARK-BLUE-3 100%
+    theme-color('dark-blue-3', 'surface') 0%,
+    theme-color('dark-blue-5', 'surface') 50%,
+    theme-color('dark-blue-3', 'surface') 100%
   );
-  border-bottom: 1px solid rgba($CORPORATE-SECONDARY, 0.3);
+  border-bottom: 1px solid theme-color('secondary', 'line', 0.3);
 
   .page-header-wrapper {
     position: absolute;
     inset: 0px;
-    background: radial-gradient(60% 80% at 80% 50%, rgba($CORPORATE-BLUE, 0.08) 0%, transparent 70%);
+    background: radial-gradient(60% 80% at 80% 50%, theme-color('blue', 'surface', 0.08) 0%, transparent 70%);
   }
 
   .top-line {
@@ -27,9 +27,9 @@
     background: linear-gradient(
       90deg,
       transparent,
-      $CORPORATE-PRIMARY,
-      $CORPORATE-SECONDARY,
-      $CORPORATE-PRIMARY,
+      theme-color('primary', 'surface'),
+      theme-color('secondary', 'surface'),
+      theme-color('primary', 'surface'),
       transparent
     );
   }
@@ -41,7 +41,7 @@
     z-index: 1;
 
     h1 {
-      color: $CORPORATE-WHITE;
+      color: theme-color('white', 'text');
       margin: 0px 0px 16px;
       font-size: clamp(28px, 5vw, 52px);
       font-weight: 800;
@@ -50,7 +50,7 @@
     }
 
     p {
-      color: $CORPORATE-BLUE_GREY_2;
+      color: theme-color('blue-grey-2', 'text');
       max-width: 600px;
       font-size: 15px;
       line-height: 1.6;
@@ -64,16 +64,16 @@
   font-family: 'Segoe UI', system-ui, sans-serif !important;
 
   a {
-    color: $CORPORATE-PRIMARY !important;
+    color: theme-color('primary', 'text') !important;
     text-decoration: none !important;
   }
 
   &.active {
-    color: #6c757d !important;
+    color: theme-color('grey', 'text') !important;
     font-weight: bold !important;
   }
 
   & + &::before {
-    color: #6c757d !important;
+    color: theme-color('grey', 'text') !important;
   }
 }

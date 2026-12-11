@@ -42,6 +42,8 @@ import { projectReducer } from './store/core/projects/projects.reducer';
 import { ProjectsEffects } from './store/core/projects/projects.effects';
 import { metricsReducer } from './store/core/metrics/metrics.reducer';
 import { MetricsEffects } from './store/core/metrics/metrics.effects';
+import { themeReducer } from './store/core/theme/theme.reducer';
+import { ThemeEffects } from './store/core/theme/theme.effects';
 import { HorizontalWrapperComponent } from './standalone/components/general/formly/wrapper/horizontal-wrapper/horizontal-wrapper.component';
 import { ValidationWrapperComponent } from './standalone/components/general/formly/wrapper/validation-wrapper/validation-wrapper.component';
 import { HorizontalCheckboxWrapperComponent } from './standalone/components/general/formly/wrapper/horizontal-checkbox-wrapper/horizontal-checkbox-wrapper.component';
@@ -83,6 +85,7 @@ export const appConfig: ApplicationConfig = {
       projects: projectReducer,
       tasks: taskReducer,
       metrics: metricsReducer,
+      theme: themeReducer,
     }),
     provideRouterStore(),
     provideStoreDevtools(),
@@ -100,6 +103,7 @@ export const appConfig: ApplicationConfig = {
       TasksEffects,
       ProjectsEffects,
       MetricsEffects,
+      ThemeEffects,
     ]),
     provideAnimations(),
     provideToastr(), // Toastr providers

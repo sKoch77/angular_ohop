@@ -7,35 +7,35 @@
 .number-display {
   font-family: $CORPORATE-FONT-SAIRA !important;
   font-size: 30px !important;
-  color: $CORPORATE-DARK-BLUE !important;
+  color: theme-color('dark-blue', 'text') !important;
 }
 
 .description-text {
   font-family: $CORPORATE-FONT-SAIRA !important;
   font-size: 15px !important;
-  color: $CORPORATE-BLUE_GREY_3 !important;
+  color: theme-color('blue-grey-3', 'text') !important;
 }
 
 .bi.bi-person-circle {
   font-size: 35px !important;
   line-height: 35px !important;
-  color: $CORPORATE-PRIMARY !important;
+  color: theme-color('primary', 'text') !important;
 }
 
 .bi.bi-download {
   font-size: 35px !important;
   line-height: 35px !important;
-  color: $CORPORATE-PRIMARY !important;
+  color: theme-color('primary', 'text') !important;
 }
 
 .bi.bi-question-circle {
   font-size: 35px !important;
   line-height: 35px !important;
-  color: $CORPORATE-PRIMARY !important;
+  color: theme-color('primary', 'text') !important;
 }
 
 .bi.bi-check-square {
   font-size: 35px !important;
   line-height: 35px !important;
-  color: $CORPORATE-PRIMARY !important;
+  color: theme-color('primary', 'text') !important;
 }

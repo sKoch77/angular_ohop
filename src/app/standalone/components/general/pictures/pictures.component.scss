@@ -5,10 +5,10 @@
 }
 
 .image-slot {
-  background: $CORPORATE-DARK-BLUE-1;
-  color: $CORPORATE-BLUE_GREY_2;
+  background: theme-color('dark-blue-1', 'surface');
+  color: theme-color('blue-grey-2', 'text');
   backdrop-filter: blur(18px);
-  border: 1px solid rgba($CORPORATE-BLUE_GREY_3, 0.135);
+  border: 1px solid theme-color('blue-grey-3', 'line', 0.135);
   border-radius: 16px;
   padding: 14px 14px;
   margin-left: 10px;

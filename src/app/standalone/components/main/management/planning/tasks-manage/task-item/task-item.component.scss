@@ -1,30 +1,30 @@
 @import '../../../../../../../../assets/styles/variables';
 
 .task-wrapper {
-  border: solid 1px $CORPORATE-PRIMARY;
-  background: $CORPORATE-LIGHT_BROWN_5;
+  border: solid 1px theme-color('primary', 'line');
+  background: theme-color('light-brown-5', 'surface');
   border-radius: 4px;
   padding-top: 5px;
   padding-bottom: 5px;
 }
 
 .task-tile {
-  background-color: $CORPORATE-LIGHT_BROWN_5;
-  border: 1px solid $CORPORATE-DARK-BLUE-1;
+  background-color: theme-color('light-brown-5', 'surface');
+  border: 1px solid theme-color('dark-blue-1', 'line');
   border-radius: 0.25rem;
   cursor: move;
   margin: 2px;
 
   h5 {
     font-family: $CORPORATE-FONT-RIGHTEOUS;
-    color: $CORPORATE-BLACK;
+    color: theme-color('black', 'text');
     padding: 0;
     margin: 0;
   }
 }
 
 .task-button-group {
-  color: $CORPORATE-PRIMARY !important;
+  color: theme-color('primary', 'text') !important;
   font-size: 14px !important;
 
   .btn {
@@ -32,13 +32,13 @@
     font-size: inherit !important;
 
     &:hover {
-      color: $CORPORATE-DARK-BLUE-1 !important;
+      color: theme-color('dark-blue-1', 'text') !important;
     }
   }
 }
 
 .badge {
   font-size: 18px !important;
-  color: $CORPORATE-DARK-BLUE-1 !important;
+  color: theme-color('dark-blue-1', 'text') !important;
   font-weight: normal !important;
 }

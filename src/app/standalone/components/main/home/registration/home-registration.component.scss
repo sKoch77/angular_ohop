@@ -7,16 +7,16 @@
   align-items: flex-start;
 
   .countdown-container {
-    background: rgba($CORPORATE-DARK-BLUE-1, 0.72);
+    background: theme-color('dark-blue-1', 'surface', 0.72);
     backdrop-filter: blur(18px);
-    border: 1px solid rgba($CORPORATE-SECONDARY, 0.2);
+    border: 1px solid theme-color('secondary', 'line', 0.2);
     border-radius: 14px;
     padding: 22px 28px;
     max-width: 380px;
     width: 100%;
 
     .countdown-heading {
-      color: $CORPORATE-BLUE_GREY_4;
+      color: theme-color('blue-grey-4', 'text');
       font-size: 13px;
       letter-spacing: 0.12em;
       text-align: center;
@@ -24,11 +24,11 @@
       text-transform: uppercase;
     }
     .countdown-slot {
-      background: rgba($CORPORATE-BLACK, 0.35);
-      border: 1px solid rgba($CORPORATE-SECONDARY, 0.3);
+      background: theme-color('black', 'surface', 0.35);
+      border: 1px solid theme-color('secondary', 'line', 0.3);
       border-radius: 8px;
       padding: 10px 14px;
-      color: $CORPORATE-SECONDARY;
+      color: theme-color('secondary', 'text');
       font-size: 32px;
       font-weight: 700;
       letter-spacing: 0.04em;
@@ -42,7 +42,7 @@
       }
     }
     .slot-description {
-      color: rgb(148, 163, 184);
+      color: theme-color('slate', 'text');
       font-size: 10px;
       letter-spacing: 0.18em;
       text-transform: uppercase;
@@ -51,9 +51,9 @@
   }
 
   .registration-info-container {
-    background: rgba($CORPORATE-DARK-BLUE-1, 0.72);
+    background: theme-color('dark-blue-1', 'surface', 0.72);
     backdrop-filter: blur(18px);
-    border: 1px solid rgba($CORPORATE-SECONDARY, 0.2);
+    border: 1px solid theme-color('secondary', 'line', 0.2);
     border-radius: 14px;
     padding: 18px 20px;
     max-width: 380px;

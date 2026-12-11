@@ -1,10 +1,10 @@
 .team-members-form {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  color: $CORPORATE-WHITE;
+  color: theme-color('white', 'text');
 
   .team-members-heading {
     font-size: 18px;
-    color: $CORPORATE-PRIMARY;
+    color: theme-color('primary', 'text');
     font-weight: bolder;
   }
 }

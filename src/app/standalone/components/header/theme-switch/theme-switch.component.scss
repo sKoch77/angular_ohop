@@ -1,0 +1,19 @@
+@import '../../../../../assets/styles/variables.scss';
+
+.theme-switch {
+  .btn {
+    color: theme-color('blue-grey-3', 'text');
+    background-color: transparent;
+    border-color: theme-color('blue-grey-2', 'line');
+
+    &:hover {
+      color: theme-color('primary', 'text');
+    }
+  }
+
+  .btn-check:checked + .btn {
+    color: theme-color('dark-blue-1', 'text');
+    background-color: theme-color('primary', 'surface');
+    border-color: theme-color('primary', 'control');
+  }
+}

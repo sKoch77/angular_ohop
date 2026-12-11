@@ -4,10 +4,10 @@
 ::ng-deep .bi.bi-youtube {
   font-size: 50px !important;
   line-height: 50px !important;
-  color: $CORPORATE-RED !important;
+  color: theme-color('red', 'text') !important;
 
   &:hover {
-    color: $CORPORATE-PRIMARY !important;
+    color: theme-color('primary', 'text') !important;
     transition: color 0.3s ease;
   }
 }
@@ -15,16 +15,16 @@
 ::ng-deep .bi.bi-instagram {
   font-size: 50px !important;
   line-height: 50px !important;
-  color: $CORPORATE-PRIMARY !important;
+  color: theme-color('primary', 'text') !important;
 
   &:hover {
-    color: $CORPORATE-RED !important;
+    color: theme-color('red', 'text') !important;
     transition: color 0.3s ease;
   }
 }
 
 .nav-menu-button {
-  border: 1px solid $CORPORATE-BLUE_GREY_3 !important;
+  border: 1px solid theme-color('blue-grey-3', 'line') !important;
 
   .navbar-toggler-icon {
     background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%236c757d' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
@@ -33,24 +33,24 @@
 
 .heading-header {
   font-family: 'Segoe UI', system-ui, sans-serif !important;
-  color: $CORPORATE-BLUE_GREY_3;
+  color: theme-color('blue-grey-3', 'text');
   font-size: 22px;
   font-weight: bold;
   text-transform: uppercase;
 
   ~ div {
     font-size: small;
-    color: $CORPORATE-BLUE_GREY_3;
+    color: theme-color('blue-grey-3', 'text');
   }
 }
 
 .sidebar {
-  color: $CORPORATE-BLUE_GREY_3;
-  background-color: $CORPORATE-DARK-BLUE-4 !important;
+  color: theme-color('blue-grey-3', 'text');
+  background-color: theme-color('dark-blue-4', 'surface') !important;
   font-family: 'Segoe UI', system-ui, sans-serif !important;
 
   .btn-close {
-    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23fff'%3e%3cpath d='M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414'/%3e%3c/svg%3e");
+    filter: theme-token('btn-close-filter');
   }
 }
 

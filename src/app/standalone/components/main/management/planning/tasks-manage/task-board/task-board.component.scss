@@ -3,8 +3,8 @@
 .task-board-container {
   display: flex;
   flex-direction: column;
-  background-color: $CORPORATE-DARK-BLUE-1;
-  border: 1px solid rgba($CORPORATE-BLUE_GREY_3, 0.22);
+  background-color: theme-color('dark-blue-1', 'surface');
+  border: 1px solid theme-color('blue-grey-3', 'line', 0.22);
   border-radius: 16px;
   font-weight: normal;
 }
@@ -18,31 +18,31 @@
 ::ng-deep .bi.bi-card-list {
   font-size: 30px !important;
   line-height: 30px !important;
-  color: $CORPORATE-PRIMARY !important;
+  color: theme-color('primary', 'text') !important;
 }
 
 ::ng-deep .bi.bi-bookmarks {
   font-size: 30px !important;
   line-height: 30px !important;
-  color: $CORPORATE-PRIMARY !important;
+  color: theme-color('primary', 'text') !important;
 }
 
 ::ng-deep .bi.bi-bookmark-check-fill {
   font-size: 30px !important;
   line-height: 30px !important;
-  color: $CORPORATE-PRIMARY !important;
+  color: theme-color('primary', 'text') !important;
 }
 
 .number-display {
   font-family: $CORPORATE-FONT-SAIRA !important;
   font-size: 30px !important;
-  color: $CORPORATE-GREEN !important;
+  color: theme-color('green', 'text') !important;
 }
 
 .description-text {
   font-family: $CORPORATE-FONT-SAIRA !important;
   font-size: 15px !important;
-  color: $CORPORATE-BLUE_GREY_3 !important;
+  color: theme-color('blue-grey-3', 'text') !important;
 }
 
 .task-container {
@@ -51,15 +51,15 @@
   vertical-align: top;
 
   h2 {
-    color: $CORPORATE-PRIMARY;
+    color: theme-color('primary', 'text');
     text-align: center;
   }
 }
 
 .task-list {
-  border: solid 1px $CORPORATE-PRIMARY;
+  border: solid 1px theme-color('primary', 'line');
   min-height: 600px;
-  background: $CORPORATE-LIGHT_BROWN_0;
+  background: theme-color('light-brown-0', 'surface');
   border-radius: 4px;
   overflow: hidden;
   display: block;

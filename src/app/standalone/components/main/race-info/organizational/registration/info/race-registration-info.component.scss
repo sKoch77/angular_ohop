@@ -1,9 +1,9 @@
 @import '../../../../../../../../assets/styles/variables.scss';
 
 .registration-status-info-text {
-  border: 1px solid $CORPORATE-BLUE_GREY_2;
+  border: 1px solid theme-color('blue-grey-2', 'line');
   border-radius: 5px;
-  color: $CORPORATE-BLUE_GREY_2;
+  color: theme-color('blue-grey-2', 'text');
   font-size: 15px;
   padding: 10px;
 }

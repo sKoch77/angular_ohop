@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, computed, input, OnInit } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import { AuthFacade } from '../../../../../core/facades/auth.facade';
@@ -16,11 +16,21 @@ import { ChatEntryCreateComponent } from '../chat-entry-create/chat-entry-create
   imports: [CommonModule, TranslateModule, ChatEntryCreateComponent],
 })
 export class ChatItemComponent implements OnInit {
-  @Input({ required: true }) item!: ChatEntry;
-  @Input() answerCount!: number;
+  item = input.required<ChatEntry>();
+  answerCount = input<number>();
   user$!: Observable<User | undefined>;
   showCreateEntrySlot = false;
   showAnswers = true;
+
+  // the lightness of a reply starts at the theme's base and changes by the theme's step per level (OQ-015)
+  backgroundColor = computed(() => {
+    const deep = this.item().deep || 0;
+    if (deep === 0) {
+      return null;
+    }
+    const lightness = `calc(var(--ohop-reply-lightness-base) + ${deep} * var(--ohop-reply-lightness-step))`;
+    return `hsl(216, 60%, clamp(0%, ${lightness}, 100%))`;
+  });
 
   constructor(
     private chatFacade: ChatsFacade,
@@ -36,16 +46,7 @@ export class ChatItemComponent implements OnInit {
   }
 
   deleteChatEntry() {
-    this.chatFacade.deleteChatEntry(this.item.id);
-  }
-
-  getBackgroundColor(): string {
-    const baseH = 216;
-    const baseS = 60;
-    const baseL = 10;
-    const deep = this.item.deep || 0;
-    const newL = Math.min(baseL + deep * 2, 100); // Lightness erhöhen, max 100%
-    return `hsl(${baseH}, ${baseS}%, ${newL}%)`;
+    this.chatFacade.deleteChatEntry(this.item().id);
   }
 
   toggleCreationSlot() {

@@ -4,8 +4,8 @@
   z-index: 1050;
   width: 100%;
   padding: 5px;
-  color: $CORPORATE-BLACK;
-  background-color: $CORPORATE-LIGHT_BROWN_15 !important;
+  color: theme-color('black', 'text');
+  background-color: theme-color('light-brown-15', 'surface') !important;
   opacity: 0.8;
   font-size: 14px;
 
@@ -13,17 +13,17 @@
     margin-bottom: 5px;
 
     a {
-      color: $CORPORATE-BLACK;
+      color: theme-color('black', 'text');
     }
   }
 
   .btn-link {
     margin-bottom: 5px;
-    color: $CORPORATE-BLACK !important;
+    color: theme-color('black', 'text') !important;
     text-decoration: underline;
 
     &:hover {
-      color: $CORPORATE-BLUE_GREY_2 !important;
+      color: theme-color('blue-grey-2', 'text') !important;
     }
 
     @media (max-width: 768px) {

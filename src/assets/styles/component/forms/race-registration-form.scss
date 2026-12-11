@@ -7,31 +7,31 @@
   // color: $CORPORATE-BLACK;
 
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  color: $CORPORATE-WHITE;
+  color: theme-color('white', 'text');
 
   .form-control,
   .form-check-input,
   .form-select {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     font-size: 14px;
-    color: $CORPORATE-BLACK;
-    border-color: $CORPORATE-PRIMARY;
+    color: theme-color('black', 'text');
+    border-color: theme-color('primary', 'control');
   }
 
   small[class='form-text'] {
-    color: $CORPORATE-BLUE_GREY_2 !important;
+    color: theme-color('blue-grey-2', 'text') !important;
     font-size: 12px !important;
   }
 
   small.form-text,
   .form-text {
-    color: $CORPORATE-BLUE_GREY_2 !important;
+    color: theme-color('blue-grey-2', 'text') !important;
     font-size: 12px !important;
   }
 
   small.form-error,
   .form-error {
-    color: $CORPORATE-RED-LIGHT !important;
+    color: theme-color('red-light', 'text') !important;
     font-size: 12px !important;
   }
 }

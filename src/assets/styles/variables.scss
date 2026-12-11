@@ -49,88 +49,91 @@ $CORPORATE-BLUE_GREY_2: #64748b;
 $CORPORATE-BLUE_GREY_3: #cacadcdc;
 $CORPORATE-BLUE_GREY_4: #ecf3ff;
 
+// themes (UC-001): theme-color() and theme-token()
+@import 'themes';
+
 .color-corporate {
-  color: $CORPORATE-PRIMARY !important;
+  color: theme-color('primary', 'text') !important;
 }
 .color-corporate-light-brown {
-  color: $CORPORATE-LIGHT_BROWN_0 !important;
+  color: theme-color('light-brown-0', 'text') !important;
 }
 .color-corporate-brown {
-  color: $CORPORATE-LIGHT_BROWN_DARKEN !important;
+  color: theme-color('light-brown-darken', 'text') !important;
 }
 .color-corporate-red {
-  color: $CORPORATE-RED !important;
+  color: theme-color('red', 'text') !important;
 }
 .color-corporate-dark-red {
-  color: $CORPORATE-DARK-RED !important;
+  color: theme-color('dark-red', 'text') !important;
 }
 .color-corporate-green {
-  color: $CORPORATE-GREEN !important;
+  color: theme-color('green', 'text') !important;
 }
 .color-corporate-blue {
-  color: $CORPORATE-BLUE !important;
+  color: theme-color('blue', 'text') !important;
 }
 .color-corporate-orange {
-  color: $CORPORATE-ORANGE !important;
+  color: theme-color('orange', 'text') !important;
 }
 .color-corporate-yellow {
-  color: $CORPORATE-YELLOW !important;
+  color: theme-color('yellow', 'text') !important;
 }
 .color-corporate-gold {
-  color: $CORPORATE-GOLD !important;
+  color: theme-color('gold', 'text') !important;
 }
 .color-corporate-silver {
-  color: $CORPORATE-SILVER !important;
+  color: theme-color('silver', 'text') !important;
 }
 .color-corporate-bronze {
-  color: $CORPORATE-BRONZE !important;
+  color: theme-color('bronze', 'text') !important;
 }
 
 .background-color-corporate {
-  background-color: $CORPORATE-PRIMARY !important;
+  background-color: theme-color('primary', 'surface') !important;
 }
 .background-color-corporate-light-brown {
-  background-color: $CORPORATE-LIGHT_BROWN_0 !important;
+  background-color: theme-color('light-brown-0', 'surface') !important;
 }
 .background-color-corporate-dark-blue {
-  background-color: $CORPORATE-DARK-BLUE !important;
+  background-color: theme-color('dark-blue', 'surface') !important;
 }
 .background-color-corporate-light-brown_5 {
-  background-color: $CORPORATE-LIGHT_BROWN_5 !important;
+  background-color: theme-color('light-brown-5', 'surface') !important;
 }
 .background-color-corporate-light-brown_10 {
-  background-color: $CORPORATE-LIGHT_BROWN_10 !important;
+  background-color: theme-color('light-brown-10', 'surface') !important;
 }
 .background-color-corporate-light-brown_15 {
-  background-color: $CORPORATE-LIGHT_BROWN_15 !important;
+  background-color: theme-color('light-brown-15', 'surface') !important;
 }
 .background-color-corporate-brown {
-  background-color: $CORPORATE-LIGHT_BROWN_DARKEN !important;
+  background-color: theme-color('light-brown-darken', 'surface') !important;
 }
 .background-color-corporate-red {
-  background-color: $CORPORATE-RED !important;
+  background-color: theme-color('red', 'surface') !important;
 }
 .background-color-corporate-dark-red {
-  background-color: $CORPORATE-DARK-RED !important;
+  background-color: theme-color('dark-red', 'surface') !important;
 }
 .background-color-corporate-green {
-  background-color: $CORPORATE-GREEN !important;
+  background-color: theme-color('green', 'surface') !important;
 }
 .background-color-corporate-blue {
-  background-color: $CORPORATE-BLUE !important;
+  background-color: theme-color('blue', 'surface') !important;
 }
 .background-color-corporate-orange {
-  background-color: $CORPORATE-ORANGE !important;
+  background-color: theme-color('orange', 'surface') !important;
 }
 .background-color-corporate-yellow {
-  background-color: $CORPORATE-YELLOW !important;
+  background-color: theme-color('yellow', 'surface') !important;
 }
 .background-color-corporate-gold {
-  background-color: $CORPORATE-GOLD !important;
+  background-color: theme-color('gold', 'surface') !important;
 }
 .background-color-corporate-silver {
-  background-color: $CORPORATE-SILVER !important;
+  background-color: theme-color('silver', 'surface') !important;
 }
 .background-color-corporate-bronze {
-  background-color: $CORPORATE-BRONZE !important;
+  background-color: theme-color('bronze', 'surface') !important;
 }

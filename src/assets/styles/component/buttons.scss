@@ -1,26 +1,28 @@
 .btn.btn-outline-primary {
-  color: $CORPORATE-PRIMARY !important;
-  border-color: $CORPORATE-PRIMARY !important;
+  color: theme-color('primary', 'text') !important;
+  border-color: theme-color('primary', 'control') !important;
 
   &:hover,
   &:focus,
   &:active {
-    background-color: $CORPORATE-DARK-BLUE-4 !important;
-    color: $CORPORATE-WHITE !important;
-    border-color: $CORPORATE-DARK-BLUE-5 !important;
+    background-color: theme-color('dark-blue-4', 'surface') !important;
+    color: theme-color('white', 'text') !important;
+    border-color: theme-color('dark-blue-5', 'line') !important;
   }
 }
 
 .btn.btn-primary {
-  background-color: $CORPORATE-PRIMARY !important;
-  border-color: $CORPORATE-PRIMARY !important;
+  --bs-btn-color: #{theme-color('white', 'text')};
+  --bs-btn-disabled-color: #{theme-color('white', 'text')};
+  background-color: theme-color('primary', 'surface') !important;
+  border-color: theme-color('primary', 'control') !important;
 
   &:hover,
   &:focus,
   &:active {
-    background-color: $CORPORATE-WHITE !important;
-    color: $CORPORATE-PRIMARY !important;
-    border-color: $CORPORATE-PRIMARY !important;
+    background-color: theme-color('white', 'surface') !important;
+    color: theme-color('primary', 'text') !important;
+    border-color: theme-color('primary', 'control') !important;
   }
 }
 
@@ -28,8 +30,8 @@
   &:hover,
   &:focus,
   &:active {
-    background-color: $CORPORATE-WHITE !important;
-    color: $CORPORATE-PRIMARY !important;
-    border-color: $CORPORATE-PRIMARY !important;
+    background-color: theme-color('white', 'surface') !important;
+    color: theme-color('primary', 'text') !important;
+    border-color: theme-color('primary', 'control') !important;
   }
 }

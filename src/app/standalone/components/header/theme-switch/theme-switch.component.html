@@ -1,0 +1,17 @@
+<div class="btn-group theme-switch" role="radiogroup" [attr.aria-label]="'header.theme-switch.label' | translate">
+  @for (option of options$ | async; track option.id) {
+    <input
+      type="radio"
+      class="btn-check"
+      name="theme-switch"
+      [id]="'theme-switch-' + option.id"
+      [value]="option.id"
+      [checked]="option.active"
+      (change)="chooseTheme(option.id)"
+    />
+    <label class="btn" [for]="'theme-switch-' + option.id" [title]="option.nameKey | translate">
+      <i class="bi" [ngClass]="option.iconClass" aria-hidden="true"></i>
+      <span class="visually-hidden">{{ option.nameKey | translate }}</span>
+    </label>
+  }
+</div>
