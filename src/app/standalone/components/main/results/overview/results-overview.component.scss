@@ -4,13 +4,13 @@
   display: flex;
   flex-direction: column;
   margin-top: calc(var(--bs-navbar-height, 56px));
-  background-color: $CORPORATE-WHITE;
+  background-color: theme-color('white', 'surface');
 }
 
 .results-table-container {
-  background-color: $CORPORATE-WHITE;
-  border-top: 1px solid $CORPORATE-PRIMARY;
-  border-bottom: 1px solid $CORPORATE-PRIMARY;
+  background-color: theme-color('white', 'surface');
+  border-top: 1px solid theme-color('primary', 'line');
+  border-bottom: 1px solid theme-color('primary', 'line');
 }
 
 .race-select {

@@ -7,8 +7,15 @@ import { BackToTopComponent } from '../../general/back-to-top/back-to-top.compon
 import { NavigationComponent } from '../navigation/navigation.component';
 import { ImageComponent } from '../../general/image/image.component';
 import { RacesFacade } from '../../../../core/facades/races.facade';
+import { ThemeSwitchComponent } from '../theme-switch/theme-switch.component';
 
-const importComponents = [LanguageSwitchComponent, LoginComponent, NavigationComponent, ImageComponent];
+const importComponents = [
+  LanguageSwitchComponent,
+  ThemeSwitchComponent,
+  LoginComponent,
+  NavigationComponent,
+  ImageComponent,
+];
 const importModules = [CommonModule, TranslateModule, BackToTopComponent];
 
 @Component({

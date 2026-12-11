@@ -1,0 +1,33 @@
+// Emits the CSS custom properties of every theme defined in `themes.scss` (UC-001). Imported once by `main.scss`.
+// The default theme applies on `:root` as well, so the site has colours before a theme attribute is set; every
+// other theme only overrides what differs. The attribute is set on <html> by the script in `index.html` and by
+// the ThemeService.
+
+@function ohop-rgb-triplet($color) {
+  @return unquote('#{red($color)}, #{green($color)}, #{blue($color)}');
+}
+
+// UC-001 BR-003: The theme applies to all pages; PDF exports and Google Maps keep their colours.
+@each $theme, $definition in $ohop-themes {
+  $is-default: $theme == $ohop-default-theme;
+  $selector: if($is-default, ':root, [data-theme="#{$theme}"]', '[data-theme="#{$theme}"]');
+
+  #{$selector} {
+    @each $role in $ohop-theme-roles {
+      $overrides: map-get($definition, $role);
+      @each $name, $color in $ohop-palette {
+        $override: if($overrides, map-get($overrides, $name), null);
+        @if $is-default or $override {
+          --ohop-#{$name}-#{$role}: #{ohop-rgb-triplet(if($override, $override, $color))};
+        }
+      }
+    }
+
+    $tokens: map-get($definition, 'tokens');
+    @if $tokens {
+      @each $name, $value in $tokens {
+        --ohop-#{$name}: #{$value};
+      }
+    }
+  }
+}

@@ -1,9 +1,9 @@
 @import '../../../../../../../assets/styles/variables.scss';
 
 .result-table {
-  background: $CORPORATE-DARK-BLUE-1;
+  background: theme-color('dark-blue-1', 'surface');
   backdrop-filter: blur(18px);
-  border: 1px solid rgba($CORPORATE-BLUE_GREY_3, 0.135);
+  border: 1px solid theme-color('blue-grey-3', 'line', 0.135);
   border-radius: 16px;
   overflow: hidden;
 
@@ -14,20 +14,26 @@
     left: 0;
     right: 0;
     height: 3px;
-    background: linear-gradient(90deg, transparent, rgba(45, 212, 232, 0.3), rgba(245, 158, 11, 0.3), transparent);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      theme-color('cyan', 'surface', 0.3),
+      theme-color('gold', 'surface', 0.3),
+      transparent
+    );
     border-radius: 0 0 16px 16px;
   }
 }
 
 .result-table-header {
-  background: rgba($CORPORATE-BLUE, 0.07);
-  border-bottom: 1px solid rgba($CORPORATE-BLUE_GREY_3, 0.2);
+  background: theme-color('blue', 'surface', 0.07);
+  border-bottom: 1px solid theme-color('blue-grey-3', 'line', 0.2);
   padding: 14px 24px;
   font-size: 11px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   font-weight: 700;
-  color: $CORPORATE-PRIMARY;
+  color: theme-color('primary', 'text');
 
   .table-header-left {
     width: 60px;
@@ -35,13 +41,13 @@
 }
 
 .result-table-row {
-  border-bottom: 1px solid rgba($CORPORATE-SECONDARY, 0.07);
+  border-bottom: 1px solid theme-color('secondary', 'line', 0.07);
   transition: background 0.15s;
   cursor: default;
-  background: rgba(245, 158, 11, 0.08);
+  background: theme-color('gold', 'surface', 0.08);
 
   .position-text {
-    color: $CORPORATE-BLUE_GREY_3;
+    color: theme-color('blue-grey-3', 'text');
     font-size: 14px;
     font-weight: 900;
   }
@@ -80,7 +86,7 @@
     }
 
     .team-name {
-      color: $CORPORATE-BLUE_GREY_3;
+      color: theme-color('blue-grey-3', 'text');
       font-size: 15px;
       font-weight: 700;
       letter-spacing: 0.01em 0.15px;
@@ -88,7 +94,7 @@
   }
 
   .team-time {
-    color: $CORPORATE-BLUE_GREY_3;
+    color: theme-color('blue-grey-3', 'text');
     font-size: 15px;
     font-weight: 700;
     font-variant-numeric: tabular-nums;

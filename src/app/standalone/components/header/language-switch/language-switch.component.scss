@@ -5,17 +5,17 @@
   max-width: 200px;
 
   & select {
-    background-color: $CORPORATE-DARK-BLUE;
-    color: $CORPORATE-BLUE_GREY_2;
+    background-color: theme-color('dark-blue', 'surface');
+    color: theme-color('blue-grey-2', 'text');
 
     &:focus {
-      background-color: $CORPORATE-BLUE_GREY_1;
-      color: $CORPORATE-WHITE;
+      background-color: theme-color('blue-grey-1', 'surface');
+      color: theme-color('white', 'text');
     }
   }
 }
 
 .form-select {
-  border: 1px solid $CORPORATE-BLUE_GREY_2 !important;
+  border: 1px solid theme-color('blue-grey-2', 'line') !important;
   font-family: 'Segoe UI', system-ui, sans-serif !important;
 }

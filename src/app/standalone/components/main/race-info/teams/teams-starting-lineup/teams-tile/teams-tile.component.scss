@@ -1,11 +1,11 @@
 @import '../../../../../../../../assets/styles/variables.scss';
 
 .position-slot {
-  background: rgba($CORPORATE-DARK-BLUE-1, 0.72);
+  background: theme-color('dark-blue-1', 'surface', 0.72);
   backdrop-filter: blur(18px);
   border-width: 1px 1px 1px 3px;
   border-style: solid;
-  border-color: rgba($CORPORATE-BLUE_GREY_3, 0.18);
+  border-color: theme-color('blue-grey-3', 'line', 0.18);
   border-image: initial;
   border-radius: 16px;
   padding: 20px 22px;
@@ -21,19 +21,19 @@
   height: 210px;
 
   &:hover {
-    border-color: rgba($CORPORATE-BRONZE, 0.36);
+    border-color: theme-color('bronze', 'line', 0.36);
     transform: translateY(-2px);
   }
 
   a {
-    color: $CORPORATE-BLUE_GREY_3;
+    color: theme-color('blue-grey-3', 'text');
     font-size: 14px;
     font-weight: 600;
     text-decoration: none;
     transition: color 0.2s;
 
     &:hover {
-      color: $CORPORATE-BRONZE;
+      color: theme-color('bronze', 'text');
     }
   }
 
@@ -44,14 +44,14 @@
     width: 35px;
     height: 35px;
     border-radius: 50%;
-    background: rgba($CORPORATE-DARK-BLUE-1, 0.72);
-    border: 1px solid $CORPORATE-BRONZE;
+    background: theme-color('dark-blue-1', 'surface', 0.72);
+    border: 1px solid theme-color('bronze', 'line');
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 14px;
     font-weight: 700;
-    color: $CORPORATE-BLUE_GREY_3;
+    color: theme-color('blue-grey-3', 'text');
 
     @media (max-width: 576px), (min-width: 768px) and (max-width: 968px) {
       display: none;
@@ -62,7 +62,7 @@
     margin-top: 4px;
     margin-bottom: 4px;
     font-size: 16px;
-    color: $CORPORATE-BRONZE;
+    color: theme-color('bronze', 'text');
 
     @media (min-width: 577px) and (max-width: 767px), (min-width: 969px) {
       display: none;
@@ -71,7 +71,7 @@
 
   .coefficient {
     font-size: 16px;
-    color: $CORPORATE-GREEN;
+    color: theme-color('green', 'text');
   }
 
   .stats-row {
@@ -88,9 +88,9 @@
 }
 
 .position-slot-empty {
-  background: rgba($CORPORATE-BLUE_GREY_1, 0.32);
+  background: theme-color('blue-grey-1', 'surface', 0.32);
   backdrop-filter: blur(18px);
-  border: 1px dashed $CORPORATE-BLUE_GREY_2;
+  border: 1px dashed theme-color('blue-grey-2', 'line');
   border-image: initial;
   border-radius: 16px;
   padding: 20px 22px;
@@ -108,7 +108,7 @@
   height: 210px;
 
   &:hover {
-    border-color: rgba($CORPORATE-BRONZE, 0.36);
+    border-color: theme-color('bronze', 'line', 0.36);
     transform: translateY(-2px);
   }
 
@@ -118,7 +118,7 @@
 
   .registration-button-container {
     .registration-button {
-      border: 1px dotted $CORPORATE-BLUE_GREY_2 !important;
+      border: 1px dotted theme-color('blue-grey-2', 'line') !important;
       border-radius: 8px !important;
     }
     .link-text-primary {

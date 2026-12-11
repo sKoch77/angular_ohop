@@ -2,18 +2,18 @@
 
 .span-label {
   font-family: $CORPORATE-FONT-SAIRA;
-  color: $CORPORATE-PRIMARY;
+  color: theme-color('primary', 'text');
   font-size: 25px;
 }
 
 .span-value {
   font-family: $CORPORATE-FONT-SAIRA;
-  color: $CORPORATE-GREEN;
+  color: theme-color('green', 'text');
   font-size: 25px;
 }
 
 .li-value {
   font-family: $CORPORATE-FONT-SAIRA;
-  color: $CORPORATE-GREEN;
+  color: theme-color('green', 'text');
   font-size: 14px;
 }

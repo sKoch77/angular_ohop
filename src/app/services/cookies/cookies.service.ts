@@ -1,5 +1,6 @@
 import { APP_BASE_HREF, DOCUMENT } from '@angular/common';
 import { Inject, Injectable } from '@angular/core';
+import { Subject } from 'rxjs';
 
 import { CookieConsentOptions, CookieConsentSettings } from '../../models/cookies/cookies.model';
 import { browserNameVersion } from '../../utils/browser-detection';
@@ -21,6 +22,11 @@ interface CookiesOptions {
 @Injectable({ providedIn: 'root' })
 export class CookiesService {
   cookieConsentOptions!: CookieConsentOptions;
+  private functionalConsentRevoked = new Subject<void>();
+
+  /** Emits before the page reloads when the visitor withdraws a given consent for functional cookies. */
+  readonly functionalConsentRevoked$ = this.functionalConsentRevoked.asObservable();
+
   constructor(
     @Inject(APP_BASE_HREF) private baseHref: string,
     @Inject(DOCUMENT) private document: Document
@@ -41,7 +47,7 @@ export class CookiesService {
           description: 'cookie.consent.option.tracking.description',
         },
       },
-      allowedCookies: ['apiToken', 'cookieConsent', 'preferredLocale'],
+      allowedCookies: ['apiToken', 'cookieConsent', 'preferredLocale', 'preferredTheme'],
       cookieConsentVersion: 1,
     };
   }
@@ -66,6 +72,10 @@ export class CookiesService {
    */
   setCookiesConsentFor(options: string[]) {
     const cookieConsentVersion = 1;
+    // UC-001 BR-006: Withdrawing functional consent lets the stored theme choice be deleted.
+    if (this.cookieConsentFor('functional') && !options.includes('functional')) {
+      this.functionalConsentRevoked.next();
+    }
     this.deleteAllCookies();
     this.put('cookieConsent', JSON.stringify({ enabledOptions: options, version: cookieConsentVersion }), {
       expires: new Date(new Date().setFullYear(new Date().getFullYear() + 1)),

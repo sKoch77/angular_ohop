@@ -105,4 +105,50 @@ describe('PageHeaderComponent', () => {
     expect(content.lastElementChild?.classList).toContain('projected');
     expect(content.querySelector('.projected')?.textContent).toBe('Anmelden');
   });
+
+  describe('UC-001: Theme wählen', () => {
+    const initialTheme = document.documentElement.getAttribute('data-theme');
+
+    afterEach(() => {
+      if (initialTheme) {
+        document.documentElement.setAttribute('data-theme', initialTheme);
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+      }
+    });
+
+    function channels(color: string): number[] {
+      return (color.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number);
+    }
+
+    function luminance([r, g, b]: number[]): number {
+      const channel = (value: number) => {
+        const c = value / 255;
+        return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+      };
+      return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+    }
+
+    function contrast(foreground: number[], background: number[]): number {
+      const [lighter, darker] = [luminance(foreground), luminance(background)].sort((a, b) => b - a);
+      return (lighter + 0.05) / (darker + 0.05);
+    }
+
+    it('NFR-003: should show the page heading in Theme Light with at least 3:1 on every colour of its background', () => {
+      document.documentElement.setAttribute('data-theme', 'light');
+      const heading = channels(getComputedStyle(element().querySelector('h1') as HTMLElement).color);
+      const backgroundStops = (
+        getComputedStyle(element().querySelector('.page-header') as HTMLElement).backgroundImage.match(
+          /rgba?\([^)]*\)/g
+        ) ?? []
+      ).map(channels);
+
+      expect(backgroundStops.length).withContext('colours of the background gradient').toBeGreaterThan(0);
+      backgroundStops.forEach(stop =>
+        expect(contrast(heading, stop))
+          .withContext(`on rgb(${stop.join(', ')})`)
+          .toBeGreaterThanOrEqual(3)
+      );
+    });
+  });
 });

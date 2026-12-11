@@ -7,9 +7,9 @@
 .projects-select-box {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   font-size: 16px;
-  color: $CORPORATE-WHITE;
-  border-color: $CORPORATE-PRIMARY;
-  background-color: $CORPORATE-DARK-BLUE-1;
+  color: theme-color('white', 'text');
+  border-color: theme-color('primary', 'control');
+  background-color: theme-color('dark-blue-1', 'surface');
   width: 240px;
 }
 

@@ -9,6 +9,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { TranslateService } from '@ngx-translate/core';
 import { CookiesBannerComponent } from './standalone/components/general/cookies-banner/cookies-banner.component';
 import { AuthFacade } from './core/facades/auth.facade';
+import { ThemeFacade } from './core/facades/theme.facade';
 
 const importComponents = [CookiesBannerComponent, HeaderComponent];
 const importModules = [RouterOutlet];
@@ -21,12 +22,14 @@ const importModules = [RouterOutlet];
 })
 export class AppComponent implements OnInit {
   private destroyRef = inject(DestroyRef);
+  private themeFacade = inject(ThemeFacade);
 
   constructor(
     private store: Store<{ core: CoreState }>,
     private translateService: TranslateService,
     private authFacade: AuthFacade
   ) {
+    this.themeFacade.loadTheme();
     this.store.dispatch(loadConfigurations());
     this.store.pipe(select(getConfigurationState), takeUntilDestroyed(this.destroyRef)).subscribe(config => {
       this.translateService.use(config.selectedLanguage.id);

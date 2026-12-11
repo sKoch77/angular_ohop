@@ -41,6 +41,34 @@
     <!-- <meta name="twitter:image" content="https://one-hour-of-power.de/assets/img/logos/og-image.png" /> -->
 
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <script>
+      // UC-001 BR-002: Theme of the tab before the first frame (NFR-005); keep in sync with ThemeService.
+      (function () {
+        var themes = ['dark', 'light'];
+        var theme = 'dark';
+        try {
+          var cookies = {};
+          document.cookie.split('; ').forEach(function (cookie) {
+            var index = cookie.indexOf('=');
+            if (index > 0) {
+              cookies[decodeURIComponent(cookie.substring(0, index))] = decodeURIComponent(cookie.substring(index + 1));
+            }
+          });
+          var consent = JSON.parse(cookies.cookieConsent || 'null');
+          var functional = !!(consent && consent.enabledOptions && consent.enabledOptions.indexOf('functional') > -1);
+          var tabChoice = null;
+          try {
+            tabChoice = window.sessionStorage.getItem('preferredTheme');
+          } catch (e) {}
+          if (functional && themes.indexOf(cookies.preferredTheme) > -1) {
+            theme = cookies.preferredTheme;
+          } else if (themes.indexOf(tabChoice) > -1) {
+            theme = tabChoice;
+          }
+        } catch (e) {}
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script>
     <!-- Load environment configuration before Angular app -->
     <!--<script src="src/assets/env-config.js"></script>-->
     <!--for production-->
