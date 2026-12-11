@@ -24,6 +24,8 @@
 *.key
 *.lua
 *.xml
+*.puml
+*.bpmn
 .*ignore
 .husky
 .gitattributes
