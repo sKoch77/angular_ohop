@@ -7,7 +7,7 @@ import { TranslateModule } from '@ngx-translate/core';
   selector: 'app-horizontal-wrapper',
   templateUrl: './horizontal-wrapper.component.html',
   imports: [CommonModule, TranslateModule],
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class HorizontalWrapperComponent extends FieldWrapper {
   dprops = {

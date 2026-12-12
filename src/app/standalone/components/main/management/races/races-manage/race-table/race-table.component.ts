@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, DestroyRef, Input, OnInit, TemplateRef } from '@angular/core';
+import { Component, DestroyRef, Input, OnInit, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { NgbModal, NgbPaginationModule } from '@ng-bootstrap/ng-bootstrap';
@@ -19,6 +19,7 @@ import { RaceTableHeaderComponent } from './race-table-header/race-table-header.
   selector: 'app-race-table',
   templateUrl: './race-table.component.html',
   styleUrls: ['./race-table.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     CommonModule,
     FormsModule,

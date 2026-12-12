@@ -11,7 +11,7 @@ import { TeamsTileComponent } from './teams-tile/teams-tile.component';
 @Component({
   selector: 'app-teams-starting-lineup',
   templateUrl: './teams-starting-lineup.component.html',
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [TeamsTileComponent, CommonModule, TranslateModule],
 })
 export class TeamsStartingLineupComponent implements OnInit {

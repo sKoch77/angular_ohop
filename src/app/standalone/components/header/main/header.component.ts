@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
 import { LanguageSwitchComponent } from '../language-switch/language-switch.component';
@@ -22,6 +22,7 @@ const importModules = [CommonModule, TranslateModule, BackToTopComponent];
   selector: 'app-header',
   templateUrl: './header.component.html',
   styleUrls: ['./header.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [...importComponents, ...importModules],
 })
 export class HeaderComponent implements OnInit {

@@ -1,4 +1,13 @@
-import { Component, ElementRef, EventEmitter, HostListener, Input, OnInit, Output } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  EventEmitter,
+  HostListener,
+  Input,
+  OnInit,
+  Output,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { Race } from '../../../../../../../models/races/races.model';
 
@@ -6,6 +15,7 @@ import { Race } from '../../../../../../../models/races/races.model';
   selector: 'app-results-overview-select-box',
   styleUrls: ['./results-overview-select-box.component.scss'],
   templateUrl: './results-overview-select-box.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [TranslateModule],
 })
 export class ResultsOverviewSelectBoxComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
@@ -14,12 +14,22 @@ import { ArticleListComponent } from './article-list/article-list.component';
 import { HomeComponent } from './home.component';
 import { HomeRegistrationComponent } from './registration/home-registration.component';
 
-@Component({ selector: 'app-article-list', standalone: true, template: '' })
+@Component({
+  selector: 'app-article-list',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: '',
+})
 class ArticleListStubComponent {
   articles$ = input<Observable<Articles[]>>();
 }
 
-@Component({ selector: 'app-home-registration', standalone: true, template: '' })
+@Component({
+  selector: 'app-home-registration',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: '',
+})
 class HomeRegistrationStubComponent {
   race = input<Race>();
 }

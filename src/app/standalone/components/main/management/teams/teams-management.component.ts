@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import { TeamsFacade } from '../../../../../core/facades/teams.facade';
@@ -12,6 +12,7 @@ import { TeamListComponent } from './teams-manage/team-list/team-list.component'
   selector: 'app-teams-management',
   templateUrl: './teams-management.component.html',
   styleUrls: ['./teams-management.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [TranslateModule, TeamListComponent, TeamCreateComponent, PageHeaderComponent, PageSectionComponent],
 })
 export class TeamsManagementComponent implements OnInit {

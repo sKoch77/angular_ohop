@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject, Input, OnInit } from '@angular/core';
+import { Component, DestroyRef, inject, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { NgxChartsModule } from '@swimlane/ngx-charts';
 import { Observable } from 'rxjs';
@@ -9,6 +9,7 @@ import { Team } from '../../../../../../models/teams/teams.model';
 @Component({
   selector: 'app-statistics-most-participations',
   templateUrl: './most-participations.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [NgxChartsModule, TranslateModule],
 })
 export class MostParticipationsComponent implements OnInit {

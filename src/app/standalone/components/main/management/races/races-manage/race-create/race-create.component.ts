@@ -1,4 +1,13 @@
-import { Component, DestroyRef, EventEmitter, inject, OnInit, Output, TemplateRef } from '@angular/core';
+import {
+  Component,
+  DestroyRef,
+  EventEmitter,
+  inject,
+  OnInit,
+  Output,
+  TemplateRef,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -25,6 +34,7 @@ const sameEntries = (previous: string[], current: string[]): boolean =>
   selector: 'app-race-create',
   templateUrl: './race-create.component.html',
   styleUrls: ['./race-create.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     ReactiveFormsModule,
     FormlyModule,

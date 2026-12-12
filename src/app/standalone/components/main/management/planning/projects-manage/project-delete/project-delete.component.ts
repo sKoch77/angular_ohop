@@ -1,4 +1,4 @@
-import { Component, DestroyRef, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, DestroyRef, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateModule } from '@ngx-translate/core';
@@ -12,6 +12,7 @@ import { ConfirmDialogComponent } from '../../../../../general/confirm-dialog/co
 @Component({
   selector: 'app-project-delete',
   templateUrl: './project-delete.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [TranslateModule, ConfirmDialogComponent],
 })
 export class ProjectDeleteComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import { ArticlesFacade } from '../../../../../core/facades/articles.facade';
@@ -12,6 +12,7 @@ import { ArticlesListComponent } from './articles-list/articles-list.component';
   selector: 'app-articles-management',
   templateUrl: './articles-management.component.html',
   styleUrls: ['./articles-management.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [TranslateModule, ArticlesCreateComponent, ArticlesListComponent, PageHeaderComponent, PageSectionComponent],
 })
 export class ArticlesManagementComponent implements OnInit {

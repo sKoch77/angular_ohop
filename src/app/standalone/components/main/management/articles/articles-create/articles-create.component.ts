@@ -1,4 +1,13 @@
-import { Component, DestroyRef, EventEmitter, inject, OnInit, Output, TemplateRef } from '@angular/core';
+import {
+  Component,
+  DestroyRef,
+  EventEmitter,
+  inject,
+  OnInit,
+  Output,
+  TemplateRef,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -16,6 +25,7 @@ import { ArticleCreateConfirmationDialogComponent } from './article-create-confi
   selector: 'app-articles-create',
   templateUrl: './articles-create.component.html',
   styleUrls: ['./articles-create.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     ConfirmDialogComponent,
     ReactiveFormsModule,

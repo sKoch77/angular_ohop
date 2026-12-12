@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output, TemplateRef } from '@angular/core';
+import { Component, EventEmitter, Input, Output, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
@@ -12,6 +12,7 @@ import { PageSectionTitleComponent } from '../../../../../../general/page-sectio
   selector: 'app-race-registration-form',
   templateUrl: './race-registration-form.component.html',
   styleUrls: ['./race-registration-form.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [ConfirmDialogComponent, PageSectionTitleComponent, ReactiveFormsModule, FormlyModule, TranslateModule],
 })
 export class RaceRegistrationFormComponent {

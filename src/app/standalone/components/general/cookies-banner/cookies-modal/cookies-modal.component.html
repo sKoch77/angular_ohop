@@ -5,7 +5,7 @@
   </div>
 
   <div class="modal-body">
-    @for (option of cookieConsentOptions?.options | keyvalue: unsorted; track option) {
+    @for (option of $safeNavigationMigration(cookieConsentOptions?.options) | keyvalue: unsorted; track option) {
       <div class="cookie-option">
         <label>
           <input

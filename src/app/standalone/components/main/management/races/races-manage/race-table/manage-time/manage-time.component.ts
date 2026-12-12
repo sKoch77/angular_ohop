@@ -1,4 +1,13 @@
-import { Component, EventEmitter, inject, Input, OnInit, Output, TemplateRef } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  inject,
+  Input,
+  OnInit,
+  Output,
+  TemplateRef,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
@@ -48,6 +57,7 @@ class RaceTimeFormlyModel {
   selector: 'app-race-manage-time',
   templateUrl: './manage-time.component.html',
   styleUrls: ['./manage-time.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [ReactiveFormsModule, FormlyModule, TranslateModule, ConfirmDialogComponent, PageSectionTitleComponent],
 })
 export class ManageTimeComponent implements OnInit {

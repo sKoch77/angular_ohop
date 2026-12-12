@@ -1,4 +1,4 @@
-import { Component, input, OnInit } from '@angular/core';
+import { Component, input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { TranslateModule } from '@ngx-translate/core';
@@ -11,6 +11,7 @@ import { TeamsTileComponent } from './teams-tile/teams-tile.component';
 @Component({
   selector: 'app-teams-tile',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '{{ position() }}:{{ team().name }}',
 })
 class TeamsTileStubComponent implements OnInit {

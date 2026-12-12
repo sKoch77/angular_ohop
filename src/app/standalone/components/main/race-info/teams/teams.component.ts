@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { filter, map, Observable, switchMap } from 'rxjs';
 import { StatisticsFacade } from '../../../../../core/facades/statistics.facade';
@@ -14,6 +14,7 @@ import { TeamsStartingLineupComponent } from './teams-starting-lineup/teams-star
   selector: 'app-teams',
   templateUrl: './teams.component.html',
   styleUrls: ['./teams.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [CommonModule, TranslateModule, TeamsStartingLineupComponent, PageHeaderComponent, PageSectionComponent],
 })
 export class TeamsComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import {
   RaceRegistration,
@@ -9,6 +9,7 @@ import {
   selector: 'app-registration-details',
   templateUrl: './registration-details.component.html',
   styleUrls: ['./registration-details.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [TranslateModule],
 })
 export class RegistrationDetailsComponent {

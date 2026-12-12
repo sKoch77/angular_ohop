@@ -1,4 +1,13 @@
-import { Component, ElementRef, EventEmitter, HostListener, Input, OnInit, Output } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  EventEmitter,
+  HostListener,
+  Input,
+  OnInit,
+  Output,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { Team } from '../../../../../../../../models/teams/teams.model';
 
@@ -6,6 +15,7 @@ import { Team } from '../../../../../../../../models/teams/teams.model';
   selector: 'app-add-team-select-box',
   styleUrls: ['./add-team-select-box.component.scss'],
   templateUrl: './add-team-select-box.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [TranslateModule],
 })
 export class AddTeamSelectBoxComponent implements OnInit {

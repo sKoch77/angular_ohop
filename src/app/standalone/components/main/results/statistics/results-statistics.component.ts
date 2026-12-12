@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { map, Observable } from 'rxjs';
 import { StatisticsFacade } from '../../../../../core/facades/statistics.facade';
@@ -22,6 +22,7 @@ import { TravelDistanceComponent } from './travel-distance/travel-distance.compo
   selector: 'app-race-statistics',
   templateUrl: './results-statistics.component.html',
   styleUrls: ['./results-statistics.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     CommonModule,
     TranslateModule,

@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject, OnInit, TemplateRef } from '@angular/core';
+import { Component, DestroyRef, inject, OnInit, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
@@ -21,6 +21,7 @@ import { RaceUpdateComponent } from './races-manage/race-update/race-update.comp
   selector: 'app-races-management',
   templateUrl: './races-management.component.html',
   styleUrls: ['./races-management.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     TranslateModule,
     AddTeamComponent,

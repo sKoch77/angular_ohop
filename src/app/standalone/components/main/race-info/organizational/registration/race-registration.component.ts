@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, DestroyRef, inject, Input, OnInit } from '@angular/core';
+import { Component, DestroyRef, inject, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
@@ -17,6 +17,7 @@ import { RaceRegistrationInfoComponent } from './info/race-registration-info.com
   selector: 'app-race-registration',
   templateUrl: './race-registration.component.html',
   styleUrls: ['./race-registration.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     RaceRegistrationFormComponent,
     RaceRegistrationInfoComponent,

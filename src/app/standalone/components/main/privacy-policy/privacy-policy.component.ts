@@ -1,4 +1,4 @@
-import { Component, inject, DOCUMENT } from '@angular/core';
+import { Component, inject, DOCUMENT, ChangeDetectionStrategy } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { PageHeaderComponent } from '../../general/page-header/page-header.component';
 import { PageSectionTitleComponent } from '../../general/page-section/page-section-title/page-section-title.component';
@@ -7,6 +7,7 @@ import { PageSectionTitleComponent } from '../../general/page-section/page-secti
   selector: 'app-privacy-policy',
   imports: [TranslateModule, PageHeaderComponent, PageSectionTitleComponent],
   templateUrl: './privacy-policy.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./privacy-policy.component.scss'],
 })
 export class PrivacyPolicyComponent {

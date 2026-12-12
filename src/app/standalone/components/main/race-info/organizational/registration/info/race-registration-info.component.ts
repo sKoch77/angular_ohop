@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, Input, OnChanges, SimpleChanges, ChangeDetectionStrategy } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { RaceRegistrationCompleteness } from '../../../../../../../utils/race-registration.completeness.checker';
 
@@ -6,6 +6,7 @@ import { RaceRegistrationCompleteness } from '../../../../../../../utils/race-re
   selector: 'app-race-registration-info',
   templateUrl: './race-registration-info.component.html',
   styleUrls: ['./race-registration-info.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [TranslateModule],
 })
 export class RaceRegistrationInfoComponent implements OnChanges {

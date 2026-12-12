@@ -13,7 +13,7 @@ import { TeamConfirmationDialogComponent } from '../team-confirmation-dialog/tea
   selector: 'app-create-team',
   templateUrl: './team-create.component.html',
   styleUrls: ['./team-create.component.scss'],
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     ConfirmDialogComponent,
     ReactiveFormsModule,

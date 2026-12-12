@@ -1,4 +1,4 @@
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withXhr } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { firstValueFrom, of } from 'rxjs';
@@ -15,7 +15,11 @@ describe('ImagesService', () => {
     apiService = jasmine.createSpyObj<ApiService>('ApiService', ['get', 'post']);
 
     TestBed.configureTestingModule({
-      providers: [provideHttpClient(), provideHttpClientTesting(), { provide: ApiService, useValue: apiService }],
+      providers: [
+        provideHttpClient(withXhr()),
+        provideHttpClientTesting(),
+        { provide: ApiService, useValue: apiService },
+      ],
     });
 
     service = TestBed.inject(ImagesService);

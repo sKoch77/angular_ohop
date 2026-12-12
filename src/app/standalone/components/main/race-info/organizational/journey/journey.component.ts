@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { ImageComponent } from '../../../../general/image/image.component';
 
@@ -6,6 +6,7 @@ import { ImageComponent } from '../../../../general/image/image.component';
   selector: 'app-journey',
   templateUrl: './journey.component.html',
   styleUrls: ['./journey.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [ImageComponent, TranslateModule],
 })
 export class JourneyComponent {

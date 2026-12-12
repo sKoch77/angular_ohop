@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { NgxChartsModule } from '@swimlane/ngx-charts';
 import { Team } from '../../../../../../models/teams/teams.model';
@@ -8,6 +8,7 @@ import { RaceData, TeamStatistics } from '../../../../../../models/statistics/te
 @Component({
   selector: 'app-statistics-general-numbers',
   templateUrl: './general-numbers.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [NgxChartsModule, TranslateModule],
 })
 export class GeneralNumbersComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import { AccommodationsFacade } from '../../../../../core/facades/accommodations.facade';
@@ -12,6 +12,7 @@ import { AccommodationsListComponent } from './accommodations-manage/accommodati
   selector: 'app-accommodations-management',
   templateUrl: './accommodations-management.component.html',
   styleUrls: ['./accommodations-management.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     TranslateModule,
     AccommodationsCreateComponent,

@@ -1,4 +1,13 @@
-import { Component, DestroyRef, EventEmitter, inject, OnInit, Output, TemplateRef } from '@angular/core';
+import {
+  Component,
+  DestroyRef,
+  EventEmitter,
+  inject,
+  OnInit,
+  Output,
+  TemplateRef,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -15,6 +24,7 @@ import { RegistrationCreateConfirmationDialogComponent } from './registration-cr
   selector: 'app-registration-create',
   templateUrl: './registration-create.component.html',
   styleUrls: ['./registration-create.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     ConfirmDialogComponent,
     PageSectionTitleComponent,

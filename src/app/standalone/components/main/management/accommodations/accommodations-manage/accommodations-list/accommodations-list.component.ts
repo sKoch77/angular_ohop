@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input, OnInit, TemplateRef } from '@angular/core';
+import { Component, Input, OnInit, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
 
 import { BehaviorSubject, combineLatest, map, Observable, startWith, switchMap } from 'rxjs';
 
@@ -15,6 +15,7 @@ import { AccommodationsUpdateComponent } from '../accommodations-update/accommod
   selector: 'app-accommodations-list',
   templateUrl: './accommodations-list.component.html',
   styleUrls: ['./accommodations-list.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     CommonModule,
     ReactiveFormsModule,

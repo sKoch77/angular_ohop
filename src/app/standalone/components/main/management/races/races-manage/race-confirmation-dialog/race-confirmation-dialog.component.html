@@ -4,10 +4,13 @@
       class="question"
       [innerHTML]="
         mode === 'create'
-          ? ('races.management.create.modal.description' | translate: { year: formGroup.get('year')?.value })
+          ? ('races.management.create.modal.description'
+            | translate: { year: $safeNavigationMigration(formGroup.get('year')?.value) })
           : mode === 'update'
-            ? ('races.management.update.modal.description' | translate: { year: formGroup.get('year')?.value })
-            : ('races.management.publish.modal.description' | translate: { year: formGroup.get('year')?.value })
+            ? ('races.management.update.modal.description'
+              | translate: { year: $safeNavigationMigration(formGroup.get('year')?.value) })
+            : ('races.management.publish.modal.description'
+              | translate: { year: $safeNavigationMigration(formGroup.get('year')?.value) })
       "
     ></p>
     <h4>{{ 'races.management.form.general.subtitle' | translate }}:</h4>

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { FieldType, FieldTypeConfig, FormlyFieldConfig, FormlyModule, provideFormlyCore } from '@ngx-formly/core';
@@ -7,12 +7,14 @@ import { HorizontalWrapperComponent } from './horizontal-wrapper.component';
 
 @Component({
   imports: [ReactiveFormsModule, FormlyModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<input class="test-input" [formControl]="formControl" [formlyAttributes]="field" />`,
 })
 class TestInputTypeComponent extends FieldType<FieldTypeConfig> {}
 
 @Component({
   imports: [ReactiveFormsModule, FormlyModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<form [formGroup]="form"><formly-form [form]="form" [fields]="fields" [model]="model" /></form>`,
 })
 class HostComponent {

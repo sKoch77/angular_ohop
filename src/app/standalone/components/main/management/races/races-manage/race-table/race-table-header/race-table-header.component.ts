@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { Race } from '../../../../../../../../models/races/races.model';
 
@@ -6,6 +6,7 @@ import { Race } from '../../../../../../../../models/races/races.model';
   selector: 'app-race-table-header',
   templateUrl: './race-table-header.component.html',
   styleUrls: ['./race-table-header.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [TranslateModule],
 })
 export class RaceTableHeaderComponent {

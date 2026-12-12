@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, DestroyRef, Input, OnInit } from '@angular/core';
+import { Component, DestroyRef, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { TranslateModule } from '@ngx-translate/core';
 import { ConfigurationsFacade } from '../../../../core/facades/configurations.facade';
@@ -7,6 +7,7 @@ import { ConfigurationsFacade } from '../../../../core/facades/configurations.fa
 @Component({
   selector: 'app-image',
   templateUrl: './image.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [CommonModule, TranslateModule],
 })
 export class ImageComponent implements OnInit {

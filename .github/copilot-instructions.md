@@ -100,7 +100,7 @@ Component → Facade → NgRx Store (Actions → Effects → Service → ApiServ
 ## Code Style
 
 - Strict TypeScript typing, avoid `any` (exception: existing generic NgRx helpers).
-- Formatting according to `.prettierrc.json` (e.g. `printWidth` 120, single quotes, `arrowParens: avoid`, `trailingComma: es5`); linting according to `.eslintrc.json` including template accessibility rules.
+- Formatting according to `.prettierrc.json` (e.g. `printWidth` 120, single quotes, `arrowParens: avoid`, `trailingComma: es5`); linting according to `eslint.config.js` including template accessibility rules.
 - Name observables with a `$` suffix.
 - Add comments only where they add real value; match the comment language of the surrounding file.
 

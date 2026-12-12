@@ -14,6 +14,6 @@ import { ValidationMessageComponent } from '../../validation-message/validation-
   selector: 'app-validation-wrapper',
   templateUrl: './validation-wrapper.component.html',
   imports: [TranslateModule, ValidationMessageComponent],
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ValidationWrapperComponent extends FieldWrapper {}

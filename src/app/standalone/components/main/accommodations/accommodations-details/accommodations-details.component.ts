@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { Accommodations } from '../../../../../models/accommodations/accommodations.model';
 import { ImageComponent } from '../../../general/image/image.component';
@@ -8,6 +8,7 @@ import { ImageComponent } from '../../../general/image/image.component';
   selector: 'app-accommodations-details',
   templateUrl: './accommodations-details.component.html',
   styleUrls: ['./accommodations-details.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [CommonModule, TranslateModule, ImageComponent],
 })
 export class AccommodationsDetailsComponent {

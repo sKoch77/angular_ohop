@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { Result } from '../../../../../../models/results/results.model';
 
@@ -7,6 +7,7 @@ import { Result } from '../../../../../../models/results/results.model';
   selector: 'app-results-overview-table',
   styleUrls: ['./results-overview-table.component.scss'],
   templateUrl: './results-overview-table.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [CommonModule, TranslateModule],
 })
 export class ResultsOverviewTableComponent {

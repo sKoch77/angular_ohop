@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, TemplateRef } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
@@ -13,6 +13,7 @@ import { PageSectionTitleComponent } from '../../../../../../general/page-sectio
   selector: 'app-team-members-form',
   styleUrls: ['./team-members-form.component.scss'],
   templateUrl: './team-members-form.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [ConfirmDialogComponent, PageSectionTitleComponent, ReactiveFormsModule, FormlyModule, TranslateModule],
 })
 export class TeamMembersFormComponent implements OnInit {
