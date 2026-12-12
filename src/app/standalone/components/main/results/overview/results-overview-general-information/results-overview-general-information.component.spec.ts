@@ -28,8 +28,8 @@ describe('ResultsOverviewGeneralInformationComponent', () => {
     description_en: 'Description 2025',
   };
   const race2026: Race = { id: 'race-2026', year: 2026, status: 'READY_TO_START' };
-  const german: Language = { id: 'de_DE' };
-  const english: Language = { id: 'en_US' };
+  const german: Language = { id: 'de_DE', shortName: 'DE' };
+  const english: Language = { id: 'en_US', shortName: 'EN' };
   const results: Result[] = [
     { teamId: 't1', teamName: 'Paddel Power', time: '12,500 km', raceId: 'race-2025' },
     { teamId: 't2', teamName: 'Wasserratten', time: '12,100 km', raceId: 'race-2025' },

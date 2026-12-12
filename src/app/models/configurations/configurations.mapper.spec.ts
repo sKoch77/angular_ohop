@@ -19,8 +19,11 @@ describe('ConfigurationsMapper', () => {
 
   it('should map the configuration data to the domain model', () => {
     expect(ConfigurationsMapper.fromData(data)).toEqual({
-      selectedLanguage: { id: 'de_DE' },
-      languages: [{ id: 'de_DE' }, { id: 'en_US' }],
+      selectedLanguage: { id: 'de_DE', shortName: 'DE' },
+      languages: [
+        { id: 'de_DE', shortName: 'DE' },
+        { id: 'en_US', shortName: 'EN' },
+      ],
       sender_mail_addresses: ['info@example.com'],
       dataServerBaseURL: 'http://api',
       keycloak: data.keycloak,

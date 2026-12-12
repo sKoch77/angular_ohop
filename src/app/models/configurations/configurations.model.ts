@@ -2,6 +2,7 @@ import { KeycloakData } from './keycloak/keycloak.interface';
 
 export interface Language {
   id: string;
+  shortName: string;
 }
 
 export interface Configurations {
