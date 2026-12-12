@@ -1,5 +1,4 @@
-import { DOCUMENT } from '@angular/common';
-import { Injector } from '@angular/core';
+import { Injector, DOCUMENT } from '@angular/core';
 
 import { Configurations, Language } from '../../models/configurations/configurations.model';
 import { CookiesService } from '../cookies/cookies.service';

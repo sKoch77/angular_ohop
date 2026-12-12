@@ -27,7 +27,8 @@
             "style": "kebab-case"
           }
         ],
-        "@typescript-eslint/no-unused-vars": "warn"
+        "@typescript-eslint/no-unused-vars": "warn",
+        "@angular-eslint/prefer-inject": "off"
       }
     },
     {

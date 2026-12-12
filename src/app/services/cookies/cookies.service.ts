@@ -1,5 +1,5 @@
-import { APP_BASE_HREF, DOCUMENT } from '@angular/common';
-import { Inject, Injectable } from '@angular/core';
+import { APP_BASE_HREF } from '@angular/common';
+import { Inject, Injectable, DOCUMENT } from '@angular/core';
 import { Subject } from 'rxjs';
 
 import { CookieConsentOptions, CookieConsentSettings } from '../../models/cookies/cookies.model';

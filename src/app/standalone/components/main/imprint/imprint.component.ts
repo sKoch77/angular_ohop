@@ -1,5 +1,4 @@
-import { DOCUMENT } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component, inject, DOCUMENT } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { PageHeaderComponent } from '../../general/page-header/page-header.component';
 import { PageSectionTitleComponent } from '../../general/page-section/page-section-title/page-section-title.component';
