@@ -29,7 +29,7 @@ describe('ArticleListComponent', () => {
   beforeEach(async () => {
     articles$ = new BehaviorSubject<Articles[]>([]);
     const accountFacade = jasmine.createSpyObj<AccountFacade>('AccountFacade', ['getSelectedLanguage']);
-    accountFacade.getSelectedLanguage.and.returnValue(of({ id: 'de_DE' }));
+    accountFacade.getSelectedLanguage.and.returnValue(of({ id: 'de_DE', shortName: 'DE' }));
 
     await TestBed.configureTestingModule({
       imports: [ArticleListComponent, TranslateModule.forRoot()],

@@ -45,7 +45,7 @@ describe('ResultsOverviewComponent', () => {
     resultFacade = jasmine.createSpyObj<ResultFacade>('ResultFacade', ['loadResultsOfRace', 'results$']);
     resultFacade.results$.and.callFake((id: string) => of(resultsByRace[id]));
     accountFacade = jasmine.createSpyObj<AccountFacade>('AccountFacade', ['getSelectedLanguage', 'getRacePictures']);
-    accountFacade.getSelectedLanguage.and.returnValue(of({ id: 'de_DE' }));
+    accountFacade.getSelectedLanguage.and.returnValue(of({ id: 'de_DE', shortName: 'DE' }));
     accountFacade.getRacePictures.and.returnValue(of(pictures));
     modalService = jasmine.createSpyObj<NgbModal>('NgbModal', ['open']);
 

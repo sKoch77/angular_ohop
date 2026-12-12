@@ -1,13 +1,17 @@
-<ng-container *ngIf="currentLang$ | async as currentLang">
+@if (currentLang$ | async; as currentLang) {
   <div class="language-switch">
-    <select class="form-select" (change)="setLanguage($event)">
-      <option
-        *ngFor="let language of languages$ | async"
-        [value]="language.id"
-        [selected]="language.id === currentLang.id"
-      >
-        {{ language.id | translate }}
-      </option>
-    </select>
+    @if (languages$ | async; as languages) {
+      <select class="form-select" (change)="setLanguage($event, languages)">
+        @for (language of languages; track language.id) {
+          <option [value]="language.id" [selected]="language.id === currentLang.id">
+            @if (compact$ | async) {
+              {{ language.shortName }}
+            } @else {
+              {{ language.id | translate }}
+            }
+          </option>
+        }
+      </select>
+    }
   </div>
-</ng-container>
+}

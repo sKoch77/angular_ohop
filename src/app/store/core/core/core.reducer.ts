@@ -38,7 +38,7 @@ export interface ConfigurationState {
 }
 
 export const initialConfigurationState: ConfigurationState = {
-  selectedLanguage: { id: 'de_DE' },
+  selectedLanguage: { id: 'de_DE', shortName: 'DE' },
   languages: [],
   sender_email_address: '',
   loading: false,
