@@ -1,4 +1,5 @@
 # Stage 1: Build the Angular application
+# UC-002 BR-003: Node.js is the newest LTS version the target Angular version supports (.nvmrc).
 FROM node:26-alpine AS build
 
 # Set working directory
