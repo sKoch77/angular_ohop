@@ -18,8 +18,8 @@ import { RaceCreateComponent } from './race-create.component';
 
 describe('RaceCreateComponent', () => {
   const configuration: ConfigurationState = {
-    selectedLanguage: { id: 'de_DE' },
-    languages: [{ id: 'de_DE' }],
+    selectedLanguage: { id: 'de_DE', shortName: 'DE' },
+    languages: [{ id: 'de_DE', shortName: 'DE' }],
     sender_email_address: 'info@ohop.de, verein@ohop.de',
     loading: false,
   };

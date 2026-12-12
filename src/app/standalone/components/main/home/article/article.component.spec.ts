@@ -27,7 +27,7 @@ describe('ArticleComponent', () => {
   beforeAll(() => registerLocaleData(localeDe));
 
   beforeEach(async () => {
-    selectedLanguage$ = new BehaviorSubject<Language>({ id: 'de_DE' });
+    selectedLanguage$ = new BehaviorSubject<Language>({ id: 'de_DE', shortName: 'DE' });
     const accountFacade = jasmine.createSpyObj<AccountFacade>('AccountFacade', ['getSelectedLanguage']);
     accountFacade.getSelectedLanguage.and.returnValue(selectedLanguage$.asObservable());
 
@@ -70,7 +70,7 @@ describe('ArticleComponent', () => {
     });
 
     it('should show the english headline and description for the english language', () => {
-      selectedLanguage$.next({ id: 'en_US' });
+      selectedLanguage$.next({ id: 'en_US', shortName: 'EN' });
       const element = render();
 
       expect(element.querySelector('h4')?.textContent).toBe('Registration open');
@@ -80,7 +80,7 @@ describe('ArticleComponent', () => {
     it('should follow language changes', () => {
       const element = render();
 
-      selectedLanguage$.next({ id: 'en_US' });
+      selectedLanguage$.next({ id: 'en_US', shortName: 'EN' });
       fixture.detectChanges();
 
       expect(description(element)).toBe('Register now');
