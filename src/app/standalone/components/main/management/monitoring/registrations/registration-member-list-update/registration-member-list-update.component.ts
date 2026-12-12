@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Input, OnInit, Output, TemplateRef } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -14,14 +13,7 @@ import { PageSectionTitleComponent } from '../../../../../general/page-section/p
   selector: 'app-registration-member-list-update',
   templateUrl: './registration-member-list-update.component.html',
   styleUrls: ['./registration-member-list-update.component.scss'],
-  imports: [
-    ConfirmDialogComponent,
-    CommonModule,
-    PageSectionTitleComponent,
-    ReactiveFormsModule,
-    FormlyModule,
-    TranslateModule,
-  ],
+  imports: [ConfirmDialogComponent, PageSectionTitleComponent, ReactiveFormsModule, FormlyModule, TranslateModule],
 })
 export class RegistrationMemberListUpdateComponent implements OnInit {
   @Input() currentRaceRegistration!: RaceRegistration;

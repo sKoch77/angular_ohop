@@ -2,7 +2,7 @@ import { AnimationEvent } from '@angular/animations';
 import { ChangeDetectionStrategy, Component, OnInit, TemplateRef } from '@angular/core';
 
 import { CookiesService } from '../../../../services/cookies/cookies.service';
-import { CommonModule } from '@angular/common';
+
 import { TranslateModule } from '@ngx-translate/core';
 import bottomOutAnimation from '../../../../core/animations/bottom-out.animation';
 import { CookieConsentSettings } from '../../../../models/cookies/cookies.model';
@@ -16,7 +16,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
   selector: 'app-cookies-banner',
   templateUrl: './cookies-banner.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule, TranslateModule, CookiesModalComponent],
+  imports: [TranslateModule, CookiesModalComponent],
   animations: [bottomOutAnimation()],
 })
 export class CookiesBannerComponent implements OnInit {

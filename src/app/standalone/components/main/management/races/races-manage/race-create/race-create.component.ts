@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { Component, DestroyRef, EventEmitter, inject, OnInit, Output, TemplateRef } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
@@ -27,7 +26,6 @@ const sameEntries = (previous: string[], current: string[]): boolean =>
   templateUrl: './race-create.component.html',
   styleUrls: ['./race-create.component.scss'],
   imports: [
-    CommonModule,
     ReactiveFormsModule,
     FormlyModule,
     TranslateModule,

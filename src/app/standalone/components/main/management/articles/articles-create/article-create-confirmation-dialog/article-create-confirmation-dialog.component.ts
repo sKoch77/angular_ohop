@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { Component, Input } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
@@ -7,7 +6,7 @@ import { TranslateModule } from '@ngx-translate/core';
   selector: 'app-article-create-confirmation-dialog',
   templateUrl: './article-create-confirmation-dialog.component.html',
   styleUrls: ['./article-create-confirmation-dialog.component.scss'],
-  imports: [CommonModule, TranslateModule],
+  imports: [TranslateModule],
 })
 export class ArticleCreateConfirmationDialogComponent {
   @Input({ required: true }) formGroup!: FormGroup;

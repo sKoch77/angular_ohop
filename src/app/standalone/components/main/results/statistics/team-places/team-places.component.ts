@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { Component, Input, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
@@ -10,7 +9,7 @@ import { Team } from '../../../../../../models/teams/teams.model';
 @Component({
   selector: 'app-team-places',
   templateUrl: './team-places.component.html',
-  imports: [CommonModule, FormsModule, NgxChartsModule, TranslateModule],
+  imports: [FormsModule, NgxChartsModule, TranslateModule],
 })
 export class TeamPlacesComponent implements OnInit {
   @Input() teamStatistics!: TeamStatistics[];

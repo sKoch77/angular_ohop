@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
@@ -14,7 +13,6 @@ import { AccommodationsListComponent } from './accommodations-manage/accommodati
   templateUrl: './accommodations-management.component.html',
   styleUrls: ['./accommodations-management.component.scss'],
   imports: [
-    CommonModule,
     TranslateModule,
     AccommodationsCreateComponent,
     AccommodationsListComponent,

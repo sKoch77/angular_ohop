@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
@@ -12,7 +11,7 @@ import { UserListComponent } from './user-list/user-list.component';
   selector: 'app-users-management',
   templateUrl: './users-management.component.html',
   styleUrls: ['./users-management.component.scss'],
-  imports: [CommonModule, TranslateModule, UserListComponent, PageHeaderComponent, PageSectionComponent],
+  imports: [TranslateModule, UserListComponent, PageHeaderComponent, PageSectionComponent],
 })
 export class UsersManagementComponent implements OnInit {
   users$!: Observable<KeycloakUser[]>;

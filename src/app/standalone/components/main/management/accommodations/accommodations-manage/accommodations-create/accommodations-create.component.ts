@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { Component, DestroyRef, EventEmitter, inject, OnInit, Output, TemplateRef } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
@@ -19,7 +18,6 @@ import { AccommodationsConfirmationDialogComponent } from '../accommodations-con
   styleUrls: ['./accommodations-create.component.scss'],
   imports: [
     ConfirmDialogComponent,
-    CommonModule,
     ReactiveFormsModule,
     FormlyModule,
     TranslateModule,

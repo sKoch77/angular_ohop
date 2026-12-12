@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { Component, ElementRef, EventEmitter, HostListener, Input, OnInit, Output } from '@angular/core';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { RaceRegistrationStatus } from '../../../../../../../../models/race-registrations/race-registrations.model';
@@ -7,7 +6,7 @@ import { RaceRegistrationStatus } from '../../../../../../../../models/race-regi
   selector: 'app-status-select-box',
   styleUrls: ['./status-select-box.component.scss'],
   templateUrl: './status-select-box.component.html',
-  imports: [CommonModule, TranslateModule],
+  imports: [TranslateModule],
 })
 export class StatusSelectBoxComponent implements OnInit {
   @Input() currentStatus!: RaceRegistrationStatus;

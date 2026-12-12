@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
@@ -13,14 +12,7 @@ import { TeamListComponent } from './teams-manage/team-list/team-list.component'
   selector: 'app-teams-management',
   templateUrl: './teams-management.component.html',
   styleUrls: ['./teams-management.component.scss'],
-  imports: [
-    CommonModule,
-    TranslateModule,
-    TeamListComponent,
-    TeamCreateComponent,
-    PageHeaderComponent,
-    PageSectionComponent,
-  ],
+  imports: [TranslateModule, TeamListComponent, TeamCreateComponent, PageHeaderComponent, PageSectionComponent],
 })
 export class TeamsManagementComponent implements OnInit {
   teams$!: Observable<Team[]>;

@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { Component, DestroyRef, inject, Input, OnInit } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { NgxChartsModule } from '@swimlane/ngx-charts';
@@ -10,7 +9,7 @@ import { Team } from '../../../../../../models/teams/teams.model';
 @Component({
   selector: 'app-statistics-most-participations',
   templateUrl: './most-participations.component.html',
-  imports: [CommonModule, NgxChartsModule, TranslateModule],
+  imports: [NgxChartsModule, TranslateModule],
 })
 export class MostParticipationsComponent implements OnInit {
   @Input() statistics$!: Observable<TeamStatistics[]>;

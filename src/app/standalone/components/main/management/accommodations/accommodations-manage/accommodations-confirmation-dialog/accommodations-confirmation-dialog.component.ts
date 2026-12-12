@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { Component, Input } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
@@ -7,7 +6,7 @@ import { TranslateModule } from '@ngx-translate/core';
   selector: 'app-accommodations-confirmation-dialog',
   templateUrl: './accommodations-confirmation-dialog.component.html',
   styleUrls: ['./accommodations-confirmation-dialog.component.scss'],
-  imports: [CommonModule, TranslateModule],
+  imports: [TranslateModule],
 })
 export class AccommodationsConfirmationDialogComponent {
   @Input({ required: true }) formGroup!: FormGroup;

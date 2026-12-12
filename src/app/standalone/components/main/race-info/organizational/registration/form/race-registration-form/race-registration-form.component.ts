@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Input, Output, TemplateRef } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -13,14 +12,7 @@ import { PageSectionTitleComponent } from '../../../../../../general/page-sectio
   selector: 'app-race-registration-form',
   templateUrl: './race-registration-form.component.html',
   styleUrls: ['./race-registration-form.component.scss'],
-  imports: [
-    ConfirmDialogComponent,
-    CommonModule,
-    PageSectionTitleComponent,
-    ReactiveFormsModule,
-    FormlyModule,
-    TranslateModule,
-  ],
+  imports: [ConfirmDialogComponent, PageSectionTitleComponent, ReactiveFormsModule, FormlyModule, TranslateModule],
 })
 export class RaceRegistrationFormComponent {
   @Input({ required: true }) userId!: string | undefined;

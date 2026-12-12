@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
@@ -13,14 +12,7 @@ import { ArticlesListComponent } from './articles-list/articles-list.component';
   selector: 'app-articles-management',
   templateUrl: './articles-management.component.html',
   styleUrls: ['./articles-management.component.scss'],
-  imports: [
-    CommonModule,
-    TranslateModule,
-    ArticlesCreateComponent,
-    ArticlesListComponent,
-    PageHeaderComponent,
-    PageSectionComponent,
-  ],
+  imports: [TranslateModule, ArticlesCreateComponent, ArticlesListComponent, PageHeaderComponent, PageSectionComponent],
 })
 export class ArticlesManagementComponent implements OnInit {
   articles$!: Observable<Articles[]>;

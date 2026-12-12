@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { Component, ElementRef, EventEmitter, HostListener, Input, OnInit, Output } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { Team } from '../../../../../../../../models/teams/teams.model';
@@ -7,7 +6,7 @@ import { Team } from '../../../../../../../../models/teams/teams.model';
   selector: 'app-add-team-select-box',
   styleUrls: ['./add-team-select-box.component.scss'],
   templateUrl: './add-team-select-box.component.html',
-  imports: [CommonModule, TranslateModule],
+  imports: [TranslateModule],
 })
 export class AddTeamSelectBoxComponent implements OnInit {
   @Input({ required: true }) teams!: Team[];

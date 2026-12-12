@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Input, OnInit, Output, TemplateRef } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -14,14 +13,7 @@ import { PageSectionTitleComponent } from '../../../../../../general/page-sectio
   selector: 'app-team-members-form',
   styleUrls: ['./team-members-form.component.scss'],
   templateUrl: './team-members-form.component.html',
-  imports: [
-    ConfirmDialogComponent,
-    CommonModule,
-    PageSectionTitleComponent,
-    ReactiveFormsModule,
-    FormlyModule,
-    TranslateModule,
-  ],
+  imports: [ConfirmDialogComponent, PageSectionTitleComponent, ReactiveFormsModule, FormlyModule, TranslateModule],
 })
 export class TeamMembersFormComponent implements OnInit {
   @Input() currentRaceRegistration!: RaceRegistration;

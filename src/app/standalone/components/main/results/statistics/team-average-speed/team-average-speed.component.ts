@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
@@ -10,7 +9,7 @@ import { Team } from '../../../../../../models/teams/teams.model';
 @Component({
   selector: 'app-team-average-speed',
   templateUrl: './team-average-speed.component.html',
-  imports: [CommonModule, FormsModule, NgxChartsModule, TranslateModule],
+  imports: [FormsModule, NgxChartsModule, TranslateModule],
 })
 export class TeamAverageSpeedComponent implements OnInit, OnChanges {
   @Input() teamStatistics!: TeamStatistics[];

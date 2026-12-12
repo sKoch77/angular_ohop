@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FieldWrapper } from '@ngx-formly/core';
 import { TranslateModule } from '@ngx-translate/core';
@@ -14,7 +13,7 @@ import { ValidationMessageComponent } from '../../validation-message/validation-
 @Component({
   selector: 'app-validation-wrapper',
   templateUrl: './validation-wrapper.component.html',
-  imports: [CommonModule, TranslateModule, ValidationMessageComponent],
+  imports: [TranslateModule, ValidationMessageComponent],
   changeDetection: ChangeDetectionStrategy.Default,
 })
 export class ValidationWrapperComponent extends FieldWrapper {}

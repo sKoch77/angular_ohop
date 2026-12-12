@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, inject, Input, OnInit, Output, TemplateRef } from '@angular/core';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { RaceObject } from '../../../../../../../models/races/races.interface';
@@ -17,7 +16,6 @@ import { RaceConfirmationDialogComponent } from '../race-confirmation-dialog/rac
   templateUrl: './race-publish.component.html',
   styleUrls: ['./race-publish.component.scss'],
   imports: [
-    CommonModule,
     ReactiveFormsModule,
     FormlyModule,
     TranslateModule,

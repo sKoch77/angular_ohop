@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { Component, DestroyRef, inject, Input, OnInit } from '@angular/core';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { NgxChartsModule } from '@swimlane/ngx-charts';
@@ -9,7 +8,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 @Component({
   selector: 'app-statistics-average-speed',
   templateUrl: './average-speed.component.html',
-  imports: [CommonModule, NgxChartsModule, TranslateModule],
+  imports: [NgxChartsModule, TranslateModule],
 })
 export class AverageSpeedComponent implements OnInit {
   @Input() statistics$!: Observable<RaceStatistics[]>;

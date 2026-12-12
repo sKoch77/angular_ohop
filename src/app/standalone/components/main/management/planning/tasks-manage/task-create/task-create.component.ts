@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, inject, Input, OnInit, Output } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
@@ -10,7 +9,7 @@ import { TasksModel } from '../../../../../../../models/formly/tasks/tasks-forml
   selector: 'app-task-create',
   templateUrl: './task-create.component.html',
   styleUrls: ['./task-create.component.scss'],
-  imports: [CommonModule, ReactiveFormsModule, FormlyModule, TranslateModule],
+  imports: [ReactiveFormsModule, FormlyModule, TranslateModule],
 })
 export class TaskCreateComponent implements OnInit {
   @Input() projectId!: string;

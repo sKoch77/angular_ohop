@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { Component, DestroyRef, EventEmitter, Input, OnInit, Output, TemplateRef } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
@@ -19,7 +18,6 @@ import { UserRoleUpdateFormlyModel } from './user-role-update-form/user-role-upd
   templateUrl: './user-role-update.component.html',
   styleUrls: ['./user-role-update.component.scss'],
   imports: [
-    CommonModule,
     ReactiveFormsModule,
     FormlyModule,
     TranslateModule,

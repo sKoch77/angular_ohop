@@ -43,9 +43,9 @@
               <ngb-highlight [result]="user.email" [term]="filter.value" />
             </td>
             <td>
-              <span *ngFor="let role of user.roles"
-                ><ngb-highlight [result]="role.name" [term]="filter.value" />&nbsp;</span
-              >
+              @for (role of user.roles; track role) {
+                <span><ngb-highlight [result]="role.name" [term]="filter.value" />&nbsp;</span>
+              }
             </td>
             <td>
               <button

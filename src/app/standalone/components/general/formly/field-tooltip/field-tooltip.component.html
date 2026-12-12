@@ -1,4 +1,4 @@
-<ng-container *ngIf="tooltipInfo">
+@if (tooltipInfo) {
   <ng-template #popover>
     <span [innerHTML]="tooltipInfo.text | translate"></span>
   </ng-template>
@@ -11,4 +11,4 @@
     >{{ tooltipInfo.link | translate }}
     <i class="bi bi-info-circle ps-1 pe-1" [ngClass]="tooltipInfo.iconSize" style="vertical-align: top"></i>
   </a>
-</ng-container>
+}

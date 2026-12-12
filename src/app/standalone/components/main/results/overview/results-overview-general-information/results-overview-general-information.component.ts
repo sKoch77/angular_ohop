@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { Component, DestroyRef, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { TranslateModule } from '@ngx-translate/core';
@@ -15,7 +14,7 @@ import { ResultsOverviewSelectBoxComponent } from './results-overview-select-box
   selector: 'app-results-overview-general-information',
   styleUrls: ['./results-overview-general-information.component.scss'],
   templateUrl: './results-overview-general-information.component.html',
-  imports: [CommonModule, TranslateModule, PageSectionTitleComponent, ResultsOverviewSelectBoxComponent],
+  imports: [TranslateModule, PageSectionTitleComponent, ResultsOverviewSelectBoxComponent],
 })
 export class ResultsOverviewGeneralInformationComponent implements OnInit {
   @Input({ required: true }) results!: Result[] | null;

@@ -1,11 +1,11 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-rules',
   styleUrls: ['./rules.component.scss'],
   templateUrl: './rules.component.html',
-  imports: [CommonModule, TranslateModule],
+  imports: [TranslateModule],
 })
 export class RulesComponent {}

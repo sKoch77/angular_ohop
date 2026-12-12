@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { Component, DestroyRef, EventEmitter, Input, OnInit, Output, TemplateRef } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -15,13 +14,7 @@ import { AddTeamSelectBoxComponent } from './add-team-select-box/add-team-select
   selector: 'app-registration-team-switch',
   templateUrl: './registration-team-switch.component.html',
   styleUrls: ['./registration-team-switch.component.scss'],
-  imports: [
-    CommonModule,
-    TranslateModule,
-    AddTeamSelectBoxComponent,
-    PageSectionTitleComponent,
-    ConfirmDialogComponent,
-  ],
+  imports: [TranslateModule, AddTeamSelectBoxComponent, PageSectionTitleComponent, ConfirmDialogComponent],
 })
 export class RegistrationTeamSwitchComponent implements OnInit {
   @Input({ required: true }) registration!: RaceRegistration;

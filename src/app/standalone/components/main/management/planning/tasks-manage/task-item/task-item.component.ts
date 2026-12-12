@@ -1,5 +1,5 @@
 import { CdkDrag } from '@angular/cdk/drag-drop';
-import { CommonModule } from '@angular/common';
+
 import { Component, Input, TemplateRef } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateModule } from '@ngx-translate/core';
@@ -12,7 +12,7 @@ import { TaskUpdateComponent } from '../task-update/task-update.component';
   selector: 'app-task-item',
   templateUrl: './task-item.component.html',
   styleUrls: ['./task-item.component.scss'],
-  imports: [CdkDrag, CommonModule, TranslateModule, ConfirmDialogComponent, TaskUpdateComponent],
+  imports: [CdkDrag, TranslateModule, ConfirmDialogComponent, TaskUpdateComponent],
 })
 export class TaskItemComponent {
   @Input() task!: Task;

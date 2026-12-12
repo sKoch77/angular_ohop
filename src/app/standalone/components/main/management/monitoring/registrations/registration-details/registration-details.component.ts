@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { Component, Input } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import {
@@ -10,7 +9,7 @@ import {
   selector: 'app-registration-details',
   templateUrl: './registration-details.component.html',
   styleUrls: ['./registration-details.component.scss'],
-  imports: [CommonModule, TranslateModule],
+  imports: [TranslateModule],
 })
 export class RegistrationDetailsComponent {
   @Input({ required: true }) registration!: RaceRegistration;

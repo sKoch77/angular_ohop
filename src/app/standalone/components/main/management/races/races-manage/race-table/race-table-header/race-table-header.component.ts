@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { Component, Input } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { Race } from '../../../../../../../../models/races/races.model';
@@ -7,7 +6,7 @@ import { Race } from '../../../../../../../../models/races/races.model';
   selector: 'app-race-table-header',
   templateUrl: './race-table-header.component.html',
   styleUrls: ['./race-table-header.component.scss'],
-  imports: [CommonModule, TranslateModule],
+  imports: [TranslateModule],
 })
 export class RaceTableHeaderComponent {
   @Input() currentRace!: Race;

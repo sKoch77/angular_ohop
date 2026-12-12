@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { RaceRegistrationCompleteness } from '../../../../../../../utils/race-registration.completeness.checker';
@@ -7,7 +6,7 @@ import { RaceRegistrationCompleteness } from '../../../../../../../utils/race-re
   selector: 'app-race-registration-info',
   templateUrl: './race-registration-info.component.html',
   styleUrls: ['./race-registration-info.component.scss'],
-  imports: [CommonModule, TranslateModule],
+  imports: [TranslateModule],
 })
 export class RaceRegistrationInfoComponent implements OnChanges {
   @Input() completenessStatus!: RaceRegistrationCompleteness;

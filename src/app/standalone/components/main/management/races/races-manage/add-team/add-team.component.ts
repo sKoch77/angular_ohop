@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { Component, DestroyRef, EventEmitter, Input, OnInit, Output, TemplateRef } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -16,13 +15,7 @@ import { AddTeamSelectBoxComponent } from './add-team-select-box/add-team-select
   selector: 'app-add-team',
   templateUrl: './add-team.component.html',
   styleUrls: ['./add-team.component.scss'],
-  imports: [
-    CommonModule,
-    TranslateModule,
-    ConfirmDialogComponent,
-    PageSectionTitleComponent,
-    AddTeamSelectBoxComponent,
-  ],
+  imports: [TranslateModule, ConfirmDialogComponent, PageSectionTitleComponent, AddTeamSelectBoxComponent],
 })
 export class AddTeamComponent implements OnInit {
   @Input() currentRace!: RaceObject;

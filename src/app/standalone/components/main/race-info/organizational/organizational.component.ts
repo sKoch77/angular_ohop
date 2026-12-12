@@ -7,7 +7,7 @@ import { TenderComponent } from './tender/tender.component';
 import { JourneyComponent } from './journey/journey.component';
 import { RaceRegistrationComponent } from './registration/race-registration.component';
 import { RacesFacade } from '../../../../../core/facades/races.facade';
-import { CommonModule } from '@angular/common';
+
 import { TeamsFacade } from '../../../../../core/facades/teams.facade';
 import { PageHeaderComponent } from '../../../general/page-header/page-header.component';
 import { PageSectionComponent } from '../../../general/page-section/page-section.component';
@@ -17,7 +17,6 @@ import { PageSectionComponent } from '../../../general/page-section/page-section
   styleUrls: ['./organizational.component.scss'],
   templateUrl: './organizational.component.html',
   imports: [
-    CommonModule,
     TranslateModule,
     JourneyComponent,
     RaceRegistrationComponent,

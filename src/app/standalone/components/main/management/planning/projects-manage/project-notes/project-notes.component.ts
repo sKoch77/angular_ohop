@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { Component, DestroyRef, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ProjectsFacade } from '../../../../../../../core/facades/projects.facade';
@@ -10,7 +9,7 @@ import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
 @Component({
   selector: 'app-project-notes',
   templateUrl: './project-notes.component.html',
-  imports: [CommonModule, TranslateModule, ReactiveFormsModule, FormlyModule],
+  imports: [TranslateModule, ReactiveFormsModule, FormlyModule],
 })
 export class ProjectNotesComponent implements OnInit {
   @Input() projectId!: string;

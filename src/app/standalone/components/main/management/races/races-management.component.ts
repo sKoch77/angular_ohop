@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { Component, DestroyRef, inject, OnInit, TemplateRef } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -23,7 +22,6 @@ import { RaceUpdateComponent } from './races-manage/race-update/race-update.comp
   templateUrl: './races-management.component.html',
   styleUrls: ['./races-management.component.scss'],
   imports: [
-    CommonModule,
     TranslateModule,
     AddTeamComponent,
     RaceCreateComponent,

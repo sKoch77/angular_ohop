@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Output, TemplateRef } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -13,14 +12,7 @@ import { PageSectionTitleComponent } from '../../../../../general/page-section/p
   selector: 'app-project-create',
   templateUrl: './project-create.component.html',
   styleUrls: ['./project-create.component.scss'],
-  imports: [
-    ConfirmDialogComponent,
-    CommonModule,
-    ReactiveFormsModule,
-    FormlyModule,
-    TranslateModule,
-    PageSectionTitleComponent,
-  ],
+  imports: [ConfirmDialogComponent, ReactiveFormsModule, FormlyModule, TranslateModule, PageSectionTitleComponent],
 })
 export class ProjectCreateComponent {
   @Output() terminated = new EventEmitter<boolean>();

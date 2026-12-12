@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
@@ -20,7 +19,6 @@ import { RegistrationsMonitoringComponent } from './registrations/registrations-
   templateUrl: './monitoring.component.html',
   styleUrls: ['./monitoring.component.scss'],
   imports: [
-    CommonModule,
     TranslateModule,
     ChatsMonitoringComponent,
     RegistrationCreateComponent,
