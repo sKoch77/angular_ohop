@@ -1,11 +1,14 @@
 import { Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
-import { EMPTY, filter, iif, map, mergeMap, of, switchMap, withLatestFrom } from 'rxjs';
+import { Store } from '@ngrx/store';
+import { EMPTY, filter, iif, map, mergeMap, of, switchMap, tap, withLatestFrom } from 'rxjs';
 import { TeamsFacade } from '../../../core/facades/teams.facade';
 import { Team } from '../../../models/teams/teams.model';
 import { ConfigurationService } from '../../../services/configurations/configurations.services';
+import { CookiesService } from '../../../services/cookies/cookies.service';
 import { ImagesService } from '../../../services/images/images.services';
 import { KeycloakService } from '../../../services/keycloak/keycloak.service';
+import { LanguageService } from '../../../services/language/language.service';
 import { RacesService } from '../../../services/races/races.services';
 import { mapErrorToAction } from '../../../utils/operators';
 import {
@@ -26,6 +29,7 @@ import {
   registerTeam,
   registerTeamFail,
   registerTeamSuccessful,
+  setLanguage,
   ssoLogin,
   updateRaceRegistration,
   updateRaceRegistrationFail,
@@ -37,6 +41,8 @@ import {
 import { successMessage } from '../messages';
 import { addTeamToRace, removeTeamFromCurrentRace } from '../races';
 import { createTeam } from '../team/team.actions';
+import { CoreState } from './core.reducer';
+import { getSelectedLanguage } from './core.selectors';
 
 @Injectable()
 export class CoreEffects {
@@ -46,16 +52,43 @@ export class CoreEffects {
     private configurationService: ConfigurationService,
     private authenticationService: KeycloakService,
     private imagesService: ImagesService,
-    private teamsFacade: TeamsFacade
+    private teamsFacade: TeamsFacade,
+    private languageService: LanguageService,
+    private cookiesService: CookiesService,
+    private store: Store<{ core: CoreState }>
   ) {}
 
   loadConfigurations$ = createEffect(() =>
     this.actions$.pipe(
       ofType(loadConfigurations),
       switchMap(() =>
-        this.configurationService.getConfigurations().pipe(map(config => loadConfigurationsSuccessful({ config })))
+        this.configurationService.getConfigurations().pipe(
+          map(config =>
+            loadConfigurationsSuccessful({
+              config: { ...config, selectedLanguage: this.languageService.resolveInitialLanguage(config) },
+            })
+          )
+        )
       )
     )
+  );
+
+  saveLanguage$ = createEffect(
+    () =>
+      this.actions$.pipe(
+        ofType(setLanguage),
+        tap(action => this.languageService.saveLanguageChoice(action.payload.language))
+      ),
+    { dispatch: false }
+  );
+
+  keepLanguageOnConsentRevocation$ = createEffect(
+    () =>
+      this.cookiesService.functionalConsentRevoked$.pipe(
+        withLatestFrom(this.store.select(getSelectedLanguage)),
+        tap(([, language]) => this.languageService.keepLanguageForTab(language))
+      ),
+    { dispatch: false }
   );
 
   loginSSO$ = createEffect(
