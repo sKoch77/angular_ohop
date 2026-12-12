@@ -1,4 +1,4 @@
-import { ApplicationRef } from '@angular/core';
+import { ApplicationRef, NgZone } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
@@ -40,7 +40,7 @@ describe('PicturesComponent', () => {
 
   function clickImage(index: number): void {
     fixture.debugElement.query(By.css('gallery')).triggerEventHandler('itemClick', index);
-    TestBed.inject(ApplicationRef).tick();
+    TestBed.inject(NgZone).run(() => TestBed.inject(ApplicationRef).tick());
   }
 
   function largeImage(): HTMLImageElement | null {
