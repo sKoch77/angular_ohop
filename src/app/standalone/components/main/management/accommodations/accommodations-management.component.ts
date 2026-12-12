@@ -11,7 +11,6 @@ import { AccommodationsListComponent } from './accommodations-manage/accommodati
 
 @Component({
   selector: 'app-accommodations-management',
-  standalone: true,
   templateUrl: './accommodations-management.component.html',
   styleUrls: ['./accommodations-management.component.scss'],
   imports: [

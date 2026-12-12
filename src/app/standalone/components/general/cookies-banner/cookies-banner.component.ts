@@ -16,7 +16,6 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
   selector: 'app-cookies-banner',
   templateUrl: './cookies-banner.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
   imports: [CommonModule, TranslateModule, CookiesModalComponent],
   animations: [bottomOutAnimation()],
 })

@@ -24,7 +24,6 @@ import { TeamConfirmationDialogComponent } from '../team-confirmation-dialog/tea
   selector: 'app-update-team',
   templateUrl: './team-update.component.html',
   styleUrls: ['./team-update.component.scss'],
-  standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     CommonModule,

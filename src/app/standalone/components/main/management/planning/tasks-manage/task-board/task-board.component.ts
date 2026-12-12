@@ -14,7 +14,6 @@ import { TaskItemComponent } from '../task-item/task-item.component';
 
 @Component({
   selector: 'app-task-board',
-  standalone: true,
   templateUrl: './task-board.component.html',
   styleUrls: ['./task-board.component.scss'],
   imports: [CdkDropList, CommonModule, TranslateModule, TaskCreateComponent, TaskItemComponent, ProjectNotesComponent],

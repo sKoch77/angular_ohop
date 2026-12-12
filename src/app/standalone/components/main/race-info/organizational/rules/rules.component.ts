@@ -4,10 +4,8 @@ import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-rules',
-  standalone: true,
   styleUrls: ['./rules.component.scss'],
   templateUrl: './rules.component.html',
   imports: [CommonModule, TranslateModule],
 })
-export class RulesComponent {
-}
+export class RulesComponent {}

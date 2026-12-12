@@ -15,7 +15,6 @@ import { TaskBoardComponent } from './tasks-manage/task-board/task-board.compone
 
 @Component({
   selector: 'app-planning-management',
-  standalone: true,
   templateUrl: './planning-management.component.html',
   styleUrls: ['./planning-management.component.scss'],
   imports: [

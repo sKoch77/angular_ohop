@@ -13,7 +13,6 @@ import { AddTeamSelectBoxComponent } from './add-team-select-box/add-team-select
 
 @Component({
   selector: 'app-registration-team-switch',
-  standalone: true,
   templateUrl: './registration-team-switch.component.html',
   styleUrls: ['./registration-team-switch.component.scss'],
   imports: [

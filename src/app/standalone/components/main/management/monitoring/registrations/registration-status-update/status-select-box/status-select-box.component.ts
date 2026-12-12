@@ -5,7 +5,6 @@ import { RaceRegistrationStatus } from '../../../../../../../../models/race-regi
 
 @Component({
   selector: 'app-status-select-box',
-  standalone: true,
   styleUrls: ['./status-select-box.component.scss'],
   templateUrl: './status-select-box.component.html',
   imports: [CommonModule, TranslateModule],

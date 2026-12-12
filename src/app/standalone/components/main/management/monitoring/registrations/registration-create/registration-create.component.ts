@@ -14,7 +14,6 @@ import { RegistrationCreateConfirmationDialogComponent } from './registration-cr
 
 @Component({
   selector: 'app-registration-create',
-  standalone: true,
   templateUrl: './registration-create.component.html',
   styleUrls: ['./registration-create.component.scss'],
   imports: [

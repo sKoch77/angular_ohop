@@ -11,7 +11,6 @@ import { UserRoleUpdateComponent } from '../user-role-update/user-role-update.co
 
 @Component({
   selector: 'app-user-list',
-  standalone: true,
   templateUrl: './user-list.component.html',
   styleUrls: ['./user-list.component.scss'],
   imports: [

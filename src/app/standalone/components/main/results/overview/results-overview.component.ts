@@ -19,7 +19,6 @@ import { ResultsOverviewTableComponent } from './results-overview-table/results-
 
 @Component({
   selector: 'app-race-results',
-  standalone: true,
   templateUrl: './results-overview.component.html',
   imports: [
     CommonModule,

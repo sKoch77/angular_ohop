@@ -5,7 +5,6 @@ import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-article-create-confirmation-dialog',
-  standalone: true,
   templateUrl: './article-create-confirmation-dialog.component.html',
   styleUrls: ['./article-create-confirmation-dialog.component.scss'],
   imports: [CommonModule, TranslateModule],

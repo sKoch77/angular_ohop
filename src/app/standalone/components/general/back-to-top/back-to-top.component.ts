@@ -5,7 +5,6 @@ import { TranslateModule } from '@ngx-translate/core';
 @Component({
   selector: 'app-back-to-top',
   templateUrl: './back-to-top.component.html',
-  standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CommonModule, TranslateModule],
 })

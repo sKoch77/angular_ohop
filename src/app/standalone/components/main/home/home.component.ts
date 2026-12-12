@@ -14,7 +14,6 @@ import { TeamsFacade } from '../../../../core/facades/teams.facade';
 
 @Component({
   selector: 'app-home',
-  standalone: true,
   styleUrls: ['./home.component.scss'],
   templateUrl: './home.component.html',
   imports: [CommonModule, RouterLink, TranslateModule, ArticleListComponent, HomeRegistrationComponent],

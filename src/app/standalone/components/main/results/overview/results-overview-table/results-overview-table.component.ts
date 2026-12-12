@@ -5,7 +5,6 @@ import { Result } from '../../../../../../models/results/results.model';
 
 @Component({
   selector: 'app-results-overview-table',
-  standalone: true,
   styleUrls: ['./results-overview-table.component.scss'],
   templateUrl: './results-overview-table.component.html',
   imports: [CommonModule, TranslateModule],

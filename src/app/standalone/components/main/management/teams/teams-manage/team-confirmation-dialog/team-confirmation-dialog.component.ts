@@ -7,7 +7,6 @@ import { TranslateModule } from '@ngx-translate/core';
   selector: 'app-team-confirmation-dialog',
   templateUrl: './team-confirmation-dialog.component.html',
   styleUrls: ['./team-confirmation-dialog.component.scss'],
-  standalone: true,
   imports: [CommonModule, TranslateModule],
 })
 export class TeamConfirmationDialogComponent {

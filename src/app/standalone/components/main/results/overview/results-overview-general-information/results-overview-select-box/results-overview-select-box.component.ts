@@ -5,7 +5,6 @@ import { Race } from '../../../../../../../models/races/races.model';
 
 @Component({
   selector: 'app-results-overview-select-box',
-  standalone: true,
   styleUrls: ['./results-overview-select-box.component.scss'],
   templateUrl: './results-overview-select-box.component.html',
   imports: [CommonModule, TranslateModule],

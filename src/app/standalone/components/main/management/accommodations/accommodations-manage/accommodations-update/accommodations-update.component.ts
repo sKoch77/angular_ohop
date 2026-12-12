@@ -28,7 +28,6 @@ import { AccommodationsConfirmationDialogComponent } from '../accommodations-con
   selector: 'app-update-accommodations',
   templateUrl: './accommodations-update.component.html',
   styleUrls: ['./accommodations-update.component.scss'],
-  standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     CommonModule,

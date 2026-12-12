@@ -12,7 +12,6 @@ import { TeamsStartingLineupComponent } from './teams-starting-lineup/teams-star
 
 @Component({
   selector: 'app-teams',
-  standalone: true,
   templateUrl: './teams.component.html',
   styleUrls: ['./teams.component.scss'],
   imports: [CommonModule, TranslateModule, TeamsStartingLineupComponent, PageHeaderComponent, PageSectionComponent],

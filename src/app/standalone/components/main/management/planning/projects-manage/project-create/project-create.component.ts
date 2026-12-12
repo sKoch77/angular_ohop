@@ -11,7 +11,6 @@ import { PageSectionTitleComponent } from '../../../../../general/page-section/p
 
 @Component({
   selector: 'app-project-create',
-  standalone: true,
   templateUrl: './project-create.component.html',
   styleUrls: ['./project-create.component.scss'],
   imports: [

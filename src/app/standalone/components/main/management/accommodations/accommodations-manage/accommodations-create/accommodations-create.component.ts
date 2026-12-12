@@ -15,7 +15,6 @@ import { AccommodationsConfirmationDialogComponent } from '../accommodations-con
 
 @Component({
   selector: 'app-accommodations-create',
-  standalone: true,
   templateUrl: './accommodations-create.component.html',
   styleUrls: ['./accommodations-create.component.scss'],
   imports: [

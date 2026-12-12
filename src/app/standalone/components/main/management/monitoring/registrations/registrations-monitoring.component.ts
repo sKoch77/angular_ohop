@@ -16,7 +16,6 @@ import { RegistrationTeamSwitchComponent } from './registration-team-switch/regi
 
 @Component({
   selector: 'app-registrations-monitoring',
-  standalone: true,
   templateUrl: './registrations-monitoring.component.html',
   styleUrls: ['./registrations-monitoring.component.scss'],
   imports: [

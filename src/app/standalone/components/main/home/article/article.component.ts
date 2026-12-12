@@ -9,7 +9,6 @@ import { ImageComponent } from '../../../general/image/image.component';
 
 @Component({
   selector: 'app-article',
-  standalone: true,
   templateUrl: './article.component.html',
   styleUrls: ['./article.component.scss'],
   imports: [CommonModule, TranslateModule, ImageComponent],

@@ -11,7 +11,6 @@ import { PageSectionTitleComponent } from '../../../../../../general/page-sectio
 
 @Component({
   selector: 'app-race-registration-form',
-  standalone: true,
   templateUrl: './race-registration-form.component.html',
   styleUrls: ['./race-registration-form.component.scss'],
   imports: [

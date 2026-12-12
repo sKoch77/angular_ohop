@@ -12,7 +12,6 @@ import { ChatListComponent } from '../chat-list/chat-list.component';
 
 @Component({
   selector: 'app-paddle-market-main',
-  standalone: true,
   templateUrl: './paddle-market-main.component.html',
   imports: [CommonModule, ChatEntryCreateComponent, ChatListComponent, PageHeaderComponent, PageSectionComponent],
 })

@@ -5,7 +5,6 @@ import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-user-role-update-confirmation-dialog',
-  standalone: true,
   templateUrl: './user-role-update-confirmation-dialog.component.html',
   styleUrls: ['./user-role-update-confirmation-dialog.component.scss'],
   imports: [CommonModule, TranslateModule],

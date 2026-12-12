@@ -4,7 +4,6 @@ import { PageSectionTitleComponent } from './page-section-title/page-section-tit
 
 @Component({
   selector: 'app-page-section',
-  standalone: true,
   styleUrls: ['./page-section.component.scss'],
   templateUrl: './page-section.component.html',
   imports: [PageSectionTitleComponent, TranslateModule],

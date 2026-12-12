@@ -9,7 +9,6 @@ import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
 
 @Component({
   selector: 'app-project-notes',
-  standalone: true,
   templateUrl: './project-notes.component.html',
   imports: [CommonModule, TranslateModule, ReactiveFormsModule, FormlyModule],
 })

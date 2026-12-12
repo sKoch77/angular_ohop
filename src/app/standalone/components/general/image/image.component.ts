@@ -6,7 +6,6 @@ import { ConfigurationsFacade } from '../../../../core/facades/configurations.fa
 
 @Component({
   selector: 'app-image',
-  standalone: true,
   templateUrl: './image.component.html',
   imports: [CommonModule, TranslateModule],
 })

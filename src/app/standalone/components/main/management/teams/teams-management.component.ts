@@ -11,7 +11,6 @@ import { TeamListComponent } from './teams-manage/team-list/team-list.component'
 
 @Component({
   selector: 'app-teams-management',
-  standalone: true,
   templateUrl: './teams-management.component.html',
   styleUrls: ['./teams-management.component.scss'],
   imports: [

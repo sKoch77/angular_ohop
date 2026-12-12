@@ -16,7 +16,6 @@ import { RaceConfirmationDialogComponent } from '../race-confirmation-dialog/rac
   selector: 'app-race-publish',
   templateUrl: './race-publish.component.html',
   styleUrls: ['./race-publish.component.scss'],
-  standalone: true,
   imports: [
     CommonModule,
     ReactiveFormsModule,

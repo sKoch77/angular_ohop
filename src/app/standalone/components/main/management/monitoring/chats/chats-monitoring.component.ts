@@ -8,7 +8,6 @@ import { ChatsListComponent } from './chats-list/chats-list.component';
 
 @Component({
   selector: 'app-chats-monitoring',
-  standalone: true,
   templateUrl: './chats-monitoring.component.html',
   imports: [CommonModule, TranslateModule, ChatsListComponent, PageSectionComponent],
 })

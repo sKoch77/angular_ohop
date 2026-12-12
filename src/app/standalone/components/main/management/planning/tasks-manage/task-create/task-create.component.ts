@@ -8,7 +8,6 @@ import { TasksModel } from '../../../../../../../models/formly/tasks/tasks-forml
 
 @Component({
   selector: 'app-task-create',
-  standalone: true,
   templateUrl: './task-create.component.html',
   styleUrls: ['./task-create.component.scss'],
   imports: [CommonModule, ReactiveFormsModule, FormlyModule, TranslateModule],

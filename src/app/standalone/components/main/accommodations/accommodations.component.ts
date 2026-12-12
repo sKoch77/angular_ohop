@@ -9,7 +9,6 @@ import { AccommodationsDetailsComponent } from './accommodations-details/accommo
 
 @Component({
   selector: 'app-accommodations',
-  standalone: true,
   templateUrl: './accommodations.component.html',
   imports: [CommonModule, AccommodationsDetailsComponent, PageHeaderComponent, PageSectionComponent],
 })

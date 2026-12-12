@@ -14,7 +14,6 @@ import { TeamConfirmationDialogComponent } from '../team-confirmation-dialog/tea
   selector: 'app-create-team',
   templateUrl: './team-create.component.html',
   styleUrls: ['./team-create.component.scss'],
-  standalone: true,
   changeDetection: ChangeDetectionStrategy.Default,
   imports: [
     ConfirmDialogComponent,

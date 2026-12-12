@@ -6,14 +6,12 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { HorizontalCheckboxWrapperComponent } from './horizontal-checkbox-wrapper.component';
 
 @Component({
-  standalone: true,
   imports: [ReactiveFormsModule, FormlyModule],
   template: `<input type="checkbox" class="test-checkbox" [formControl]="formControl" [formlyAttributes]="field" />`,
 })
 class TestCheckboxTypeComponent extends FieldType<FieldTypeConfig> {}
 
 @Component({
-  standalone: true,
   imports: [ReactiveFormsModule, FormlyModule],
   template: `<form [formGroup]="form"><formly-form [form]="form" [fields]="fields" [model]="model" /></form>`,
 })

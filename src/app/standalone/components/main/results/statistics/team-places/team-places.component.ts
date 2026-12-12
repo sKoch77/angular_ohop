@@ -10,7 +10,6 @@ import { Team } from '../../../../../../models/teams/teams.model';
 @Component({
   selector: 'app-team-places',
   templateUrl: './team-places.component.html',
-  standalone: true,
   imports: [CommonModule, FormsModule, NgxChartsModule, TranslateModule],
 })
 export class TeamPlacesComponent implements OnInit {

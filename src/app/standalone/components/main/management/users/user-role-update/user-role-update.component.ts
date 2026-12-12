@@ -16,7 +16,6 @@ import { UserRoleUpdateFormlyModel } from './user-role-update-form/user-role-upd
 
 @Component({
   selector: 'app-user-role-update',
-  standalone: true,
   templateUrl: './user-role-update.component.html',
   styleUrls: ['./user-role-update.component.scss'],
   imports: [

@@ -20,7 +20,6 @@ import { TravelDistanceComponent } from './travel-distance/travel-distance.compo
 
 @Component({
   selector: 'app-race-statistics',
-  standalone: true,
   templateUrl: './results-statistics.component.html',
   styleUrls: ['./results-statistics.component.scss'],
   imports: [

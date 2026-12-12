@@ -13,7 +13,6 @@ import { ResultsOverviewSelectBoxComponent } from './results-overview-select-box
 
 @Component({
   selector: 'app-results-overview-general-information',
-  standalone: true,
   styleUrls: ['./results-overview-general-information.component.scss'],
   templateUrl: './results-overview-general-information.component.html',
   imports: [CommonModule, TranslateModule, PageSectionTitleComponent, ResultsOverviewSelectBoxComponent],

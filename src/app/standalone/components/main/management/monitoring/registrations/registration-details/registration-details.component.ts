@@ -8,7 +8,6 @@ import {
 
 @Component({
   selector: 'app-registration-details',
-  standalone: true,
   templateUrl: './registration-details.component.html',
   styleUrls: ['./registration-details.component.scss'],
   imports: [CommonModule, TranslateModule],

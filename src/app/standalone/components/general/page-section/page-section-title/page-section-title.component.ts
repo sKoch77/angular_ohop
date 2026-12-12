@@ -3,7 +3,6 @@ import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-page-section-title',
-  standalone: true,
   templateUrl: './page-section-title.component.html',
   imports: [TranslateModule],
 })

@@ -20,7 +20,6 @@ import { RaceUpdateComponent } from './races-manage/race-update/race-update.comp
 
 @Component({
   selector: 'app-races-management',
-  standalone: true,
   templateUrl: './races-management.component.html',
   styleUrls: ['./races-management.component.scss'],
   imports: [

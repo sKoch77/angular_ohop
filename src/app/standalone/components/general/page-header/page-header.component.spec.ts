@@ -5,7 +5,6 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { PageHeaderComponent } from './page-header.component';
 
 @Component({
-  standalone: true,
   imports: [PageHeaderComponent],
   template: `
     <app-page-header activePage="nav.races" title="races.title" description="races.description">

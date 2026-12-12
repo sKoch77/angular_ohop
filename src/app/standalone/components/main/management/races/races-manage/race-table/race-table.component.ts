@@ -17,7 +17,6 @@ import { RaceTableHeaderComponent } from './race-table-header/race-table-header.
 
 @Component({
   selector: 'app-race-table',
-  standalone: true,
   templateUrl: './race-table.component.html',
   styleUrls: ['./race-table.component.scss'],
   imports: [

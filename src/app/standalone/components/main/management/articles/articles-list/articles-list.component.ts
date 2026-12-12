@@ -11,7 +11,6 @@ import { ConfirmDialogComponent } from '../../../../general/confirm-dialog/confi
 
 @Component({
   selector: 'app-articles-list',
-  standalone: true,
   templateUrl: './articles-list.component.html',
   styleUrls: ['./articles-list.component.scss'],
   imports: [

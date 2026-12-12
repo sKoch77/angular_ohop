@@ -8,7 +8,6 @@ import { ThemeId } from '../../../../models/theme/theme.model';
 
 @Component({
   selector: 'app-theme-switch',
-  standalone: true,
   templateUrl: './theme-switch.component.html',
   styleUrls: ['./theme-switch.component.scss'],
   imports: [AsyncPipe, NgClass, TranslateModule],

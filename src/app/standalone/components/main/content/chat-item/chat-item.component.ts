@@ -10,7 +10,6 @@ import { ChatEntryCreateComponent } from '../chat-entry-create/chat-entry-create
 
 @Component({
   selector: 'app-chat-item',
-  standalone: true,
   templateUrl: './chat-item.component.html',
   styleUrls: ['./chat-item.component.scss'],
   imports: [CommonModule, TranslateModule, ChatEntryCreateComponent],

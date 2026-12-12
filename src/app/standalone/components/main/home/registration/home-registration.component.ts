@@ -15,7 +15,6 @@ import {
 
 @Component({
   selector: 'app-home-registration',
-  standalone: true,
   templateUrl: './home-registration.component.html',
   styleUrls: ['./home-registration.component.scss'],
   imports: [CommonModule, RouterLink, TranslateModule],

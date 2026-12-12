@@ -10,7 +10,6 @@ import { TaskUpdateComponent } from '../task-update/task-update.component';
 
 @Component({
   selector: 'app-task-item',
-  standalone: true,
   templateUrl: './task-item.component.html',
   styleUrls: ['./task-item.component.scss'],
   imports: [CdkDrag, CommonModule, TranslateModule, ConfirmDialogComponent, TaskUpdateComponent],

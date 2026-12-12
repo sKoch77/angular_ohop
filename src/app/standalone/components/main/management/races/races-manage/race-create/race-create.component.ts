@@ -24,7 +24,6 @@ const sameEntries = (previous: string[], current: string[]): boolean =>
 
 @Component({
   selector: 'app-race-create',
-  standalone: true,
   templateUrl: './race-create.component.html',
   styleUrls: ['./race-create.component.scss'],
   imports: [

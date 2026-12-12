@@ -13,7 +13,6 @@ import { TeamUpdateComponent } from '../team-update/team-update.component';
 
 @Component({
   selector: 'app-team-list',
-  standalone: true,
   templateUrl: './team-list.component.html',
   styleUrls: ['./team-list.component.scss'],
   imports: [

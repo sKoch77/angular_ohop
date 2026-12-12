@@ -10,7 +10,6 @@ import { Team } from '../../../../../../models/teams/teams.model';
 @Component({
   selector: 'app-team-average-speed',
   templateUrl: './team-average-speed.component.html',
-  standalone: true,
   imports: [CommonModule, FormsModule, NgxChartsModule, TranslateModule],
 })
 export class TeamAverageSpeedComponent implements OnInit, OnChanges {

@@ -10,7 +10,6 @@ import { startWith, switchMap } from 'rxjs/operators';
  */
 @Component({
   selector: 'app-validation-message',
-  standalone: true,
   imports: [CommonModule, TranslateModule],
   template: '<small class="my-1">{{ (errorMessage$ | async) || "" | translate }} </small>',
   changeDetection: ChangeDetectionStrategy.OnPush,

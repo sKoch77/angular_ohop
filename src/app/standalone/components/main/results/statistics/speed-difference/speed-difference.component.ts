@@ -8,7 +8,6 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-statistics-speed-difference',
-  standalone: true,
   templateUrl: './speed-difference.component.html',
   imports: [CommonModule, NgxChartsModule, TranslateModule],
 })

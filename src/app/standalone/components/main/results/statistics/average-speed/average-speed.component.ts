@@ -8,7 +8,6 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-statistics-average-speed',
-  standalone: true,
   templateUrl: './average-speed.component.html',
   imports: [CommonModule, NgxChartsModule, TranslateModule],
 })

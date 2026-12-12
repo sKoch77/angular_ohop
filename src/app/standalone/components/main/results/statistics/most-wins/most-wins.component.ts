@@ -9,7 +9,6 @@ import { Team } from '../../../../../../models/teams/teams.model';
 
 @Component({
   selector: 'app-statistics-most-wins',
-  standalone: true,
   templateUrl: './most-wins.component.html',
   imports: [CommonModule, NgxChartsModule, TranslateModule],
 })

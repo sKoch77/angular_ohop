@@ -6,7 +6,6 @@ import { PageSectionTitleComponent } from '../../general/page-section/page-secti
 
 @Component({
   selector: 'app-privacy-policy',
-  standalone: true,
   imports: [TranslateModule, PageHeaderComponent, PageSectionTitleComponent],
   templateUrl: './privacy-policy.component.html',
   styleUrls: ['./privacy-policy.component.scss'],

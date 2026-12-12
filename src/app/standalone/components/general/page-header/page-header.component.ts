@@ -5,7 +5,6 @@ import { PageSectionTitleComponent } from '../page-section/page-section-title/pa
 
 @Component({
   selector: 'app-page-header',
-  standalone: true,
   styleUrls: ['./page-header.component.scss'],
   templateUrl: './page-header.component.html',
   imports: [PageSectionTitleComponent, RouterLink, TranslateModule],

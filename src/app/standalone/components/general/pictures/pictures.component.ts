@@ -5,7 +5,6 @@ import { Gallery, GalleryItem, GalleryModule, ImageItem } from 'ng-gallery';
 
 @Component({
   selector: 'app-pictures',
-  standalone: true,
   templateUrl: './pictures.component.html',
   styleUrls: ['./pictures.component.scss'],
   imports: [GalleryModule, TranslateModule],

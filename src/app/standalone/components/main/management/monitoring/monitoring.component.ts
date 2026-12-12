@@ -17,7 +17,6 @@ import { RegistrationsMonitoringComponent } from './registrations/registrations-
 
 @Component({
   selector: 'app-monitoring',
-  standalone: true,
   templateUrl: './monitoring.component.html',
   styleUrls: ['./monitoring.component.scss'],
   imports: [

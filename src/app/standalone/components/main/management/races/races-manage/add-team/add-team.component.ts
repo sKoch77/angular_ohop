@@ -14,7 +14,6 @@ import { AddTeamSelectBoxComponent } from './add-team-select-box/add-team-select
 
 @Component({
   selector: 'app-add-team',
-  standalone: true,
   templateUrl: './add-team.component.html',
   styleUrls: ['./add-team.component.scss'],
   imports: [

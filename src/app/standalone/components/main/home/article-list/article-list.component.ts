@@ -6,7 +6,6 @@ import { Observable } from 'rxjs';
 
 @Component({
   selector: 'app-article-list',
-  standalone: true,
   templateUrl: './article-list.component.html',
   styleUrls: ['./article-list.component.scss'],
   imports: [CommonModule, ArticleComponent],

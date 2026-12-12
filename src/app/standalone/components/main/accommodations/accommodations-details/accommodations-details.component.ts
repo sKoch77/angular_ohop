@@ -6,7 +6,6 @@ import { ImageComponent } from '../../../general/image/image.component';
 
 @Component({
   selector: 'app-accommodations-details',
-  standalone: true,
   templateUrl: './accommodations-details.component.html',
   styleUrls: ['./accommodations-details.component.scss'],
   imports: [CommonModule, TranslateModule, ImageComponent],

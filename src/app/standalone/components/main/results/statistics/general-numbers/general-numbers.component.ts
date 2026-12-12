@@ -8,7 +8,6 @@ import { RaceData, TeamStatistics } from '../../../../../../models/statistics/te
 
 @Component({
   selector: 'app-statistics-general-numbers',
-  standalone: true,
   templateUrl: './general-numbers.component.html',
   imports: [CommonModule, NgxChartsModule, TranslateModule],
 })

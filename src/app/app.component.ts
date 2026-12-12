@@ -16,7 +16,6 @@ const importModules = [RouterOutlet];
 
 @Component({
   selector: 'app-root',
-  standalone: true,
   templateUrl: './app.component.html',
   imports: [...importComponents, ...importModules],
 })

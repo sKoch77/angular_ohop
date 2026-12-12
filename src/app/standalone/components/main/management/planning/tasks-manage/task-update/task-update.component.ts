@@ -9,7 +9,6 @@ import { Task } from '../../../../../../../models/tasks/tasks.model';
 
 @Component({
   selector: 'app-task-update',
-  standalone: true,
   templateUrl: './task-update.component.html',
   styleUrls: ['./task-update.component.scss'],
   imports: [CommonModule, ReactiveFormsModule, FormlyModule, TranslateModule],

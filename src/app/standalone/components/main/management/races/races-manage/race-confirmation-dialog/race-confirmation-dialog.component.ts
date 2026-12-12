@@ -5,7 +5,6 @@ import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-race-confirmation-dialog',
-  standalone: true,
   templateUrl: './race-confirmation-dialog.component.html',
   styleUrls: ['./race-confirmation-dialog.component.scss'],
   imports: [CommonModule, TranslateModule],

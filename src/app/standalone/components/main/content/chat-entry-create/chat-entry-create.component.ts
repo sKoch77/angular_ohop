@@ -9,7 +9,6 @@ import { ChatEntryModel } from '../../../../../models/formly/chat-entry/chat-ent
 import { User } from '../../../../../models/users/users.model';
 @Component({
   selector: 'app-chat-entry-create',
-  standalone: true,
   templateUrl: './chat-entry-create.component.html',
   styleUrls: ['./chat-entry-create.component.scss'],
   imports: [CommonModule, ReactiveFormsModule, FormlyModule, TranslateModule],

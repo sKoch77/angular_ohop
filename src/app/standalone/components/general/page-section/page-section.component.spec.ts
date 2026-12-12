@@ -4,7 +4,6 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { PageSectionComponent } from './page-section.component';
 
 @Component({
-  standalone: true,
   imports: [PageSectionComponent],
   template: `
     <app-page-section [subtitle]="subtitle" [showDivider]="showDivider">

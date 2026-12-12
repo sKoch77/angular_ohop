@@ -4,7 +4,6 @@ import { TranslateModule } from '@ngx-translate/core';
 import { ConfirmDialogComponent } from './confirm-dialog.component';
 
 @Component({
-  standalone: true,
   imports: [ConfirmDialogComponent],
   template: `<app-confirm-dialog><span class="projected">Zusätzlicher Inhalt</span></app-confirm-dialog>`,
 })

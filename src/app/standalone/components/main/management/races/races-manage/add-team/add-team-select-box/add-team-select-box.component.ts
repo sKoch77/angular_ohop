@@ -5,7 +5,6 @@ import { Team } from '../../../../../../../../models/teams/teams.model';
 
 @Component({
   selector: 'app-add-team-select-box',
-  standalone: true,
   styleUrls: ['./add-team-select-box.component.scss'],
   templateUrl: './add-team-select-box.component.html',
   imports: [CommonModule, TranslateModule],

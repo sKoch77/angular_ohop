@@ -46,7 +46,6 @@ class RaceTimeFormlyModel {
 
 @Component({
   selector: 'app-race-manage-time',
-  standalone: true,
   templateUrl: './manage-time.component.html',
   styleUrls: ['./manage-time.component.scss'],
   imports: [ReactiveFormsModule, FormlyModule, TranslateModule, ConfirmDialogComponent, PageSectionTitleComponent],

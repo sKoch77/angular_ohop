@@ -6,7 +6,6 @@ import { Team } from '../../../../../../models/teams/teams.model';
 
 @Component({
   selector: 'app-statistics-travel-distance',
-  standalone: true,
   templateUrl: './travel-distance.component.html',
   imports: [CommonModule, NgxChartsModule, TranslateModule],
 })

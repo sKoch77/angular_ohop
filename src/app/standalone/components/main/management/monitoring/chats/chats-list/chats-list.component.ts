@@ -10,7 +10,6 @@ import { ChatEntry } from '../../../../../../../models/chats/chat-entry.model';
 
 @Component({
   selector: 'app-chats-list',
-  standalone: true,
   templateUrl: './chats-list.component.html',
   styleUrls: ['./chats-list.component.scss'],
   imports: [CommonModule, ReactiveFormsModule, FormsModule, NgbHighlight, NgbPaginationModule, TranslateModule],

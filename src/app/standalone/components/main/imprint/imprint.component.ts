@@ -6,7 +6,6 @@ import { PageSectionTitleComponent } from '../../general/page-section/page-secti
 
 @Component({
   selector: 'app-imprint',
-  standalone: true,
   templateUrl: './imprint.component.html',
   styleUrls: ['./imprint.component.scss'],
   imports: [TranslateModule, PageHeaderComponent, PageSectionTitleComponent],

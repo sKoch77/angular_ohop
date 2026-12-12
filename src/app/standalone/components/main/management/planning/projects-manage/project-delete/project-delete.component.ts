@@ -12,7 +12,6 @@ import { ConfirmDialogComponent } from '../../../../../general/confirm-dialog/co
 
 @Component({
   selector: 'app-project-delete',
-  standalone: true,
   templateUrl: './project-delete.component.html',
   imports: [CommonModule, TranslateModule, ConfirmDialogComponent],
 })

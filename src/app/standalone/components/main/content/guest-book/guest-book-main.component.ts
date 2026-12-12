@@ -12,7 +12,6 @@ import { ChatListComponent } from '../chat-list/chat-list.component';
 
 @Component({
   selector: 'app-guest-book-main',
-  standalone: true,
   templateUrl: './guest-book-main.component.html',
   imports: [CommonModule, ChatEntryCreateComponent, ChatListComponent, PageHeaderComponent, PageSectionComponent],
 })

@@ -15,7 +15,6 @@ import { ArticleCreateConfirmationDialogComponent } from './article-create-confi
 
 @Component({
   selector: 'app-articles-create',
-  standalone: true,
   templateUrl: './articles-create.component.html',
   styleUrls: ['./articles-create.component.scss'],
   imports: [

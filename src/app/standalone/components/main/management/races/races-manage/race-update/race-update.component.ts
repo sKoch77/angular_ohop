@@ -12,7 +12,6 @@ import { RaceConfirmationDialogComponent } from '../race-confirmation-dialog/rac
 
 @Component({
   selector: 'app-race-update',
-  standalone: true,
   templateUrl: './race-update.component.html',
   styleUrls: ['./race-update.component.scss'],
   imports: [

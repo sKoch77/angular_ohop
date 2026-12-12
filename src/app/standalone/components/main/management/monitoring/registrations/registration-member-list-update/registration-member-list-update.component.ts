@@ -12,7 +12,6 @@ import { PageSectionTitleComponent } from '../../../../../general/page-section/p
 
 @Component({
   selector: 'app-registration-member-list-update',
-  standalone: true,
   templateUrl: './registration-member-list-update.component.html',
   styleUrls: ['./registration-member-list-update.component.scss'],
   imports: [

@@ -6,14 +6,12 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { HorizontalWrapperComponent } from './horizontal-wrapper.component';
 
 @Component({
-  standalone: true,
   imports: [ReactiveFormsModule, FormlyModule],
   template: `<input class="test-input" [formControl]="formControl" [formlyAttributes]="field" />`,
 })
 class TestInputTypeComponent extends FieldType<FieldTypeConfig> {}
 
 @Component({
-  standalone: true,
   imports: [ReactiveFormsModule, FormlyModule],
   template: `<form [formGroup]="form"><formly-form [form]="form" [fields]="fields" [model]="model" /></form>`,
 })

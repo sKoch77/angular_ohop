@@ -14,7 +14,6 @@ import { PageSectionComponent } from '../../../general/page-section/page-section
 
 @Component({
   selector: 'app-race-organizational',
-  standalone: true,
   styleUrls: ['./organizational.component.scss'],
   templateUrl: './organizational.component.html',
   imports: [

@@ -13,7 +13,6 @@ import { AccommodationsUpdateComponent } from '../accommodations-update/accommod
 
 @Component({
   selector: 'app-accommodations-list',
-  standalone: true,
   templateUrl: './accommodations-list.component.html',
   styleUrls: ['./accommodations-list.component.scss'],
   imports: [

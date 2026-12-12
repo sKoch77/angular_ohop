@@ -7,7 +7,6 @@ import { ChatItemComponent } from '../chat-item/chat-item.component';
 
 @Component({
   selector: 'app-chat-list',
-  standalone: true,
   templateUrl: './chat-list.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CommonModule, ChatItemComponent],

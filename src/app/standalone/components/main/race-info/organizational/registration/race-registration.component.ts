@@ -15,7 +15,6 @@ import { RaceRegistrationInfoComponent } from './info/race-registration-info.com
 
 @Component({
   selector: 'app-race-registration',
-  standalone: true,
   templateUrl: './race-registration.component.html',
   styleUrls: ['./race-registration.component.scss'],
   imports: [

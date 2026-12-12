@@ -5,7 +5,6 @@ import { RaceRegistrationCompleteness } from '../../../../../../../utils/race-re
 
 @Component({
   selector: 'app-race-registration-info',
-  standalone: true,
   templateUrl: './race-registration-info.component.html',
   styleUrls: ['./race-registration-info.component.scss'],
   imports: [CommonModule, TranslateModule],

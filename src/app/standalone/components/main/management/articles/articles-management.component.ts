@@ -11,7 +11,6 @@ import { ArticlesListComponent } from './articles-list/articles-list.component';
 
 @Component({
   selector: 'app-articles-management',
-  standalone: true,
   templateUrl: './articles-management.component.html',
   styleUrls: ['./articles-management.component.scss'],
   imports: [

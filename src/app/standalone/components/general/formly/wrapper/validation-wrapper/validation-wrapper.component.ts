@@ -14,7 +14,6 @@ import { ValidationMessageComponent } from '../../validation-message/validation-
 @Component({
   selector: 'app-validation-wrapper',
   templateUrl: './validation-wrapper.component.html',
-  standalone: true,
   imports: [CommonModule, TranslateModule, ValidationMessageComponent],
   changeDetection: ChangeDetectionStrategy.Default,
 })

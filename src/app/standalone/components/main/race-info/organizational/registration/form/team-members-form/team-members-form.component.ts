@@ -12,7 +12,6 @@ import { PageSectionTitleComponent } from '../../../../../../general/page-sectio
 
 @Component({
   selector: 'app-team-members-form',
-  standalone: true,
   styleUrls: ['./team-members-form.component.scss'],
   templateUrl: './team-members-form.component.html',
   imports: [

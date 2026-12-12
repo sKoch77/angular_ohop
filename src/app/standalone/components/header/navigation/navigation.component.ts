@@ -10,7 +10,6 @@ const importModules = [CommonModule, TranslateModule, RouterModule];
 
 @Component({
   selector: 'app-navigation',
-  standalone: true,
   styleUrls: ['./navigation.component.scss'],
   templateUrl: './navigation.component.html',
   imports: [...importModules],

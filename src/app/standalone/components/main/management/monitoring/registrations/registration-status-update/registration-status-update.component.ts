@@ -13,7 +13,6 @@ import { StatusSelectBoxComponent } from './status-select-box/status-select-box.
 
 @Component({
   selector: 'app-registration-status-update',
-  standalone: true,
   templateUrl: './registration-status-update.component.html',
   styleUrls: ['./registration-status-update.component.scss'],
   imports: [CommonModule, TranslateModule, StatusSelectBoxComponent, PageSectionTitleComponent, ConfirmDialogComponent],

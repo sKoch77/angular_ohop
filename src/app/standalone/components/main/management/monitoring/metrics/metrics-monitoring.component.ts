@@ -8,7 +8,6 @@ import { AuthFacade } from '../../../../../../core/facades/auth.facade';
 
 @Component({
   selector: 'app-metrics-monitoring',
-  standalone: true,
   templateUrl: './metrics-monitoring.component.html',
   styleUrls: ['./metrics-monitoring.component.scss'],
   imports: [CommonModule, TranslateModule],
