@@ -23,7 +23,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version-file: .nvmrc
           cache: npm
       - run: npm ci
       - run: npm run lint
@@ -46,7 +46,7 @@ jobs:
       - uses: actions/setup-node@v4
         if: steps.specs.outputs.present == 'true'
         with:
-          node-version: 20
+          node-version-file: .nvmrc
           cache: npm
       - if: steps.specs.outputs.present == 'true'
         run: npm ci
@@ -61,7 +61,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version-file: .nvmrc
           cache: npm
       - run: npm ci
       - run: npm run build -- --configuration production

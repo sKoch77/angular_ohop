@@ -8,7 +8,7 @@ applyTo: 'docker/**,.github/workflows/**,src/environments/**,src/assets/env-conf
 ## Docker Image (`docker/`)
 
 - `docker/Dockerfile` is the production image (used by the workflow); `docker/Dockerfile.env` is a variant with additional security headers.
-- Multi-stage build: `node:20-alpine` builds with `npm ci` and `npm run build -- --configuration production`, `nginx:alpine` serves `dist/angular/browser`.
+- Multi-stage build: `node:26-alpine` (Node.js version of `.nvmrc`) builds with `npm ci` and `npm run build -- --configuration production`, `nginx:alpine` serves `dist/angular/browser`.
 - nginx must support SPA routing (`try_files $uri $uri/ /index.html`); cache only static assets, not `index.html` and `assets/env-config.js`.
 - Keep changes consistent across both Dockerfiles if they affect both.
 
