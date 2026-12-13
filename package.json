@@ -39,7 +39,7 @@
     "@ngx-translate/http-loader": "^18.1.0",
     "@popperjs/core": "^2.11.8",
     "@swimlane/ngx-charts": "25.0.4",
-    "angular-oauth2-oidc": "^17.0.2",
+    "angular-oauth2-oidc": "^22.0.2",
     "bootstrap": "^5.3.9",
     "bootstrap-icons": "^1.13.2",
     "echarts": "^5.6.0",
