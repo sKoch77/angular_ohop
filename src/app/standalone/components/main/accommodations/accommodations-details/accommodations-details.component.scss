@@ -1,4 +1,4 @@
-@import '../../../../../../assets/styles/variables.scss';
+@use '../../../../../../assets/styles/variables' as *;
 
 .accommodation-card {
   background: linear-gradient(theme-color('dark-blue-5', 'surface'), theme-color('primary', 'surface'));

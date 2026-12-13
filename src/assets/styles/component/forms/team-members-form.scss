@@ -1,3 +1,5 @@
+@use '../../variables' as *;
+
 .team-members-form {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   color: theme-color('white', 'text');
