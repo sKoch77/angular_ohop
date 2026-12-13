@@ -7,7 +7,7 @@ import { PageSectionComponent } from './page-section.component';
   imports: [PageSectionComponent],
   changeDetection: ChangeDetectionStrategy.Eager,
   template: `
-    <app-page-section [subtitle]="subtitle" [showDivider]="showDivider">
+    <app-page-section [subtitle]="$any(subtitle)" [showDivider]="showDivider">
       <p class="projected">Inhalt</p>
     </app-page-section>
   `,
