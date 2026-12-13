@@ -82,5 +82,12 @@
       "@angular/common": "$@angular/common",
       "@angular/core": "$@angular/core"
     }
+  },
+  "allowScripts": {
+    "core-js@3.49.0": true,
+    "esbuild@0.28.2": true,
+    "lmdb@3.5.9": true,
+    "@parcel/watcher@2.6.0": true,
+    "msgpackr-extract@3.0.7": true
   }
 }
