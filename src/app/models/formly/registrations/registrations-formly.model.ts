@@ -13,7 +13,12 @@ export class RegistrationsFormlyModel {
   acceptTerms: boolean = false;
   allowContact: boolean = false;
 
-  constructor(private translateService: TranslateService) {}
+  // A private field keeps ngx-formly from deep-cloning the service together with the model.
+  readonly #translateService: TranslateService;
+
+  constructor(translateService: TranslateService) {
+    this.#translateService = translateService;
+  }
 
   getMembersFormFields() {
     return {
@@ -163,7 +168,7 @@ export class RegistrationsFormlyModel {
             .fill(0)
             .map((_, index) => ({
               key: `members[${index}]`,
-              ...new MembersFormlyModel(this.translateService).getMembersFormFields(index),
+              ...new MembersFormlyModel(this.#translateService).getMembersFormFields(index),
             })),
         ],
       },
@@ -171,7 +176,7 @@ export class RegistrationsFormlyModel {
   }
 
   getTranslation(key: string): string {
-    return this.translateService.instant(key);
+    return this.#translateService.instant(key);
   }
 
   toRegistration(status: 'NEW' | 'APPROVED' | 'INCOMPLETE' | 'COMPLETE' | 'OBSOLETE' = 'NEW') {

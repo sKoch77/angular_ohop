@@ -8,10 +8,10 @@ applyTo: 'src/app/models/formly/**,src/app/standalone/components/general/formly/
 ## Formly Models (`src/app/models/formly/<feature>/`)
 
 - File `<feature>-formly.model.ts`, class `<Feature>Model`.
-- The class holds the form values as properties (with sensible defaults) and receives `TranslateService` in its constructor.
+- The class holds the form values as properties (with sensible defaults) and receives `TranslateService` in its constructor. Keep it in a private field (`readonly #translateService`), not as a constructor parameter property: ngx-formly deep-clones the model, and a service in an enumerable property ends in a `Maximum call stack size exceeded` error.
 - `fullFillModel(data)` populates the model from an existing domain object (for update forms); fill missing values with defaults.
 - Field configurations via methods `get<Section>FormFields(): FormlyFieldConfig[]`, e.g. `getMainFormFields()`.
-- Texts (label, placeholder, validation messages, headings) always via `this.getTranslation('<key>')` – add the keys to `de_DE.json` and `en_US.json`.
+- Texts (label, placeholder, validation messages, headings) always via `this.getTranslation('<key>')` – add the keys to `de_DE.json` and `en_US.json`; `getTranslation` reads `this.#translateService`.
 - Type return values explicitly as `FormlyFieldConfig[]`.
 
 ## Field Configuration

@@ -9,7 +9,12 @@ export class TasksModel {
   members?: string;
   projectId?: string;
 
-  constructor(private translateService: TranslateService) {}
+  // A private field keeps ngx-formly from deep-cloning the service together with the model.
+  readonly #translateService: TranslateService;
+
+  constructor(translateService: TranslateService) {
+    this.#translateService = translateService;
+  }
 
   fullFillModel(task?: Task): void {
     this.id = task?.id ? task.id : '';
@@ -71,7 +76,7 @@ export class TasksModel {
   }
 
   getTranslation(key: string): string {
-    return this.translateService.instant(key);
+    return this.#translateService.instant(key);
   }
 
   toTask(): Task {

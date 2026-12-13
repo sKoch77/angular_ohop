@@ -27,10 +27,11 @@ export function toMembers(members: (MemberFormModel | undefined)[]): Member[] {
 export class MembersFormlyModel {
   members: MemberFormModel[] = [];
 
-  constructor(
-    private translateService: TranslateService,
-    membersData: Member[] = []
-  ) {
+  // A private field keeps ngx-formly from deep-cloning the service together with the model.
+  readonly #translateService: TranslateService;
+
+  constructor(translateService: TranslateService, membersData: Member[] = []) {
+    this.#translateService = translateService;
     // Initialize members array with 22 separate empty Member objects
     this.members = Array(22)
       .fill(null)
@@ -155,6 +156,6 @@ export class MembersFormlyModel {
   }
 
   getTranslation(key: string, interpolateParams?: object): string {
-    return this.translateService.instant(key, interpolateParams);
+    return this.#translateService.instant(key, interpolateParams);
   }
 }

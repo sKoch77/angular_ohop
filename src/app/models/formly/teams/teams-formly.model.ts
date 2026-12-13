@@ -12,7 +12,11 @@ export class TeamModel {
   homepage?: string;
   coefficient?: string;
 
-  constructor(private translateService: TranslateService) {
+  // A private field keeps ngx-formly from deep-cloning the service together with the model.
+  readonly #translateService: TranslateService;
+
+  constructor(translateService: TranslateService) {
+    this.#translateService = translateService;
     this.name = '';
     this.club = '';
     this.registered = 'false';
@@ -142,7 +146,7 @@ export class TeamModel {
   }
 
   getTranslation(key: string): string {
-    return this.translateService.instant(key);
+    return this.#translateService.instant(key);
   }
 
   toTeam(): Team {
