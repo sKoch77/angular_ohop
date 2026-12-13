@@ -104,10 +104,12 @@ describe('ChatEntryCreateComponent', () => {
       expect(submit.disabled).toBeFalse();
     });
 
-    it('should show the number of entered symbols', () => {
+    it('should show the number of entered symbols', async () => {
       const element = render({ type: 'CHAT', currentUser: user });
 
       enter(contentTextarea(element), 'Hallo');
+      await fixture.whenStable();
+      fixture.detectChanges();
 
       expect(element.querySelector('.formly-textarea-counter')?.textContent).toContain('5/1500 general.symbols');
     });

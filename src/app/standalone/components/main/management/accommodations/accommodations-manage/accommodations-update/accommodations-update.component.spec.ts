@@ -106,7 +106,9 @@ describe('AccommodationsUpdateComponent', () => {
     expect(field<HTMLInputElement>('input', 'lastName').value).toBe('Muster');
   });
 
-  it('should offer the current image in addition to the available pictures', () => {
+  it('should offer the current image in addition to the available pictures', async () => {
+    await fixture.whenStable();
+    fixture.detectChanges();
     const select = field<HTMLSelectElement>('select', 'image_url');
     const options = Array.from(select.options).map(option => option.textContent?.trim());
 
