@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { provideTranslateService, TranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 import { ConfigurationsFacade } from '../../../../../../core/facades/configurations.facade';
 import { JourneyComponent } from './journey.component';
@@ -9,8 +9,11 @@ describe('JourneyComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [JourneyComponent, TranslateModule.forRoot()],
-      providers: [{ provide: ConfigurationsFacade, useValue: { baseURL$: of('http://api') } }],
+      imports: [JourneyComponent],
+      providers: [
+        provideTranslateService(),
+        { provide: ConfigurationsFacade, useValue: { baseURL$: of('http://api') } },
+      ],
     }).compileComponents();
 
     const translateService = TestBed.inject(TranslateService);

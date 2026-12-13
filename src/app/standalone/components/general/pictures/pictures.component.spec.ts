@@ -3,7 +3,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { NgbConfig, NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { ImageItem } from 'ng-gallery';
 import { PicturesComponent } from './pictures.component';
 
@@ -18,8 +18,8 @@ describe('PicturesComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [PicturesComponent, TranslateModule.forRoot()],
-      providers: [provideNoopAnimations()],
+      imports: [PicturesComponent],
+      providers: [provideTranslateService(), provideNoopAnimations()],
     }).compileComponents();
 
     TestBed.inject(NgbConfig).animation = false;

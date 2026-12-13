@@ -34,7 +34,7 @@ export class AppComponent implements OnInit {
     this.store.pipe(select(getConfigurationState), takeUntilDestroyed(this.destroyRef)).subscribe(config => {
       this.translateService.use(config.selectedLanguage.id);
       this.translateService.addLangs(config.languages.map(entry => entry.id));
-      this.translateService.setDefaultLang(config.selectedLanguage.id);
+      this.translateService.setFallbackLang(config.selectedLanguage.id);
     });
   }
 

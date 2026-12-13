@@ -1,12 +1,12 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { CommonModule } from '@angular/common';
 import { Observable } from 'rxjs';
 import { AuthFacade } from '../../../../core/facades/auth.facade';
 import { User } from '../../../../models/users/users.model';
 import { Router, RouterModule } from '@angular/router';
 
-const importModules = [CommonModule, TranslateModule, RouterModule];
+const importModules = [CommonModule, TranslatePipe, RouterModule];
 
 @Component({
   selector: 'app-navigation',

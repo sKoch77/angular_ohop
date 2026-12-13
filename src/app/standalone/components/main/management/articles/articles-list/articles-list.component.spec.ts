@@ -1,7 +1,7 @@
 import { ApplicationRef } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NgbConfig, NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { provideTranslateService, TranslateService } from '@ngx-translate/core';
 import { BehaviorSubject } from 'rxjs';
 import { ArticlesFacade } from '../../../../../../core/facades/articles.facade';
 import { Articles } from '../../../../../../models/articles/articles.model';
@@ -26,8 +26,8 @@ describe('ArticlesListComponent', () => {
     articlesFacade = jasmine.createSpyObj<ArticlesFacade>('ArticlesFacade', ['deleteArticle']);
 
     await TestBed.configureTestingModule({
-      imports: [ArticlesListComponent, TranslateModule.forRoot()],
-      providers: [{ provide: ArticlesFacade, useValue: articlesFacade }],
+      imports: [ArticlesListComponent],
+      providers: [provideTranslateService(), { provide: ArticlesFacade, useValue: articlesFacade }],
     }).compileComponents();
 
     TestBed.inject(NgbConfig).animation = false;

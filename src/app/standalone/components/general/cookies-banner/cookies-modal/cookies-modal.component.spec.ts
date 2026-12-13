@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { CookiesService } from '../../../../../services/cookies/cookies.service';
 import { CookiesModalComponent } from './cookies-modal.component';
 
@@ -15,8 +15,8 @@ describe('CookiesModalComponent', () => {
     ]);
 
     await TestBed.configureTestingModule({
-      imports: [CookiesModalComponent, TranslateModule.forRoot()],
-      providers: [{ provide: CookiesService, useValue: cookiesService }],
+      imports: [CookiesModalComponent],
+      providers: [provideTranslateService(), { provide: CookiesService, useValue: cookiesService }],
     }).compileComponents();
   });
 

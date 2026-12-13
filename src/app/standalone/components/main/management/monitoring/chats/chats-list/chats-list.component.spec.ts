@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 import { ChatEntry } from '../../../../../../../models/chats/chat-entry.model';
 import { ChatsListComponent } from './chats-list.component';
@@ -24,7 +24,8 @@ describe('ChatsListComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ChatsListComponent, TranslateModule.forRoot()],
+      providers: [provideTranslateService()],
+      imports: [ChatsListComponent],
     }).compileComponents();
 
     fixture = TestBed.createComponent(ChatsListComponent);

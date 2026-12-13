@@ -2,7 +2,7 @@ import { Component, input, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { BehaviorSubject } from 'rxjs';
 import { AuthFacade } from '../../../../../core/facades/auth.facade';
 import { ChatsFacade } from '../../../../../core/facades/chats.facade';
@@ -56,8 +56,9 @@ describe('PaddleMarketMainComponent', () => {
     });
 
     await TestBed.configureTestingModule({
-      imports: [PaddleMarketMainComponent, TranslateModule.forRoot()],
+      imports: [PaddleMarketMainComponent],
       providers: [
+        provideTranslateService(),
         provideRouter([]),
         { provide: AuthFacade, useValue: { user$: user$.asObservable() } },
         { provide: ChatsFacade, useValue: chatsFacade },

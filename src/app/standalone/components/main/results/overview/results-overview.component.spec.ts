@@ -5,7 +5,7 @@ import { provideRouter } from '@angular/router';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { FormlyBootstrapModule } from '@ngx-formly/bootstrap';
 import { provideFormlyCore } from '@ngx-formly/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { BehaviorSubject, of } from 'rxjs';
 import { AccountFacade } from '../../../../../core/facades/account.facade';
 import { AuthFacade } from '../../../../../core/facades/auth.facade';
@@ -50,8 +50,9 @@ describe('ResultsOverviewComponent', () => {
     modalService = jasmine.createSpyObj<NgbModal>('NgbModal', ['open']);
 
     await TestBed.configureTestingModule({
-      imports: [ResultsOverviewComponent, TranslateModule.forRoot()],
+      imports: [ResultsOverviewComponent],
       providers: [
+        provideTranslateService(),
         provideRouter([]),
         provideNoopAnimations(),
         provideFormlyCore(),

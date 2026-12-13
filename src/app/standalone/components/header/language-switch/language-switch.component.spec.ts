@@ -1,6 +1,6 @@
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { BehaviorSubject, of } from 'rxjs';
 import { AccountFacade } from '../../../../core/facades/account.facade';
 import { Language } from '../../../../models/configurations/configurations.model';
@@ -26,8 +26,9 @@ describe('LanguageSwitchComponent', () => {
     });
 
     await TestBed.configureTestingModule({
-      imports: [LanguageSwitchComponent, TranslateModule.forRoot()],
+      imports: [LanguageSwitchComponent],
       providers: [
+        provideTranslateService(),
         { provide: AccountFacade, useValue: accountFacade },
         { provide: BreakpointObserver, useValue: { observe: () => compact$ } },
       ],

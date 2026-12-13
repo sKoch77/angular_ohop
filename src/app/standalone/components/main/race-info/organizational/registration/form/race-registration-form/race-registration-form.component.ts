@@ -2,7 +2,7 @@ import { Component, EventEmitter, Input, Output, TemplateRef, ChangeDetectionStr
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { RacesFacade } from '../../../../../../../../core/facades/races.facade';
 import { RaceRegistrationsFormlyModel } from '../../../../../../../../models/formly/registrations/race-registrations-formly.model';
 import { ConfirmDialogComponent } from '../../../../../../general/confirm-dialog/confirm-dialog.component';
@@ -13,7 +13,7 @@ import { PageSectionTitleComponent } from '../../../../../../general/page-sectio
   templateUrl: './race-registration-form.component.html',
   styleUrls: ['./race-registration-form.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [ConfirmDialogComponent, PageSectionTitleComponent, ReactiveFormsModule, FormlyModule, TranslateModule],
+  imports: [ConfirmDialogComponent, PageSectionTitleComponent, ReactiveFormsModule, FormlyModule, TranslatePipe],
 })
 export class RaceRegistrationFormComponent {
   @Input({ required: true }) userId!: string | undefined;

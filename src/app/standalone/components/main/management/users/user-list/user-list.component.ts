@@ -2,7 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, Input, OnInit, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NgbHighlight, NgbModal, NgbPaginationModule } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { BehaviorSubject, combineLatest, map, Observable, startWith, switchMap } from 'rxjs';
 import { AuthFacade } from '../../../../../../core/facades/auth.facade';
 import { KeycloakUser } from '../../../../../../models/keycloak/keycloak-user.interface';
@@ -20,7 +20,7 @@ import { UserRoleUpdateComponent } from '../user-role-update/user-role-update.co
     FormsModule,
     NgbHighlight,
     NgbPaginationModule,
-    TranslateModule,
+    TranslatePipe,
     ConfirmDialogComponent,
     UserRoleUpdateComponent,
   ],

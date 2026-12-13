@@ -1,5 +1,5 @@
 import { Component, DestroyRef, inject, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { NgxChartsModule } from '@swimlane/ngx-charts';
 import { Observable } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -10,7 +10,7 @@ import { Team } from '../../../../../../models/teams/teams.model';
   selector: 'app-statistics-most-wins',
   templateUrl: './most-wins.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [NgxChartsModule, TranslateModule],
+  imports: [NgxChartsModule, TranslatePipe],
 })
 export class MostWinsComponent implements OnInit {
   @Input() statistics$!: Observable<TeamStatistics[]>;

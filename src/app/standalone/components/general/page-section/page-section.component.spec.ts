@@ -1,6 +1,6 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { provideTranslateService, TranslateService } from '@ngx-translate/core';
 import { PageSectionComponent } from './page-section.component';
 
 @Component({
@@ -22,7 +22,8 @@ describe('PageSectionComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [HostComponent, TranslateModule.forRoot()],
+      providers: [provideTranslateService()],
+      imports: [HostComponent],
     }).compileComponents();
 
     const translateService = TestBed.inject(TranslateService);

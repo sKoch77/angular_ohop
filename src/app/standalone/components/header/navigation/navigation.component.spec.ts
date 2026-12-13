@@ -1,6 +1,6 @@
 import { ComponentFixture, fakeAsync, TestBed, tick } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { BehaviorSubject } from 'rxjs';
 import { AuthFacade } from '../../../../core/facades/auth.facade';
 import { User } from '../../../../models/users/users.model';
@@ -23,8 +23,12 @@ describe('NavigationComponent', () => {
     user$ = new BehaviorSubject<User | undefined>(undefined);
 
     await TestBed.configureTestingModule({
-      imports: [NavigationComponent, TranslateModule.forRoot()],
-      providers: [provideRouter([]), { provide: AuthFacade, useValue: { user$: user$ as AuthFacade['user$'] } }],
+      imports: [NavigationComponent],
+      providers: [
+        provideTranslateService(),
+        provideRouter([]),
+        { provide: AuthFacade, useValue: { user$: user$ as AuthFacade['user$'] } },
+      ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(NavigationComponent);

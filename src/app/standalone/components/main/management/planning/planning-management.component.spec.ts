@@ -4,7 +4,7 @@ import { provideRouter } from '@angular/router';
 import { NgbConfig, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormlyBootstrapModule } from '@ngx-formly/bootstrap';
 import { provideFormlyCore } from '@ngx-formly/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 import { ProjectsFacade } from '../../../../../core/facades/projects.facade';
 import { TasksFacade } from '../../../../../core/facades/tasks.facade';
@@ -39,8 +39,9 @@ describe('PlanningManagementComponent', () => {
     tasksFacade.getTasksByProjectId.and.returnValue(of(tasks));
 
     await TestBed.configureTestingModule({
-      imports: [PlanningManagementComponent, TranslateModule.forRoot()],
+      imports: [PlanningManagementComponent],
       providers: [
+        provideTranslateService(),
         provideRouter([]),
         provideFormlyCore(),
         importProvidersFrom(FormlyBootstrapModule),

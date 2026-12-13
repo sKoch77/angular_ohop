@@ -2,7 +2,7 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { FieldType, FieldTypeConfig, FormlyFieldConfig, FormlyModule, provideFormlyCore } from '@ngx-formly/core';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { provideTranslateService, TranslateService } from '@ngx-translate/core';
 import { HorizontalWrapperComponent } from './horizontal-wrapper.component';
 
 @Component({
@@ -28,8 +28,9 @@ describe('HorizontalWrapperComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [HostComponent, TranslateModule.forRoot()],
+      imports: [HostComponent],
       providers: [
+        provideTranslateService(),
         provideFormlyCore({
           types: [{ name: 'test-input', component: TestInputTypeComponent }],
           wrappers: [{ name: 'form-field-horizontal', component: HorizontalWrapperComponent }],

@@ -2,7 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, DestroyRef, inject, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { RacesFacade } from '../../../../../../core/facades/races.facade';
 import { RaceRegistration } from '../../../../../../models/race-registrations/race-registrations.model';
 import {
@@ -23,7 +23,7 @@ import { RaceRegistrationInfoComponent } from './info/race-registration-info.com
     RaceRegistrationInfoComponent,
     TeamMembersFormComponent,
     CommonModule,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class RaceRegistrationComponent implements OnInit {

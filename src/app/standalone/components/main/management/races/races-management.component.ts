@@ -1,7 +1,7 @@
 import { Component, DestroyRef, inject, OnInit, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import { first, map } from 'rxjs';
@@ -23,7 +23,7 @@ import { RaceUpdateComponent } from './races-manage/race-update/race-update.comp
   styleUrls: ['./races-management.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
-    TranslateModule,
+    TranslatePipe,
     AddTeamComponent,
     RaceCreateComponent,
     RaceUpdateComponent,

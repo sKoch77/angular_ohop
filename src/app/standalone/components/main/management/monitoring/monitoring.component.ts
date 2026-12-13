@@ -1,5 +1,5 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import { ChatsFacade } from '../../../../../core/facades/chats.facade';
 import { RacesFacade } from '../../../../../core/facades/races.facade';
@@ -20,7 +20,7 @@ import { RegistrationsMonitoringComponent } from './registrations/registrations-
   styleUrls: ['./monitoring.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
-    TranslateModule,
+    TranslatePipe,
     ChatsMonitoringComponent,
     RegistrationCreateComponent,
     RegistrationsMonitoringComponent,

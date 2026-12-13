@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { LineChartComponent } from '@swimlane/ngx-charts';
 import { BehaviorSubject } from 'rxjs';
 import { RaceStatistics } from '../../../../../../models/statistics/races/race-statistics.model';
@@ -31,8 +31,8 @@ describe('AverageSpeedComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [AverageSpeedComponent, TranslateModule.forRoot()],
-      providers: [provideNoopAnimations()],
+      imports: [AverageSpeedComponent],
+      providers: [provideTranslateService(), provideNoopAnimations()],
     }).compileComponents();
 
     statistics$ = new BehaviorSubject<RaceStatistics[]>(statistics);

@@ -1,6 +1,5 @@
 import { Component, Input, OnInit, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
 import { Gallery, GalleryItem, GalleryModule, ImageItem } from 'ng-gallery';
 
 @Component({
@@ -8,7 +7,7 @@ import { Gallery, GalleryItem, GalleryModule, ImageItem } from 'ng-gallery';
   templateUrl: './pictures.component.html',
   styleUrls: ['./pictures.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [GalleryModule, TranslateModule],
+  imports: [GalleryModule],
 })
 export class PicturesComponent implements OnInit {
   @Input() imageData!: { srcUrl: string; previewUrl: string }[] | null;

@@ -12,7 +12,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { catchError, combineLatest, distinctUntilChanged, map, of, startWith } from 'rxjs';
 import { AccountFacade } from '../../../../../../../core/facades/account.facade';
 import { ArticlesFacade } from '../../../../../../../core/facades/articles.facade';
@@ -38,7 +38,7 @@ const sameEntries = (previous: string[], current: string[]): boolean =>
   imports: [
     ReactiveFormsModule,
     FormlyModule,
-    TranslateModule,
+    TranslatePipe,
     ConfirmDialogComponent,
     PageSectionTitleComponent,
     RaceConfirmationDialogComponent,

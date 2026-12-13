@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { Result } from '../../../../../../models/results/results.model';
 
 @Component({
@@ -8,7 +8,7 @@ import { Result } from '../../../../../../models/results/results.model';
   styleUrls: ['./results-overview-table.component.scss'],
   templateUrl: './results-overview-table.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [CommonModule, TranslateModule],
+  imports: [CommonModule, TranslatePipe],
 })
 export class ResultsOverviewTableComponent {
   @Input({ required: true }) results!: Result[];

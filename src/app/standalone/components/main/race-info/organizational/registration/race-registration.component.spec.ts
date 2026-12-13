@@ -2,7 +2,7 @@ import { Component, input, output, ChangeDetectionStrategy } from '@angular/core
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { ActivatedRoute, Params } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { BehaviorSubject, Observable, of } from 'rxjs';
 import { RacesFacade } from '../../../../../../core/facades/races.facade';
 import { Member, RaceRegistration } from '../../../../../../models/race-registrations/race-registrations.model';
@@ -62,8 +62,9 @@ describe('RaceRegistrationComponent', () => {
     racesFacade.raceRegistration$.and.returnValue(of(undefined));
 
     await TestBed.configureTestingModule({
-      imports: [RaceRegistrationComponent, TranslateModule.forRoot()],
+      imports: [RaceRegistrationComponent],
       providers: [
+        provideTranslateService(),
         { provide: RacesFacade, useValue: racesFacade },
         { provide: ActivatedRoute, useValue: { queryParams: queryParams$.asObservable() } },
       ],

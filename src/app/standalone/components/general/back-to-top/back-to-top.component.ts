@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, HostListener } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-back-to-top',
   templateUrl: './back-to-top.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TranslateModule],
+  imports: [TranslatePipe],
 })
 export class BackToTopComponent {
   isVisible = false;

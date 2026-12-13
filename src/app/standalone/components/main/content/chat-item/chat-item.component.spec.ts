@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { AuthFacade } from '../../../../../core/facades/auth.facade';
@@ -24,8 +24,9 @@ describe('ChatItemComponent', () => {
 
     beforeEach(async () => {
       await TestBed.configureTestingModule({
-        imports: [ChatItemComponent, TranslateModule.forRoot()],
+        imports: [ChatItemComponent],
         providers: [
+          provideTranslateService(),
           { provide: AuthFacade, useValue: { user$: of(undefined) } },
           { provide: ChatsFacade, useValue: jasmine.createSpyObj<ChatsFacade>('ChatsFacade', ['deleteChatEntry']) },
         ],

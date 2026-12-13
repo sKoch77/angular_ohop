@@ -2,7 +2,7 @@ import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, DestroyRef, HostListener, inject, Input, OnInit } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { combineLatest, distinctUntilChanged, filter, of, switchMap } from 'rxjs';
 import { AuthFacade } from '../../../../../../../core/facades/auth.facade';
 import { RacesFacade } from '../../../../../../../core/facades/races.facade';
@@ -14,7 +14,7 @@ import { Team } from '../../../../../../../models/teams/teams.model';
   templateUrl: './teams-tile.component.html',
   styleUrls: ['./teams-tile.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [CommonModule, RouterLink, TranslateModule],
+  imports: [CommonModule, RouterLink, TranslatePipe],
 })
 export class TeamsTileComponent implements OnInit {
   @Input() team!: Team;

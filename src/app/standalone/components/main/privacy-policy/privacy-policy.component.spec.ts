@@ -1,7 +1,7 @@
 import { DOCUMENT } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { provideTranslateService, TranslateService } from '@ngx-translate/core';
 import { PrivacyPolicyComponent } from './privacy-policy.component';
 
 describe('PrivacyPolicyComponent', () => {
@@ -12,8 +12,8 @@ describe('PrivacyPolicyComponent', () => {
     fakeDocument = { location: { href: '' } };
 
     await TestBed.configureTestingModule({
-      imports: [PrivacyPolicyComponent, TranslateModule.forRoot()],
-      providers: [provideRouter([])],
+      imports: [PrivacyPolicyComponent],
+      providers: [provideTranslateService(), provideRouter([])],
     })
       .overrideComponent(PrivacyPolicyComponent, {
         add: { providers: [{ provide: DOCUMENT, useValue: fakeDocument }] },

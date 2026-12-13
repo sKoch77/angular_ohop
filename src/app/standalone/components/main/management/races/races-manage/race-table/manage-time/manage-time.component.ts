@@ -11,7 +11,7 @@ import {
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { ResultFacade } from '../../../../../../../../core/facades/result.facade';
 import { Result } from '../../../../../../../../models/results/results.model';
 import { ConfirmDialogComponent } from '../../../../../../general/confirm-dialog/confirm-dialog.component';
@@ -58,7 +58,7 @@ class RaceTimeFormlyModel {
   templateUrl: './manage-time.component.html',
   styleUrls: ['./manage-time.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [ReactiveFormsModule, FormlyModule, TranslateModule, ConfirmDialogComponent, PageSectionTitleComponent],
+  imports: [ReactiveFormsModule, FormlyModule, TranslatePipe, ConfirmDialogComponent, PageSectionTitleComponent],
 })
 export class ManageTimeComponent implements OnInit {
   @Input() result!: Result;

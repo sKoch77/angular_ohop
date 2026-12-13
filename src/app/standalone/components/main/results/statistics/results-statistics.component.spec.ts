@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { provideRouter } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { LineChartComponent } from '@swimlane/ngx-charts';
 import { Observable, of, Subject } from 'rxjs';
 import { StatisticsFacade } from '../../../../../core/facades/statistics.facade';
@@ -57,8 +57,9 @@ describe('ResultsStatisticsComponent', () => {
     teamsFacade = jasmine.createSpyObj<TeamsFacade>('TeamsFacade', ['loadTeams'], { teams$ });
 
     await TestBed.configureTestingModule({
-      imports: [ResultsStatisticsComponent, TranslateModule.forRoot()],
+      imports: [ResultsStatisticsComponent],
       providers: [
+        provideTranslateService(),
         provideRouter([]),
         provideNoopAnimations(),
         { provide: StatisticsFacade, useValue: statisticsFacade },

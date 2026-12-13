@@ -12,7 +12,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { AuthFacade } from '../../../../../../../core/facades/auth.facade';
 import { RacesFacade } from '../../../../../../../core/facades/races.facade';
 import { RaceRegistrationsFormlyModel } from '../../../../../../../models/formly/registrations/race-registrations-formly.model';
@@ -31,7 +31,7 @@ import { RegistrationCreateConfirmationDialogComponent } from './registration-cr
     RegistrationCreateConfirmationDialogComponent,
     ReactiveFormsModule,
     FormlyModule,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class RegistrationCreateComponent implements OnInit {

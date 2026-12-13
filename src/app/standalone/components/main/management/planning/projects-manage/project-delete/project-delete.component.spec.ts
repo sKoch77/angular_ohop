@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { provideTranslateService, TranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 import { ProjectsFacade } from '../../../../../../../core/facades/projects.facade';
 import { TasksFacade } from '../../../../../../../core/facades/tasks.facade';
@@ -27,8 +27,9 @@ describe('ProjectDeleteComponent', () => {
     projectsFacade.getProjectById.and.returnValue(of(project));
 
     await TestBed.configureTestingModule({
-      imports: [ProjectDeleteComponent, TranslateModule.forRoot()],
+      imports: [ProjectDeleteComponent],
       providers: [
+        provideTranslateService(),
         { provide: ProjectsFacade, useValue: projectsFacade },
         { provide: TasksFacade, useValue: tasksFacade },
         { provide: NgbModal, useValue: modalService },

@@ -3,7 +3,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
 import { NgbConfig, NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { provideTranslateService, TranslateService } from '@ngx-translate/core';
 import jsPDF from 'jspdf';
 import { BehaviorSubject, of } from 'rxjs';
 import { RacesFacade } from '../../../../../core/facades/races.facade';
@@ -93,8 +93,9 @@ describe('RacesManagementComponent', () => {
     resultFacade.results$.and.returnValue(of(results));
 
     await TestBed.configureTestingModule({
-      imports: [RacesManagementComponent, TranslateModule.forRoot()],
+      imports: [RacesManagementComponent],
       providers: [
+        provideTranslateService(),
         provideRouter([]),
         { provide: RacesFacade, useValue: racesFacade },
         { provide: ResultFacade, useValue: resultFacade },

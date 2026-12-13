@@ -11,7 +11,7 @@ import {
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { TeamsFacade } from '../../../../../../../core/facades/teams.facade';
 import { TeamModel } from '../../../../../../../models/formly/teams/teams-formly.model';
 import { Team } from '../../../../../../../models/teams/teams.model';
@@ -27,7 +27,7 @@ import { TeamConfirmationDialogComponent } from '../team-confirmation-dialog/tea
   imports: [
     ReactiveFormsModule,
     FormlyModule,
-    TranslateModule,
+    TranslatePipe,
     ConfirmDialogComponent,
     PageSectionTitleComponent,
     TeamConfirmationDialogComponent,

@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { provideTranslateService, TranslateService } from '@ngx-translate/core';
 import { RaceConfirmationDialogComponent } from './race-confirmation-dialog.component';
 
 interface RaceFormValues {
@@ -30,7 +30,8 @@ describe('RaceConfirmationDialogComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [RaceConfirmationDialogComponent, TranslateModule.forRoot()],
+      providers: [provideTranslateService()],
+      imports: [RaceConfirmationDialogComponent],
     }).compileComponents();
 
     const translateService = TestBed.inject(TranslateService);

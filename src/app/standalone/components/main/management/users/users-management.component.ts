@@ -1,5 +1,4 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import { AuthFacade } from '../../../../../core/facades/auth.facade';
 import { KeycloakUser } from '../../../../../models/keycloak/keycloak-user.interface';
@@ -12,7 +11,7 @@ import { UserListComponent } from './user-list/user-list.component';
   templateUrl: './users-management.component.html',
   styleUrls: ['./users-management.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [TranslateModule, UserListComponent, PageHeaderComponent, PageSectionComponent],
+  imports: [UserListComponent, PageHeaderComponent, PageSectionComponent],
 })
 export class UsersManagementComponent implements OnInit {
   users$!: Observable<KeycloakUser[]>;

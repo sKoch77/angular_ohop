@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { BarVerticalComponent } from '@swimlane/ngx-charts';
 import { Team } from '../../../../../../models/teams/teams.model';
 import { TravelDistanceComponent } from './travel-distance.component';
@@ -20,8 +20,8 @@ describe('TravelDistanceComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [TravelDistanceComponent, TranslateModule.forRoot()],
-      providers: [provideNoopAnimations()],
+      imports: [TravelDistanceComponent],
+      providers: [provideTranslateService(), provideNoopAnimations()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(TravelDistanceComponent);

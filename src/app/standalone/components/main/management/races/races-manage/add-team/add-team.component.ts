@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { map } from 'rxjs';
 import { RacesFacade } from '../../../../../../../core/facades/races.facade';
 import { TeamsFacade } from '../../../../../../../core/facades/teams.facade';
@@ -25,7 +25,7 @@ import { AddTeamSelectBoxComponent } from './add-team-select-box/add-team-select
   templateUrl: './add-team.component.html',
   styleUrls: ['./add-team.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [TranslateModule, ConfirmDialogComponent, PageSectionTitleComponent, AddTeamSelectBoxComponent],
+  imports: [TranslatePipe, ConfirmDialogComponent, PageSectionTitleComponent, AddTeamSelectBoxComponent],
 })
 export class AddTeamComponent implements OnInit {
   @Input() currentRace!: RaceObject;

@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 
 import { combineLatest, map, Observable, startWith, switchMap, BehaviorSubject } from 'rxjs';
 
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NgbHighlight, NgbPaginationModule } from '@ng-bootstrap/ng-bootstrap';
 import { ChatEntry } from '../../../../../../../models/chats/chat-entry.model';
@@ -13,7 +13,7 @@ import { ChatEntry } from '../../../../../../../models/chats/chat-entry.model';
   templateUrl: './chats-list.component.html',
   styleUrls: ['./chats-list.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [CommonModule, ReactiveFormsModule, FormsModule, NgbHighlight, NgbPaginationModule, TranslateModule],
+  imports: [CommonModule, ReactiveFormsModule, FormsModule, NgbHighlight, NgbPaginationModule, TranslatePipe],
 })
 export class ChatsListComponent implements OnInit {
   @Input() chats$!: Observable<ChatEntry[]>;

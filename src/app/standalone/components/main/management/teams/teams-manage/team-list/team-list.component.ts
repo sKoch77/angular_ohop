@@ -5,7 +5,7 @@ import { BehaviorSubject, combineLatest, map, Observable, startWith, switchMap }
 
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NgbHighlight, NgbModal, NgbPaginationModule } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { TeamsFacade } from '../../../../../../../core/facades/teams.facade';
 import { Team } from '../../../../../../../models/teams/teams.model';
 import { ConfirmDialogComponent } from '../../../../../general/confirm-dialog/confirm-dialog.component';
@@ -22,7 +22,7 @@ import { TeamUpdateComponent } from '../team-update/team-update.component';
     FormsModule,
     NgbHighlight,
     NgbPaginationModule,
-    TranslateModule,
+    TranslatePipe,
     TeamUpdateComponent,
     ConfirmDialogComponent,
   ],

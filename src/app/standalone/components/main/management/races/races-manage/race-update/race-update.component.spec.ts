@@ -3,7 +3,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NgbConfig, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormlyBootstrapModule } from '@ngx-formly/bootstrap';
 import { provideFormlyCore } from '@ngx-formly/core';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { provideTranslateService, TranslateService } from '@ngx-translate/core';
 import { RacesFacade } from '../../../../../../../core/facades/races.facade';
 import { RaceObject } from '../../../../../../../models/races/races.interface';
 import { RaceUpdateComponent } from './race-update.component';
@@ -28,8 +28,9 @@ describe('RaceUpdateComponent', () => {
     racesFacade = jasmine.createSpyObj<RacesFacade>('RacesFacade', ['updateRace']);
 
     await TestBed.configureTestingModule({
-      imports: [RaceUpdateComponent, TranslateModule.forRoot()],
+      imports: [RaceUpdateComponent],
       providers: [
+        provideTranslateService(),
         provideFormlyCore(),
         importProvidersFrom(FormlyBootstrapModule),
         { provide: RacesFacade, useValue: racesFacade },

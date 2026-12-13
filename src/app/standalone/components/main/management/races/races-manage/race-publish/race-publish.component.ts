@@ -8,7 +8,7 @@ import {
   TemplateRef,
   ChangeDetectionStrategy,
 } from '@angular/core';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { RaceObject } from '../../../../../../../models/races/races.interface';
 
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
@@ -28,7 +28,7 @@ import { RaceConfirmationDialogComponent } from '../race-confirmation-dialog/rac
   imports: [
     ReactiveFormsModule,
     FormlyModule,
-    TranslateModule,
+    TranslatePipe,
     ConfirmDialogComponent,
     PageSectionTitleComponent,
     RaceConfirmationDialogComponent,

@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { RacesFacade } from '../../../../../../../core/facades/races.facade';
 import { TeamsFacade } from '../../../../../../../core/facades/teams.facade';
 import { RaceRegistration } from '../../../../../../../models/race-registrations/race-registrations.model';
@@ -24,7 +24,7 @@ import { AddTeamSelectBoxComponent } from './add-team-select-box/add-team-select
   templateUrl: './registration-team-switch.component.html',
   styleUrls: ['./registration-team-switch.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [TranslateModule, AddTeamSelectBoxComponent, PageSectionTitleComponent, ConfirmDialogComponent],
+  imports: [TranslatePipe, AddTeamSelectBoxComponent, PageSectionTitleComponent, ConfirmDialogComponent],
 })
 export class RegistrationTeamSwitchComponent implements OnInit {
   @Input({ required: true }) registration!: RaceRegistration;

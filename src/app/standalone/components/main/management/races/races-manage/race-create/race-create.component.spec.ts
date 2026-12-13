@@ -3,7 +3,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NgbConfig, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormlyBootstrapModule } from '@ngx-formly/bootstrap';
 import { provideFormlyCore } from '@ngx-formly/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { BehaviorSubject, of, Subject } from 'rxjs';
 import { AccountFacade } from '../../../../../../../core/facades/account.facade';
 import { ArticlesFacade } from '../../../../../../../core/facades/articles.facade';
@@ -45,8 +45,9 @@ describe('RaceCreateComponent', () => {
     accountFacade.getContentPictures.and.returnValue(of(['start.jpg', 'finish.jpg']));
 
     await TestBed.configureTestingModule({
-      imports: [RaceCreateComponent, TranslateModule.forRoot()],
+      imports: [RaceCreateComponent],
       providers: [
+        provideTranslateService(),
         provideFormlyCore(),
         importProvidersFrom(FormlyBootstrapModule),
         { provide: AccountFacade, useValue: accountFacade },

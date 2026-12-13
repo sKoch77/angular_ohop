@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { BehaviorSubject } from 'rxjs';
 import { AuthFacade } from '../../../../../core/facades/auth.facade';
 import { RacesFacade } from '../../../../../core/facades/races.facade';
@@ -41,8 +41,9 @@ describe('HomeRegistrationComponent', () => {
     racesFacade.raceRegistration$.and.returnValue(raceRegistration$.asObservable());
 
     await TestBed.configureTestingModule({
-      imports: [HomeRegistrationComponent, TranslateModule.forRoot()],
+      imports: [HomeRegistrationComponent],
       providers: [
+        provideTranslateService(),
         provideRouter([]),
         { provide: AuthFacade, useValue: { user$: user$.asObservable() } },
         { provide: RacesFacade, useValue: racesFacade },

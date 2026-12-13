@@ -3,7 +3,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { FormlyBootstrapModule } from '@ngx-formly/bootstrap';
 import { provideFormlyCore } from '@ngx-formly/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 import { AccommodationsFacade } from '../../../../../core/facades/accommodations.facade';
 import { AccountFacade } from '../../../../../core/facades/account.facade';
@@ -37,8 +37,9 @@ describe('AccommodationsManagementComponent', () => {
     accountFacade.getAccommodationsPictures.and.returnValue(of([]));
 
     await TestBed.configureTestingModule({
-      imports: [AccommodationsManagementComponent, TranslateModule.forRoot()],
+      imports: [AccommodationsManagementComponent],
       providers: [
+        provideTranslateService(),
         provideRouter([]),
         provideFormlyCore(),
         importProvidersFrom(FormlyBootstrapModule),

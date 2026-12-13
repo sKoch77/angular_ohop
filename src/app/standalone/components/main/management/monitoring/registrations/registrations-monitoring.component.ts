@@ -2,7 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, Input, OnInit, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NgbHighlight, NgbModal, NgbPaginationModule } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { jsPDF } from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import { BehaviorSubject, combineLatest, map, Observable, startWith, switchMap } from 'rxjs';
@@ -25,7 +25,7 @@ import { RegistrationTeamSwitchComponent } from './registration-team-switch/regi
     FormsModule,
     NgbHighlight,
     NgbPaginationModule,
-    TranslateModule,
+    TranslatePipe,
     RegistrationMemberListUpdateComponent,
     RegistrationStatusUpdateComponent,
     RegistrationTeamSwitchComponent,

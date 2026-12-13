@@ -1,5 +1,5 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import { ArticlesFacade } from '../../../../../core/facades/articles.facade';
 import { Articles } from '../../../../../models/articles/articles.model';
@@ -13,7 +13,7 @@ import { ArticlesListComponent } from './articles-list/articles-list.component';
   templateUrl: './articles-management.component.html',
   styleUrls: ['./articles-management.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [TranslateModule, ArticlesCreateComponent, ArticlesListComponent, PageHeaderComponent, PageSectionComponent],
+  imports: [TranslatePipe, ArticlesCreateComponent, ArticlesListComponent, PageHeaderComponent, PageSectionComponent],
 })
 export class ArticlesManagementComponent implements OnInit {
   articles$!: Observable<Articles[]>;

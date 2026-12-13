@@ -1,6 +1,6 @@
 import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { PageSectionTitleComponent } from '../page-section/page-section-title/page-section-title.component';
 
 @Component({
@@ -8,7 +8,7 @@ import { PageSectionTitleComponent } from '../page-section/page-section-title/pa
   styleUrls: ['./page-header.component.scss'],
   templateUrl: './page-header.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [PageSectionTitleComponent, RouterLink, TranslateModule],
+  imports: [PageSectionTitleComponent, RouterLink, TranslatePipe],
 })
 export class PageHeaderComponent {
   @Input({ required: true }) activePage!: string;

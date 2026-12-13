@@ -3,7 +3,7 @@ import { Component, DestroyRef, Input, OnInit, TemplateRef, ChangeDetectionStrat
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { NgbModal, NgbPaginationModule } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { BehaviorSubject, combineLatest, filter, map, Observable, Subscription, take, tap } from 'rxjs';
 import { RacesFacade } from '../../../../../../../core/facades/races.facade';
 import { ResultFacade } from '../../../../../../../core/facades/result.facade';
@@ -24,7 +24,7 @@ import { RaceTableHeaderComponent } from './race-table-header/race-table-header.
     CommonModule,
     FormsModule,
     NgbPaginationModule,
-    TranslateModule,
+    TranslatePipe,
     ManageTimeComponent,
     ConfirmDialogComponent,
     RaceTableHeaderComponent,

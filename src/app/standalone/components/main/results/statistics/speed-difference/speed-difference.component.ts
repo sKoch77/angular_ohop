@@ -1,5 +1,5 @@
 import { Component, DestroyRef, inject, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { NgxChartsModule } from '@swimlane/ngx-charts';
 import { RaceStatistics } from '../../../../../../models/statistics/races/race-statistics.model';
 import { Observable } from 'rxjs';
@@ -9,7 +9,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
   selector: 'app-statistics-speed-difference',
   templateUrl: './speed-difference.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [NgxChartsModule, TranslateModule],
+  imports: [NgxChartsModule, TranslatePipe],
 })
 export class SpeedDifferenceComponent implements OnInit {
   @Input() statistics$!: Observable<RaceStatistics[]>;

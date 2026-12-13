@@ -1,6 +1,6 @@
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { RacesFacade } from '../../../../core/facades/races.facade';
@@ -17,8 +17,9 @@ describe('HeaderComponent', () => {
   describe('UC-001: Theme wählen', () => {
     beforeEach(async () => {
       await TestBed.configureTestingModule({
-        imports: [HeaderComponent, TranslateModule.forRoot()],
+        imports: [HeaderComponent],
         providers: [
+          provideTranslateService(),
           {
             provide: RacesFacade,
             useValue: jasmine.createSpyObj<RacesFacade>('RacesFacade', ['loadRaceRegistrations']),

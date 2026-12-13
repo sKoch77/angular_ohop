@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { provideTranslateService, TranslateService } from '@ngx-translate/core';
 import { ArticleCreateConfirmationDialogComponent } from './article-create-confirmation-dialog.component';
 
 describe('ArticleCreateConfirmationDialogComponent', () => {
@@ -8,7 +8,8 @@ describe('ArticleCreateConfirmationDialogComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ArticleCreateConfirmationDialogComponent, TranslateModule.forRoot()],
+      providers: [provideTranslateService()],
+      imports: [ArticleCreateConfirmationDialogComponent],
     }).compileComponents();
 
     const translateService = TestBed.inject(TranslateService);

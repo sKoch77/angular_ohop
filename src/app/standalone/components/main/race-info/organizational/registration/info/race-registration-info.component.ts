@@ -1,5 +1,5 @@
 import { Component, Input, OnChanges, SimpleChanges, ChangeDetectionStrategy } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { RaceRegistrationCompleteness } from '../../../../../../../utils/race-registration.completeness.checker';
 
 @Component({
@@ -7,7 +7,7 @@ import { RaceRegistrationCompleteness } from '../../../../../../../utils/race-re
   templateUrl: './race-registration-info.component.html',
   styleUrls: ['./race-registration-info.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [TranslateModule],
+  imports: [TranslatePipe],
 })
 export class RaceRegistrationInfoComponent implements OnChanges {
   @Input() completenessStatus!: RaceRegistrationCompleteness;

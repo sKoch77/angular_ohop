@@ -8,7 +8,7 @@ import { HomeRegistrationComponent } from './registration/home-registration.comp
 import { ArticleListComponent } from './article-list/article-list.component';
 import { RacesFacade } from '../../../../core/facades/races.facade';
 import { Race } from '../../../../models/races/races.model';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { TeamsFacade } from '../../../../core/facades/teams.facade';
 
@@ -17,7 +17,7 @@ import { TeamsFacade } from '../../../../core/facades/teams.facade';
   styleUrls: ['./home.component.scss'],
   templateUrl: './home.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [CommonModule, RouterLink, TranslateModule, ArticleListComponent, HomeRegistrationComponent],
+  imports: [CommonModule, RouterLink, TranslatePipe, ArticleListComponent, HomeRegistrationComponent],
 })
 export class HomeComponent implements OnInit {
   articles$!: Observable<Articles[]>;

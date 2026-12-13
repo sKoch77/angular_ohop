@@ -1,7 +1,7 @@
 import { Component, input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { BehaviorSubject, Subject } from 'rxjs';
 import { TeamStatistics } from '../../../../../../models/statistics/teams/team-statistics.model';
 import { Team } from '../../../../../../models/teams/teams.model';
@@ -51,7 +51,8 @@ describe('TeamsStartingLineupComponent', () => {
     teamStatistics$ = new Subject<TeamStatistics[]>();
 
     await TestBed.configureTestingModule({
-      imports: [TeamsStartingLineupComponent, TranslateModule.forRoot()],
+      providers: [provideTranslateService()],
+      imports: [TeamsStartingLineupComponent],
     })
       .overrideComponent(TeamsStartingLineupComponent, {
         remove: { imports: [TeamsTileComponent] },

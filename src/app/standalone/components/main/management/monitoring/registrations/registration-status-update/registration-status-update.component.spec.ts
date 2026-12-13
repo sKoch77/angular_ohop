@@ -1,7 +1,7 @@
 import { ApplicationRef } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NgbConfig, NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { provideTranslateService, TranslateService } from '@ngx-translate/core';
 import { RacesFacade } from '../../../../../../../core/facades/races.facade';
 import { RaceRegistration } from '../../../../../../../models/race-registrations/race-registrations.model';
 import { RegistrationStatusUpdateComponent } from './registration-status-update.component';
@@ -25,8 +25,8 @@ describe('RegistrationStatusUpdateComponent', () => {
     racesFacade = jasmine.createSpyObj<RacesFacade>('RacesFacade', ['updateRaceRegistration']);
 
     await TestBed.configureTestingModule({
-      imports: [RegistrationStatusUpdateComponent, TranslateModule.forRoot()],
-      providers: [{ provide: RacesFacade, useValue: racesFacade }],
+      imports: [RegistrationStatusUpdateComponent],
+      providers: [provideTranslateService(), { provide: RacesFacade, useValue: racesFacade }],
     }).compileComponents();
 
     const translateService = TestBed.inject(TranslateService);

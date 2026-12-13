@@ -1,5 +1,5 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { ImageComponent } from '../../../../general/image/image.component';
 
 @Component({
@@ -7,7 +7,7 @@ import { ImageComponent } from '../../../../general/image/image.component';
   templateUrl: './journey.component.html',
   styleUrls: ['./journey.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [ImageComponent, TranslateModule],
+  imports: [ImageComponent, TranslatePipe],
 })
 export class JourneyComponent {
   imagePath: string = 'content/lageplan.jpg';

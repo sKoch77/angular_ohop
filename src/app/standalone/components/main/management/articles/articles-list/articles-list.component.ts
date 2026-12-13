@@ -4,7 +4,7 @@ import { ArticlesFacade } from '../../../../../../core/facades/articles.facade';
 
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NgbHighlight, NgbModal, NgbPaginationModule } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { BehaviorSubject, combineLatest, map, Observable, startWith, switchMap } from 'rxjs';
 import { Articles } from '../../../../../../models/articles/articles.model';
 import { ConfirmDialogComponent } from '../../../../general/confirm-dialog/confirm-dialog.component';
@@ -21,7 +21,7 @@ import { ConfirmDialogComponent } from '../../../../general/confirm-dialog/confi
     NgbHighlight,
     NgbPaginationModule,
     ConfirmDialogComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class ArticlesListComponent implements OnInit {

@@ -1,5 +1,5 @@
 import { Component, DestroyRef, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { ProjectsFacade } from '../../../../../../../core/facades/projects.facade';
 import { Project } from '../../../../../../../models/projects/projects.model';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -10,7 +10,7 @@ import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
   selector: 'app-project-notes',
   templateUrl: './project-notes.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [TranslateModule, ReactiveFormsModule, FormlyModule],
+  imports: [TranslatePipe, ReactiveFormsModule, FormlyModule],
 })
 export class ProjectNotesComponent implements OnInit {
   @Input() projectId!: string;

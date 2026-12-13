@@ -3,7 +3,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NgbConfig, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormlyBootstrapModule } from '@ngx-formly/bootstrap';
 import { provideFormlyCore } from '@ngx-formly/core';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { provideTranslateService, TranslateService } from '@ngx-translate/core';
 import { BehaviorSubject, of } from 'rxjs';
 import { RacesFacade } from '../../../../../../../core/facades/races.facade';
 import { ResultFacade } from '../../../../../../../core/facades/result.facade';
@@ -30,8 +30,9 @@ describe('RaceTableComponent', () => {
     teamsFacade.getTeamById.and.returnValue(of(nixen));
 
     await TestBed.configureTestingModule({
-      imports: [RaceTableComponent, TranslateModule.forRoot()],
+      imports: [RaceTableComponent],
       providers: [
+        provideTranslateService(),
         provideFormlyCore(),
         importProvidersFrom(FormlyBootstrapModule),
         { provide: ResultFacade, useValue: resultFacade },

@@ -1,12 +1,12 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FieldWrapper } from '@ngx-formly/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-horizontal-wrapper',
   templateUrl: './horizontal-wrapper.component.html',
-  imports: [CommonModule, TranslateModule],
+  imports: [CommonModule, TranslatePipe],
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class HorizontalWrapperComponent extends FieldWrapper {

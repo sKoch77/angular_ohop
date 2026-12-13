@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { provideTranslateService, TranslateService } from '@ngx-translate/core';
 import { PageSectionTitleComponent } from './page-section-title.component';
 
 describe('PageSectionTitleComponent', () => {
@@ -7,7 +7,8 @@ describe('PageSectionTitleComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [PageSectionTitleComponent, TranslateModule.forRoot()],
+      providers: [provideTranslateService()],
+      imports: [PageSectionTitleComponent],
     }).compileComponents();
 
     const translateService = TestBed.inject(TranslateService);

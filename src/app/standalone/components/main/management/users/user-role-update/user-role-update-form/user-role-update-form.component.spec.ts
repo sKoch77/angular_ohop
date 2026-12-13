@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { provideTranslateService, TranslateService } from '@ngx-translate/core';
 import { KeycloakRealmRole } from '../../../../../../../models/keycloak/keycloak-realm-role.interface';
 import { UserRoleUpdateFormlyModel } from './user-role-update-form.component';
 
@@ -7,7 +7,7 @@ describe('UserRoleUpdateFormlyModel', () => {
   let model: UserRoleUpdateFormlyModel;
 
   beforeEach(() => {
-    TestBed.configureTestingModule({ imports: [TranslateModule.forRoot()] });
+    TestBed.configureTestingModule({ providers: [provideTranslateService()] });
     model = new UserRoleUpdateFormlyModel(TestBed.inject(TranslateService));
   });
 

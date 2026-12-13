@@ -1,14 +1,14 @@
 import { CommonModule } from '@angular/common';
 import { Component, DestroyRef, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { ConfigurationsFacade } from '../../../../core/facades/configurations.facade';
 
 @Component({
   selector: 'app-image',
   templateUrl: './image.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [CommonModule, TranslateModule],
+  imports: [CommonModule, TranslatePipe],
 })
 export class ImageComponent implements OnInit {
   @Input() imageName: string | null = null;

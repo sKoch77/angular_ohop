@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, Validators } from '@angular/forms';
 import { FormlyConfig, FormlyFieldConfig } from '@ngx-formly/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 import { ValidationMessageComponent } from './validation-message.component';
 
@@ -14,8 +14,8 @@ describe('ValidationMessageComponent', () => {
     formlyConfig.getValidatorMessage.and.callFake(name => (name === 'required' ? 'general.validation.required' : ''));
 
     await TestBed.configureTestingModule({
-      imports: [ValidationMessageComponent, TranslateModule.forRoot()],
-      providers: [{ provide: FormlyConfig, useValue: formlyConfig }],
+      imports: [ValidationMessageComponent],
+      providers: [provideTranslateService(), { provide: FormlyConfig, useValue: formlyConfig }],
     }).compileComponents();
 
     fixture = TestBed.createComponent(ValidationMessageComponent);

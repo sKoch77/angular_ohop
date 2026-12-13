@@ -1,5 +1,5 @@
 import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { Race } from '../../../../../../../../models/races/races.model';
 
 @Component({
@@ -7,7 +7,7 @@ import { Race } from '../../../../../../../../models/races/races.model';
   templateUrl: './race-table-header.component.html',
   styleUrls: ['./race-table-header.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [TranslateModule],
+  imports: [TranslatePipe],
 })
 export class RaceTableHeaderComponent {
   @Input() currentRace!: Race;

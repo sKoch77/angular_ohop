@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { Team } from '../../../../../../../../models/teams/teams.model';
 import { AddTeamSelectBoxComponent } from './add-team-select-box.component';
 
@@ -14,7 +14,8 @@ describe('AddTeamSelectBoxComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [AddTeamSelectBoxComponent, TranslateModule.forRoot()],
+      providers: [provideTranslateService()],
+      imports: [AddTeamSelectBoxComponent],
     }).compileComponents();
 
     fixture = TestBed.createComponent(AddTeamSelectBoxComponent);

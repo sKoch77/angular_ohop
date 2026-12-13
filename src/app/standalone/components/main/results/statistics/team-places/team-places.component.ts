@@ -1,6 +1,6 @@
 import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { NgxChartsModule } from '@swimlane/ngx-charts';
 
 import { TeamStatistics } from '../../../../../../models/statistics/teams/team-statistics.model';
@@ -10,7 +10,7 @@ import { Team } from '../../../../../../models/teams/teams.model';
   selector: 'app-team-places',
   templateUrl: './team-places.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [FormsModule, NgxChartsModule, TranslateModule],
+  imports: [FormsModule, NgxChartsModule, TranslatePipe],
 })
 export class TeamPlacesComponent implements OnInit {
   @Input() teamStatistics!: TeamStatistics[];
