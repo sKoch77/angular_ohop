@@ -19,12 +19,9 @@ export const initialState: TeamState = teamAdapter.getInitialState({});
 
 export const teamReducer = createReducer(
   initialState,
-  on(
-    loadTeamsFail,
-    (state): TeamState => ({
-      ...state,
-    })
-  ),
+  on(loadTeamsFail, (state): TeamState => ({
+    ...state,
+  })),
   on(loadTeamsSuccessful, (state, action): TeamState => {
     const data = action.payload.teams as Team[];
     return teamAdapter.setAll(data, state);
