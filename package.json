@@ -9,6 +9,9 @@
     "test": "ng test",
     "lint": "ng lint",
     "format": "prettier --write .",
+    "check:third-party": "node scripts/check-third-party.mjs",
+    "test:third-party": "node --test scripts/check-third-party.spec.mjs",
+    "verify:third-party": "npm run build && npm test -- --watch=false --browsers=ChromeHeadless && npm run lint",
     "prepare": "husky"
   },
   "private": true,
