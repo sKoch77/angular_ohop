@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, input } from '@angular/core';
 import { Articles } from '../../../../../models/articles/articles.model';
 import { ArticleComponent } from '../article/article.component';
 import { Observable } from 'rxjs';
@@ -12,5 +12,5 @@ import { Observable } from 'rxjs';
   imports: [CommonModule, ArticleComponent],
 })
 export class ArticleListComponent {
-  @Input() articles$!: Observable<Articles[]>;
+  readonly articles$ = input.required<Observable<Articles[]>>();
 }

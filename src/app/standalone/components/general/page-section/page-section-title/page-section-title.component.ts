@@ -1,4 +1,4 @@
-import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, input } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
@@ -8,6 +8,6 @@ import { TranslatePipe } from '@ngx-translate/core';
   imports: [TranslatePipe],
 })
 export class PageSectionTitleComponent {
-  @Input({ required: true }) title!: string;
-  @Input() titleAttachment: Record<string, string | number> = {};
+  readonly title = input.required<string>();
+  readonly titleAttachment = input<Record<string, string | number>>({});
 }

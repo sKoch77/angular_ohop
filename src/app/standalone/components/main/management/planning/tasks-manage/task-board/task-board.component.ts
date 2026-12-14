@@ -1,6 +1,6 @@
 import { CdkDragDrop, CdkDropList, transferArrayItem } from '@angular/cdk/drag-drop';
 import { CommonModule } from '@angular/common';
-import { Component, DestroyRef, Input, OnInit, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
+import { Component, DestroyRef, OnInit, TemplateRef, ChangeDetectionStrategy, input } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NgbModal, NgbOffcanvas } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -20,8 +20,8 @@ import { TaskItemComponent } from '../task-item/task-item.component';
   imports: [CdkDropList, CommonModule, TranslatePipe, TaskCreateComponent, TaskItemComponent, ProjectNotesComponent],
 })
 export class TaskBoardComponent implements OnInit {
-  @Input() tasks$!: Observable<Task[]>;
-  @Input() project!: Project;
+  readonly tasks$ = input.required<Observable<Task[]>>();
+  readonly project = input.required<Project>();
   newTasks!: Task[];
   inProgressTasks!: Task[];
   resolvedTasks!: Task[];
@@ -37,14 +37,20 @@ export class TaskBoardComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.tasks$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(tasks => {
-      this.newTasks = tasks ? tasks.filter(task => task.status === 'New') : [];
-      this.inProgressTasks = tasks ? tasks.filter(task => task.status === 'InProgress') : [];
-      this.resolvedTasks = tasks ? tasks.filter(task => task.status === 'Resolved') : [];
-    });
-    this.allTasksCount$ = this.tasks$.pipe(map(tasks => (tasks.length ? tasks.length : 0)));
-    this.activeTasksCount$ = this.tasks$.pipe(map(tasks => tasks.filter(task => task.status === 'InProgress').length));
-    this.resolvedTasksCount$ = this.tasks$.pipe(map(tasks => tasks.filter(task => task.status === 'Resolved').length));
+    this.tasks$()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(tasks => {
+        this.newTasks = tasks ? tasks.filter(task => task.status === 'New') : [];
+        this.inProgressTasks = tasks ? tasks.filter(task => task.status === 'InProgress') : [];
+        this.resolvedTasks = tasks ? tasks.filter(task => task.status === 'Resolved') : [];
+      });
+    this.allTasksCount$ = this.tasks$().pipe(map(tasks => (tasks.length ? tasks.length : 0)));
+    this.activeTasksCount$ = this.tasks$().pipe(
+      map(tasks => tasks.filter(task => task.status === 'InProgress').length)
+    );
+    this.resolvedTasksCount$ = this.tasks$().pipe(
+      map(tasks => tasks.filter(task => task.status === 'Resolved').length)
+    );
   }
 
   drop(event: CdkDragDrop<Task[]>) {

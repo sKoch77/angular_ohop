@@ -116,7 +116,7 @@ describe('TeamAverageSpeedComponent', () => {
     ]);
   });
 
-  it('should preselect the first team when the teams arrive later', async () => {
+  it('UC-004 A2 BR-003: should react to teams that arrive later', async () => {
     await render([]);
     expect(chart()).toBeUndefined();
 

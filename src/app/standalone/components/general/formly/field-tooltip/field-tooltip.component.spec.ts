@@ -18,7 +18,7 @@ describe('FieldTooltipComponent', () => {
 
   afterEach(() => fixture.destroy());
 
-  function render(tooltipInfo: FieldTooltipComponent['tooltipInfo'] | undefined): HTMLElement {
+  function render(tooltipInfo: ReturnType<FieldTooltipComponent['tooltipInfo']> | undefined): HTMLElement {
     fixture.componentRef.setInput('tooltipInfo', tooltipInfo);
     fixture.detectChanges();
     return fixture.nativeElement;

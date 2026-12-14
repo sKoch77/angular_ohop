@@ -8,23 +8,23 @@
       <span class="me-2"
         ><b>{{ 'race.registration.label' | translate }}:</b></span
       >
-      <span class="color-corporate"><i class="bi {{ registrationStatusIcon }}"></i></span>
+      <span class="color-corporate"><i class="bi {{ registrationStatusIcon() }}"></i></span>
     </div>
     <div class="col-xl-6">
       <span class="me-2"
         ><b>{{ 'race.registration.table.header.members.status' | translate }}:</b></span
       >
-      <span class="color-corporate"><i class="bi {{ teamStatusIcon }}"></i></span>
+      <span class="color-corporate"><i class="bi {{ teamStatusIcon() }}"></i></span>
     </div>
   </div>
-  @if (completenessStatus) {
-    @if (completenessStatus.registrationStatus === 1) {
+  @if (completenessStatus(); as status) {
+    @if (status.registrationStatus === 1) {
       {{ 'race.registration.info.new' | translate }}
     }
-    @if (completenessStatus.registrationStatus === 2 && completenessStatus.memberListStatus === 1) {
+    @if (status.registrationStatus === 2 && status.memberListStatus === 1) {
       {{ 'race.registration.info.incomplete' | translate }}
     }
-    @if (completenessStatus.registrationStatus === 2 && completenessStatus.memberListStatus === 2) {
+    @if (status.registrationStatus === 2 && status.memberListStatus === 2) {
       {{ 'race.registration.info.complete' | translate }}
     }
   } @else {

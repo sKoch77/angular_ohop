@@ -13,6 +13,7 @@ import { FieldType, FieldTypeConfig, FormlyModule } from '@ngx-formly/core';
  * @usageNotes
  * Refer to the form-field-checkbox-horizontal wrapper for more info on relevant props.
  */
+// UC-004 BR-002: Formly field types and wrappers keep the inputs of their base class.
 @Component({
   selector: 'app-checkbox-field',
   templateUrl: './checkbox-field.component.html',

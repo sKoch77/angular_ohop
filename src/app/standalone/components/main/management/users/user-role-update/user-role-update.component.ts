@@ -1,13 +1,4 @@
-import {
-  Component,
-  DestroyRef,
-  EventEmitter,
-  Input,
-  OnInit,
-  Output,
-  TemplateRef,
-  ChangeDetectionStrategy,
-} from '@angular/core';
+import { Component, DestroyRef, OnInit, TemplateRef, ChangeDetectionStrategy, output, input } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -37,8 +28,8 @@ import { UserRoleUpdateFormlyModel } from './user-role-update-form/user-role-upd
   ],
 })
 export class UserRoleUpdateComponent implements OnInit {
-  @Input() currentUser!: KeycloakUser;
-  @Output() closeModal = new EventEmitter<void>();
+  readonly currentUser = input.required<KeycloakUser>();
+  readonly closeModal = output<void>();
 
   keycloakRealmRoles!: KeycloakRealmRoleData[];
   userRoleForm: FormGroup;
@@ -57,7 +48,7 @@ export class UserRoleUpdateComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.userRoleModel.fullFillModel(this.currentUser.roles ?? []);
+    this.userRoleModel.fullFillModel(this.currentUser().roles ?? []);
     this.userRoleForm.patchValue(this.userRoleModel);
     this.authFacade
       .getAllRealmRoles()
@@ -82,7 +73,7 @@ export class UserRoleUpdateComponent implements OnInit {
     if (confirmed) {
       // Only the roles offered as checkboxes are changed; all other roles (e.g. admin, Keycloak defaults) stay untouched
       const managedRoles = this.userRoleFields.map(field => String(field.key));
-      const currentManagedRoles = (this.currentUser.roles ?? []).filter(role =>
+      const currentManagedRoles = (this.currentUser().roles ?? []).filter(role =>
         managedRoles.includes(role.name.toLowerCase())
       );
       const selectedRoles = managedRoles.filter(role => this.userRoleForm.value[role] === true);
@@ -93,8 +84,9 @@ export class UserRoleUpdateComponent implements OnInit {
         .filter(roleName => !currentManagedRoles.some(role => role.name.toLowerCase() === roleName))
         .map(roleName => this.getRoleByName(roleName));
 
-      if (this.currentUser?.id) {
-        this.authFacade.updateUserRole(this.currentUser.id, rolesToAdd, rolesToUnassign);
+      const currentUser = this.currentUser();
+      if (currentUser?.id) {
+        this.authFacade.updateUserRole(currentUser.id, rolesToAdd, rolesToUnassign);
       }
     }
   }
@@ -104,10 +96,11 @@ export class UserRoleUpdateComponent implements OnInit {
   }
 
   getCurrentUserName(): string {
-    return this.currentUser
-      ? this.currentUser.firstName && this.currentUser.lastName
-        ? `${this.currentUser.firstName} ${this.currentUser.lastName}`
-        : `${this.currentUser.username}`
+    const currentUser = this.currentUser();
+    return currentUser
+      ? currentUser.firstName && currentUser.lastName
+        ? `${currentUser.firstName} ${currentUser.lastName}`
+        : `${currentUser.username}`
       : '';
   }
 }

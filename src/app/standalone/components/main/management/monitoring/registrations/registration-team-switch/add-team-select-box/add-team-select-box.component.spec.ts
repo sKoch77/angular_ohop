@@ -115,7 +115,7 @@ describe('AddTeamSelectBoxComponent', () => {
     expect(trigger()).toBeNull();
   });
 
-  it('should not reorder the given teams', () => {
+  it('UC-004 BR-004: should not reorder the given teams', () => {
     const teams = createTeams();
 
     render(teams);

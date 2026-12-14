@@ -1,14 +1,14 @@
 <div class="article-container d-flex flex-column">
   <h4 class="pt-2" [innerHTML]="getHeadline()"></h4>
   <p class="py-2" [innerHTML]="getDescription()"></p>
-  @if (moreDetailed && article.image_url) {
+  @if (moreDetailed && article().image_url; as imageUrl) {
     <div class="d-flex justify-content-center">
-      <app-image cssClass="img-fluid" [imagePath]="imagePathPrefix.concat(article.image_url)"></app-image>
+      <app-image cssClass="img-fluid" [imagePath]="imagePathPrefix.concat(imageUrl)"></app-image>
     </div>
   }
 
   <div class="d-flex justify-content-between align-items-center">
-    <span class="date">{{ article.creationDate | date: 'd. MMMM yyyy' : '' : 'de' }}</span>
+    <span class="date">{{ article().creationDate | date: 'd. MMMM yyyy' : '' : 'de' }}</span>
     @if (!moreDetailed) {
       <button class="btn btn-link text-decoration-none" (click)="clickMoreDetails()">
         {{ 'accommodations.card.description.link.show-more' | translate }}

@@ -1,4 +1,4 @@
-import { Component, DestroyRef, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
+import { Component, DestroyRef, OnInit, ChangeDetectionStrategy, output, input } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -16,8 +16,8 @@ import { ConfirmDialogComponent } from '../../../../../general/confirm-dialog/co
   imports: [TranslatePipe, ConfirmDialogComponent],
 })
 export class ProjectDeleteComponent implements OnInit {
-  @Input() projectId!: string;
-  @Output() closeModal = new EventEmitter<void>();
+  readonly projectId = input.required<string>();
+  readonly closeModal = output<void>();
   projectTasks: Task[] = [];
   project!: Project;
 
@@ -29,10 +29,11 @@ export class ProjectDeleteComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    if (this.projectId) {
+    const projectId = this.projectId();
+    if (projectId) {
       this.projectFacade
-        .getProjectById(this.projectId)
-        .pipe(withLatestFrom(this.taskFacade.getTasksByProjectId(this.projectId)), takeUntilDestroyed(this.destroyRef))
+        .getProjectById(projectId)
+        .pipe(withLatestFrom(this.taskFacade.getTasksByProjectId(projectId)), takeUntilDestroyed(this.destroyRef))
         .subscribe(([project, tasks]) => {
           this.projectTasks = tasks;
           if (project) {

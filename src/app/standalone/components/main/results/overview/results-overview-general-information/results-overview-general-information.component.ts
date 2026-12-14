@@ -1,4 +1,4 @@
-import { Component, DestroyRef, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
+import { Component, DestroyRef, OnInit, ChangeDetectionStrategy, output, input } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { TranslatePipe } from '@ngx-translate/core';
 import { combineLatest, map, ReplaySubject } from 'rxjs';
@@ -18,8 +18,8 @@ import { ResultsOverviewSelectBoxComponent } from './results-overview-select-box
   imports: [TranslatePipe, PageSectionTitleComponent, ResultsOverviewSelectBoxComponent],
 })
 export class ResultsOverviewGeneralInformationComponent implements OnInit {
-  @Input({ required: true }) results!: Result[] | null;
-  @Output() readonly selectedRace = new EventEmitter<Race>();
+  readonly results = input.required<Result[] | null>();
+  readonly selectedRace = output<Race>();
 
   race!: Race;
   races: Race[] = [];

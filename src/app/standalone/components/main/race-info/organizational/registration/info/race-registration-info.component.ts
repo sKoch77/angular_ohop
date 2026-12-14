@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, SimpleChanges, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, computed, input } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { RaceRegistrationCompleteness } from '../../../../../../../utils/race-registration.completeness.checker';
 
@@ -9,38 +9,30 @@ import { RaceRegistrationCompleteness } from '../../../../../../../utils/race-re
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [TranslatePipe],
 })
-export class RaceRegistrationInfoComponent implements OnChanges {
-  @Input() completenessStatus!: RaceRegistrationCompleteness;
+export class RaceRegistrationInfoComponent {
+  readonly completenessStatus = input<RaceRegistrationCompleteness>();
 
-  registrationStatusIcon = 'bi-question-circle-fill';
-  teamStatusIcon = 'bi-question-circle-fill';
-
-  ngOnChanges(changes: SimpleChanges): void {
-    if (changes['completenessStatus']) {
-      this.updateIcons();
-    }
-  }
-
-  private updateIcons(): void {
-    this.registrationStatusIcon = this.computeRegistrationStatusIcon();
-    this.teamStatusIcon = this.computeTeamStatusIcon();
-  }
+  // UC-004 BR-003: The icons are derived from the input instead of a change hook.
+  readonly registrationStatusIcon = computed(() => this.computeRegistrationStatusIcon());
+  readonly teamStatusIcon = computed(() => this.computeTeamStatusIcon());
 
   private computeRegistrationStatusIcon(): string {
-    if (!this.completenessStatus) {
+    const completenessStatus = this.completenessStatus();
+    if (!completenessStatus) {
       return 'bi-question-circle-fill';
     }
-    if (this.completenessStatus.registrationStatus !== 2) {
+    if (completenessStatus.registrationStatus !== 2) {
       return 'bi-exclamation-circle-fill';
     }
     return 'bi-check-circle-fill';
   }
 
   private computeTeamStatusIcon(): string {
-    if (!this.completenessStatus) {
+    const completenessStatus = this.completenessStatus();
+    if (!completenessStatus) {
       return 'bi-question-circle-fill';
     }
-    if (this.completenessStatus.memberListStatus !== 2) {
+    if (completenessStatus.memberListStatus !== 2) {
       return 'bi-dash-circle';
     }
     return 'bi-check-circle-fill';

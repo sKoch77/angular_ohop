@@ -22,6 +22,7 @@ import { FieldTooltipComponent } from '../../field-tooltip/field-tooltip.compone
  * * It will apply different classes depending on whether the field type is a checkbox or radio button
  * * It handles the display of tooltips via the ``<ish-tooltip>`` component
  */
+// UC-004 BR-002: Formly field types and wrappers keep the inputs of their base class.
 @Component({
   selector: 'app-horizontal-checkbox-wrapper',
   templateUrl: './horizontal-checkbox-wrapper.component.html',

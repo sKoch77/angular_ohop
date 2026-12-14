@@ -1,13 +1,4 @@
-import {
-  Component,
-  DestroyRef,
-  EventEmitter,
-  inject,
-  OnInit,
-  Output,
-  TemplateRef,
-  ChangeDetectionStrategy,
-} from '@angular/core';
+import { Component, DestroyRef, inject, OnInit, TemplateRef, ChangeDetectionStrategy, output } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -35,7 +26,7 @@ import { RegistrationCreateConfirmationDialogComponent } from './registration-cr
   ],
 })
 export class RegistrationCreateComponent implements OnInit {
-  @Output() terminated = new EventEmitter<boolean>();
+  readonly terminated = output<void>();
 
   private destroyRef = inject(DestroyRef);
   userId!: string;
@@ -78,6 +69,7 @@ export class RegistrationCreateComponent implements OnInit {
   }
 
   close(): void {
+    // TODO: The 'emit' function requires a mandatory boolean argument
     this.terminated.emit();
   }
 

@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, DestroyRef, HostListener, inject, Input, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, HostListener, inject, OnInit, input } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -17,9 +17,9 @@ import { Team } from '../../../../../../../models/teams/teams.model';
   imports: [CommonModule, RouterLink, TranslatePipe],
 })
 export class TeamsTileComponent implements OnInit {
-  @Input() team!: Team;
-  @Input() position!: number;
-  @Input() teamStatistics!: TeamStatistics[];
+  readonly team = input.required<Team>();
+  readonly position = input.required<number>();
+  readonly teamStatistics = input.required<TeamStatistics[]>();
   statistics: TeamStatistics | null = null;
   yearOfLastRace: string = '';
   placeOfLastRace: number = 0;
@@ -44,9 +44,10 @@ export class TeamsTileComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    if (this.teamStatistics) {
-      if (this.teamStatistics.length) {
-        this.statistics = this.getTeamStatistics(this.team);
+    const teamStatistics = this.teamStatistics();
+    if (teamStatistics) {
+      if (teamStatistics.length) {
+        this.statistics = this.getTeamStatistics(this.team());
 
         if (this.statistics) {
           this.yearOfLastRace = this.statistics.places[this.statistics.places.length - 1].year;
@@ -69,12 +70,14 @@ export class TeamsTileComponent implements OnInit {
   }
 
   isRegisteredTeam(): boolean {
-    return this.team && this.team.name !== 'empty';
+    const team = this.team();
+    return team && team.name !== 'empty';
   }
 
   getTeamStatistics(team: Team) {
-    if (this.teamStatistics) {
-      return this.teamStatistics.find(stat => stat.teamId === team.id) || null;
+    const teamStatistics = this.teamStatistics();
+    if (teamStatistics) {
+      return teamStatistics.find(stat => stat.teamId === team.id) || null;
     }
     return null;
   }

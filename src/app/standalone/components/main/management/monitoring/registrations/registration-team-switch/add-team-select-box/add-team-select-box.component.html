@@ -15,7 +15,7 @@
     </div>
     @if (isDropdownOpen) {
       <div class="custom-options" role="listbox" id="team-select-options">
-        @for (team of teams; track team) {
+        @for (team of sortedTeams(); track team) {
           <div
             class="custom-option"
             role="option"

@@ -1,13 +1,4 @@
-import {
-  Component,
-  DestroyRef,
-  EventEmitter,
-  Input,
-  OnInit,
-  Output,
-  TemplateRef,
-  ChangeDetectionStrategy,
-} from '@angular/core';
+import { Component, DestroyRef, OnInit, TemplateRef, ChangeDetectionStrategy, output, input } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -28,8 +19,8 @@ import { AddTeamSelectBoxComponent } from './add-team-select-box/add-team-select
   imports: [TranslatePipe, ConfirmDialogComponent, PageSectionTitleComponent, AddTeamSelectBoxComponent],
 })
 export class AddTeamComponent implements OnInit {
-  @Input() currentRace!: RaceObject;
-  @Output() closeComponent = new EventEmitter<void>();
+  readonly currentRace = input.required<RaceObject>();
+  readonly closeComponent = output<void>();
 
   teams!: Team[];
   selectedTeam?: Team;
@@ -66,7 +57,7 @@ export class AddTeamComponent implements OnInit {
   submit(): void {
     if (this.selectedTeam) {
       // update the team to mark it as registered
-      this.racesFacade.addTeamToRace({ ...this.selectedTeam, registered: 'true' }, this.currentRace.id);
+      this.racesFacade.addTeamToRace({ ...this.selectedTeam, registered: 'true' }, this.currentRace().id);
     }
     this.close();
   }

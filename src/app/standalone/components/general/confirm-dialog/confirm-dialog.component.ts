@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, output, input } from '@angular/core';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 @Component({
@@ -9,28 +9,30 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
   imports: [TranslatePipe],
 })
 export class ConfirmDialogComponent {
-  @Input() titleLocalizationKey: string = 'general.confirmation.header';
-  @Input() textLocalization!: string;
-  @Input() innerHtmlTextLocalization!: string;
-  @Input() errorModal: boolean = false;
-  @Input() confirmationButtonTextKey!: string;
-  @Input() cancelButtonTextKey!: string;
-  @Input() canBeCanceled: boolean = true;
+  readonly titleLocalizationKey = input<string>('general.confirmation.header');
+  readonly textLocalization = input<string>();
+  readonly innerHtmlTextLocalization = input<string>();
+  readonly errorModal = input<boolean>(false);
+  readonly confirmationButtonTextKey = input<string>();
+  readonly cancelButtonTextKey = input<string>();
+  readonly canBeCanceled = input<boolean>(true);
 
-  @Output() closeModal = new EventEmitter<boolean>();
+  readonly closeModal = output<boolean>();
 
   constructor(private translateService: TranslateService) {}
 
   getConfirmationButtonText(): string {
-    if (this.confirmationButtonTextKey) {
-      return this.translateService.instant(this.confirmationButtonTextKey);
+    const confirmationButtonTextKey = this.confirmationButtonTextKey();
+    if (confirmationButtonTextKey) {
+      return this.translateService.instant(confirmationButtonTextKey);
     }
     return this.translateService.instant('general.save');
   }
 
   getCancelButtonText(): string {
-    if (this.cancelButtonTextKey) {
-      return this.translateService.instant(this.cancelButtonTextKey);
+    const cancelButtonTextKey = this.cancelButtonTextKey();
+    if (cancelButtonTextKey) {
+      return this.translateService.instant(cancelButtonTextKey);
     }
     return this.translateService.instant('general.cancel');
   }

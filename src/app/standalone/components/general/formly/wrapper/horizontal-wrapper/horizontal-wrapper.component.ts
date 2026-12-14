@@ -3,6 +3,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FieldWrapper } from '@ngx-formly/core';
 import { TranslatePipe } from '@ngx-translate/core';
 
+// UC-004 BR-002: Formly field types and wrappers keep the inputs of their base class.
 @Component({
   selector: 'app-horizontal-wrapper',
   templateUrl: './horizontal-wrapper.component.html',

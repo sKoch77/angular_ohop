@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input, OnInit, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, TemplateRef, ChangeDetectionStrategy, input } from '@angular/core';
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NgbHighlight, NgbModal, NgbPaginationModule } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -26,7 +26,7 @@ import { UserRoleUpdateComponent } from '../user-role-update/user-role-update.co
   ],
 })
 export class UserListComponent implements OnInit {
-  @Input() users$!: Observable<KeycloakUser[]>;
+  readonly users$ = input.required<Observable<KeycloakUser[]>>();
 
   faSort = 'bi-arrow-down-up';
   faSortUp = 'bi-arrow-up';
@@ -67,7 +67,7 @@ export class UserListComponent implements OnInit {
         this.page = 1;
         this.pageSubject.next(1);
         const term = text.toLowerCase();
-        return this.users$.pipe(
+        return this.users$().pipe(
           map(list => list || []),
           map(list => {
             // First filter

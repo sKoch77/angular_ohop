@@ -1,13 +1,4 @@
-import {
-  Component,
-  EventEmitter,
-  inject,
-  Input,
-  OnInit,
-  Output,
-  TemplateRef,
-  ChangeDetectionStrategy,
-} from '@angular/core';
+import { Component, inject, OnInit, TemplateRef, ChangeDetectionStrategy, output, input } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
@@ -34,8 +25,8 @@ import { RaceConfirmationDialogComponent } from '../race-confirmation-dialog/rac
   ],
 })
 export class RaceUpdateComponent implements OnInit {
-  @Input() currentRace!: RaceObject;
-  @Output() closeComponent = new EventEmitter<void>();
+  readonly currentRace = input.required<RaceObject>();
+  readonly closeComponent = output<void>();
   raceForm: FormGroup;
   raceModel: RacesModel;
   raceFields!: Array<FormlyFieldConfig>;
@@ -50,12 +41,12 @@ export class RaceUpdateComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.raceModel.fullFillModel(this.currentRace);
+    this.raceModel.fullFillModel(this.currentRace());
     this.raceForm.patchValue(this.raceModel);
   }
 
   updateRace(confirmed: boolean): void {
-    if (this.currentRace && confirmed) {
+    if (this.currentRace() && confirmed) {
       this.racesFacade.updateRace(this.raceModel.toRace());
       this.close();
     }

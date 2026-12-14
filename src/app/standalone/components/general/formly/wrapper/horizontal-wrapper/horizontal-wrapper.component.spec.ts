@@ -64,6 +64,13 @@ describe('HorizontalWrapperComponent', () => {
     expect(fieldColumn?.querySelector('input.test-input')).not.toBeNull();
   });
 
+  it('UC-004 A3 BR-002: should receive Formly props through the inherited field input', () => {
+    const wrapper = render({ label: 'member.first-name.label', labelPosition: 'before', fieldClass: 'col-md-6' });
+
+    expect(wrapper.querySelector('label')?.textContent?.trim()).toBe('Vorname:');
+    expect(wrapper.querySelector('div')?.classList).toContain('col-md-6');
+  });
+
   it('should apply a custom field class', () => {
     const fieldColumn = render({ fieldClass: 'col-md-6' }).querySelector('div');
 

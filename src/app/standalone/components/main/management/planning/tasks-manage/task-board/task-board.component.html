@@ -1,4 +1,4 @@
-@if (project) {
+@if (project()) {
   <div class="mx-2 p-3 task-board-container">
     <div class="d-flex justify-content-between me-2 mt-2">
       <div class="d-flex flex-row">
@@ -60,7 +60,7 @@
               <i class="bi bi-bookmark-plus">{{ 'tasks.status.new' | translate }}</i>
             </button>
             @for (task of newTasks; track task) {
-              <app-task-item [task]="task" [projectId]="project.id"></app-task-item>
+              <app-task-item [task]="task" [projectId]="project().id"></app-task-item>
             }
           </div>
         }
@@ -77,7 +77,7 @@
             (cdkDropListDropped)="drop($event)"
           >
             @for (task of inProgressTasks; track task) {
-              <app-task-item [task]="task" [projectId]="project.id"></app-task-item>
+              <app-task-item [task]="task" [projectId]="project().id"></app-task-item>
             }
           </div>
         }
@@ -94,7 +94,7 @@
             (cdkDropListDropped)="drop($event)"
           >
             @for (task of resolvedTasks; track task) {
-              <app-task-item [task]="task" [projectId]="project.id"></app-task-item>
+              <app-task-item [task]="task" [projectId]="project().id"></app-task-item>
             }
           </div>
         }
@@ -102,11 +102,11 @@
     </div>
     <!-- Create Modal -->
     <ng-template #createModal let-modal>
-      <app-task-create [projectId]="project.id" (closeModal)="modal.close()"></app-task-create>
+      <app-task-create [projectId]="project().id" (closeModal)="modal.close()"></app-task-create>
     </ng-template>
     <!-- Notes Modal -->
     <ng-template #content let-offcanvas>
-      <app-project-notes [projectId]="project.id" (closeModal)="closeNotesModal()"></app-project-notes>
+      <app-project-notes [projectId]="project().id" (closeModal)="closeNotesModal()"></app-project-notes>
     </ng-template>
   </div>
 }

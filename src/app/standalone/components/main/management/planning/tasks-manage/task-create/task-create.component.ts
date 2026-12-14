@@ -1,4 +1,4 @@
-import { Component, EventEmitter, inject, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject, OnInit, ChangeDetectionStrategy, output, input } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
@@ -13,8 +13,8 @@ import { TasksModel } from '../../../../../../../models/formly/tasks/tasks-forml
   imports: [ReactiveFormsModule, FormlyModule, TranslatePipe],
 })
 export class TaskCreateComponent implements OnInit {
-  @Input() projectId!: string;
-  @Output() closeModal = new EventEmitter<boolean>();
+  readonly projectId = input.required<string>();
+  readonly closeModal = output<boolean>();
 
   taskForm: FormGroup;
   taskModel: TasksModel;
@@ -27,7 +27,7 @@ export class TaskCreateComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.taskModel.projectId = this.projectId;
+    this.taskModel.projectId = this.projectId();
     this.taskForm.patchValue(this.taskModel);
   }
 

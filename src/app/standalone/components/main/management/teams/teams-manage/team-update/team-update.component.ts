@@ -1,13 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  EventEmitter,
-  inject,
-  Input,
-  OnInit,
-  Output,
-  TemplateRef,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, OnInit, TemplateRef, output, input } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
@@ -34,8 +25,8 @@ import { TeamConfirmationDialogComponent } from '../team-confirmation-dialog/tea
   ],
 })
 export class TeamUpdateComponent implements OnInit {
-  @Input() team!: Team;
-  @Output() closeSlot = new EventEmitter<void>();
+  readonly team = input.required<Team>();
+  readonly closeSlot = output<void>();
 
   teamForm: FormGroup;
   teamModel: TeamModel;
@@ -51,12 +42,12 @@ export class TeamUpdateComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.teamModel.fullFillModel(this.team);
+    this.teamModel.fullFillModel(this.team());
     this.teamForm.patchValue(this.teamModel);
   }
 
   updateTeam(): void {
-    if (this.team) {
+    if (this.team()) {
       this.teamsFacade.updateTeam(this.teamModel.toTeam());
     }
     this.close();

@@ -1,13 +1,4 @@
-import {
-  Component,
-  DestroyRef,
-  EventEmitter,
-  inject,
-  OnInit,
-  Output,
-  TemplateRef,
-  ChangeDetectionStrategy,
-} from '@angular/core';
+import { Component, DestroyRef, inject, OnInit, TemplateRef, ChangeDetectionStrategy, output } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -45,7 +36,7 @@ const sameEntries = (previous: string[], current: string[]): boolean =>
   ],
 })
 export class RaceCreateComponent implements OnInit {
-  @Output() terminated = new EventEmitter<boolean>();
+  readonly terminated = output<boolean | undefined>();
   raceForm = new FormGroup({});
   articleForm = new FormGroup({});
   emailForm = new FormGroup({});
@@ -147,7 +138,8 @@ export class RaceCreateComponent implements OnInit {
   }
 
   close(): void {
-    this.terminated.emit();
+    // TODO: The 'emit' function requires a mandatory boolean argument
+    this.terminated.emit(undefined);
   }
 
   closeModal(confirmed: boolean): void {

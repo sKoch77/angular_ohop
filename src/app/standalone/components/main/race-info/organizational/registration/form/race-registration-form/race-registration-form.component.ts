@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
+import { Component, TemplateRef, ChangeDetectionStrategy, output, input } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
@@ -16,8 +16,8 @@ import { PageSectionTitleComponent } from '../../../../../../general/page-sectio
   imports: [ConfirmDialogComponent, PageSectionTitleComponent, ReactiveFormsModule, FormlyModule, TranslatePipe],
 })
 export class RaceRegistrationFormComponent {
-  @Input({ required: true }) userId!: string | undefined;
-  @Output() readonly closeSlot = new EventEmitter<void>();
+  readonly userId = input.required<string | undefined>();
+  readonly closeSlot = output<void>();
 
   raceRegistrationForm: FormGroup = new FormGroup({});
   raceRegistrationFormlyModel!: RaceRegistrationsFormlyModel;
@@ -40,7 +40,7 @@ export class RaceRegistrationFormComponent {
   submitResult() {
     if (this.raceRegistrationForm.valid) {
       const registration = this.raceRegistrationFormlyModel.toRaceRegistration();
-      registration.userId = this.userId;
+      registration.userId = this.userId();
       this.racesFacade.registerTeam(registration);
     }
   }

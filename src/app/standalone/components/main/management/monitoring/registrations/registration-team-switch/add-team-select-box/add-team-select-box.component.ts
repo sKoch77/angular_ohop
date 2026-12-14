@@ -1,12 +1,12 @@
 import {
   Component,
   ElementRef,
-  EventEmitter,
   HostListener,
-  Input,
   OnInit,
-  Output,
   ChangeDetectionStrategy,
+  computed,
+  output,
+  input,
 } from '@angular/core';
 import { Team } from '../../../../../../../../models/teams/teams.model';
 
@@ -17,8 +17,11 @@ import { Team } from '../../../../../../../../models/teams/teams.model';
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class AddTeamSelectBoxComponent implements OnInit {
-  @Input({ required: true }) teams!: Team[];
-  @Output() readonly selectedTeamId = new EventEmitter<string>();
+  readonly teams = input.required<Team[]>();
+  readonly selectedTeamId = output<string>();
+
+  // UC-004 BR-004: The sorted teams are derived; the received input stays unchanged.
+  readonly sortedTeams = computed(() => [...this.teams()].sort((a, b) => a.name.localeCompare(b.name)));
 
   selectedTeam!: Team;
   isDropdownOpen = false;
@@ -26,9 +29,8 @@ export class AddTeamSelectBoxComponent implements OnInit {
   constructor(private elementRef: ElementRef) {}
 
   ngOnInit(): void {
-    if (this.teams?.length > 0) {
-      this.teams = [...this.teams].sort((a, b) => a.name.localeCompare(b.name));
-      this.selectedTeam = this.teams[0];
+    if (this.sortedTeams().length > 0) {
+      this.selectedTeam = this.sortedTeams()[0];
     }
   }
 

@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 import { combineLatest, map, Observable, startWith, switchMap, BehaviorSubject } from 'rxjs';
@@ -16,7 +16,7 @@ import { ChatEntry } from '../../../../../../../models/chats/chat-entry.model';
   imports: [CommonModule, ReactiveFormsModule, FormsModule, NgbHighlight, NgbPaginationModule, TranslatePipe],
 })
 export class ChatsListComponent implements OnInit {
-  @Input() chats$!: Observable<ChatEntry[]>;
+  readonly chats$ = input.required<Observable<ChatEntry[]>>();
 
   filteredChats$!: Observable<ChatEntry[]>;
   chatsOnPage$!: Observable<ChatEntry[]>;
@@ -48,7 +48,7 @@ export class ChatsListComponent implements OnInit {
         this.page = 1;
         this.pageSubject.next(1);
         const term = text.toLowerCase();
-        return this.chats$.pipe(
+        return this.chats$().pipe(
           map(list => list || []),
           map(list => {
             // First filter

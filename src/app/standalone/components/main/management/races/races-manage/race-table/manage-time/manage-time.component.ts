@@ -1,13 +1,4 @@
-import {
-  Component,
-  EventEmitter,
-  inject,
-  Input,
-  OnInit,
-  Output,
-  TemplateRef,
-  ChangeDetectionStrategy,
-} from '@angular/core';
+import { Component, inject, OnInit, TemplateRef, ChangeDetectionStrategy, output, input } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
@@ -61,8 +52,8 @@ class RaceTimeFormlyModel {
   imports: [ReactiveFormsModule, FormlyModule, TranslatePipe, ConfirmDialogComponent, PageSectionTitleComponent],
 })
 export class ManageTimeComponent implements OnInit {
-  @Input() result!: Result;
-  @Output() closeModal = new EventEmitter<void>();
+  readonly result = input.required<Result>();
+  readonly closeModal = output<void>();
 
   timeForm: FormGroup;
   timeFormlyModel: RaceTimeFormlyModel;
@@ -80,7 +71,7 @@ export class ManageTimeComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.currentResult = this.result;
+    this.currentResult = this.result();
     this.time = this.currentResult.time;
     this.teamName = this.currentResult.teamName;
     this.initializeForm();

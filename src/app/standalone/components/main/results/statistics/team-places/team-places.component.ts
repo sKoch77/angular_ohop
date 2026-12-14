@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, input } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { NgxChartsModule } from '@swimlane/ngx-charts';
@@ -13,8 +13,8 @@ import { Team } from '../../../../../../models/teams/teams.model';
   imports: [FormsModule, NgxChartsModule, TranslatePipe],
 })
 export class TeamPlacesComponent implements OnInit {
-  @Input() teamStatistics!: TeamStatistics[];
-  @Input() teams!: Team[];
+  readonly teamStatistics = input.required<TeamStatistics[]>();
+  readonly teams = input.required<Team[]>();
   selectedTeamId!: string;
   teamName!: string;
   chartData!: { name: string; series: Array<{ name: string; value: number }> }[];
@@ -22,10 +22,11 @@ export class TeamPlacesComponent implements OnInit {
   constructor(private translateService: TranslateService) {}
 
   ngOnInit(): void {
-    if (this.teams && this.teams.length > 0) {
+    const teams = this.teams();
+    if (teams && teams.length > 0) {
       // Select first team by default if none selected
       if (!this.selectedTeamId) {
-        this.selectedTeamId = this.teams[0].id;
+        this.selectedTeamId = teams[0].id;
         this.onTeamSelected();
       }
     }
@@ -33,16 +34,17 @@ export class TeamPlacesComponent implements OnInit {
 
   onTeamSelected(): void {
     if (this.selectedTeamId) {
-      this.teamName = this.teams.find(team => team.id === this.selectedTeamId)?.name || '';
+      this.teamName = this.teams().find(team => team.id === this.selectedTeamId)?.name || '';
       this.updateChartData();
     }
   }
 
   updateChartData(): void {
-    if (!this.selectedTeamId || !this.teamStatistics?.length) return;
+    const teamStatistics = this.teamStatistics();
+    if (!this.selectedTeamId || !teamStatistics?.length) return;
 
     // A team without statistics gets an empty chart instead of keeping the previous team's data
-    const selectedTeamStats = this.teamStatistics.find(stats => stats.teamId === this.selectedTeamId);
+    const selectedTeamStats = teamStatistics.find(stats => stats.teamId === this.selectedTeamId);
 
     const seriesData: { name: string; value: number }[] = [];
 

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, TemplateRef, ChangeDetectionStrategy, output, input } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
 import { RacesFacade } from '../../../../../../../core/facades/races.facade';
@@ -18,9 +18,9 @@ import { StatusSelectBoxComponent } from './status-select-box/status-select-box.
   imports: [TranslatePipe, StatusSelectBoxComponent, PageSectionTitleComponent, ConfirmDialogComponent],
 })
 export class RegistrationStatusUpdateComponent implements OnInit {
-  @Input() currentRaceRegistration!: RaceRegistration;
-  @Input() currentRaceId!: string;
-  @Output() closeSlot = new EventEmitter<void>();
+  readonly currentRaceRegistration = input.required<RaceRegistration>();
+  readonly currentRaceId = input.required<string>();
+  readonly closeSlot = output<void>();
 
   selectedStatus!: RaceRegistrationStatus;
 
@@ -36,18 +36,18 @@ export class RegistrationStatusUpdateComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.selectedStatus = this.currentRaceRegistration.status;
+    this.selectedStatus = this.currentRaceRegistration().status;
   }
 
   updateRegistration(): void {
     this.racesFacade.updateRaceRegistration(
       {
-        ...this.currentRaceRegistration,
+        ...this.currentRaceRegistration(),
         status: this.selectedStatus,
-        raceId: this.currentRaceId,
+        raceId: this.currentRaceId(),
       },
       undefined,
-      this.currentRaceRegistration.status
+      this.currentRaceRegistration().status
     );
   }
 

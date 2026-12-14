@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, inject, Output, TemplateRef } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, TemplateRef, output } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
@@ -24,7 +24,7 @@ import { TeamConfirmationDialogComponent } from '../team-confirmation-dialog/tea
   ],
 })
 export class TeamCreateComponent {
-  @Output() terminated = new EventEmitter<void>();
+  readonly terminated = output<void>();
 
   teamForm: FormGroup;
   teamModel: TeamModel;

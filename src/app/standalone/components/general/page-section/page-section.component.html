@@ -1,9 +1,9 @@
 <div class="section-wrapper">
-  @if (subtitle) {
-    <app-page-section-title [title]="subtitle"></app-page-section-title>
+  @if (subtitle(); as sectionSubtitle) {
+    <app-page-section-title [title]="sectionSubtitle"></app-page-section-title>
   }
   <ng-content></ng-content>
-  @if (showDivider) {
+  @if (showDivider()) {
     <div class="section-divider"></div>
   }
 </div>

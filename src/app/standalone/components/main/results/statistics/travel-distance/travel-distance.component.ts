@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, input } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { NgxChartsModule } from '@swimlane/ngx-charts';
 import { Team } from '../../../../../../models/teams/teams.model';
@@ -10,12 +10,12 @@ import { Team } from '../../../../../../models/teams/teams.model';
   imports: [NgxChartsModule, TranslatePipe],
 })
 export class TravelDistanceComponent implements OnInit {
-  @Input() teams!: Team[];
+  readonly teams = input.required<Team[]>();
 
   travelDistanceSeries = new Array<{ name: string; value: number }>();
 
   ngOnInit(): void {
-    this.teams
+    this.teams()
       .map(team => {
         return { ...team, arrivalDistance: team.arrivalDistance ? team.arrivalDistance : 0 };
       })

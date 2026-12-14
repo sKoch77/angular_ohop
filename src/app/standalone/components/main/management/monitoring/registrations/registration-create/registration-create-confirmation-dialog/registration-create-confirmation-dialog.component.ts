@@ -1,4 +1,4 @@
-import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, input } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
 
@@ -10,5 +10,5 @@ import { TranslatePipe } from '@ngx-translate/core';
   imports: [TranslatePipe],
 })
 export class RegistrationCreateConfirmationDialogComponent {
-  @Input({ required: true }) formGroup!: FormGroup;
+  readonly formGroup = input.required<FormGroup>();
 }
