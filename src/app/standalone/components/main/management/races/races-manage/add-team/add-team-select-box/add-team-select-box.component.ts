@@ -1,13 +1,4 @@
-import {
-  Component,
-  ElementRef,
-  EventEmitter,
-  HostListener,
-  Input,
-  OnInit,
-  Output,
-  ChangeDetectionStrategy,
-} from '@angular/core';
+import { Component, ElementRef, HostListener, OnInit, ChangeDetectionStrategy, output, input } from '@angular/core';
 import { Team } from '../../../../../../../../models/teams/teams.model';
 
 @Component({
@@ -17,8 +8,8 @@ import { Team } from '../../../../../../../../models/teams/teams.model';
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class AddTeamSelectBoxComponent implements OnInit {
-  @Input({ required: true }) teams!: Team[];
-  @Output() readonly selectedTeamId = new EventEmitter<string>();
+  readonly teams = input.required<Team[]>();
+  readonly selectedTeamId = output<string>();
 
   selectedTeam!: Team;
   isDropdownOpen = false;
@@ -26,8 +17,8 @@ export class AddTeamSelectBoxComponent implements OnInit {
   constructor(private elementRef: ElementRef) {}
 
   ngOnInit(): void {
-    if (this.teams?.length > 0) {
-      this.selectedTeam = this.teams[0];
+    if (this.teams()?.length > 0) {
+      this.selectedTeam = this.teams()[0];
     }
   }
 

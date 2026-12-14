@@ -1,13 +1,4 @@
-import {
-  Component,
-  ElementRef,
-  EventEmitter,
-  HostListener,
-  Input,
-  OnInit,
-  Output,
-  ChangeDetectionStrategy,
-} from '@angular/core';
+import { Component, ElementRef, HostListener, OnInit, ChangeDetectionStrategy, output, input } from '@angular/core';
 import { Race } from '../../../../../../../models/races/races.model';
 
 @Component({
@@ -17,8 +8,8 @@ import { Race } from '../../../../../../../models/races/races.model';
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ResultsOverviewSelectBoxComponent implements OnInit {
-  @Input({ required: true }) races!: Race[];
-  @Output() readonly selectedRaceId = new EventEmitter<string>();
+  readonly races = input.required<Race[]>();
+  readonly selectedRaceId = output<string>();
 
   selectedRace!: Race;
   isDropdownOpen = false;
@@ -26,8 +17,8 @@ export class ResultsOverviewSelectBoxComponent implements OnInit {
   constructor(private elementRef: ElementRef) {}
 
   ngOnInit(): void {
-    if (this.races?.length > 0) {
-      this.selectedRace = this.races[0];
+    if (this.races()?.length > 0) {
+      this.selectedRace = this.races()[0];
     }
   }
 

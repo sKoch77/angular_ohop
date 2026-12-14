@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input, OnInit, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, TemplateRef, ChangeDetectionStrategy, input } from '@angular/core';
 
 import { BehaviorSubject, combineLatest, map, Observable, startWith, switchMap } from 'rxjs';
 
@@ -28,7 +28,7 @@ import { AccommodationsUpdateComponent } from '../accommodations-update/accommod
   ],
 })
 export class AccommodationsListComponent implements OnInit {
-  @Input() accommodations$!: Observable<Accommodations[]>;
+  readonly accommodations$ = input.required<Observable<Accommodations[]>>();
 
   filteredAccommodations$!: Observable<Accommodations[]>;
   accommodationsOnPage$!: Observable<Accommodations[]>;
@@ -66,7 +66,7 @@ export class AccommodationsListComponent implements OnInit {
         this.page = 1;
         this.pageSubject.next(1);
         const term = text.toLowerCase();
-        return this.accommodations$.pipe(
+        return this.accommodations$().pipe(
           map(list => list || []),
           map(list => {
             // First filter

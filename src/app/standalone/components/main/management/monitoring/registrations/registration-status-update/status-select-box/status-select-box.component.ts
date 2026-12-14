@@ -1,13 +1,4 @@
-import {
-  Component,
-  ElementRef,
-  EventEmitter,
-  HostListener,
-  Input,
-  OnInit,
-  Output,
-  ChangeDetectionStrategy,
-} from '@angular/core';
+import { Component, ElementRef, HostListener, OnInit, ChangeDetectionStrategy, output, input } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { RaceRegistrationStatus } from '../../../../../../../../models/race-registrations/race-registrations.model';
 
@@ -18,8 +9,8 @@ import { RaceRegistrationStatus } from '../../../../../../../../models/race-regi
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class StatusSelectBoxComponent implements OnInit {
-  @Input() currentStatus!: RaceRegistrationStatus;
-  @Output() readonly selectStatus = new EventEmitter<RaceRegistrationStatus>();
+  readonly currentStatus = input.required<RaceRegistrationStatus>();
+  readonly selectStatus = output<RaceRegistrationStatus>();
 
   selectableStatuses: { value: RaceRegistrationStatus; label: RaceRegistrationStatus }[];
   selectedStatus!: RaceRegistrationStatus;
@@ -38,7 +29,7 @@ export class StatusSelectBoxComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.selectedStatus = this.currentStatus;
+    this.selectedStatus = this.currentStatus();
   }
 
   @HostListener('document:click', ['$event'])

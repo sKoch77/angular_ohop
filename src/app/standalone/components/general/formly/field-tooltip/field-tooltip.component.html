@@ -1,14 +1,14 @@
-@if (tooltipInfo) {
+@if (tooltipInfo()) {
   <ng-template #popover>
-    <span [innerHTML]="tooltipInfo.text | translate"></span>
+    <span [innerHTML]="tooltipInfo().text | translate"></span>
   </ng-template>
   <a
     [ngbPopover]="popover"
-    [popoverTitle]="tooltipInfo.title ? (tooltipInfo.title | translate) : ''"
+    [popoverTitle]="tooltipInfo().title ? (tooltipInfo().title | translate) : ''"
     placement="top"
-    [ngClass]="tooltipInfo.class"
+    [ngClass]="tooltipInfo().class"
     style="cursor: pointer"
-    >{{ tooltipInfo.link | translate }}
-    <i class="bi bi-info-circle ps-1 pe-1" [ngClass]="tooltipInfo.iconSize" style="vertical-align: top"></i>
+    >{{ tooltipInfo().link | translate }}
+    <i class="bi bi-info-circle ps-1 pe-1" [ngClass]="tooltipInfo().iconSize" style="vertical-align: top"></i>
   </a>
 }

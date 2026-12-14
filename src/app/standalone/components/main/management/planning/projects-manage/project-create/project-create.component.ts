@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Output, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
+import { Component, TemplateRef, ChangeDetectionStrategy, output } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
@@ -16,7 +16,7 @@ import { PageSectionTitleComponent } from '../../../../../general/page-section/p
   imports: [ConfirmDialogComponent, ReactiveFormsModule, FormlyModule, TranslatePipe, PageSectionTitleComponent],
 })
 export class ProjectCreateComponent {
-  @Output() terminated = new EventEmitter<boolean>();
+  readonly terminated = output<void>();
   projectForm: FormGroup;
   projectModel: ProjectsModel;
   projectFields!: Array<FormlyFieldConfig>;
@@ -43,12 +43,14 @@ export class ProjectCreateComponent {
       this.projectFacade.createProject(this.projectModel.toProject());
       this.projectForm.reset();
       this.modalService.dismissAll();
+      // TODO: The 'emit' function requires a mandatory boolean argument
       this.terminated.emit();
     }
     this.modalService.dismissAll();
   }
 
   close(): void {
+    // TODO: The 'emit' function requires a mandatory boolean argument
     this.terminated.emit();
   }
 }

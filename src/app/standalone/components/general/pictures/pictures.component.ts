@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, TemplateRef, ChangeDetectionStrategy, input } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Gallery, GalleryItem, GalleryModule, ImageItem } from 'ng-gallery';
 
@@ -10,7 +10,13 @@ import { Gallery, GalleryItem, GalleryModule, ImageItem } from 'ng-gallery';
   imports: [GalleryModule],
 })
 export class PicturesComponent implements OnInit {
-  @Input() imageData!: { srcUrl: string; previewUrl: string }[] | null;
+  readonly imageData = input.required<
+    | {
+        srcUrl: string;
+        previewUrl: string;
+      }[]
+    | null
+  >();
   items: GalleryItem[] = [];
   selectedImagePath!: string;
 
@@ -20,8 +26,9 @@ export class PicturesComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    if (this.imageData) {
-      this.items = this.imageData.map(item => new ImageItem({ src: item.srcUrl, thumb: item.previewUrl }));
+    const imageData = this.imageData();
+    if (imageData) {
+      this.items = imageData.map(item => new ImageItem({ src: item.srcUrl, thumb: item.previewUrl }));
     }
   }
 
@@ -30,6 +37,6 @@ export class PicturesComponent implements OnInit {
       ariaLabelledBy: 'modal-picture-title',
       modalDialogClass: 'picture-modal',
     });
-    this.selectedImagePath = this.imageData?.[event]?.srcUrl ?? '';
+    this.selectedImagePath = this.imageData()?.[event]?.srcUrl ?? '';
   }
 }

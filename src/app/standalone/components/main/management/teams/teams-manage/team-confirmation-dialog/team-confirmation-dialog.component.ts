@@ -1,4 +1,4 @@
-import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, input } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
 
@@ -10,6 +10,6 @@ import { TranslatePipe } from '@ngx-translate/core';
   imports: [TranslatePipe],
 })
 export class TeamConfirmationDialogComponent {
-  @Input({ required: true }) formGroup!: FormGroup;
-  @Input() creationMode: boolean = true;
+  readonly formGroup = input.required<FormGroup>();
+  readonly creationMode = input<boolean>(true);
 }

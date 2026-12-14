@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, TemplateRef, ChangeDetectionStrategy, output, input } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
@@ -17,8 +17,8 @@ import { PageSectionTitleComponent } from '../../../../../../general/page-sectio
   imports: [ConfirmDialogComponent, PageSectionTitleComponent, ReactiveFormsModule, FormlyModule, TranslatePipe],
 })
 export class TeamMembersFormComponent implements OnInit {
-  @Input() currentRaceRegistration!: RaceRegistration;
-  @Output() closeSlot = new EventEmitter<void>();
+  readonly currentRaceRegistration = input.required<RaceRegistration>();
+  readonly closeSlot = output<void>();
   membersForm!: FormGroup;
   membersFormlyModel!: MembersFormlyModel;
   membersFormFields!: Array<FormlyFieldConfig>;
@@ -30,7 +30,7 @@ export class TeamMembersFormComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    this.membersFormlyModel = new MembersFormlyModel(this.translateService, this.currentRaceRegistration.members);
+    this.membersFormlyModel = new MembersFormlyModel(this.translateService, this.currentRaceRegistration().members);
     this.membersForm = new FormGroup({});
     this.membersFormFields = this.membersFormlyModel.getFormFields();
   }
@@ -42,7 +42,7 @@ export class TeamMembersFormComponent implements OnInit {
   updateTeamMemberList() {
     if (this.membersForm.valid) {
       this.racesFacade.updateRaceRegistration({
-        ...this.currentRaceRegistration,
+        ...this.currentRaceRegistration(),
         members: this.membersFormlyModel.toMemberArray(),
       });
     } else {

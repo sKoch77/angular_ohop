@@ -1,4 +1,4 @@
-import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { PageSectionTitleComponent } from '../page-section/page-section-title/page-section-title.component';
@@ -11,7 +11,7 @@ import { PageSectionTitleComponent } from '../page-section/page-section-title/pa
   imports: [PageSectionTitleComponent, RouterLink, TranslatePipe],
 })
 export class PageHeaderComponent {
-  @Input({ required: true }) activePage!: string;
-  @Input({ required: true }) title!: string;
-  @Input({ required: true }) description!: string;
+  readonly activePage = input.required<string>();
+  readonly title = input.required<string>();
+  readonly description = input.required<string>();
 }

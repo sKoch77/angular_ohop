@@ -1,4 +1,4 @@
-import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, input } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import {
   RaceRegistration,
@@ -13,8 +13,8 @@ import {
   imports: [TranslatePipe],
 })
 export class RegistrationDetailsComponent {
-  @Input({ required: true }) registration!: RaceRegistration;
-  @Input({ required: true }) memberListStatus!: string;
+  readonly registration = input.required<RaceRegistration>();
+  readonly memberListStatus = input.required<string>();
 
   readonly statusLabelKeys: Record<RaceRegistrationStatus, string> = {
     NEW: 'race.registration.status.new',

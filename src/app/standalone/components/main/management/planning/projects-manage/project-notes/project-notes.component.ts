@@ -1,4 +1,4 @@
-import { Component, DestroyRef, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
+import { Component, DestroyRef, OnInit, ChangeDetectionStrategy, output, input } from '@angular/core';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { ProjectsFacade } from '../../../../../../../core/facades/projects.facade';
 import { Project } from '../../../../../../../models/projects/projects.model';
@@ -13,8 +13,8 @@ import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
   imports: [TranslatePipe, ReactiveFormsModule, FormlyModule],
 })
 export class ProjectNotesComponent implements OnInit {
-  @Input() projectId!: string;
-  @Output() closeModal = new EventEmitter<void>();
+  readonly projectId = input.required<string>();
+  readonly closeModal = output<void>();
   project?: Project;
   fields = [
     {
@@ -45,7 +45,7 @@ export class ProjectNotesComponent implements OnInit {
     this.projectForm = new FormGroup({});
     this.projectFormFields = this.fields;
     this.projectFacade
-      .getProjectById(this.projectId)
+      .getProjectById(this.projectId())
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe(project => {
         if (project) {

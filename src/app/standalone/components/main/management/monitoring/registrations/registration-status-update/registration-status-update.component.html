@@ -5,7 +5,7 @@
   <div class="selected-status-label">{{ 'races.management.component.add-status.label' | translate }}:</div>
   <div class="status-select-container">
     <app-status-select-box
-      [currentStatus]="currentRaceRegistration.status"
+      [currentStatus]="currentRaceRegistration().status"
       (selectStatus)="selectStatus($event)"
     ></app-status-select-box>
   </div>

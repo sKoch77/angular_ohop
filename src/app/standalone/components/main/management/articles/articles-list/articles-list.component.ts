@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input, OnInit, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, TemplateRef, ChangeDetectionStrategy, input } from '@angular/core';
 import { ArticlesFacade } from '../../../../../../core/facades/articles.facade';
 
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -25,7 +25,7 @@ import { ConfirmDialogComponent } from '../../../../general/confirm-dialog/confi
   ],
 })
 export class ArticlesListComponent implements OnInit {
-  @Input() articles$!: Observable<Articles[]>;
+  readonly articles$ = input.required<Observable<Articles[]>>();
 
   filteredArticles$!: Observable<Articles[]>;
   articlesOnPage$!: Observable<Articles[]>;
@@ -63,7 +63,7 @@ export class ArticlesListComponent implements OnInit {
         this.page = 1;
         this.pageSubject.next(1);
         const term = text.toLowerCase();
-        return this.articles$.pipe(
+        return this.articles$().pipe(
           map(list => list || []),
           map(list => {
             // First filter

@@ -3,18 +3,18 @@
     <div class="d-flex flex-column justify-content-between gap-4">
       <div class="d-flex flex-row justify-content-between align-items-center">
         <div class="d-flex flex-column gap-0">
-          <h5>{{ team.name }}</h5>
-          <span>{{ team.club }}</span>
-          @if (team.homepage) {
-            <a href="{{ team.homepage }}" target="_blank"
+          <h5>{{ team().name }}</h5>
+          <span>{{ team().club }}</span>
+          @if (team().homepage) {
+            <a href="{{ team().homepage }}" target="_blank"
               ><i class="bi bi-globe me-2"></i>{{ 'teams.homepage' | translate }}</a
             >
           }
           <span class="position-text"
-            >{{ 'general.position' | translate }}: <strong>{{ position }}</strong></span
+            >{{ 'general.position' | translate }}: <strong>{{ position() }}</strong></span
           >
         </div>
-        <div class="position-circle">{{ position }}</div>
+        <div class="position-circle">{{ position() }}</div>
       </div>
 
       <ul class="list-unstyled">
@@ -40,7 +40,7 @@
             }
             <span class="coefficient"
               >{{ 'teams.coefficient' | translate }}:
-              {{ team.coefficient ? (team.coefficient | number: '1.2-2') : 0 }}</span
+              {{ team().coefficient ? (team().coefficient | number: '1.2-2') : 0 }}</span
             >
           </div>
         </li>

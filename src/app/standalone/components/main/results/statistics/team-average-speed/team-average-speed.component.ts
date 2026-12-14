@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnInit, SimpleChanges, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, effect, input, untracked } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { NgxChartsModule } from '@swimlane/ngx-charts';
@@ -12,44 +12,42 @@ import { Team } from '../../../../../../models/teams/teams.model';
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [FormsModule, NgxChartsModule, TranslatePipe],
 })
-export class TeamAverageSpeedComponent implements OnInit, OnChanges {
-  @Input() teamStatistics!: TeamStatistics[];
-  @Input() teams!: Team[];
+export class TeamAverageSpeedComponent {
+  readonly teamStatistics = input.required<TeamStatistics[]>();
+  readonly teams = input.required<Team[]>();
   selectedTeamId!: string;
   teamName!: string;
   chartData!: { name: string; series: Array<{ name: string; value: number }> }[];
 
-  constructor(private translateService: TranslateService) {}
-
-  ngOnInit(): void {
-    this.selectFirstTeam();
-  }
-
-  ngOnChanges(changes: SimpleChanges): void {
-    if (changes['teams'] && this.teams?.length > 0) {
-      this.selectFirstTeam();
-    }
+  constructor(private translateService: TranslateService) {
+    // UC-004 BR-003: A change of the teams triggers a reaction instead of a change hook.
+    effect(() => {
+      this.teams();
+      untracked(() => this.selectFirstTeam());
+    });
   }
 
   private selectFirstTeam(): void {
-    if (this.teams && this.teams.length > 0 && !this.selectedTeamId) {
-      this.selectedTeamId = this.teams[0].id;
+    const teams = this.teams();
+    if (teams && teams.length > 0 && !this.selectedTeamId) {
+      this.selectedTeamId = teams[0].id;
       this.onTeamSelected();
     }
   }
 
   onTeamSelected(): void {
     if (this.selectedTeamId) {
-      this.teamName = this.teams.find(team => team.id === this.selectedTeamId)?.name || '';
+      this.teamName = this.teams().find(team => team.id === this.selectedTeamId)?.name || '';
       this.updateChartData();
     }
   }
 
   updateChartData(): void {
-    if (!this.selectedTeamId || !this.teamStatistics.length) return;
+    const teamStatistics = this.teamStatistics();
+    if (!this.selectedTeamId || !teamStatistics.length) return;
 
     // Find selected team statistics
-    const selectedTeamStats = this.teamStatistics.find(stats => stats.teamId === this.selectedTeamId);
+    const selectedTeamStats = teamStatistics.find(stats => stats.teamId === this.selectedTeamId);
     if (!selectedTeamStats) return;
 
     const seriesData: { name: string; value: number }[] = [];

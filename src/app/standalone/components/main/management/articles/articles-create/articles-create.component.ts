@@ -1,13 +1,4 @@
-import {
-  Component,
-  DestroyRef,
-  EventEmitter,
-  inject,
-  OnInit,
-  Output,
-  TemplateRef,
-  ChangeDetectionStrategy,
-} from '@angular/core';
+import { Component, DestroyRef, inject, OnInit, TemplateRef, ChangeDetectionStrategy, output } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -36,7 +27,7 @@ import { ArticleCreateConfirmationDialogComponent } from './article-create-confi
   ],
 })
 export class ArticlesCreateComponent implements OnInit {
-  @Output() terminated = new EventEmitter<boolean>();
+  readonly terminated = output<void>();
   createArticlesForm = new FormGroup({});
   createArticlesModel: ArticlesModel;
   createArticlesFields!: Array<FormlyFieldConfig>;
@@ -86,6 +77,7 @@ export class ArticlesCreateComponent implements OnInit {
   }
 
   close(): void {
+    // TODO: The 'emit' function requires a mandatory boolean argument
     this.terminated.emit();
   }
 

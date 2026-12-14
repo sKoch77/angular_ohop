@@ -1,6 +1,6 @@
 import { CdkDrag } from '@angular/cdk/drag-drop';
 
-import { Component, Input, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
+import { Component, TemplateRef, ChangeDetectionStrategy, input } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
 import { TasksFacade } from '../../../../../../../core/facades/tasks.facade';
@@ -16,8 +16,8 @@ import { TaskUpdateComponent } from '../task-update/task-update.component';
   imports: [CdkDrag, TranslatePipe, ConfirmDialogComponent, TaskUpdateComponent],
 })
 export class TaskItemComponent {
-  @Input() task!: Task;
-  @Input() projectId!: string;
+  readonly task = input.required<Task>();
+  readonly projectId = input.required<string>();
 
   constructor(
     private modalService: NgbModal,
@@ -29,8 +29,9 @@ export class TaskItemComponent {
   }
 
   confirmTaskDeletion(confirmed: boolean): void {
-    if (confirmed && this.task?.id) {
-      this.tasksFacade.deleteTask(this.task.id);
+    const task = this.task();
+    if (confirmed && task?.id) {
+      this.tasksFacade.deleteTask(task.id);
     }
     this.modalService.dismissAll();
   }

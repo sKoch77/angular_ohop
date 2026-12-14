@@ -1,13 +1,4 @@
-import {
-  Component,
-  EventEmitter,
-  inject,
-  Input,
-  OnInit,
-  Output,
-  TemplateRef,
-  ChangeDetectionStrategy,
-} from '@angular/core';
+import { Component, inject, OnInit, TemplateRef, ChangeDetectionStrategy, output, input } from '@angular/core';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { RaceObject } from '../../../../../../../models/races/races.interface';
 
@@ -35,8 +26,8 @@ import { RaceConfirmationDialogComponent } from '../race-confirmation-dialog/rac
   ],
 })
 export class RacePublishComponent implements OnInit {
-  @Input() currentRace!: RaceObject;
-  @Output() closeComponent = new EventEmitter<void>();
+  readonly currentRace = input.required<RaceObject>();
+  readonly closeComponent = output<void>();
 
   raceForm: FormGroup;
   raceModel: RacesModel;
@@ -52,7 +43,7 @@ export class RacePublishComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.raceModel.fullFillModel(this.currentRace);
+    this.raceModel.fullFillModel(this.currentRace());
     this.raceForm.patchValue(this.raceModel);
   }
 
@@ -74,7 +65,7 @@ export class RacePublishComponent implements OnInit {
   }
 
   publish(confirmed: boolean): void {
-    if (confirmed && this.currentRace) {
+    if (confirmed && this.currentRace()) {
       this.racesFacade.updateRace({ ...this.raceModel.toRace(), status: 'FINISHED' });
       this.close();
     }

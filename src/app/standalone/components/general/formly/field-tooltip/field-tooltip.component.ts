@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { NgbPopoverModule } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
 
@@ -23,11 +23,11 @@ import { TranslatePipe } from '@ngx-translate/core';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FieldTooltipComponent {
-  @Input({ required: true }) tooltipInfo!: {
+  readonly tooltipInfo = input.required<{
     text: string;
     link: string;
     title?: string;
     class?: string;
     iconSize?: string;
-  };
+  }>();
 }

@@ -1,13 +1,4 @@
-import {
-  Component,
-  DestroyRef,
-  EventEmitter,
-  Input,
-  OnInit,
-  Output,
-  TemplateRef,
-  ChangeDetectionStrategy,
-} from '@angular/core';
+import { Component, DestroyRef, OnInit, TemplateRef, ChangeDetectionStrategy, output, input } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -27,8 +18,8 @@ import { AddTeamSelectBoxComponent } from './add-team-select-box/add-team-select
   imports: [TranslatePipe, AddTeamSelectBoxComponent, PageSectionTitleComponent, ConfirmDialogComponent],
 })
 export class RegistrationTeamSwitchComponent implements OnInit {
-  @Input({ required: true }) registration!: RaceRegistration;
-  @Output() closeSlot = new EventEmitter<boolean>();
+  readonly registration = input.required<RaceRegistration>();
+  readonly closeSlot = output<void>();
 
   teams!: Team[];
   selectedTeam!: Team;
@@ -55,7 +46,7 @@ export class RegistrationTeamSwitchComponent implements OnInit {
   }
 
   assignTeam(): void {
-    this.racesFacade.updateRaceRegistration(this.registration, this.selectedTeam);
+    this.racesFacade.updateRaceRegistration(this.registration(), this.selectedTeam);
     this.close();
   }
 
@@ -64,6 +55,7 @@ export class RegistrationTeamSwitchComponent implements OnInit {
   }
 
   close(): void {
+    // TODO: The 'emit' function requires a mandatory boolean argument
     this.closeSlot.emit();
   }
 

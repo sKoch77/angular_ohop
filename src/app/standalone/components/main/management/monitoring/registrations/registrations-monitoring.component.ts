@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input, OnInit, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, TemplateRef, ChangeDetectionStrategy, input } from '@angular/core';
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NgbHighlight, NgbModal, NgbPaginationModule } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
@@ -34,8 +34,8 @@ import { RegistrationTeamSwitchComponent } from './registration-team-switch/regi
   ],
 })
 export class RegistrationsMonitoringComponent implements OnInit {
-  @Input() raceRegistrations$!: Observable<RaceRegistration[] | undefined>;
-  @Input() currentRace$!: Observable<Race | undefined>;
+  readonly raceRegistrations$ = input.required<Observable<RaceRegistration[] | undefined>>();
+  readonly currentRace$ = input.required<Observable<Race | undefined>>();
 
   currentRaceRegistration!: RaceRegistration;
 
@@ -77,7 +77,7 @@ export class RegistrationsMonitoringComponent implements OnInit {
         this.page = 1;
         this.pageSubject.next(1);
         const term = text.toLowerCase();
-        return this.raceRegistrations$.pipe(
+        return this.raceRegistrations$().pipe(
           map(list => list || []),
           map(list => {
             // First filter

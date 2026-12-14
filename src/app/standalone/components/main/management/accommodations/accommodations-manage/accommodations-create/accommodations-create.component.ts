@@ -1,13 +1,4 @@
-import {
-  Component,
-  DestroyRef,
-  EventEmitter,
-  inject,
-  OnInit,
-  Output,
-  TemplateRef,
-  ChangeDetectionStrategy,
-} from '@angular/core';
+import { Component, DestroyRef, inject, OnInit, TemplateRef, ChangeDetectionStrategy, output } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -36,7 +27,7 @@ import { AccommodationsConfirmationDialogComponent } from '../accommodations-con
   ],
 })
 export class AccommodationsCreateComponent implements OnInit {
-  @Output() terminated = new EventEmitter<void>();
+  readonly terminated = output<void>();
   accommodationForm: FormGroup;
   accommodationFormlyModel: AccommodationFormlyModel;
   accommodationFormFields!: Array<FormlyFieldConfig>;

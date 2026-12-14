@@ -15,7 +15,7 @@
     </div>
     @if (isDropdownOpen) {
       <div class="custom-options" role="listbox" id="race-select-options">
-        @for (race of races; track race) {
+        @for (race of races(); track race) {
           <div
             class="custom-option"
             role="option"

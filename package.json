@@ -12,6 +12,8 @@
     "check:third-party": "node scripts/check-third-party.mjs",
     "test:third-party": "node --test scripts/check-third-party.spec.mjs",
     "verify:third-party": "npm run build && npm test -- --watch=false --browsers=ChromeHeadless && npm run lint",
+    "check:uc-004": "node scripts/check-uc-004.mjs",
+    "verify:uc-004": "npm run check:uc-004 && npm run build && npm test -- --watch=false --browsers=ChromeHeadless && npm run lint",
     "prepare": "husky"
   },
   "private": true,

@@ -1,4 +1,4 @@
-import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, input } from '@angular/core';
 import { PageSectionTitleComponent } from './page-section-title/page-section-title.component';
 
 @Component({
@@ -9,6 +9,6 @@ import { PageSectionTitleComponent } from './page-section-title/page-section-tit
   imports: [PageSectionTitleComponent],
 })
 export class PageSectionComponent {
-  @Input() subtitle!: string;
-  @Input() showDivider: boolean = true;
+  readonly subtitle = input<string>();
+  readonly showDivider = input<boolean>(true);
 }

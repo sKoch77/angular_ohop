@@ -5,7 +5,7 @@
     <div class="select-container">
       <select class="form-select" [(ngModel)]="selectedTeamId" (ngModelChange)="onTeamSelected()">
         <option value="" disabled>{{ 'teams.search.filter.placeholder' | translate }}</option>
-        @for (team of teams; track team) {
+        @for (team of teams(); track team) {
           <option [value]="team.id">
             {{ team.name }}
           </option>

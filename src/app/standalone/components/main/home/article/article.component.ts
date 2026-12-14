@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, DestroyRef, inject, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, DestroyRef, inject, OnInit, ChangeDetectionStrategy, input } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { TranslatePipe } from '@ngx-translate/core';
 import { AccountFacade } from '../../../../../core/facades/account.facade';
@@ -15,7 +15,7 @@ import { ImageComponent } from '../../../general/image/image.component';
   imports: [CommonModule, TranslatePipe, ImageComponent],
 })
 export class ArticleComponent implements OnInit {
-  @Input() article!: Articles;
+  readonly article = input.required<Articles>();
   readonly imagePathPrefix = 'content/';
 
   private destroyRef = inject(DestroyRef);
@@ -34,9 +34,9 @@ export class ArticleComponent implements OnInit {
   }
 
   getDescription(): string {
-    let description = this.article.description_de;
+    let description = this.article().description_de;
     if (this.selectedLanguage.id === 'en_US') {
-      description = this.article.description_en;
+      description = this.article().description_en;
     }
     if (description.length <= 250 || this.moreDetailed) {
       return description;
@@ -46,9 +46,9 @@ export class ArticleComponent implements OnInit {
 
   getHeadline(): string {
     if (this.selectedLanguage.id === 'en_US') {
-      return this.article.headline_en;
+      return this.article().headline_en;
     }
-    return this.article.headline_de;
+    return this.article().headline_de;
   }
 
   clickMoreDetails(): void {

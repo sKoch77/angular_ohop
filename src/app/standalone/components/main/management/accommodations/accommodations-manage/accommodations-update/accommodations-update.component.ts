@@ -3,12 +3,11 @@ import {
   ChangeDetectorRef,
   Component,
   DestroyRef,
-  EventEmitter,
   inject,
-  Input,
   OnInit,
-  Output,
   TemplateRef,
+  output,
+  input,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
@@ -38,8 +37,8 @@ import { AccommodationsConfirmationDialogComponent } from '../accommodations-con
   ],
 })
 export class AccommodationsUpdateComponent implements OnInit {
-  @Input() accommodation!: Accommodations;
-  @Output() closeSlot = new EventEmitter<void>();
+  readonly accommodation = input.required<Accommodations>();
+  readonly closeSlot = output<void>();
 
   accommodationForm: FormGroup;
   accommodationFormlyModel: AccommodationFormlyModel;
@@ -75,13 +74,13 @@ export class AccommodationsUpdateComponent implements OnInit {
   }
 
   private initializeForm(): void {
-    this.accommodationFormlyModel.fullFillModel(this.imageNameList, this.accommodation);
+    this.accommodationFormlyModel.fullFillModel(this.imageNameList, this.accommodation());
     this.accommodationFormFields = this.accommodationFormlyModel.getFormFields();
     this.accommodationForm.patchValue(this.accommodationFormlyModel);
   }
 
   updateAccommodation(): void {
-    if (this.accommodation) {
+    if (this.accommodation()) {
       this.accommodationsFacade.updateAccommodation(this.accommodationFormlyModel.toAccommodation() as Accommodations);
     }
     this.close();

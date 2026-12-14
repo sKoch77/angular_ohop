@@ -115,7 +115,7 @@ describe('ResultsStatisticsComponent', () => {
       By.css('app-statistics-average-speed ngx-charts-line-chart')
     ).componentInstance;
 
-    expect(generalNumbers.raceStatistics.map(statistic => statistic.year)).toEqual([2023, 2024, 2025]);
+    expect(generalNumbers.raceStatistics().map(statistic => statistic.year)).toEqual([2023, 2024, 2025]);
     expect(averageSpeedChart.results[0].series.map((point: { name: string }) => point.name)).toEqual([
       '2023',
       '2024',
@@ -136,8 +136,8 @@ describe('ResultsStatisticsComponent', () => {
       By.directive(TeamPlacesComponent)
     ).componentInstance;
 
-    expect(teamPlaces.teams).toBe(teams);
-    expect(teamPlaces.teamStatistics).toBe(teamStatistics);
+    expect(teamPlaces.teams()).toBe(teams);
+    expect(teamPlaces.teamStatistics()).toBe(teamStatistics);
   });
 
   it('should not show any statistics before the teams are loaded', async () => {

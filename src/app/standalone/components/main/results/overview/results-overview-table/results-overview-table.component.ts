@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, input } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { Result } from '../../../../../../models/results/results.model';
 
@@ -11,7 +11,7 @@ import { Result } from '../../../../../../models/results/results.model';
   imports: [CommonModule, TranslatePipe],
 })
 export class ResultsOverviewTableComponent {
-  @Input({ required: true }) results!: Result[];
+  readonly results = input.required<Result[]>();
 
   readonly medalColors: Record<number, { color: string; light: string }> = {
     0: { color: '#f59e0b', light: '#fbbf24' }, // GOLD

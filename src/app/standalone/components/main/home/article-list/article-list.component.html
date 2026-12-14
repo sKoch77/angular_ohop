@@ -1,11 +1,18 @@
 <div id="carouselArticlesControls" class="carousel carousel-dark slide" data-bs-ride="carousel">
   <div class="carousel-indicators mt-4">
-    @for (article of articles$ | async; track article; let i = $index; let first = $first) {
-      <button type="button" data-bs-target="#carouselArticlesControls" [attr.data-bs-slide-to]="i" [class.active]="first" [attr.aria-current]="first ? 'true' : null" [attr.aria-label]="'Slide ' + (i + 1)"></button>
+    @for (article of articles$() | async; track article; let i = $index; let first = $first) {
+      <button
+        type="button"
+        data-bs-target="#carouselArticlesControls"
+        [attr.data-bs-slide-to]="i"
+        [class.active]="first"
+        [attr.aria-current]="first ? 'true' : null"
+        [attr.aria-label]="'Slide ' + (i + 1)"
+      ></button>
     }
   </div>
   <div class="carousel-inner mt-4">
-    @for (article of articles$ | async; track article; let first = $first) {
+    @for (article of articles$() | async; track article; let first = $first) {
       <div class="carousel-item" [class.active]="first">
         <app-article [article]="article"></app-article>
       </div>

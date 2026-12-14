@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, DestroyRef, inject, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, DestroyRef, inject, OnInit, ChangeDetectionStrategy, computed, input, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -27,7 +27,10 @@ import { RaceRegistrationInfoComponent } from './info/race-registration-info.com
   ],
 })
 export class RaceRegistrationComponent implements OnInit {
-  @Input() userId?: string;
+  readonly userId = input<string>();
+  // UC-004 BR-004: The id of the query parameters overrides the input without writing it.
+  private readonly queryUserId = signal<string | undefined>(undefined);
+  readonly currentUserId = computed(() => this.queryUserId() ?? this.userId());
   openTeamSlot: boolean = false;
 
   raceRegistration!: RaceRegistration;
@@ -47,13 +50,14 @@ export class RaceRegistrationComponent implements OnInit {
         this.openTeamSlot = true;
       }
       if (params['id']) {
-        this.userId = params['id'];
+        this.queryUserId.set(params['id']);
       }
     });
 
-    if (this.userId) {
+    const userId = this.currentUserId();
+    if (userId) {
       this.racesFacade
-        .raceRegistration$(this.userId)
+        .raceRegistration$(userId)
         .pipe(takeUntilDestroyed(this.destroyRef))
         .subscribe(registration => {
           if (registration) {

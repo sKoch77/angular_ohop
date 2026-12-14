@@ -1,4 +1,4 @@
-@if (errorModal) {
+@if (errorModal()) {
   <div class="modal-header confirmation-dialog-validation-error-header">
     <span class="modal-title" id="modal-basic-title">
       {{ 'general.form.invalid.title' | translate }}
@@ -7,25 +7,25 @@
 } @else {
   <div class="modal-header confirmation-dialog-header">
     <span class="modal-title" id="modal-basic-title">
-      {{ titleLocalizationKey ? (titleLocalizationKey | translate) : ('general.confirmation.header' | translate) }}
+      {{ titleLocalizationKey() ? (titleLocalizationKey() | translate) : ('general.confirmation.header' | translate) }}
     </span>
   </div>
 }
 <div class="modal-body">
-  @if (innerHtmlTextLocalization) {
-    <p [innerHTML]="innerHtmlTextLocalization" class="mb-0"></p>
-  } @else if (textLocalization) {
-    <p>{{ textLocalization }}</p>
+  @if (innerHtmlTextLocalization()) {
+    <p [innerHTML]="innerHtmlTextLocalization()" class="mb-0"></p>
+  } @else if (textLocalization()) {
+    <p>{{ textLocalization() }}</p>
   }
   <ng-content></ng-content>
 </div>
 <div class="modal-footer">
-  @if (canBeCanceled) {
+  @if (canBeCanceled()) {
     <button type="button" class="btn btn-outline-secondary" (click)="closeConfirmationModal()">
       {{ getCancelButtonText() }}
     </button>
   }
-  @if (!errorModal) {
+  @if (!errorModal()) {
     <button type="button" class="btn btn-primary" (click)="submit()">
       {{ getConfirmationButtonText() }}
     </button>

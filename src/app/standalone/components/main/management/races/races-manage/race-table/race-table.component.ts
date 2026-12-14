@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, DestroyRef, Input, OnInit, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
+import { Component, DestroyRef, OnInit, TemplateRef, ChangeDetectionStrategy, input } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { NgbModal, NgbPaginationModule } from '@ng-bootstrap/ng-bootstrap';
@@ -31,7 +31,7 @@ import { RaceTableHeaderComponent } from './race-table-header/race-table-header.
   ],
 })
 export class RaceTableComponent implements OnInit {
-  @Input() currentRace!: Race;
+  readonly currentRace = input.required<Race>();
 
   resultsOnPage$!: Observable<Result[]>;
   page = 1;
@@ -59,8 +59,9 @@ export class RaceTableComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    if (this.currentRace) {
-      this.results$ = this.resultFacade.results$(this.currentRace.id).pipe(
+    const currentRace = this.currentRace();
+    if (currentRace) {
+      this.results$ = this.resultFacade.results$(currentRace.id).pipe(
         map(results => [...results].sort((a, b) => this.calculateTime(a.time) - this.calculateTime(b.time))),
         tap(results => {
           this.attendees = results.length;
@@ -116,7 +117,7 @@ export class RaceTableComponent implements OnInit {
 
   unassignSelectedTeam(confirmed: boolean): void {
     if (confirmed && this.selectedResult?.id && this.selectedTeam) {
-      this.racesFacade.removeTeamFromRace(this.selectedTeam, this.selectedResult.id, this.currentRace.id);
+      this.racesFacade.removeTeamFromRace(this.selectedTeam, this.selectedResult.id, this.currentRace().id);
     }
     this.modalService.dismissAll();
   }

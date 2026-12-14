@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, inject, Input, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, inject, OnInit, input } from '@angular/core';
 
 import { CommonModule } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -23,8 +23,8 @@ export class TeamsStartingLineupComponent implements OnInit {
     club: '',
   };
 
-  @Input() teams$!: Observable<Team[]>;
-  @Input() teamStatistics$!: Observable<TeamStatistics[]>;
+  readonly teams$ = input.required<Observable<Team[]>>();
+  readonly teamStatistics$ = input.required<Observable<TeamStatistics[]>>();
   firstLineTeams: Team[] = [];
   secondLineTeams: Team[] = [];
   filteredTeams: Team[] = [];
@@ -32,29 +32,31 @@ export class TeamsStartingLineupComponent implements OnInit {
   private destroyRef = inject(DestroyRef);
 
   ngOnInit(): void {
-    this.teams$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(teams => {
-      if (teams && teams.length) {
-        this.filteredTeams = teams
-          .filter(team => team.registered?.toString() === 'true')
-          .sort((a, b) => {
-            return (b.coefficient ?? 0) - (a.coefficient ?? 0);
-          });
-        this.firstLineTeams = this.filteredTeams.slice(0, 10);
-        this.secondLineTeams = this.filteredTeams.slice(10);
+    this.teams$()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(teams => {
+        if (teams && teams.length) {
+          this.filteredTeams = teams
+            .filter(team => team.registered?.toString() === 'true')
+            .sort((a, b) => {
+              return (b.coefficient ?? 0) - (a.coefficient ?? 0);
+            });
+          this.firstLineTeams = this.filteredTeams.slice(0, 10);
+          this.secondLineTeams = this.filteredTeams.slice(10);
 
-        if (this.firstLineTeams.length <= 10) {
-          const openPlaces = 10 - this.firstLineTeams.length;
-          for (let i = 0; i < openPlaces; i++) {
-            this.firstLineTeams.push(this.EMPTY_TEAM);
+          if (this.firstLineTeams.length <= 10) {
+            const openPlaces = 10 - this.firstLineTeams.length;
+            for (let i = 0; i < openPlaces; i++) {
+              this.firstLineTeams.push(this.EMPTY_TEAM);
+            }
+          }
+          if (this.secondLineTeams.length <= 10) {
+            const openPlaces = 10 - this.secondLineTeams.length;
+            for (let i = 0; i < openPlaces; i++) {
+              this.secondLineTeams.push(this.EMPTY_TEAM);
+            }
           }
         }
-        if (this.secondLineTeams.length <= 10) {
-          const openPlaces = 10 - this.secondLineTeams.length;
-          for (let i = 0; i < openPlaces; i++) {
-            this.secondLineTeams.push(this.EMPTY_TEAM);
-          }
-        }
-      }
-    });
+      });
   }
 }

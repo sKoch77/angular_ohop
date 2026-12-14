@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input, OnInit, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, TemplateRef, ChangeDetectionStrategy, input } from '@angular/core';
 
 import { BehaviorSubject, combineLatest, map, Observable, startWith, switchMap } from 'rxjs';
 
@@ -28,7 +28,7 @@ import { TeamUpdateComponent } from '../team-update/team-update.component';
   ],
 })
 export class TeamListComponent implements OnInit {
-  @Input() teams$!: Observable<Team[]>;
+  readonly teams$ = input.required<Observable<Team[]>>();
 
   filteredTeams$!: Observable<Team[]>;
   teamsOnPage$!: Observable<Team[]>;
@@ -66,7 +66,7 @@ export class TeamListComponent implements OnInit {
         this.page = 1;
         this.pageSubject.next(1);
         const term = text.toLowerCase();
-        return this.teams$.pipe(
+        return this.teams$().pipe(
           map(list => list || []),
           map(list => {
             // First filter

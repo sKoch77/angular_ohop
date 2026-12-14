@@ -1,4 +1,4 @@
-import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, input } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
 
@@ -10,6 +10,6 @@ import { TranslatePipe } from '@ngx-translate/core';
   imports: [TranslatePipe],
 })
 export class RaceConfirmationDialogComponent {
-  @Input({ required: true }) formGroup!: FormGroup;
-  @Input() mode: 'create' | 'update' | 'publish' = 'create';
+  readonly formGroup = input.required<FormGroup>();
+  readonly mode = input<'create' | 'update' | 'publish'>('create');
 }
