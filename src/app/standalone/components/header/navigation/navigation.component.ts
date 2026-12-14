@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { CommonModule } from '@angular/common';
 import { Observable } from 'rxjs';
@@ -10,9 +10,9 @@ const importModules = [CommonModule, TranslateModule, RouterModule];
 
 @Component({
   selector: 'app-navigation',
-  standalone: true,
   styleUrls: ['./navigation.component.scss'],
   templateUrl: './navigation.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [...importModules],
 })
 export class NavigationComponent implements OnInit {

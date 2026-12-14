@@ -1,5 +1,4 @@
-import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Output, TemplateRef } from '@angular/core';
+import { Component, EventEmitter, Output, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
@@ -11,17 +10,10 @@ import { PageSectionTitleComponent } from '../../../../../general/page-section/p
 
 @Component({
   selector: 'app-project-create',
-  standalone: true,
   templateUrl: './project-create.component.html',
   styleUrls: ['./project-create.component.scss'],
-  imports: [
-    ConfirmDialogComponent,
-    CommonModule,
-    ReactiveFormsModule,
-    FormlyModule,
-    TranslateModule,
-    PageSectionTitleComponent,
-  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [ConfirmDialogComponent, ReactiveFormsModule, FormlyModule, TranslateModule, PageSectionTitleComponent],
 })
 export class ProjectCreateComponent {
   @Output() terminated = new EventEmitter<boolean>();

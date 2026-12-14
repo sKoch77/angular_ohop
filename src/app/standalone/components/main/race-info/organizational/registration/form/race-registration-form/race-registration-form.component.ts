@@ -1,5 +1,4 @@
-import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, Output, TemplateRef } from '@angular/core';
+import { Component, EventEmitter, Input, Output, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
@@ -11,17 +10,10 @@ import { PageSectionTitleComponent } from '../../../../../../general/page-sectio
 
 @Component({
   selector: 'app-race-registration-form',
-  standalone: true,
   templateUrl: './race-registration-form.component.html',
   styleUrls: ['./race-registration-form.component.scss'],
-  imports: [
-    ConfirmDialogComponent,
-    CommonModule,
-    PageSectionTitleComponent,
-    ReactiveFormsModule,
-    FormlyModule,
-    TranslateModule,
-  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [ConfirmDialogComponent, PageSectionTitleComponent, ReactiveFormsModule, FormlyModule, TranslateModule],
 })
 export class RaceRegistrationFormComponent {
   @Input({ required: true }) userId!: string | undefined;

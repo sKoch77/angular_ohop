@@ -1,4 +1,13 @@
-import { Component, EventEmitter, inject, Input, OnInit, Output, TemplateRef } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  inject,
+  Input,
+  OnInit,
+  Output,
+  TemplateRef,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
@@ -12,9 +21,9 @@ import { RaceConfirmationDialogComponent } from '../race-confirmation-dialog/rac
 
 @Component({
   selector: 'app-race-update',
-  standalone: true,
   templateUrl: './race-update.component.html',
   styleUrls: ['./race-update.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     ReactiveFormsModule,
     FormlyModule,

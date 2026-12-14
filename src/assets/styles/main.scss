@@ -1,31 +1,31 @@
-// google fonts - imported once globally; variables.scss is imported by every component style and must not
-// contain it, otherwise the production build downloads and inlines the fonts once per component
-@import url('https://fonts.googleapis.com/css2?family=Righteous&family=Roboto:wght@400;500;700&family=Saira:wght@400;700&display=swap');
-
 // set theme specific variables
-@import 'variables';
+@use 'variables' as *;
 
 // CSS custom properties of the themes (UC-001)
-@import 'theme-definitions';
+@use 'theme-definitions';
 
 // styling pages component
-@import 'component/pages';
+@use 'component/pages';
 
-@import 'component/back-to-top';
+@use 'component/back-to-top';
 
 // styling statistics component
-@import 'component/statistics';
+@use 'component/statistics';
 
 // styling cookies component
-@import 'component/cookies';
+@use 'component/cookies';
 
 // styling buttons
-@import 'component/buttons';
+@use 'component/buttons';
 
 // styling forms
-@import 'component/forms/race-registration-form';
-@import 'component/forms/chat-entry-form';
-@import 'component/forms/team-members-form';
+@use 'component/forms/race-registration-form';
+@use 'component/forms/chat-entry-form';
+@use 'component/forms/team-members-form';
+
+// google fonts - imported once globally; variables.scss is used by every component style and must not
+// contain it, otherwise the production build downloads and inlines the fonts once per component
+@import url('https://fonts.googleapis.com/css2?family=Righteous&family=Roboto:wght@400;500;700&family=Saira:wght@400;700&display=swap');
 
 body {
   font-size: 18px;

@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, TemplateRef } from '@angular/core';
+import { Component, OnInit, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateModule } from '@ngx-translate/core';
 import { distinctUntilChanged, filter, Observable } from 'rxjs';
@@ -19,8 +19,8 @@ import { ResultsOverviewTableComponent } from './results-overview-table/results-
 
 @Component({
   selector: 'app-race-results',
-  standalone: true,
   templateUrl: './results-overview.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     CommonModule,
     TranslateModule,

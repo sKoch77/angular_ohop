@@ -1,5 +1,4 @@
-import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, inject, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, inject, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
@@ -9,10 +8,10 @@ import { Task } from '../../../../../../../models/tasks/tasks.model';
 
 @Component({
   selector: 'app-task-update',
-  standalone: true,
   templateUrl: './task-update.component.html',
   styleUrls: ['./task-update.component.scss'],
-  imports: [CommonModule, ReactiveFormsModule, FormlyModule, TranslateModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [ReactiveFormsModule, FormlyModule, TranslateModule],
 })
 export class TaskUpdateComponent implements OnInit {
   @Input() task!: Task | undefined;

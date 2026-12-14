@@ -1,5 +1,13 @@
-import { CommonModule } from '@angular/common';
-import { Component, DestroyRef, EventEmitter, Input, OnInit, Output, TemplateRef } from '@angular/core';
+import {
+  Component,
+  DestroyRef,
+  EventEmitter,
+  Input,
+  OnInit,
+  Output,
+  TemplateRef,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateModule } from '@ngx-translate/core';
@@ -13,16 +21,10 @@ import { AddTeamSelectBoxComponent } from './add-team-select-box/add-team-select
 
 @Component({
   selector: 'app-registration-team-switch',
-  standalone: true,
   templateUrl: './registration-team-switch.component.html',
   styleUrls: ['./registration-team-switch.component.scss'],
-  imports: [
-    CommonModule,
-    TranslateModule,
-    AddTeamSelectBoxComponent,
-    PageSectionTitleComponent,
-    ConfirmDialogComponent,
-  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [TranslateModule, AddTeamSelectBoxComponent, PageSectionTitleComponent, ConfirmDialogComponent],
 })
 export class RegistrationTeamSwitchComponent implements OnInit {
   @Input({ required: true }) registration!: RaceRegistration;

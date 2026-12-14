@@ -10,7 +10,6 @@ import { TranslateModule } from '@ngx-translate/core';
 @Component({
   selector: 'app-cookies-modal',
   templateUrl: './cookies-modal.component.html',
-  standalone: true,
   imports: [CommonModule, TranslateModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

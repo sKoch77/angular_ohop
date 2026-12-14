@@ -15,7 +15,12 @@ export class RaceRegistrationsFormlyModel {
   allowContact: boolean = false;
   teams: Team[] = [];
 
-  constructor(private translateService: TranslateService) {}
+  // A private field keeps ngx-formly from deep-cloning the service together with the model.
+  readonly #translateService: TranslateService;
+
+  constructor(translateService: TranslateService) {
+    this.#translateService = translateService;
+  }
 
   fullFillModel(teams: Team[]): void {
     this.teams = teams;
@@ -47,7 +52,7 @@ export class RaceRegistrationsFormlyModel {
                   props: {
                     required: false,
                   },
-                  ...new MembersFormlyModel(this.translateService).getMembersFormFields(index),
+                  ...new MembersFormlyModel(this.#translateService).getMembersFormFields(index),
                 })),
             ],
           },
@@ -132,7 +137,7 @@ export class RaceRegistrationsFormlyModel {
   }
 
   getTranslation(key: string): string {
-    return this.translateService.instant(key);
+    return this.#translateService.instant(key);
   }
 
   toRaceRegistration(status: RaceRegistrationStatus = 'NEW'): RaceRegistration {

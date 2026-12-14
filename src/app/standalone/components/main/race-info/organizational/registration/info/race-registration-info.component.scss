@@ -1,4 +1,4 @@
-@import '../../../../../../../../assets/styles/variables.scss';
+@use '../../../../../../../../assets/styles/variables' as *;
 
 .registration-status-info-text {
   border: 1px solid theme-color('blue-grey-2', 'line');

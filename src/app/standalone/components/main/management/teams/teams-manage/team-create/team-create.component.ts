@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, EventEmitter, inject, Output, TemplateRef } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -14,11 +13,9 @@ import { TeamConfirmationDialogComponent } from '../team-confirmation-dialog/tea
   selector: 'app-create-team',
   templateUrl: './team-create.component.html',
   styleUrls: ['./team-create.component.scss'],
-  standalone: true,
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     ConfirmDialogComponent,
-    CommonModule,
     ReactiveFormsModule,
     FormlyModule,
     TranslateModule,

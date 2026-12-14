@@ -1,5 +1,4 @@
-@import '../../../../../../../../assets/styles/variables.scss';
-@import '../../../../../../../../assets/styles/variables.scss';
+@use '../../../../../../../../assets/styles/variables' as *;
 
 .race-list-container {
   display: flex;

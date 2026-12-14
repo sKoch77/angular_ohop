@@ -17,10 +17,12 @@
         <i class="bi bi-send-fill"></i>
         {{ 'chats.general.entry.button.create.label' | translate }}
       </button>
-      <button *ngIf="canBeCancelled" type="button" class="btn btn-outline-primary" (click)="close()">
-        <i class="bi bi-x-square"></i>
-        {{ 'general.cancel' | translate }}
-      </button>
+      @if (canBeCancelled) {
+        <button type="button" class="btn btn-outline-primary" (click)="close()">
+          <i class="bi bi-x-square"></i>
+          {{ 'general.cancel' | translate }}
+        </button>
+      }
     </div>
   </form>
 </div>

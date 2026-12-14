@@ -105,7 +105,9 @@
 <!-- Delete Modal -->
 <ng-template #deleteTeam let-modal>
   <app-confirm-dialog
-    [innerHtmlTextLocalization]="'teams.management.delete.modal.description' | translate: { name: selectedTeam?.name }"
+    [innerHtmlTextLocalization]="
+      'teams.management.delete.modal.description' | translate: { name: $safeNavigationMigration(selectedTeam?.name) }
+    "
     [confirmationButtonTextKey]="'general.yes'"
     [cancelButtonTextKey]="'general.no'"
     (closeModal)="confirmTeamDeletion($event)"

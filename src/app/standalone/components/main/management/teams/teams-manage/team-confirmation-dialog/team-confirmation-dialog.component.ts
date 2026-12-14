@@ -1,5 +1,4 @@
-import { CommonModule } from '@angular/common';
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 
@@ -7,8 +6,8 @@ import { TranslateModule } from '@ngx-translate/core';
   selector: 'app-team-confirmation-dialog',
   templateUrl: './team-confirmation-dialog.component.html',
   styleUrls: ['./team-confirmation-dialog.component.scss'],
-  standalone: true,
-  imports: [CommonModule, TranslateModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [TranslateModule],
 })
 export class TeamConfirmationDialogComponent {
   @Input({ required: true }) formGroup!: FormGroup;

@@ -1,3 +1,5 @@
+@use '../variables' as *;
+
 .statistics-slot-medium {
   border-radius: 5px;
   background-color: theme-color('light-brown-0', 'surface');

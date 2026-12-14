@@ -1,13 +1,12 @@
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
+
 import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-rules',
-  standalone: true,
   styleUrls: ['./rules.component.scss'],
   templateUrl: './rules.component.html',
-  imports: [CommonModule, TranslateModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [TranslateModule],
 })
-export class RulesComponent {
-}
+export class RulesComponent {}

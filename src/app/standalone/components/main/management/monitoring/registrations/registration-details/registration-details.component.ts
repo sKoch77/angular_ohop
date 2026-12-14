@@ -1,5 +1,4 @@
-import { CommonModule } from '@angular/common';
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import {
   RaceRegistration,
@@ -8,10 +7,10 @@ import {
 
 @Component({
   selector: 'app-registration-details',
-  standalone: true,
   templateUrl: './registration-details.component.html',
   styleUrls: ['./registration-details.component.scss'],
-  imports: [CommonModule, TranslateModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [TranslateModule],
 })
 export class RegistrationDetailsComponent {
   @Input({ required: true }) registration!: RaceRegistration;

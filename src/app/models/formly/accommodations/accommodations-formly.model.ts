@@ -18,7 +18,12 @@ export class AccommodationFormlyModel {
   city!: string;
   image_url_options!: Array<{ label: string; value: string }>;
 
-  constructor(private translateService: TranslateService) {}
+  // A private field keeps ngx-formly from deep-cloning the service together with the model.
+  readonly #translateService: TranslateService;
+
+  constructor(translateService: TranslateService) {
+    this.#translateService = translateService;
+  }
 
   fullFillModel(imageNameList: Array<string>, accommodation?: Accommodations): void {
     this.id = accommodation?.id ? accommodation.id : '';
@@ -262,7 +267,7 @@ export class AccommodationFormlyModel {
   }
 
   getTranslation(key: string): string {
-    return this.translateService.instant(key);
+    return this.#translateService.instant(key);
   }
 
   toAccommodation(): Partial<Accommodations> {

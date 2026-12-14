@@ -1,5 +1,13 @@
-import { CommonModule } from '@angular/common';
-import { Component, DestroyRef, EventEmitter, inject, OnInit, Output, TemplateRef } from '@angular/core';
+import {
+  Component,
+  DestroyRef,
+  EventEmitter,
+  inject,
+  OnInit,
+  Output,
+  TemplateRef,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -15,12 +23,11 @@ import { AccommodationsConfirmationDialogComponent } from '../accommodations-con
 
 @Component({
   selector: 'app-accommodations-create',
-  standalone: true,
   templateUrl: './accommodations-create.component.html',
   styleUrls: ['./accommodations-create.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     ConfirmDialogComponent,
-    CommonModule,
     ReactiveFormsModule,
     FormlyModule,
     TranslateModule,

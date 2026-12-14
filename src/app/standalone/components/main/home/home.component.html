@@ -17,8 +17,10 @@
         <h1><span class="first">ONE HOUR OF</span><span class="last">POWER</span></h1>
       </div>
       <div class="heading-bottom-line">
-        <span *ngIf="race" class="highlight-date">{{ getDate(race.day, race.year.toString()) }}</span> · Kloster -
-        Bleilochtalsperre
+        @if (race) {
+          <span class="highlight-date">{{ getDate(race.day, race.year.toString()) }}</span>
+        }
+        · Kloster - Bleilochtalsperre
       </div>
 
       @if (race) {
@@ -37,14 +39,18 @@
       <div class="number">SEZ Kloster</div>
       <div class="description">{{ 'general.event-location' | translate }}</div>
     </div>
-    <div *ngIf="race" class="slot">
-      <div class="number">{{ race.day + race.year.toString() }}</div>
-      <div class="description">{{ 'general.date' | translate }}</div>
-    </div>
-    <div *ngIf="attendees$ | async as attendees" class="slot">
-      <div class="number">{{ attendees }}</div>
-      <div class="description">{{ 'race.tender.participants.label' | translate }}</div>
-    </div>
+    @if (race) {
+      <div class="slot">
+        <div class="number">{{ race.day + race.year.toString() }}</div>
+        <div class="description">{{ 'general.date' | translate }}</div>
+      </div>
+    }
+    @if (attendees$ | async; as attendees) {
+      <div class="slot">
+        <div class="number">{{ attendees }}</div>
+        <div class="description">{{ 'race.tender.participants.label' | translate }}</div>
+      </div>
+    }
   </div>
 </div>
 

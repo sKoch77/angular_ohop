@@ -1,13 +1,13 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { PageSectionComponent } from './page-section.component';
 
 @Component({
-  standalone: true,
   imports: [PageSectionComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
-    <app-page-section [subtitle]="subtitle" [showDivider]="showDivider">
+    <app-page-section [subtitle]="$any(subtitle)" [showDivider]="showDivider">
       <p class="projected">Inhalt</p>
     </app-page-section>
   `,

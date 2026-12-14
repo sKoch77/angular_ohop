@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject, OnInit } from '@angular/core';
+import { Component, DestroyRef, inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { HeaderComponent } from './standalone/components/header/main/header.component';
 import { RouterOutlet } from '@angular/router';
 import { select, Store } from '@ngrx/store';
@@ -16,8 +16,8 @@ const importModules = [RouterOutlet];
 
 @Component({
   selector: 'app-root',
-  standalone: true,
   templateUrl: './app.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [...importComponents, ...importModules],
 })
 export class AppComponent implements OnInit {

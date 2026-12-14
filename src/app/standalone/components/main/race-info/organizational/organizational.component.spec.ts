@@ -1,4 +1,4 @@
-import { Component, input, OnInit } from '@angular/core';
+import { Component, input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
@@ -12,7 +12,12 @@ import { User } from '../../../../../models/users/users.model';
 import { OrganizationalComponent } from './organizational.component';
 import { RaceRegistrationComponent } from './registration/race-registration.component';
 
-@Component({ selector: 'app-race-registration', standalone: true, template: '' })
+@Component({
+  selector: 'app-race-registration',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: '',
+})
 class RaceRegistrationStubComponent implements OnInit {
   userId = input<string>();
   // like the real component, which reads the user id only on initialization

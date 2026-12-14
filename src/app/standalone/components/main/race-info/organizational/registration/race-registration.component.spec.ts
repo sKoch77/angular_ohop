@@ -1,4 +1,4 @@
-import { Component, input, output } from '@angular/core';
+import { Component, input, output, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { ActivatedRoute, Params } from '@angular/router';
@@ -10,13 +10,23 @@ import { RaceRegistrationFormComponent } from './form/race-registration-form/rac
 import { TeamMembersFormComponent } from './form/team-members-form/team-members-form.component';
 import { RaceRegistrationComponent } from './race-registration.component';
 
-@Component({ selector: 'app-race-registration-form', standalone: true, template: '' })
+@Component({
+  selector: 'app-race-registration-form',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: '',
+})
 class RaceRegistrationFormStubComponent {
   userId = input<string | undefined>();
   closeSlot = output<void>();
 }
 
-@Component({ selector: 'app-team-members-form', standalone: true, template: '' })
+@Component({
+  selector: 'app-team-members-form',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: '',
+})
 class TeamMembersFormStubComponent {
   currentRaceRegistration = input<RaceRegistration>();
   closeSlot = output<void>();

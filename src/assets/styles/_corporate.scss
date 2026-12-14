@@ -1,0 +1,44 @@
+// Corporate fonts and colours. Emits no CSS; `variables.scss` forwards it to every component, and `themes.scss`
+// builds the theme palette from it.
+@use 'sass:color';
+
+// FONTS
+$CORPORATE-FONT-ROBOTO: 'Roboto', sans-serif;
+$CORPORATE-FONT-RIGHTEOUS: 'Righteous', sans-serif;
+$CORPORATE-FONT-SAIRA: 'Saira', sans-serif;
+
+//CORPORATE DESIGN COLORS
+$CORPORATE-PRIMARY: #2aa3c1; // BLUE
+$CORPORATE-SECONDARY: #00c8dc;
+
+$CORPORATE-BLACK: #000000; // black
+$CORPORATE-WHITE: #ffffff; // white
+$CORPORATE-LIGHT_BROWN_0: #e9e8e3; // light brown
+$CORPORATE-LIGHT_BROWN_5: color.adjust($CORPORATE-LIGHT_BROWN_0, $lightness: -5%);
+$CORPORATE-LIGHT_BROWN_10: color.adjust($CORPORATE-LIGHT_BROWN_0, $lightness: -10%);
+$CORPORATE-LIGHT_BROWN_15: color.adjust($CORPORATE-LIGHT_BROWN_0, $lightness: -15%);
+$CORPORATE-LIGHT_BROWN_DARKEN: color.adjust($CORPORATE-LIGHT_BROWN_0, $lightness: -30%); // light brown darken
+$CORPORATE-RED: #dc3545; // red
+$CORPORATE-RED-LIGHT: color.adjust($CORPORATE-RED, $lightness: 20%); // red light
+$CORPORATE-DARK-RED: #7f2200; // dark red
+$CORPORATE-GREEN: #086606; // green
+$CORPORATE-BLUE: #0d6efd; // material blue
+$CORPORATE-ORANGE: #ff8c00; // orange
+$CORPORATE-YELLOW: #ffcc00; // yellow
+$CORPORATE-GOLD: #f59e0b; // gold
+$CORPORATE-SILVER: #c0c0c0; // silver
+$CORPORATE-BRONZE: #b45309; // bronze
+
+// dark blue
+$CORPORATE-DARK-BLUE: #041d24;
+$CORPORATE-DARK-BLUE-1: #000f28;
+$CORPORATE-DARK-BLUE-2: #060d1a;
+$CORPORATE-DARK-BLUE-3: #0d141a;
+$CORPORATE-DARK-BLUE-4: #1e2e3c;
+$CORPORATE-DARK-BLUE-5: #3d6e95;
+
+// BLUE GREY
+$CORPORATE-BLUE_GREY_1: #000a1eb8;
+$CORPORATE-BLUE_GREY_2: #64748b;
+$CORPORATE-BLUE_GREY_3: #cacadcdc;
+$CORPORATE-BLUE_GREY_4: #ecf3ff;

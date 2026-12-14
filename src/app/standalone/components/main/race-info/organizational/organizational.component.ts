@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject, OnInit } from '@angular/core';
+import { Component, DestroyRef, inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { RulesComponent } from './rules/rules.component';
 import { AuthFacade } from '../../../../../core/facades/auth.facade';
@@ -7,18 +7,17 @@ import { TenderComponent } from './tender/tender.component';
 import { JourneyComponent } from './journey/journey.component';
 import { RaceRegistrationComponent } from './registration/race-registration.component';
 import { RacesFacade } from '../../../../../core/facades/races.facade';
-import { CommonModule } from '@angular/common';
+
 import { TeamsFacade } from '../../../../../core/facades/teams.facade';
 import { PageHeaderComponent } from '../../../general/page-header/page-header.component';
 import { PageSectionComponent } from '../../../general/page-section/page-section.component';
 
 @Component({
   selector: 'app-race-organizational',
-  standalone: true,
   styleUrls: ['./organizational.component.scss'],
   templateUrl: './organizational.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
-    CommonModule,
     TranslateModule,
     JourneyComponent,
     RaceRegistrationComponent,

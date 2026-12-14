@@ -11,7 +11,6 @@ import { Language } from '../../../../models/configurations/configurations.model
   templateUrl: './language-switch.component.html',
   styleUrls: ['./language-switch.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
   imports: [CommonModule, TranslateModule],
 })
 export class LanguageSwitchComponent implements OnInit {

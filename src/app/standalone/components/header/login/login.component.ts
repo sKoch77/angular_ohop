@@ -11,7 +11,6 @@ import { AuthFacade } from '../../../../core/facades/auth.facade';
   selector: 'app-login',
   templateUrl: './login.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
   imports: [CommonModule, TranslateModule],
 })
 export class LoginComponent implements OnInit {

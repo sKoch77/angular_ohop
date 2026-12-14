@@ -1,115 +1,112 @@
-<div *ngIf="project" class="mx-2 p-3 task-board-container">
-  <div class="d-flex justify-content-between me-2 mt-2">
-    <div class="d-flex flex-row">
-      <!-- all tasks-->
-      <div class="row d-flex-row align-items-center">
-        <div class="col-6 text-end">
-          <i class="bi bi-card-list"></i>
+@if (project) {
+  <div class="mx-2 p-3 task-board-container">
+    <div class="d-flex justify-content-between me-2 mt-2">
+      <div class="d-flex flex-row">
+        <!-- all tasks-->
+        <div class="row d-flex-row align-items-center">
+          <div class="col-6 text-end">
+            <i class="bi bi-card-list"></i>
+          </div>
+          <div class="col-6 number-display">
+            {{ allTasksCount$ | async }}
+          </div>
+          <div class="col-12 description-text text-center ps-2">
+            {{ 'tasks.number.all' | translate }}
+          </div>
         </div>
-        <div class="col-6 number-display">
-          {{ allTasksCount$ | async }}
+        <!-- active tasks-->
+        <div class="row d-flex-row align-items-center">
+          <div class="col-6 text-end">
+            <i class="bi bi-bookmarks"></i>
+          </div>
+          <div class="col-6 number-display">
+            {{ activeTasksCount$ | async }}
+          </div>
+          <div class="col-12 description-text text-center ps-2">
+            {{ 'tasks.status.active' | translate }}
+          </div>
         </div>
-        <div class="col-12 description-text text-center ps-2">
-          {{ 'tasks.number.all' | translate }}
+        <!-- resolved tasks-->
+        <div class="row d-flex-row align-items-center">
+          <div class="col-6 text-end">
+            <i class="bi bi-bookmark-check-fill"></i>
+          </div>
+          <div class="col-6 number-display">
+            {{ resolvedTasksCount$ | async }}
+          </div>
+          <div class="col-12 description-text text-center ps-2">
+            {{ 'tasks.status.resolved' | translate }}
+          </div>
         </div>
       </div>
-      <!-- active tasks-->
-      <div class="row d-flex-row align-items-center">
-        <div class="col-6 text-end">
-          <i class="bi bi-bookmarks"></i>
-        </div>
-        <div class="col-6 number-display">
-          {{ activeTasksCount$ | async }}
-        </div>
-        <div class="col-12 description-text text-center ps-2">
-          {{ 'tasks.status.active' | translate }}
-        </div>
+      <button class="btn btn-primary btn-tasks" (click)="openNotes(content)">
+        {{ 'projects.button.notes' | translate }}
+      </button>
+    </div>
+    <hr class="div-spacer" />
+    <div class="row">
+      <div class="col-4 task-container">
+        <h2 class="mb-2">{{ 'tasks.status.new' | translate }}</h2>
+        @if (newTasks) {
+          <div
+            cdkDropList
+            id="New"
+            [cdkDropListData]="newTasks"
+            [cdkDropListConnectedTo]="['InProgress', 'Resolved']"
+            class="task-list"
+            (cdkDropListDropped)="drop($event)"
+          >
+            <button type="button" class="btn btn-outline-primary m-1" (click)="open(createModal)">
+              <i class="bi bi-bookmark-plus">{{ 'tasks.status.new' | translate }}</i>
+            </button>
+            @for (task of newTasks; track task) {
+              <app-task-item [task]="task" [projectId]="project.id"></app-task-item>
+            }
+          </div>
+        }
       </div>
-      <!-- resolved tasks-->
-      <div class="row d-flex-row align-items-center">
-        <div class="col-6 text-end">
-          <i class="bi bi-bookmark-check-fill"></i>
-        </div>
-        <div class="col-6 number-display">
-          {{ resolvedTasksCount$ | async }}
-        </div>
-        <div class="col-12 description-text text-center ps-2">
-          {{ 'tasks.status.resolved' | translate }}
-        </div>
+      <div class="col-4 task-container">
+        <h2 class="mb-2">{{ 'tasks.status.active' | translate }}</h2>
+        @if (inProgressTasks) {
+          <div
+            cdkDropList
+            id="InProgress"
+            [cdkDropListData]="inProgressTasks"
+            [cdkDropListConnectedTo]="['New', 'Resolved']"
+            class="task-list"
+            (cdkDropListDropped)="drop($event)"
+          >
+            @for (task of inProgressTasks; track task) {
+              <app-task-item [task]="task" [projectId]="project.id"></app-task-item>
+            }
+          </div>
+        }
+      </div>
+      <div class="col-4 task-container">
+        <h2 class="mb-2">{{ 'tasks.status.resolved' | translate }}</h2>
+        @if (resolvedTasks) {
+          <div
+            cdkDropList
+            id="Resolved"
+            [cdkDropListData]="resolvedTasks"
+            [cdkDropListConnectedTo]="['New', 'InProgress']"
+            class="task-list"
+            (cdkDropListDropped)="drop($event)"
+          >
+            @for (task of resolvedTasks; track task) {
+              <app-task-item [task]="task" [projectId]="project.id"></app-task-item>
+            }
+          </div>
+        }
       </div>
     </div>
-    <button class="btn btn-primary btn-tasks" (click)="openNotes(content)">
-      {{ 'projects.button.notes' | translate }}
-    </button>
+    <!-- Create Modal -->
+    <ng-template #createModal let-modal>
+      <app-task-create [projectId]="project.id" (closeModal)="modal.close()"></app-task-create>
+    </ng-template>
+    <!-- Notes Modal -->
+    <ng-template #content let-offcanvas>
+      <app-project-notes [projectId]="project.id" (closeModal)="closeNotesModal()"></app-project-notes>
+    </ng-template>
   </div>
-  <hr class="div-spacer" />
-  <div class="row">
-    <div class="col-4 task-container">
-      <h2 class="mb-2">{{ 'tasks.status.new' | translate }}</h2>
-      <ng-container *ngIf="newTasks">
-        <div
-          cdkDropList
-          id="New"
-          [cdkDropListData]="newTasks"
-          [cdkDropListConnectedTo]="['InProgress', 'Resolved']"
-          class="task-list"
-          (cdkDropListDropped)="drop($event)"
-        >
-          <button type="button" class="btn btn-outline-primary m-1" (click)="open(createModal)">
-            <i class="bi bi-bookmark-plus">{{ 'tasks.status.new' | translate }}</i>
-          </button>
-
-          @for (task of newTasks; track task) {
-            <app-task-item [task]="task" [projectId]="project.id"></app-task-item>
-          }
-        </div>
-      </ng-container>
-    </div>
-
-    <div class="col-4 task-container">
-      <h2 class="mb-2">{{ 'tasks.status.active' | translate }}</h2>
-      <ng-container *ngIf="inProgressTasks">
-        <div
-          cdkDropList
-          id="InProgress"
-          [cdkDropListData]="inProgressTasks"
-          [cdkDropListConnectedTo]="['New', 'Resolved']"
-          class="task-list"
-          (cdkDropListDropped)="drop($event)"
-        >
-          @for (task of inProgressTasks; track task) {
-            <app-task-item [task]="task" [projectId]="project.id"></app-task-item>
-          }
-        </div>
-      </ng-container>
-    </div>
-
-    <div class="col-4 task-container">
-      <h2 class="mb-2">{{ 'tasks.status.resolved' | translate }}</h2>
-      <ng-container *ngIf="resolvedTasks">
-        <div
-          cdkDropList
-          id="Resolved"
-          [cdkDropListData]="resolvedTasks"
-          [cdkDropListConnectedTo]="['New', 'InProgress']"
-          class="task-list"
-          (cdkDropListDropped)="drop($event)"
-        >
-          @for (task of resolvedTasks; track task) {
-            <app-task-item [task]="task" [projectId]="project.id"></app-task-item>
-          }
-        </div>
-      </ng-container>
-    </div>
-  </div>
-
-  <!-- Create Modal -->
-  <ng-template #createModal let-modal>
-    <app-task-create [projectId]="project.id" (closeModal)="modal.close()"></app-task-create>
-  </ng-template>
-
-  <!-- Notes Modal -->
-  <ng-template #content let-offcanvas>
-    <app-project-notes [projectId]="project.id" (closeModal)="closeNotesModal()"></app-project-notes>
-  </ng-template>
-</div>
+}

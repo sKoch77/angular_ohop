@@ -1,5 +1,13 @@
-import { CommonModule } from '@angular/common';
-import { Component, DestroyRef, EventEmitter, Input, OnInit, Output, TemplateRef } from '@angular/core';
+import {
+  Component,
+  DestroyRef,
+  EventEmitter,
+  Input,
+  OnInit,
+  Output,
+  TemplateRef,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -16,11 +24,10 @@ import { UserRoleUpdateFormlyModel } from './user-role-update-form/user-role-upd
 
 @Component({
   selector: 'app-user-role-update',
-  standalone: true,
   templateUrl: './user-role-update.component.html',
   styleUrls: ['./user-role-update.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
-    CommonModule,
     ReactiveFormsModule,
     FormlyModule,
     TranslateModule,

@@ -25,9 +25,8 @@ import { FieldTooltipComponent } from '../../field-tooltip/field-tooltip.compone
 @Component({
   selector: 'app-horizontal-checkbox-wrapper',
   templateUrl: './horizontal-checkbox-wrapper.component.html',
-  standalone: true,
   imports: [CommonModule, TranslateModule, FieldTooltipComponent, ValidationMessageComponent],
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class HorizontalCheckboxWrapperComponent extends FieldWrapper {
   dprops = {

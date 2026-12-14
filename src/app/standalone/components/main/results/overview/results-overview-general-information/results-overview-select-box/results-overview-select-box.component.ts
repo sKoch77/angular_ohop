@@ -1,14 +1,22 @@
-import { CommonModule } from '@angular/common';
-import { Component, ElementRef, EventEmitter, HostListener, Input, OnInit, Output } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  EventEmitter,
+  HostListener,
+  Input,
+  OnInit,
+  Output,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { Race } from '../../../../../../../models/races/races.model';
 
 @Component({
   selector: 'app-results-overview-select-box',
-  standalone: true,
   styleUrls: ['./results-overview-select-box.component.scss'],
   templateUrl: './results-overview-select-box.component.html',
-  imports: [CommonModule, TranslateModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [TranslateModule],
 })
 export class ResultsOverviewSelectBoxComponent implements OnInit {
   @Input({ required: true }) races!: Race[];

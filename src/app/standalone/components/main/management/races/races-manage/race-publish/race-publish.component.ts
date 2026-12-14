@@ -1,5 +1,13 @@
-import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, inject, Input, OnInit, Output, TemplateRef } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  inject,
+  Input,
+  OnInit,
+  Output,
+  TemplateRef,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { RaceObject } from '../../../../../../../models/races/races.interface';
 
@@ -16,9 +24,8 @@ import { RaceConfirmationDialogComponent } from '../race-confirmation-dialog/rac
   selector: 'app-race-publish',
   templateUrl: './race-publish.component.html',
   styleUrls: ['./race-publish.component.scss'],
-  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
-    CommonModule,
     ReactiveFormsModule,
     FormlyModule,
     TranslateModule,

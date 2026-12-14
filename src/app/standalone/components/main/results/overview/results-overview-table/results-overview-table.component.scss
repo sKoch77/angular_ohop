@@ -1,4 +1,4 @@
-@import '../../../../../../../assets/styles/variables.scss';
+@use '../../../../../../../assets/styles/variables' as *;
 
 .result-table {
   background: theme-color('dark-blue-1', 'surface');

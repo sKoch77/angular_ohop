@@ -12,7 +12,12 @@ export class EmailsModel {
   fromOptions: { label: string; value: string }[] = [];
   attachmentsOptions: { label: string; value: string }[] = [];
 
-  constructor(private translateService: TranslateService) {}
+  // A private field keeps ngx-formly from deep-cloning the service together with the model.
+  readonly #translateService: TranslateService;
+
+  constructor(translateService: TranslateService) {
+    this.#translateService = translateService;
+  }
 
   fullFillModel(
     recipientEmailList: string[],
@@ -99,7 +104,7 @@ export class EmailsModel {
   }
 
   getTranslation(key: string): string {
-    return this.translateService.instant(key);
+    return this.#translateService.instant(key);
   }
 
   toEmail(): Email {

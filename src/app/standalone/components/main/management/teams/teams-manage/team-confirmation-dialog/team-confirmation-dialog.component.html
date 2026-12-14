@@ -3,8 +3,10 @@
     <p
       [innerHTML]="
         creationMode
-          ? ('teams.management.create.modal.description' | translate: { name: formGroup.get('name')?.value })
-          : ('teams.management.update.modal.description' | translate: { name: formGroup.get('name')?.value })
+          ? ('teams.management.create.modal.description'
+            | translate: { name: $safeNavigationMigration(formGroup.get('name')?.value) })
+          : ('teams.management.update.modal.description'
+            | translate: { name: $safeNavigationMigration(formGroup.get('name')?.value) })
       "
     ></p>
     <h4>{{ 'general.form.data' | translate }}:</h4>

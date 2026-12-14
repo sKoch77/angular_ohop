@@ -1,4 +1,10 @@
-import { HTTP_INTERCEPTORS, HttpClient, HttpClientModule } from '@angular/common/http';
+import {
+  HTTP_INTERCEPTORS,
+  HttpClient,
+  provideHttpClient,
+  withInterceptorsFromDi,
+  withXhr,
+} from '@angular/common/http';
 import { ApplicationConfig, importProvidersFrom, Optional, provideZoneChangeDetection, SkipSelf } from '@angular/core';
 import { provideAnimations } from '@angular/platform-browser/animations';
 import { provideRouter, withInMemoryScrolling } from '@angular/router';
@@ -61,7 +67,7 @@ export const appConfig: ApplicationConfig = {
         anchorScrolling: 'enabled', // Fragment-Scrolling aktivieren
       })
     ),
-    importProvidersFrom(HttpClientModule),
+    provideHttpClient(withXhr(), withInterceptorsFromDi()),
     importProvidersFrom(ReactiveFormsModule),
     importProvidersFrom(FormlyBootstrapModule),
     provideFormlyCore({

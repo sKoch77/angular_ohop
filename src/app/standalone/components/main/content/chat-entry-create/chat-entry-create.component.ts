@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, inject, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, inject, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { FormlyFieldConfig, FormlyFormOptions, FormlyModule } from '@ngx-formly/core';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
@@ -9,9 +9,9 @@ import { ChatEntryModel } from '../../../../../models/formly/chat-entry/chat-ent
 import { User } from '../../../../../models/users/users.model';
 @Component({
   selector: 'app-chat-entry-create',
-  standalone: true,
   templateUrl: './chat-entry-create.component.html',
   styleUrls: ['./chat-entry-create.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [CommonModule, ReactiveFormsModule, FormlyModule, TranslateModule],
 })
 export class ChatEntryCreateComponent implements OnInit {

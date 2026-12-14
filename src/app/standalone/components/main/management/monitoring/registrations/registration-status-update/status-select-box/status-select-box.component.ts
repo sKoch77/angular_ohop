@@ -1,14 +1,22 @@
-import { CommonModule } from '@angular/common';
-import { Component, ElementRef, EventEmitter, HostListener, Input, OnInit, Output } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  EventEmitter,
+  HostListener,
+  Input,
+  OnInit,
+  Output,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { RaceRegistrationStatus } from '../../../../../../../../models/race-registrations/race-registrations.model';
 
 @Component({
   selector: 'app-status-select-box',
-  standalone: true,
   styleUrls: ['./status-select-box.component.scss'],
   templateUrl: './status-select-box.component.html',
-  imports: [CommonModule, TranslateModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [TranslateModule],
 })
 export class StatusSelectBoxComponent implements OnInit {
   @Input() currentStatus!: RaceRegistrationStatus;

@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
@@ -11,7 +11,12 @@ import { Team } from '../../../../../models/teams/teams.model';
 import { TeamsStartingLineupComponent } from './teams-starting-lineup/teams-starting-lineup.component';
 import { TeamsComponent } from './teams.component';
 
-@Component({ selector: 'app-teams-starting-lineup', standalone: true, template: '' })
+@Component({
+  selector: 'app-teams-starting-lineup',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: '',
+})
 class TeamsStartingLineupStubComponent {
   teams$ = input.required<Observable<Team[]>>();
   teamStatistics$ = input.required<Observable<TeamStatistics[]>>();

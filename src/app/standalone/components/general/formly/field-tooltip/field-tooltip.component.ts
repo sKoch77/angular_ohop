@@ -19,7 +19,6 @@ import { TranslateModule } from '@ngx-translate/core';
 @Component({
   selector: 'app-field-tooltip',
   templateUrl: './field-tooltip.component.html',
-  standalone: true,
   imports: [CommonModule, TranslateModule, NgbPopoverModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

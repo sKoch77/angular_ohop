@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input, OnInit, TemplateRef } from '@angular/core';
+import { Component, Input, OnInit, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
 import { ArticlesFacade } from '../../../../../../core/facades/articles.facade';
 
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -11,9 +11,9 @@ import { ConfirmDialogComponent } from '../../../../general/confirm-dialog/confi
 
 @Component({
   selector: 'app-articles-list',
-  standalone: true,
   templateUrl: './articles-list.component.html',
   styleUrls: ['./articles-list.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     CommonModule,
     ReactiveFormsModule,

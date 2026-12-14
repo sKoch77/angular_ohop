@@ -1,4 +1,4 @@
-@import '../../../../../../../../assets/styles/variables';
+@use '../../../../../../../../assets/styles/variables' as *;
 
 .task-wrapper {
   border: solid 1px theme-color('primary', 'line');

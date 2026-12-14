@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Observable } from 'rxjs';
 import { AuthFacade } from '../../../../../core/facades/auth.facade';
 import { ChatsFacade } from '../../../../../core/facades/chats.facade';
@@ -12,8 +12,8 @@ import { ChatListComponent } from '../chat-list/chat-list.component';
 
 @Component({
   selector: 'app-paddle-market-main',
-  standalone: true,
   templateUrl: './paddle-market-main.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [CommonModule, ChatEntryCreateComponent, ChatListComponent, PageHeaderComponent, PageSectionComponent],
 })
 export class PaddleMarketMainComponent implements OnInit {

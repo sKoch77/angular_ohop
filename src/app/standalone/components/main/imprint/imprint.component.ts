@@ -1,14 +1,13 @@
-import { DOCUMENT } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component, inject, DOCUMENT, ChangeDetectionStrategy } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { PageHeaderComponent } from '../../general/page-header/page-header.component';
 import { PageSectionTitleComponent } from '../../general/page-section/page-section-title/page-section-title.component';
 
 @Component({
   selector: 'app-imprint',
-  standalone: true,
   templateUrl: './imprint.component.html',
   styleUrls: ['./imprint.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [TranslateModule, PageHeaderComponent, PageSectionTitleComponent],
 })
 export class ImprintComponent {

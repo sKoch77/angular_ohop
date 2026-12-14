@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
@@ -11,7 +11,12 @@ import { User } from '../../../../../models/users/users.model';
 import { ChatEntryCreateComponent } from '../chat-entry-create/chat-entry-create.component';
 import { GuestBookMainComponent } from './guest-book-main.component';
 
-@Component({ selector: 'app-chat-entry-create', standalone: true, template: '' })
+@Component({
+  selector: 'app-chat-entry-create',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: '',
+})
 class ChatEntryCreateStubComponent {
   type = input<ChatEntry['type']>();
   currentUser = input<User>();

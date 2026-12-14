@@ -1,5 +1,4 @@
-import { CommonModule } from '@angular/common';
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { filter, map, Observable } from 'rxjs';
 import { ChatEntry } from '../../../../../../models/chats/chat-entry.model';
@@ -8,9 +7,9 @@ import { ChatsListComponent } from './chats-list/chats-list.component';
 
 @Component({
   selector: 'app-chats-monitoring',
-  standalone: true,
   templateUrl: './chats-monitoring.component.html',
-  imports: [CommonModule, TranslateModule, ChatsListComponent, PageSectionComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [TranslateModule, ChatsListComponent, PageSectionComponent],
 })
 export class ChatsMonitoringComponent implements OnInit {
   @Input() paddleMarketChats$!: Observable<ChatEntry[]>;

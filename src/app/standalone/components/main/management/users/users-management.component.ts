@@ -1,5 +1,4 @@
-import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import { AuthFacade } from '../../../../../core/facades/auth.facade';
@@ -10,10 +9,10 @@ import { UserListComponent } from './user-list/user-list.component';
 
 @Component({
   selector: 'app-users-management',
-  standalone: true,
   templateUrl: './users-management.component.html',
   styleUrls: ['./users-management.component.scss'],
-  imports: [CommonModule, TranslateModule, UserListComponent, PageHeaderComponent, PageSectionComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [TranslateModule, UserListComponent, PageHeaderComponent, PageSectionComponent],
 })
 export class UsersManagementComponent implements OnInit {
   users$!: Observable<KeycloakUser[]>;

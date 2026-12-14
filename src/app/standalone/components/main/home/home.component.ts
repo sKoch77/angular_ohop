@@ -1,4 +1,4 @@
-import { Component, DestroyRef, OnInit } from '@angular/core';
+import { Component, DestroyRef, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { map, Observable } from 'rxjs';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
@@ -14,9 +14,9 @@ import { TeamsFacade } from '../../../../core/facades/teams.facade';
 
 @Component({
   selector: 'app-home',
-  standalone: true,
   styleUrls: ['./home.component.scss'],
   templateUrl: './home.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [CommonModule, RouterLink, TranslateModule, ArticleListComponent, HomeRegistrationComponent],
 })
 export class HomeComponent implements OnInit {

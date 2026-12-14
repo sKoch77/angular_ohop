@@ -1,5 +1,4 @@
-import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, OnInit, Output, TemplateRef } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
@@ -12,17 +11,10 @@ import { PageSectionTitleComponent } from '../../../../../general/page-section/p
 
 @Component({
   selector: 'app-registration-member-list-update',
-  standalone: true,
   templateUrl: './registration-member-list-update.component.html',
   styleUrls: ['./registration-member-list-update.component.scss'],
-  imports: [
-    ConfirmDialogComponent,
-    CommonModule,
-    PageSectionTitleComponent,
-    ReactiveFormsModule,
-    FormlyModule,
-    TranslateModule,
-  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [ConfirmDialogComponent, PageSectionTitleComponent, ReactiveFormsModule, FormlyModule, TranslateModule],
 })
 export class RegistrationMemberListUpdateComponent implements OnInit {
   @Input() currentRaceRegistration!: RaceRegistration;

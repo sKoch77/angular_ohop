@@ -1,6 +1,6 @@
 import { CdkDragDrop, CdkDropList, transferArrayItem } from '@angular/cdk/drag-drop';
 import { CommonModule } from '@angular/common';
-import { Component, DestroyRef, Input, OnInit, TemplateRef } from '@angular/core';
+import { Component, DestroyRef, Input, OnInit, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NgbModal, NgbOffcanvas } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateModule } from '@ngx-translate/core';
@@ -14,9 +14,9 @@ import { TaskItemComponent } from '../task-item/task-item.component';
 
 @Component({
   selector: 'app-task-board',
-  standalone: true,
   templateUrl: './task-board.component.html',
   styleUrls: ['./task-board.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [CdkDropList, CommonModule, TranslateModule, TaskCreateComponent, TaskItemComponent, ProjectNotesComponent],
 })
 export class TaskBoardComponent implements OnInit {

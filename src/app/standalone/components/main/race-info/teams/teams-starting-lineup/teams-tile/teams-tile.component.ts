@@ -13,8 +13,7 @@ import { Team } from '../../../../../../../models/teams/teams.model';
   selector: 'app-teams-tile',
   templateUrl: './teams-tile.component.html',
   styleUrls: ['./teams-tile.component.scss'],
-  standalone: true,
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [CommonModule, RouterLink, TranslateModule],
 })
 export class TeamsTileComponent implements OnInit {

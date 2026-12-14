@@ -1,4 +1,4 @@
-@import '../../../../../../../../assets/styles/variables.scss';
+@use '../../../../../../../../assets/styles/variables' as *;
 
 .position-slot {
   background: theme-color('dark-blue-1', 'surface', 0.72);

@@ -13,7 +13,12 @@ export class RacesModel {
   createArticle: boolean = false;
   sendAnnouncementEmail: boolean = false;
 
-  constructor(private translateService: TranslateService) {}
+  // A private field keeps ngx-formly from deep-cloning the service together with the model.
+  readonly #translateService: TranslateService;
+
+  constructor(translateService: TranslateService) {
+    this.#translateService = translateService;
+  }
 
   fullFillModel(race: RaceObject): void {
     this.year = race.year.toString();
@@ -154,7 +159,7 @@ export class RacesModel {
   }
 
   getTranslation(key: string): string {
-    return this.translateService.instant(key);
+    return this.#translateService.instant(key);
   }
 
   toRace(): RaceObject {

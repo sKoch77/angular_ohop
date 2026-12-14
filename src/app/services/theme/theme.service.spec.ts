@@ -1,5 +1,5 @@
-import { APP_BASE_HREF, DOCUMENT } from '@angular/common';
-import { Injector } from '@angular/core';
+import { APP_BASE_HREF } from '@angular/common';
+import { Injector, DOCUMENT } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
 import { ThemeId } from '../../models/theme/theme.model';

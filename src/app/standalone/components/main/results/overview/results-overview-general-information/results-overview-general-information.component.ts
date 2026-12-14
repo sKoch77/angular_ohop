@@ -1,5 +1,4 @@
-import { CommonModule } from '@angular/common';
-import { Component, DestroyRef, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, DestroyRef, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { TranslateModule } from '@ngx-translate/core';
 import { combineLatest, map, ReplaySubject } from 'rxjs';
@@ -13,10 +12,10 @@ import { ResultsOverviewSelectBoxComponent } from './results-overview-select-box
 
 @Component({
   selector: 'app-results-overview-general-information',
-  standalone: true,
   styleUrls: ['./results-overview-general-information.component.scss'],
   templateUrl: './results-overview-general-information.component.html',
-  imports: [CommonModule, TranslateModule, PageSectionTitleComponent, ResultsOverviewSelectBoxComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [TranslateModule, PageSectionTitleComponent, ResultsOverviewSelectBoxComponent],
 })
 export class ResultsOverviewGeneralInformationComponent implements OnInit {
   @Input({ required: true }) results!: Result[] | null;

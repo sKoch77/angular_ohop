@@ -1,4 +1,4 @@
-import { HttpHeaders, HttpParams, provideHttpClient } from '@angular/common/http';
+import { HttpHeaders, HttpParams, provideHttpClient, withXhr } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { firstValueFrom, Observable, of } from 'rxjs';
@@ -12,7 +12,7 @@ describe('ApiService', () => {
   function setup(baseURL$: Observable<string | undefined>): void {
     TestBed.configureTestingModule({
       providers: [
-        provideHttpClient(),
+        provideHttpClient(withXhr()),
         provideHttpClientTesting(),
         { provide: ConfigurationsFacade, useValue: { baseURL$ } },
       ],

@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 import { combineLatest, map, Observable, startWith, switchMap, BehaviorSubject } from 'rxjs';
@@ -10,9 +10,9 @@ import { ChatEntry } from '../../../../../../../models/chats/chat-entry.model';
 
 @Component({
   selector: 'app-chats-list',
-  standalone: true,
   templateUrl: './chats-list.component.html',
   styleUrls: ['./chats-list.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [CommonModule, ReactiveFormsModule, FormsModule, NgbHighlight, NgbPaginationModule, TranslateModule],
 })
 export class ChatsListComponent implements OnInit {

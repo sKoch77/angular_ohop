@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { map, Observable } from 'rxjs';
 import { MetricsFacade } from '../../../../../../core/facades/metrics.facade';
@@ -8,9 +8,9 @@ import { AuthFacade } from '../../../../../../core/facades/auth.facade';
 
 @Component({
   selector: 'app-metrics-monitoring',
-  standalone: true,
   templateUrl: './metrics-monitoring.component.html',
   styleUrls: ['./metrics-monitoring.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [CommonModule, TranslateModule],
 })
 export class MetricsMonitoringComponent implements OnInit {

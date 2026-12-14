@@ -1,5 +1,4 @@
-import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import { AccommodationsFacade } from '../../../../../core/facades/accommodations.facade';
@@ -11,11 +10,10 @@ import { AccommodationsListComponent } from './accommodations-manage/accommodati
 
 @Component({
   selector: 'app-accommodations-management',
-  standalone: true,
   templateUrl: './accommodations-management.component.html',
   styleUrls: ['./accommodations-management.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
-    CommonModule,
     TranslateModule,
     AccommodationsCreateComponent,
     AccommodationsListComponent,

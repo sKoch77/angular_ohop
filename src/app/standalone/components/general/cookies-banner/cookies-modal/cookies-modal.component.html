@@ -5,18 +5,20 @@
   </div>
 
   <div class="modal-body">
-    <div *ngFor="let option of cookieConsentOptions?.options | keyvalue: unsorted" class="cookie-option">
-      <label>
-        <input
-          type="checkbox"
-          [checked]="option.value.required || cookieConsentSettings?.enabledOptions?.includes(option.key)"
-          [disabled]="option.value.required"
-          (change)="selectedIds[option.key] = !selectedIds[option.key]"
-        />
-        <span>{{ option.value.name | translate }}</span>
-      </label>
-      <p>{{ option.value.description | translate }}</p>
-    </div>
+    @for (option of $safeNavigationMigration(cookieConsentOptions?.options) | keyvalue: unsorted; track option) {
+      <div class="cookie-option">
+        <label>
+          <input
+            type="checkbox"
+            [checked]="option.value.required || cookieConsentSettings?.enabledOptions?.includes(option.key)"
+            [disabled]="option.value.required"
+            (change)="selectedIds[option.key] = !selectedIds[option.key]"
+          />
+          <span>{{ option.value.name | translate }}</span>
+        </label>
+        <p>{{ option.value.description | translate }}</p>
+      </div>
+    }
   </div>
 
   <div class="modal-footer">

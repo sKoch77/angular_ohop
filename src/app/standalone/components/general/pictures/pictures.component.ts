@@ -1,13 +1,13 @@
-import { Component, Input, OnInit, TemplateRef } from '@angular/core';
+import { Component, Input, OnInit, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateModule } from '@ngx-translate/core';
 import { Gallery, GalleryItem, GalleryModule, ImageItem } from 'ng-gallery';
 
 @Component({
   selector: 'app-pictures',
-  standalone: true,
   templateUrl: './pictures.component.html',
   styleUrls: ['./pictures.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [GalleryModule, TranslateModule],
 })
 export class PicturesComponent implements OnInit {

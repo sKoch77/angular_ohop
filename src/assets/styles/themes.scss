@@ -6,7 +6,12 @@
 // field, selection, active page), which NFR-004 holds to 3:1.
 // Every theme maps palette colour and role to the colour shown in that theme; the CSS custom properties are
 // emitted once by `theme-definitions.scss`. A further theme only adds an entry to `$ohop-themes` (NFR-007).
-// This file emits no CSS, so it can be imported by every component through `variables.scss`.
+// This file emits no CSS, so every component can use it through `variables.scss`.
+@use 'sass:color';
+@use 'sass:list';
+@use 'sass:map';
+@use 'sass:string';
+@use 'corporate' as *;
 
 $ohop-default-theme: 'dark';
 
@@ -15,7 +20,7 @@ $ohop-theme-roles: ('text', 'surface', 'line', 'control');
 // The colours of the site as they were before themes existed; Theme Dark uses them unchanged (C-003).
 $ohop-palette: (
   'primary': $CORPORATE-PRIMARY,
-  'primary-dark': darken($CORPORATE-PRIMARY, 10%),
+  'primary-dark': color.adjust($CORPORATE-PRIMARY, $lightness: -10%),
   'secondary': $CORPORATE-SECONDARY,
   'black': $CORPORATE-BLACK,
   'white': $CORPORATE-WHITE,
@@ -28,7 +33,7 @@ $ohop-palette: (
   'red-light': $CORPORATE-RED-LIGHT,
   'dark-red': $CORPORATE-DARK-RED,
   'green': $CORPORATE-GREEN,
-  'green-light': lighten($CORPORATE-GREEN, 10%),
+  'green-light': color.adjust($CORPORATE-GREEN, $lightness: 10%),
   'blue': $CORPORATE-BLUE,
   'orange': $CORPORATE-ORANGE,
   'yellow': $CORPORATE-YELLOW,
@@ -37,7 +42,7 @@ $ohop-palette: (
   'bronze': $CORPORATE-BRONZE,
   'dark-blue': $CORPORATE-DARK-BLUE,
   'dark-blue-1': $CORPORATE-DARK-BLUE-1,
-  'dark-blue-1-light': lighten($CORPORATE-DARK-BLUE-1, 2%),
+  'dark-blue-1-light': color.adjust($CORPORATE-DARK-BLUE-1, $lightness: 2%),
   'dark-blue-2': $CORPORATE-DARK-BLUE-2,
   'dark-blue-3': $CORPORATE-DARK-BLUE-3,
   'dark-blue-4': $CORPORATE-DARK-BLUE-4,
@@ -84,7 +89,7 @@ $ohop-themes: (
         'blue-grey-3': #334155,
         'blue-grey-4': #334155,
         'primary': #1d6f83,
-        'primary-dark': darken(#1d6f83, 10%),
+        'primary-dark': color.adjust(#1d6f83, $lightness: -10%),
         'secondary': #00788a,
         'gold': #8a5a00,
         'silver': #6b7280,
@@ -126,20 +131,23 @@ $ohop-themes: (
 // Colour of a palette entry in a role, resolved at runtime for the active theme. `$alpha` defaults to the
 // palette colour's own alpha.
 @function theme-color($name, $role, $alpha: null) {
-  @if not map-has-key($ohop-palette, $name) {
+  @if not map.has-key($ohop-palette, $name) {
     @error "Unknown theme colour '#{$name}'.";
   }
-  @if not index($ohop-theme-roles, $role) {
+  @if not list.index($ohop-theme-roles, $role) {
     @error "Unknown theme colour role '#{$role}'.";
   }
-  $a: if($alpha == null, alpha(map-get($ohop-palette, $name)), $alpha);
-  @if $a == 1 {
-    @return unquote('rgb(var(--ohop-#{$name}-#{$role}))');
+  $a: $alpha;
+  @if $alpha == null {
+    $a: color.alpha(map.get($ohop-palette, $name));
   }
-  @return unquote('rgba(var(--ohop-#{$name}-#{$role}), #{$a})');
+  @if $a == 1 {
+    @return string.unquote('rgb(var(--ohop-#{$name}-#{$role}))');
+  }
+  @return string.unquote('rgba(var(--ohop-#{$name}-#{$role}), #{$a})');
 }
 
 // Non-colour value of the active theme, e.g. a filter.
 @function theme-token($name) {
-  @return unquote('var(--ohop-#{$name})');
+  @return string.unquote('var(--ohop-#{$name})');
 }

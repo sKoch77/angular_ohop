@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { map, Observable } from 'rxjs';
 import { AccommodationsFacade } from '../../../../core/facades/accommodations.facade';
 import { Accommodations } from '../../../../models/accommodations/accommodations.model';
@@ -9,8 +9,8 @@ import { AccommodationsDetailsComponent } from './accommodations-details/accommo
 
 @Component({
   selector: 'app-accommodations',
-  standalone: true,
   templateUrl: './accommodations.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [CommonModule, AccommodationsDetailsComponent, PageHeaderComponent, PageSectionComponent],
 })
 export class AccommodationsComponent implements OnInit {
