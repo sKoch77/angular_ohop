@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, DestroyRef, inject, Input, OnInit }
 
 import { CommonModule } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import { TeamStatistics } from '../../../../../../models/statistics/teams/team-statistics.model';
 import { Team } from '../../../../../../models/teams/teams.model';
@@ -12,7 +12,7 @@ import { TeamsTileComponent } from './teams-tile/teams-tile.component';
   selector: 'app-teams-starting-lineup',
   templateUrl: './teams-starting-lineup.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [TeamsTileComponent, CommonModule, TranslateModule],
+  imports: [TeamsTileComponent, CommonModule, TranslatePipe],
 })
 export class TeamsStartingLineupComponent implements OnInit {
   private readonly EMPTY_TEAM: Team = {

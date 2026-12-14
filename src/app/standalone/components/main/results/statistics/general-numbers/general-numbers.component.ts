@@ -1,5 +1,5 @@
 import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { NgxChartsModule } from '@swimlane/ngx-charts';
 import { Team } from '../../../../../../models/teams/teams.model';
 import { RaceStatistics } from '../../../../../../models/statistics/races/race-statistics.model';
@@ -9,7 +9,7 @@ import { RaceData, TeamStatistics } from '../../../../../../models/statistics/te
   selector: 'app-statistics-general-numbers',
   templateUrl: './general-numbers.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [NgxChartsModule, TranslateModule],
+  imports: [NgxChartsModule, TranslatePipe],
 })
 export class GeneralNumbersComponent implements OnInit {
   @Input() raceStatistics!: RaceStatistics[];

@@ -12,7 +12,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { map } from 'rxjs';
 import { AuthFacade } from '../../../../../../core/facades/auth.facade';
 import { KeycloakRealmRoleData } from '../../../../../../models/keycloak/keycloak-realm-role.model';
@@ -30,7 +30,7 @@ import { UserRoleUpdateFormlyModel } from './user-role-update-form/user-role-upd
   imports: [
     ReactiveFormsModule,
     FormlyModule,
-    TranslateModule,
+    TranslatePipe,
     ConfirmDialogComponent,
     PageSectionTitleComponent,
     UserRoleUpdateConfirmationDialogComponent,

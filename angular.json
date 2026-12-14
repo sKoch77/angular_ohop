@@ -114,7 +114,16 @@
             ],
             "aot": true,
             "tsConfig": "tsconfig.spec.json",
-            "assets": ["src/favicon.ico", "src/assets", "src/index.html"],
+            "assets": [
+              "src/favicon.ico",
+              "src/assets",
+              "src/index.html",
+              {
+                "glob": "package.json",
+                "input": ".",
+                "output": "/"
+              }
+            ],
             "styles": [
               "node_modules/bootstrap/dist/css/bootstrap.min.css",
               "node_modules/bootstrap-icons/font/bootstrap-icons.css",

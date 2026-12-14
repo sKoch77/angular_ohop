@@ -1,6 +1,5 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
 import { map, Observable } from 'rxjs';
 import { StatisticsFacade } from '../../../../../core/facades/statistics.facade';
 import { TeamsFacade } from '../../../../../core/facades/teams.facade';
@@ -25,7 +24,6 @@ import { TravelDistanceComponent } from './travel-distance/travel-distance.compo
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     CommonModule,
-    TranslateModule,
     AverageSpeedComponent,
     GeneralNumbersComponent,
     MostParticipationsComponent,

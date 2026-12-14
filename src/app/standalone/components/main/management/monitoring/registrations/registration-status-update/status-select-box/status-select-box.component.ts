@@ -8,7 +8,7 @@ import {
   Output,
   ChangeDetectionStrategy,
 } from '@angular/core';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslateService } from '@ngx-translate/core';
 import { RaceRegistrationStatus } from '../../../../../../../../models/race-registrations/race-registrations.model';
 
 @Component({
@@ -16,7 +16,6 @@ import { RaceRegistrationStatus } from '../../../../../../../../models/race-regi
   styleUrls: ['./status-select-box.component.scss'],
   templateUrl: './status-select-box.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [TranslateModule],
 })
 export class StatusSelectBoxComponent implements OnInit {
   @Input() currentStatus!: RaceRegistrationStatus;

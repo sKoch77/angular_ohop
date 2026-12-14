@@ -1,7 +1,7 @@
 import { Component, EventEmitter, inject, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { TasksFacade } from '../../../../../../../core/facades/tasks.facade';
 import { TasksModel } from '../../../../../../../models/formly/tasks/tasks-formly.model';
 
@@ -10,7 +10,7 @@ import { TasksModel } from '../../../../../../../models/formly/tasks/tasks-forml
   templateUrl: './task-create.component.html',
   styleUrls: ['./task-create.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [ReactiveFormsModule, FormlyModule, TranslateModule],
+  imports: [ReactiveFormsModule, FormlyModule, TranslatePipe],
 })
 export class TaskCreateComponent implements OnInit {
   @Input() projectId!: string;

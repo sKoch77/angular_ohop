@@ -2,7 +2,7 @@ import { Component, input, output, ChangeDetectionStrategy } from '@angular/core
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { Observable, of } from 'rxjs';
 import { ChatsFacade } from '../../../../../core/facades/chats.facade';
 import { RacesFacade } from '../../../../../core/facades/races.facade';
@@ -76,8 +76,9 @@ describe('MonitoringComponent', () => {
     chatsFacade = jasmine.createSpyObj<ChatsFacade>('ChatsFacade', ['loadChats'], { paddleMarketChats$, chatChats$ });
 
     await TestBed.configureTestingModule({
-      imports: [MonitoringComponent, TranslateModule.forRoot()],
+      imports: [MonitoringComponent],
       providers: [
+        provideTranslateService(),
         provideRouter([]),
         { provide: RacesFacade, useValue: racesFacade },
         { provide: TeamsFacade, useValue: teamsFacade },

@@ -12,7 +12,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { AccountFacade } from '../../../../../../core/facades/account.facade';
 import { ArticlesFacade } from '../../../../../../core/facades/articles.facade';
 import { Articles } from '../../../../../../models/articles/articles.model';
@@ -30,7 +30,7 @@ import { ArticleCreateConfirmationDialogComponent } from './article-create-confi
     ConfirmDialogComponent,
     ReactiveFormsModule,
     FormlyModule,
-    TranslateModule,
+    TranslatePipe,
     PageSectionTitleComponent,
     ArticleCreateConfirmationDialogComponent,
   ],

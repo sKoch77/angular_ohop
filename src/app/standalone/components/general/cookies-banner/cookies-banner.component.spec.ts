@@ -2,7 +2,7 @@ import { TemplateRef } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { CookiesService } from '../../../../services/cookies/cookies.service';
 import { CookiesBannerComponent } from './cookies-banner.component';
 
@@ -20,8 +20,9 @@ describe('CookiesBannerComponent', () => {
     modalService = jasmine.createSpyObj<NgbModal>('NgbModal', ['open']);
 
     await TestBed.configureTestingModule({
-      imports: [CookiesBannerComponent, TranslateModule.forRoot()],
+      imports: [CookiesBannerComponent],
       providers: [
+        provideTranslateService(),
         provideNoopAnimations(),
         { provide: CookiesService, useValue: cookiesService },
         { provide: NgbModal, useValue: modalService },

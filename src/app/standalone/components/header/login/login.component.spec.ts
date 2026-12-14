@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { BehaviorSubject } from 'rxjs';
 import { AuthFacade } from '../../../../core/facades/auth.facade';
 import { User } from '../../../../models/users/users.model';
@@ -17,8 +17,8 @@ describe('LoginComponent', () => {
     });
 
     await TestBed.configureTestingModule({
-      imports: [LoginComponent, TranslateModule.forRoot()],
-      providers: [{ provide: AuthFacade, useValue: authFacade }],
+      imports: [LoginComponent],
+      providers: [provideTranslateService(), { provide: AuthFacade, useValue: authFacade }],
     }).compileComponents();
 
     fixture = TestBed.createComponent(LoginComponent);

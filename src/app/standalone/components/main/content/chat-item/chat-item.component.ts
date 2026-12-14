@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, computed, input, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import { AuthFacade } from '../../../../../core/facades/auth.facade';
 import { ChatsFacade } from '../../../../../core/facades/chats.facade';
@@ -13,7 +13,7 @@ import { ChatEntryCreateComponent } from '../chat-entry-create/chat-entry-create
   templateUrl: './chat-item.component.html',
   styleUrls: ['./chat-item.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [CommonModule, TranslateModule, ChatEntryCreateComponent],
+  imports: [CommonModule, TranslatePipe, ChatEntryCreateComponent],
 })
 export class ChatItemComponent implements OnInit {
   item = input.required<ChatEntry>();

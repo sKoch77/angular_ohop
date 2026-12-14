@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { Component, DestroyRef, Input, OnInit, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NgbModal, NgbOffcanvas } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { map, Observable } from 'rxjs';
 import { TasksFacade } from '../../../../../../../core/facades/tasks.facade';
 import { Project } from '../../../../../../../models/projects/projects.model';
@@ -17,7 +17,7 @@ import { TaskItemComponent } from '../task-item/task-item.component';
   templateUrl: './task-board.component.html',
   styleUrls: ['./task-board.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [CdkDropList, CommonModule, TranslateModule, TaskCreateComponent, TaskItemComponent, ProjectNotesComponent],
+  imports: [CdkDropList, CommonModule, TranslatePipe, TaskCreateComponent, TaskItemComponent, ProjectNotesComponent],
 })
 export class TaskBoardComponent implements OnInit {
   @Input() tasks$!: Observable<Task[]>;

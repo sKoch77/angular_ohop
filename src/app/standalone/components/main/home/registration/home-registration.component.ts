@@ -2,7 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, DestroyRef, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { distinctUntilChanged, EMPTY, filter, interval, map, Observable, of, startWith, switchMap, tap } from 'rxjs';
 import { AuthFacade } from '../../../../../core/facades/auth.facade';
 import { RacesFacade } from '../../../../../core/facades/races.facade';
@@ -18,7 +18,7 @@ import {
   templateUrl: './home-registration.component.html',
   styleUrls: ['./home-registration.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [CommonModule, RouterLink, TranslateModule],
+  imports: [CommonModule, RouterLink, TranslatePipe],
 })
 export class HomeRegistrationComponent implements OnInit {
   @Input() race!: Race;

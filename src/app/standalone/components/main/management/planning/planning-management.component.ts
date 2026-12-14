@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import { ProjectsFacade } from '../../../../../core/facades/projects.facade';
 import { TasksFacade } from '../../../../../core/facades/tasks.facade';
@@ -20,7 +20,7 @@ import { TaskBoardComponent } from './tasks-manage/task-board/task-board.compone
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     CommonModule,
-    TranslateModule,
+    TranslatePipe,
     TaskBoardComponent,
     ProjectDeleteComponent,
     PageHeaderComponent,

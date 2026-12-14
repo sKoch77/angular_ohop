@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 
 import { Observable } from 'rxjs';
 
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { CommonModule } from '@angular/common';
 import { User } from '../../../../models/users/users.model';
 import { AuthFacade } from '../../../../core/facades/auth.facade';
@@ -11,7 +11,7 @@ import { AuthFacade } from '../../../../core/facades/auth.facade';
   selector: 'app-login',
   templateUrl: './login.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule, TranslateModule],
+  imports: [CommonModule, TranslatePipe],
 })
 export class LoginComponent implements OnInit {
   user$!: Observable<User | undefined>;

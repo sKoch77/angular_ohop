@@ -1,4 +1,5 @@
-npx lint-staged --concurrent false
+# --max-arg-length: lint-staged 17 uses the full Windows limit, which the absolute file paths of a large commit exceed
+npx lint-staged --concurrent false --max-arg-length 4095
 
 # lint-staged has no files to process when a commit only deletes files
 if [ -z "$(git diff --cached --name-only --diff-filter=ACMR)" ]; then

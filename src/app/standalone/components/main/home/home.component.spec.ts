@@ -2,7 +2,7 @@ import { Component, input, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { provideTranslateService, TranslateService } from '@ngx-translate/core';
 import { BehaviorSubject, firstValueFrom, Observable, of } from 'rxjs';
 import { ArticlesFacade } from '../../../../core/facades/articles.facade';
 import { RacesFacade } from '../../../../core/facades/races.facade';
@@ -66,8 +66,9 @@ describe('HomeComponent', () => {
     });
 
     await TestBed.configureTestingModule({
-      imports: [HomeComponent, TranslateModule.forRoot()],
+      imports: [HomeComponent],
       providers: [
+        provideTranslateService(),
         provideRouter([]),
         { provide: ArticlesFacade, useValue: articlesFacade },
         { provide: RacesFacade, useValue: racesFacade },

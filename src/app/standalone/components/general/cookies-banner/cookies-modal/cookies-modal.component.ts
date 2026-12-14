@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, EventEmitter, OnInit, Output } from
 import { CookieConsentOptions, CookieConsentSettings } from '../../../../../models/cookies/cookies.model';
 import { CookiesService } from '../../../../../services/cookies/cookies.service';
 import { CommonModule } from '@angular/common';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 /**
  * Cookies Modal Component
@@ -10,7 +10,7 @@ import { TranslateModule } from '@ngx-translate/core';
 @Component({
   selector: 'app-cookies-modal',
   templateUrl: './cookies-modal.component.html',
-  imports: [CommonModule, TranslateModule],
+  imports: [CommonModule, TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CookiesModalComponent implements OnInit {

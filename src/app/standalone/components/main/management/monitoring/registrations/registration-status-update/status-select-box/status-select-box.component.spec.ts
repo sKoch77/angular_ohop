@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { RaceRegistrationStatus } from '../../../../../../../../models/race-registrations/race-registrations.model';
 import { StatusSelectBoxComponent } from './status-select-box.component';
 
@@ -8,7 +8,8 @@ describe('StatusSelectBoxComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [StatusSelectBoxComponent, TranslateModule.forRoot()],
+      providers: [provideTranslateService()],
+      imports: [StatusSelectBoxComponent],
     }).compileComponents();
 
     fixture = TestBed.createComponent(StatusSelectBoxComponent);

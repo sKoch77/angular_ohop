@@ -28,12 +28,9 @@ export const initialState: ChatState = chatsAdapter.getInitialState({ loading: f
 
 export const chatReducer = createReducer(
   initialState,
-  on(
-    loadChatsFail,
-    (state): ChatState => ({
-      ...state,
-    })
-  ),
+  on(loadChatsFail, (state): ChatState => ({
+    ...state,
+  })),
   setLoadingOn(loadChats, createChatEntry, deleteChatEntry),
   unsetLoadingAndErrorOn(loadChatsSuccessful, createChatEntrySuccessful, deleteChatEntrySuccessful),
   setErrorOn(loadChatsFail, createChatEntryFail, deleteChatEntryFail),

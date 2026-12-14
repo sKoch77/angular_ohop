@@ -1,7 +1,7 @@
 import { ApplicationRef } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NgbConfig, NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { provideTranslateService, TranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 import { RacesFacade } from '../../../../../../../core/facades/races.facade';
 import { TeamsFacade } from '../../../../../../../core/facades/teams.facade';
@@ -32,8 +32,9 @@ describe('RegistrationTeamSwitchComponent', () => {
     storeTeams = [wasserratten, drachenboot, paddelfreunde];
 
     await TestBed.configureTestingModule({
-      imports: [RegistrationTeamSwitchComponent, TranslateModule.forRoot()],
+      imports: [RegistrationTeamSwitchComponent],
       providers: [
+        provideTranslateService(),
         { provide: RacesFacade, useValue: racesFacade },
         {
           provide: TeamsFacade,

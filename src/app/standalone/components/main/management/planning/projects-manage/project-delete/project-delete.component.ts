@@ -1,7 +1,7 @@
 import { Component, DestroyRef, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { withLatestFrom } from 'rxjs';
 import { ProjectsFacade } from '../../../../../../../core/facades/projects.facade';
 import { TasksFacade } from '../../../../../../../core/facades/tasks.facade';
@@ -13,7 +13,7 @@ import { ConfirmDialogComponent } from '../../../../../general/confirm-dialog/co
   selector: 'app-project-delete',
   templateUrl: './project-delete.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [TranslateModule, ConfirmDialogComponent],
+  imports: [TranslatePipe, ConfirmDialogComponent],
 })
 export class ProjectDeleteComponent implements OnInit {
   @Input() projectId!: string;

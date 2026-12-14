@@ -3,7 +3,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { FormlyBootstrapModule } from '@ngx-formly/bootstrap';
 import { provideFormlyCore } from '@ngx-formly/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 import { AuthFacade } from '../../../../../core/facades/auth.facade';
 import { KeycloakUser } from '../../../../../models/keycloak/keycloak-user.interface';
@@ -35,8 +35,9 @@ describe('UsersManagementComponent', () => {
     authFacade.getAllRealmRoles.and.returnValue(of([]));
 
     await TestBed.configureTestingModule({
-      imports: [UsersManagementComponent, TranslateModule.forRoot()],
+      imports: [UsersManagementComponent],
       providers: [
+        provideTranslateService(),
         provideRouter([]),
         provideFormlyCore(),
         importProvidersFrom(FormlyBootstrapModule),

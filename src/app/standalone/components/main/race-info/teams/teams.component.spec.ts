@@ -2,7 +2,7 @@ import { Component, input, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { BehaviorSubject, firstValueFrom, Observable } from 'rxjs';
 import { StatisticsFacade } from '../../../../../core/facades/statistics.facade';
 import { TeamsFacade } from '../../../../../core/facades/teams.facade';
@@ -53,8 +53,9 @@ describe('TeamsComponent', () => {
     teamsFacade = jasmine.createSpyObj<TeamsFacade>('TeamsFacade', ['loadTeams'], { teams$: teams$.asObservable() });
 
     await TestBed.configureTestingModule({
-      imports: [TeamsComponent, TranslateModule.forRoot()],
+      imports: [TeamsComponent],
       providers: [
+        provideTranslateService(),
         provideRouter([]),
         { provide: StatisticsFacade, useValue: statisticsFacade },
         { provide: TeamsFacade, useValue: teamsFacade },

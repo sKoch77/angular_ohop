@@ -2,7 +2,7 @@ import { CdkDrag } from '@angular/cdk/drag-drop';
 
 import { Component, Input, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { TasksFacade } from '../../../../../../../core/facades/tasks.facade';
 import { Task } from '../../../../../../../models/tasks/tasks.model';
 import { ConfirmDialogComponent } from '../../../../../general/confirm-dialog/confirm-dialog.component';
@@ -13,7 +13,7 @@ import { TaskUpdateComponent } from '../task-update/task-update.component';
   templateUrl: './task-item.component.html',
   styleUrls: ['./task-item.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [CdkDrag, TranslateModule, ConfirmDialogComponent, TaskUpdateComponent],
+  imports: [CdkDrag, TranslatePipe, ConfirmDialogComponent, TaskUpdateComponent],
 })
 export class TaskItemComponent {
   @Input() task!: Task;

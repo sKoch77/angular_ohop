@@ -1,6 +1,6 @@
 import { Component, DestroyRef, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { combineLatest, map, ReplaySubject } from 'rxjs';
 import { AccountFacade } from '../../../../../../core/facades/account.facade';
 import { RacesFacade } from '../../../../../../core/facades/races.facade';
@@ -15,7 +15,7 @@ import { ResultsOverviewSelectBoxComponent } from './results-overview-select-box
   styleUrls: ['./results-overview-general-information.component.scss'],
   templateUrl: './results-overview-general-information.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [TranslateModule, PageSectionTitleComponent, ResultsOverviewSelectBoxComponent],
+  imports: [TranslatePipe, PageSectionTitleComponent, ResultsOverviewSelectBoxComponent],
 })
 export class ResultsOverviewGeneralInformationComponent implements OnInit {
   @Input({ required: true }) results!: Result[] | null;

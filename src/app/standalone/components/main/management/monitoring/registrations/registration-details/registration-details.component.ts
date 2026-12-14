@@ -1,5 +1,5 @@
 import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   RaceRegistration,
   RaceRegistrationStatus,
@@ -10,7 +10,7 @@ import {
   templateUrl: './registration-details.component.html',
   styleUrls: ['./registration-details.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [TranslateModule],
+  imports: [TranslatePipe],
 })
 export class RegistrationDetailsComponent {
   @Input({ required: true }) registration!: RaceRegistration;

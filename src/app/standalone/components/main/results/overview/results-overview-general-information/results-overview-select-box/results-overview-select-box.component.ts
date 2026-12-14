@@ -8,7 +8,6 @@ import {
   Output,
   ChangeDetectionStrategy,
 } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
 import { Race } from '../../../../../../../models/races/races.model';
 
 @Component({
@@ -16,7 +15,6 @@ import { Race } from '../../../../../../../models/races/races.model';
   styleUrls: ['./results-overview-select-box.component.scss'],
   templateUrl: './results-overview-select-box.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [TranslateModule],
 })
 export class ResultsOverviewSelectBoxComponent implements OnInit {
   @Input({ required: true }) races!: Race[];

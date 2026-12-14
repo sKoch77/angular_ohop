@@ -1,5 +1,4 @@
 import { Component, DestroyRef, inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
 import { RulesComponent } from './rules/rules.component';
 import { AuthFacade } from '../../../../../core/facades/auth.facade';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -18,7 +17,6 @@ import { PageSectionComponent } from '../../../general/page-section/page-section
   templateUrl: './organizational.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
-    TranslateModule,
     JourneyComponent,
     RaceRegistrationComponent,
     RulesComponent,

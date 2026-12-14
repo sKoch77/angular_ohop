@@ -1,5 +1,4 @@
 import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
 import { filter, map, Observable } from 'rxjs';
 import { ChatEntry } from '../../../../../../models/chats/chat-entry.model';
 import { PageSectionComponent } from '../../../../general/page-section/page-section.component';
@@ -9,7 +8,7 @@ import { ChatsListComponent } from './chats-list/chats-list.component';
   selector: 'app-chats-monitoring',
   templateUrl: './chats-monitoring.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [TranslateModule, ChatsListComponent, PageSectionComponent],
+  imports: [ChatsListComponent, PageSectionComponent],
 })
 export class ChatsMonitoringComponent implements OnInit {
   @Input() paddleMarketChats$!: Observable<ChatEntry[]>;

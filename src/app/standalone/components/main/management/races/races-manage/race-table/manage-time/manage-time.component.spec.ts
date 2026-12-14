@@ -3,7 +3,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NgbConfig, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormlyBootstrapModule } from '@ngx-formly/bootstrap';
 import { provideFormlyCore } from '@ngx-formly/core';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { provideTranslateService, TranslateService } from '@ngx-translate/core';
 import { ResultFacade } from '../../../../../../../../core/facades/result.facade';
 import { Result } from '../../../../../../../../models/results/results.model';
 import { ManageTimeComponent } from './manage-time.component';
@@ -25,8 +25,9 @@ describe('ManageTimeComponent', () => {
     resultFacade = jasmine.createSpyObj<ResultFacade>('ResultFacade', ['setResult']);
 
     await TestBed.configureTestingModule({
-      imports: [ManageTimeComponent, TranslateModule.forRoot()],
+      imports: [ManageTimeComponent],
       providers: [
+        provideTranslateService(),
         provideFormlyCore(),
         importProvidersFrom(FormlyBootstrapModule),
         { provide: ResultFacade, useValue: resultFacade },

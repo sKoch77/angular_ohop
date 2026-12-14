@@ -1,7 +1,7 @@
 import { DOCUMENT } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { provideTranslateService, TranslateService } from '@ngx-translate/core';
 import { ImprintComponent } from './imprint.component';
 
 describe('ImprintComponent', () => {
@@ -12,8 +12,8 @@ describe('ImprintComponent', () => {
     fakeDocument = { location: { href: '' } };
 
     await TestBed.configureTestingModule({
-      imports: [ImprintComponent, TranslateModule.forRoot()],
-      providers: [provideRouter([])],
+      imports: [ImprintComponent],
+      providers: [provideTranslateService(), provideRouter([])],
     })
       .overrideComponent(ImprintComponent, {
         add: { providers: [{ provide: DOCUMENT, useValue: fakeDocument }] },

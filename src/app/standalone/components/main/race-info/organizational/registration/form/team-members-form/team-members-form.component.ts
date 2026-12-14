@@ -2,7 +2,7 @@ import { Component, EventEmitter, Input, OnInit, Output, TemplateRef, ChangeDete
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { RacesFacade } from '../../../../../../../../core/facades/races.facade';
 import { MembersFormlyModel } from '../../../../../../../../models/formly/registrations/members-formly.model';
 import { RaceRegistration } from '../../../../../../../../models/race-registrations/race-registrations.model';
@@ -14,7 +14,7 @@ import { PageSectionTitleComponent } from '../../../../../../general/page-sectio
   styleUrls: ['./team-members-form.component.scss'],
   templateUrl: './team-members-form.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [ConfirmDialogComponent, PageSectionTitleComponent, ReactiveFormsModule, FormlyModule, TranslateModule],
+  imports: [ConfirmDialogComponent, PageSectionTitleComponent, ReactiveFormsModule, FormlyModule, TranslatePipe],
 })
 export class TeamMembersFormComponent implements OnInit {
   @Input() currentRaceRegistration!: RaceRegistration;

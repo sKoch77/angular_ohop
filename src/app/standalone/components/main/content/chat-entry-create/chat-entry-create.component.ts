@@ -2,7 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, inject, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { FormlyFieldConfig, FormlyFormOptions, FormlyModule } from '@ngx-formly/core';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { ChatsFacade } from '../../../../../core/facades/chats.facade';
 import { ChatEntry } from '../../../../../models/chats/chat-entry.model';
 import { ChatEntryModel } from '../../../../../models/formly/chat-entry/chat-entry-formly.model';
@@ -12,7 +12,7 @@ import { User } from '../../../../../models/users/users.model';
   templateUrl: './chat-entry-create.component.html',
   styleUrls: ['./chat-entry-create.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [CommonModule, ReactiveFormsModule, FormlyModule, TranslateModule],
+  imports: [CommonModule, ReactiveFormsModule, FormlyModule, TranslatePipe],
 })
 export class ChatEntryCreateComponent implements OnInit {
   @Input() canBeCancelled: boolean = false;

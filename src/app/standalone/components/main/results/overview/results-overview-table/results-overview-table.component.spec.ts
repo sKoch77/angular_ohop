@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { Result } from '../../../../../../models/results/results.model';
 import { ResultsOverviewTableComponent } from './results-overview-table.component';
@@ -20,7 +20,8 @@ describe('ResultsOverviewTableComponent', () => {
 
     beforeEach(async () => {
       await TestBed.configureTestingModule({
-        imports: [ResultsOverviewTableComponent, TranslateModule.forRoot()],
+        providers: [provideTranslateService()],
+        imports: [ResultsOverviewTableComponent],
       }).compileComponents();
 
       fixture = TestBed.createComponent(ResultsOverviewTableComponent);

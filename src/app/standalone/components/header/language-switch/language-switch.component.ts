@@ -1,7 +1,7 @@
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { map, Observable } from 'rxjs';
 import { AccountFacade } from '../../../../core/facades/account.facade';
 import { Language } from '../../../../models/configurations/configurations.model';
@@ -11,7 +11,7 @@ import { Language } from '../../../../models/configurations/configurations.model
   templateUrl: './language-switch.component.html',
   styleUrls: ['./language-switch.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule, TranslateModule],
+  imports: [CommonModule, TranslatePipe],
 })
 export class LanguageSwitchComponent implements OnInit {
   languages$!: Observable<Language[]>;

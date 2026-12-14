@@ -3,7 +3,7 @@ import { ChangeDetectionStrategy, Component, OnInit, TemplateRef } from '@angula
 
 import { CookiesService } from '../../../../services/cookies/cookies.service';
 
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import bottomOutAnimation from '../../../../core/animations/bottom-out.animation';
 import { CookieConsentSettings } from '../../../../models/cookies/cookies.model';
 import { CookiesModalComponent } from './cookies-modal/cookies-modal.component';
@@ -16,7 +16,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
   selector: 'app-cookies-banner',
   templateUrl: './cookies-banner.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TranslateModule, CookiesModalComponent],
+  imports: [TranslatePipe, CookiesModalComponent],
   animations: [bottomOutAnimation()],
 })
 export class CookiesBannerComponent implements OnInit {

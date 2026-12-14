@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { distinctUntilChanged, filter, Observable } from 'rxjs';
 import { AccountFacade } from '../../../../../core/facades/account.facade';
 import { AuthFacade } from '../../../../../core/facades/auth.facade';
@@ -23,7 +23,7 @@ import { ResultsOverviewTableComponent } from './results-overview-table/results-
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     CommonModule,
-    TranslateModule,
+    TranslatePipe,
     PicturesComponent,
     RacePublishComponent,
     PageHeaderComponent,

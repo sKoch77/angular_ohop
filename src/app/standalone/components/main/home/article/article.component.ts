@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, DestroyRef, inject, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { AccountFacade } from '../../../../../core/facades/account.facade';
 import { Articles } from '../../../../../models/articles/articles.model';
 import { Language } from '../../../../../models/configurations/configurations.model';
@@ -12,7 +12,7 @@ import { ImageComponent } from '../../../general/image/image.component';
   templateUrl: './article.component.html',
   styleUrls: ['./article.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [CommonModule, TranslateModule, ImageComponent],
+  imports: [CommonModule, TranslatePipe, ImageComponent],
 })
 export class ArticleComponent implements OnInit {
   @Input() article!: Articles;

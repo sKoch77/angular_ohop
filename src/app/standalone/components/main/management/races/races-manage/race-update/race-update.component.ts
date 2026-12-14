@@ -11,7 +11,7 @@ import {
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { RacesFacade } from '../../../../../../../core/facades/races.facade';
 import { RacesModel } from '../../../../../../../models/formly/races/races-formly.model';
 import { RaceObject } from '../../../../../../../models/races/races.interface';
@@ -27,7 +27,7 @@ import { RaceConfirmationDialogComponent } from '../race-confirmation-dialog/rac
   imports: [
     ReactiveFormsModule,
     FormlyModule,
-    TranslateModule,
+    TranslatePipe,
     ConfirmDialogComponent,
     PageSectionTitleComponent,
     RaceConfirmationDialogComponent,

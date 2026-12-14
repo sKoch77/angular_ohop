@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { BackToTopComponent } from './back-to-top.component';
 
 describe('BackToTopComponent', () => {
@@ -8,7 +8,8 @@ describe('BackToTopComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [BackToTopComponent, TranslateModule.forRoot()],
+      providers: [provideTranslateService()],
+      imports: [BackToTopComponent],
     }).compileComponents();
 
     scrollY = spyOnProperty(window, 'scrollY').and.returnValue(0);

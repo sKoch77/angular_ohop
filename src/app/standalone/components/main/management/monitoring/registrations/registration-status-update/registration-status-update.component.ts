@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { RacesFacade } from '../../../../../../../core/facades/races.facade';
 import {
   RaceRegistration,
@@ -15,7 +15,7 @@ import { StatusSelectBoxComponent } from './status-select-box/status-select-box.
   templateUrl: './registration-status-update.component.html',
   styleUrls: ['./registration-status-update.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [TranslateModule, StatusSelectBoxComponent, PageSectionTitleComponent, ConfirmDialogComponent],
+  imports: [TranslatePipe, StatusSelectBoxComponent, PageSectionTitleComponent, ConfirmDialogComponent],
 })
 export class RegistrationStatusUpdateComponent implements OnInit {
   @Input() currentRaceRegistration!: RaceRegistration;

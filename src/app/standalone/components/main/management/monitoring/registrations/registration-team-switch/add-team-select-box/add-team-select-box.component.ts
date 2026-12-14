@@ -8,7 +8,6 @@ import {
   Output,
   ChangeDetectionStrategy,
 } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
 import { Team } from '../../../../../../../../models/teams/teams.model';
 
 @Component({
@@ -16,7 +15,6 @@ import { Team } from '../../../../../../../../models/teams/teams.model';
   styleUrls: ['./add-team-select-box.component.scss'],
   templateUrl: './add-team-select-box.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [TranslateModule],
 })
 export class AddTeamSelectBoxComponent implements OnInit {
   @Input({ required: true }) teams!: Team[];

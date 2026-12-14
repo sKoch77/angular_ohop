@@ -19,12 +19,11 @@
 
       <ul class="list-unstyled">
         <li>
-          <strong>{{ 'teams.participations' | translate }}</strong
-          >: {{ statistics?.participation ? statistics?.participation : 0 }}
+          <strong>{{ 'teams.participations' | translate }}</strong>:
+          {{ statistics?.participation ? statistics?.participation : 0 }}
         </li>
         <li>
-          <strong>{{ 'teams.bestPlace' | translate }}</strong
-          >: {{ beautifyName(statistics ?? undefined) }}
+          <strong>{{ 'teams.bestPlace' | translate }}</strong>: {{ beautifyName(statistics ?? undefined) }}
         </li>
         <li>
           <div class="d-flex justify-content-between stats-row">

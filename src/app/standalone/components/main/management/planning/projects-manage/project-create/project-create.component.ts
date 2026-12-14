@@ -2,7 +2,7 @@ import { Component, EventEmitter, Output, TemplateRef, ChangeDetectionStrategy }
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { ProjectsFacade } from '../../../../../../../core/facades/projects.facade';
 import { ProjectsModel } from '../../../../../../../models/formly/projects/projects-formly.model';
 import { ConfirmDialogComponent } from '../../../../../general/confirm-dialog/confirm-dialog.component';
@@ -13,7 +13,7 @@ import { PageSectionTitleComponent } from '../../../../../general/page-section/p
   templateUrl: './project-create.component.html',
   styleUrls: ['./project-create.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [ConfirmDialogComponent, ReactiveFormsModule, FormlyModule, TranslateModule, PageSectionTitleComponent],
+  imports: [ConfirmDialogComponent, ReactiveFormsModule, FormlyModule, TranslatePipe, PageSectionTitleComponent],
 })
 export class ProjectCreateComponent {
   @Output() terminated = new EventEmitter<boolean>();

@@ -1,5 +1,5 @@
 import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { NgxChartsModule } from '@swimlane/ngx-charts';
 import { Team } from '../../../../../../models/teams/teams.model';
 
@@ -7,7 +7,7 @@ import { Team } from '../../../../../../models/teams/teams.model';
   selector: 'app-statistics-travel-distance',
   templateUrl: './travel-distance.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [NgxChartsModule, TranslateModule],
+  imports: [NgxChartsModule, TranslatePipe],
 })
 export class TravelDistanceComponent implements OnInit {
   @Input() teams!: Team[];

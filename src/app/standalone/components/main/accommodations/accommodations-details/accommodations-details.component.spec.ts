@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { provideTranslateService, TranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 import { ConfigurationsFacade } from '../../../../../core/facades/configurations.facade';
 import { Accommodations } from '../../../../../models/accommodations/accommodations.model';
@@ -30,8 +30,8 @@ describe('AccommodationsDetailsComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [AccommodationsDetailsComponent, TranslateModule.forRoot()],
-      providers: [{ provide: ConfigurationsFacade, useValue: { baseURL$: of('') } }],
+      imports: [AccommodationsDetailsComponent],
+      providers: [provideTranslateService(), { provide: ConfigurationsFacade, useValue: { baseURL$: of('') } }],
     }).compileComponents();
 
     translateService = TestBed.inject(TranslateService);

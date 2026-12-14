@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FieldWrapper } from '@ngx-formly/core';
-import { TranslateModule } from '@ngx-translate/core';
 import { ValidationMessageComponent } from '../../validation-message/validation-message.component';
 
 /**
@@ -13,7 +12,7 @@ import { ValidationMessageComponent } from '../../validation-message/validation-
 @Component({
   selector: 'app-validation-wrapper',
   templateUrl: './validation-wrapper.component.html',
-  imports: [TranslateModule, ValidationMessageComponent],
+  imports: [ValidationMessageComponent],
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ValidationWrapperComponent extends FieldWrapper {}

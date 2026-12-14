@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { provideTranslateService, TranslateService } from '@ngx-translate/core';
 import { TenderComponent } from './tender.component';
 
 describe('TenderComponent', () => {
@@ -20,7 +20,8 @@ describe('TenderComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [TenderComponent, TranslateModule.forRoot()],
+      providers: [provideTranslateService()],
+      imports: [TenderComponent],
     }).compileComponents();
 
     fixture = TestBed.createComponent(TenderComponent);
