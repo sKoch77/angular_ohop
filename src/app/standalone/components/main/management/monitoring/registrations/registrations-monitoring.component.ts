@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, TemplateRef, ChangeDetectionStrategy, input } from '@angular/core';
+import { Component, OnInit, TemplateRef, ChangeDetectionStrategy, input, inject } from '@angular/core';
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NgbHighlight, NgbModal, NgbPaginationModule } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
@@ -34,6 +34,9 @@ import { RegistrationTeamSwitchComponent } from './registration-team-switch/regi
   ],
 })
 export class RegistrationsMonitoringComponent implements OnInit {
+  private translateService = inject(TranslateService);
+  private modalService = inject(NgbModal);
+
   readonly raceRegistrations$ = input.required<Observable<RaceRegistration[] | undefined>>();
   readonly currentRace$ = input.required<Observable<Race | undefined>>();
 
@@ -61,11 +64,6 @@ export class RegistrationsMonitoringComponent implements OnInit {
   openRegistrationStatusUpdateSlot = false;
   openMemberListUpdateSlot = false;
   openTeamSwitchSlot = false;
-
-  constructor(
-    private translateService: TranslateService,
-    private modalService: NgbModal
-  ) {}
 
   ngOnInit() {
     this.filteredRaceRegistrations$ = combineLatest([

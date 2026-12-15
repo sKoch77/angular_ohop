@@ -26,15 +26,15 @@ import { PageSectionComponent } from '../../../general/page-section/page-section
   ],
 })
 export class OrganizationalComponent implements OnInit {
+  private authFacade = inject(AuthFacade);
+  private racesFacade = inject(RacesFacade);
+  private teamsFacade = inject(TeamsFacade);
+
   userId!: string;
 
   private destroyRef = inject(DestroyRef);
 
-  constructor(
-    private authFacade: AuthFacade,
-    private racesFacade: RacesFacade,
-    private teamsFacade: TeamsFacade
-  ) {
+  constructor() {
     this.teamsFacade.loadTeams();
   }
 

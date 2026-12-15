@@ -1,3 +1,4 @@
+import { inject } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { Articles } from '../../articles/articles.model';
 
@@ -10,11 +11,7 @@ export class ArticlesModel {
   image_url_options: { label: string; value: string }[] = [];
 
   // A private field keeps ngx-formly from deep-cloning the service together with the model.
-  readonly #translateService: TranslateService;
-
-  constructor(translateService: TranslateService) {
-    this.#translateService = translateService;
-  }
+  readonly #translateService = inject(TranslateService);
 
   fullFillModel(imageNameList: Array<string>, article?: Articles): void {
     this.headline_de = article?.headline_de ? article.headline_de : '';

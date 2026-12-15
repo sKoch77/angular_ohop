@@ -1,3 +1,4 @@
+import { inject } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { Project } from '../../projects/projects.model';
 
@@ -6,11 +7,7 @@ export class ProjectsModel {
   title!: string;
 
   // A private field keeps ngx-formly from deep-cloning the service together with the model.
-  readonly #translateService: TranslateService;
-
-  constructor(translateService: TranslateService) {
-    this.#translateService = translateService;
-  }
+  readonly #translateService = inject(TranslateService);
 
   fullFillModel(project?: Project): void {
     this.id = project?.id ? project.id : '';

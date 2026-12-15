@@ -1,4 +1,13 @@
-import { Component, DestroyRef, OnInit, TemplateRef, ChangeDetectionStrategy, output, input } from '@angular/core';
+import {
+  Component,
+  DestroyRef,
+  OnInit,
+  TemplateRef,
+  ChangeDetectionStrategy,
+  output,
+  input,
+  inject,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -18,18 +27,16 @@ import { AddTeamSelectBoxComponent } from './add-team-select-box/add-team-select
   imports: [TranslatePipe, AddTeamSelectBoxComponent, PageSectionTitleComponent, ConfirmDialogComponent],
 })
 export class RegistrationTeamSwitchComponent implements OnInit {
+  private racesFacade = inject(RacesFacade);
+  private teamsFacade = inject(TeamsFacade);
+  private modalService = inject(NgbModal);
+  private destroyRef = inject(DestroyRef);
+
   readonly registration = input.required<RaceRegistration>();
   readonly closeSlot = output<void>();
 
   teams!: Team[];
   selectedTeam!: Team;
-
-  constructor(
-    private racesFacade: RacesFacade,
-    private teamsFacade: TeamsFacade,
-    private modalService: NgbModal,
-    private destroyRef: DestroyRef
-  ) {}
 
   ngOnInit(): void {
     this.teamsFacade.teams$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(teams => {

@@ -1,13 +1,13 @@
-import { AnimationEvent } from '@angular/animations';
-import { ChangeDetectionStrategy, Component, OnInit, TemplateRef } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, OnInit, TemplateRef, inject, viewChild } from '@angular/core';
 
 import { CookiesService } from '../../../../services/cookies/cookies.service';
 
 import { TranslatePipe } from '@ngx-translate/core';
-import bottomOutAnimation from '../../../../core/animations/bottom-out.animation';
 import { CookieConsentSettings } from '../../../../models/cookies/cookies.model';
 import { CookiesModalComponent } from './cookies-modal/cookies-modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+
+const BOTTOM_OUT_DURATION_MS = 1000;
 
 /**
  * Cookies Banner Component
@@ -17,17 +17,14 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
   templateUrl: './cookies-banner.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [TranslatePipe, CookiesModalComponent],
-  animations: [bottomOutAnimation()],
 })
 export class CookiesBannerComponent implements OnInit {
-  showBanner = false;
-  transitionBanner!: string;
-  private cookiesConsentFor!: string[];
+  private cookiesService = inject(CookiesService);
+  private modalService = inject(NgbModal);
 
-  constructor(
-    private cookiesService: CookiesService,
-    private modalService: NgbModal
-  ) {}
+  private readonly banner = viewChild<ElementRef<HTMLElement>>('banner');
+
+  showBanner = false;
 
   ngOnInit() {
     this.showBannerIfNecessary();
@@ -48,23 +45,23 @@ export class CookiesBannerComponent implements OnInit {
     }
   }
 
-  acceptAll() {
-    this.transitionBanner = 'bottom-out';
+  async acceptAll(): Promise<void> {
+    await this.slideOutBanner();
+    this.cookiesService.setCookiesConsentForAll();
   }
 
-  acceptOnlyRequired() {
-    this.transitionBanner = 'bottom-out';
-    this.cookiesConsentFor = ['required'];
+  async acceptOnlyRequired(): Promise<void> {
+    await this.slideOutBanner();
+    this.cookiesService.setCookiesConsentFor(['required']);
   }
 
-  setCookiesConsent(event: AnimationEvent): void {
-    if (event.toState === this.transitionBanner) {
-      if (this.cookiesConsentFor === undefined) {
-        this.cookiesService.setCookiesConsentForAll();
-      } else {
-        this.cookiesService.setCookiesConsentFor(this.cookiesConsentFor);
-      }
-    }
+  /** Slides the banner out of the viewport before the consent is stored and the page reloads. */
+  private async slideOutBanner(): Promise<void> {
+    await this.banner()?.nativeElement.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(100%)' }], {
+      duration: BOTTOM_OUT_DURATION_MS,
+      easing: 'ease-out',
+      fill: 'forwards',
+    }).finished;
   }
 
   open(content: TemplateRef<unknown>): void {

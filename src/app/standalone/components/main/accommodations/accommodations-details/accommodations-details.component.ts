@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, ChangeDetectionStrategy, input } from '@angular/core';
+import { Component, ChangeDetectionStrategy, input, inject } from '@angular/core';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { Accommodations } from '../../../../../models/accommodations/accommodations.model';
 import { ImageComponent } from '../../../general/image/image.component';
@@ -12,10 +12,10 @@ import { ImageComponent } from '../../../general/image/image.component';
   imports: [CommonModule, TranslatePipe, ImageComponent],
 })
 export class AccommodationsDetailsComponent {
+  private translateService = inject(TranslateService);
+
   readonly imagePathPrefix = 'accommodations/';
   readonly accommodation = input.required<Accommodations>();
-
-  constructor(private translateService: TranslateService) {}
 
   getDescription(): string {
     return this.translateService.getCurrentLang() === 'en_US'

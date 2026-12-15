@@ -1,4 +1,4 @@
-import { Component, DestroyRef, OnInit, ChangeDetectionStrategy, output, input } from '@angular/core';
+import { Component, DestroyRef, OnInit, ChangeDetectionStrategy, output, input, inject } from '@angular/core';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { ProjectsFacade } from '../../../../../../../core/facades/projects.facade';
 import { Project } from '../../../../../../../models/projects/projects.model';
@@ -13,6 +13,10 @@ import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
   imports: [TranslatePipe, ReactiveFormsModule, FormlyModule],
 })
 export class ProjectNotesComponent implements OnInit {
+  private destroyRef = inject(DestroyRef);
+  private projectFacade = inject(ProjectsFacade);
+  private translateService = inject(TranslateService);
+
   readonly projectId = input.required<string>();
   readonly closeModal = output<void>();
   project?: Project;
@@ -33,12 +37,6 @@ export class ProjectNotesComponent implements OnInit {
   projectForm!: FormGroup;
   projectFormlyModel!: { title: string; notes: string };
   projectFormFields!: Array<FormlyFieldConfig>;
-
-  constructor(
-    private destroyRef: DestroyRef,
-    private projectFacade: ProjectsFacade,
-    private translateService: TranslateService
-  ) {}
 
   ngOnInit(): void {
     this.projectFormlyModel = { title: '', notes: '' };

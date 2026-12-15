@@ -2,7 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, inject, OnInit, ChangeDetectionStrategy, output, input } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { FormlyFieldConfig, FormlyFormOptions, FormlyModule } from '@ngx-formly/core';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { ChatsFacade } from '../../../../../core/facades/chats.facade';
 import { ChatEntry } from '../../../../../models/chats/chat-entry.model';
 import { ChatEntryModel } from '../../../../../models/formly/chat-entry/chat-entry-formly.model';
@@ -15,6 +15,8 @@ import { User } from '../../../../../models/users/users.model';
   imports: [CommonModule, ReactiveFormsModule, FormlyModule, TranslatePipe],
 })
 export class ChatEntryCreateComponent implements OnInit {
+  private chatsFacade = inject(ChatsFacade);
+
   readonly canBeCancelled = input<boolean>(false);
   readonly parent = input<ChatEntry>();
   readonly currentUser = input<User>();
@@ -25,8 +27,8 @@ export class ChatEntryCreateComponent implements OnInit {
   createEntryModel: ChatEntryModel;
   createEntryFields!: Array<FormlyFieldConfig>;
 
-  constructor(private chatsFacade: ChatsFacade) {
-    this.createEntryModel = new ChatEntryModel(inject(TranslateService));
+  constructor() {
+    this.createEntryModel = new ChatEntryModel();
   }
 
   ngOnInit(): void {

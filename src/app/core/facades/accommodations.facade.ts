@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { select, Store } from '@ngrx/store';
 
 import { AccommodationsState } from '../../store/core/accommodations/accommodations.reducer';
@@ -17,11 +17,7 @@ import { Accommodations } from '../../models/accommodations/accommodations.model
  */
 @Injectable({ providedIn: 'root' })
 export class AccommodationsFacade {
-  /**
-   * Creates an instance of AccommodationsFacade.
-   * @param store - The NgRx store instance for the accommodations state
-   */
-  constructor(private store: Store<{ accommodations: AccommodationsState }>) {}
+  private store = inject<Store<{ accommodations: AccommodationsState }>>(Store);
 
   /**
    * Observable stream of all accommodations from the store

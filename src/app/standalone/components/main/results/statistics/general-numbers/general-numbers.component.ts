@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectionStrategy, input } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, input, inject } from '@angular/core';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { NgxChartsModule } from '@swimlane/ngx-charts';
 import { Team } from '../../../../../../models/teams/teams.model';
@@ -12,14 +12,14 @@ import { RaceData, TeamStatistics } from '../../../../../../models/statistics/te
   imports: [NgxChartsModule, TranslatePipe],
 })
 export class GeneralNumbersComponent implements OnInit {
+  private translateService = inject(TranslateService);
+
   readonly raceStatistics = input.required<RaceStatistics[]>();
   readonly teamStatistics = input.required<TeamStatistics[]>();
   readonly teams = input.required<Team[]>();
 
   cardColor: string = '#2aa3c1';
   series = new Array<{ name: string; value: number }>();
-
-  constructor(private translateService: TranslateService) {}
 
   ngOnInit(): void {
     this.series = [

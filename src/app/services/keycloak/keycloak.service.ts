@@ -1,4 +1,4 @@
-import { DestroyRef, Injectable } from '@angular/core';
+import { DestroyRef, Injectable, inject } from '@angular/core';
 import Keycloak from 'keycloak-js';
 import { User } from '../../models/users/users.model';
 import { forkJoin, map, Observable, of, switchMap } from 'rxjs';
@@ -21,6 +21,11 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
   providedIn: 'root',
 })
 export class KeycloakService {
+  private store = inject<Store<{ core: CoreState }>>(Store);
+  private configurationsFacade = inject(ConfigurationsFacade);
+  private destroyRef = inject(DestroyRef);
+  private httpClient = inject(HttpClient);
+
   /** Puffer in Sekunden, ab dem ein bald ablaufendes Token erneuert wird */
   static readonly MIN_TOKEN_VALIDITY_SECONDS = 30;
 
@@ -30,12 +35,7 @@ export class KeycloakService {
   private initialized = false;
   private initPromise: Promise<void> | null = null;
 
-  constructor(
-    private store: Store<{ core: CoreState }>,
-    private configurationsFacade: ConfigurationsFacade,
-    private destroyRef: DestroyRef,
-    private httpClient: HttpClient
-  ) {
+  constructor() {
     // Initialisiere mit environment-Werten
     this.keyCloakConfig = environment.keycloak;
   }

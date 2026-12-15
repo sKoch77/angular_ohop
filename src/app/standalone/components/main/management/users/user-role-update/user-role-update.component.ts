@@ -1,9 +1,18 @@
-import { Component, DestroyRef, OnInit, TemplateRef, ChangeDetectionStrategy, output, input } from '@angular/core';
+import {
+  Component,
+  DestroyRef,
+  OnInit,
+  TemplateRef,
+  ChangeDetectionStrategy,
+  output,
+  input,
+  inject,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { map } from 'rxjs';
 import { AuthFacade } from '../../../../../../core/facades/auth.facade';
 import { KeycloakRealmRoleData } from '../../../../../../models/keycloak/keycloak-realm-role.model';
@@ -28,6 +37,10 @@ import { UserRoleUpdateFormlyModel } from './user-role-update-form/user-role-upd
   ],
 })
 export class UserRoleUpdateComponent implements OnInit {
+  private authFacade = inject(AuthFacade);
+  private destroyRef = inject(DestroyRef);
+  private modalService = inject(NgbModal);
+
   readonly currentUser = input.required<KeycloakUser>();
   readonly closeModal = output<void>();
 
@@ -36,13 +49,8 @@ export class UserRoleUpdateComponent implements OnInit {
   userRoleModel: UserRoleUpdateFormlyModel;
   userRoleFields!: Array<FormlyFieldConfig>;
 
-  constructor(
-    private authFacade: AuthFacade,
-    private destroyRef: DestroyRef,
-    private modalService: NgbModal,
-    private translateService: TranslateService
-  ) {
-    this.userRoleModel = new UserRoleUpdateFormlyModel(this.translateService);
+  constructor() {
+    this.userRoleModel = new UserRoleUpdateFormlyModel();
     this.userRoleForm = new FormGroup({});
     this.userRoleFields = this.userRoleModel.getFormFields();
   }

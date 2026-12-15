@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, TemplateRef, ChangeDetectionStrategy, output, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input, OnInit, output, TemplateRef } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
@@ -11,7 +11,8 @@ import { PageSectionTitleComponent } from '../../../../../../general/page-sectio
 class RaceTimeFormlyModel {
   time!: string;
 
-  constructor(private translateService: TranslateService) {}
+  // A private field keeps ngx-formly from deep-cloning the service together with the model.
+  readonly #translateService = inject(TranslateService);
 
   fullFillModel(time: string): void {
     this.time = time ? time : '';
@@ -40,7 +41,7 @@ class RaceTimeFormlyModel {
   }
 
   getTranslation(key: string): string {
-    return this.translateService.instant(key);
+    return this.#translateService.instant(key);
   }
 }
 
@@ -52,6 +53,9 @@ class RaceTimeFormlyModel {
   imports: [ReactiveFormsModule, FormlyModule, TranslatePipe, ConfirmDialogComponent, PageSectionTitleComponent],
 })
 export class ManageTimeComponent implements OnInit {
+  private resultFacade = inject(ResultFacade);
+  private modalService = inject(NgbModal);
+
   readonly result = input.required<Result>();
   readonly closeModal = output<void>();
 
@@ -62,12 +66,9 @@ export class ManageTimeComponent implements OnInit {
   currentResult!: Result;
   time!: string;
 
-  constructor(
-    private resultFacade: ResultFacade,
-    private modalService: NgbModal
-  ) {
+  constructor() {
     this.timeForm = new FormGroup({});
-    this.timeFormlyModel = new RaceTimeFormlyModel(inject(TranslateService));
+    this.timeFormlyModel = new RaceTimeFormlyModel();
   }
 
   ngOnInit(): void {

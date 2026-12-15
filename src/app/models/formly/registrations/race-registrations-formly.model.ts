@@ -1,3 +1,4 @@
+import { inject } from '@angular/core';
 import { FormlyFieldConfig } from '@ngx-formly/core';
 import { TranslateService } from '@ngx-translate/core';
 import { RaceRegistration, RaceRegistrationStatus } from '../../race-registrations/race-registrations.model';
@@ -15,12 +16,9 @@ export class RaceRegistrationsFormlyModel {
   allowContact: boolean = false;
   teams: Team[] = [];
 
-  // A private field keeps ngx-formly from deep-cloning the service together with the model.
-  readonly #translateService: TranslateService;
-
-  constructor(translateService: TranslateService) {
-    this.#translateService = translateService;
-  }
+  // Private fields keep ngx-formly from deep-cloning the service together with the model.
+  readonly #translateService = inject(TranslateService);
+  readonly #membersFormlyModel = new MembersFormlyModel();
 
   fullFillModel(teams: Team[]): void {
     this.teams = teams;
@@ -52,7 +50,7 @@ export class RaceRegistrationsFormlyModel {
                   props: {
                     required: false,
                   },
-                  ...new MembersFormlyModel(this.#translateService).getMembersFormFields(index),
+                  ...this.#membersFormlyModel.getMembersFormFields(index),
                 })),
             ],
           },

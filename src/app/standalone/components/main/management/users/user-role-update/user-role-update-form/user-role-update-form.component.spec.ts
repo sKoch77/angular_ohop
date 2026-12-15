@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { ɵclone as clone } from '@ngx-formly/core';
 import { provideTranslateService, TranslateService } from '@ngx-translate/core';
 import { KeycloakRealmRole } from '../../../../../../../models/keycloak/keycloak-realm-role.interface';
 import { UserRoleUpdateFormlyModel } from './user-role-update-form.component';
@@ -8,7 +9,7 @@ describe('UserRoleUpdateFormlyModel', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({ providers: [provideTranslateService()] });
-    model = new UserRoleUpdateFormlyModel(TestBed.inject(TranslateService));
+    model = TestBed.runInInjectionContext(() => new UserRoleUpdateFormlyModel());
   });
 
   it('should select the roles the user has', () => {
@@ -49,5 +50,11 @@ describe('UserRoleUpdateFormlyModel', () => {
       'users.management.edit.role.customer.label',
       'users.management.edit.role.member.label',
     ]);
+  });
+
+  it('should keep the translate service out of the model copy of ngx-formly', () => {
+    model.fullFillModel([{ id: 'r1', name: 'member' }]);
+
+    expect(Object.values(clone(model)).some(value => value instanceof TranslateService)).toBeFalse();
   });
 });

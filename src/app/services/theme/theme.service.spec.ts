@@ -90,11 +90,11 @@ class FakeTab {
         location: { reload: () => undefined },
       },
     };
-    const cookiesService = new CookiesService('/', fakeDocument as unknown as Document);
     const injector = Injector.create({
       providers: [
+        { provide: APP_BASE_HREF, useValue: '/' },
         { provide: DOCUMENT, useValue: fakeDocument },
-        { provide: CookiesService, useValue: cookiesService },
+        { provide: CookiesService, useClass: CookiesService, deps: [] },
         { provide: ThemeService, useClass: ThemeService, deps: [] },
       ],
     });

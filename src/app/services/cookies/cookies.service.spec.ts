@@ -1,3 +1,6 @@
+import { APP_BASE_HREF } from '@angular/common';
+import { DOCUMENT, Injector } from '@angular/core';
+
 import { CookiesService } from './cookies.service';
 
 describe('CookiesService', () => {
@@ -20,7 +23,13 @@ describe('CookiesService', () => {
       defaultView: { location: { reload } },
     };
 
-    service = new CookiesService('/base/', fakeDocument as unknown as Document);
+    service = Injector.create({
+      providers: [
+        { provide: APP_BASE_HREF, useValue: '/base/' },
+        { provide: DOCUMENT, useValue: fakeDocument },
+        { provide: CookiesService, useClass: CookiesService, deps: [] },
+      ],
+    }).get(CookiesService);
   });
 
   function cookieOptions(cookie: string): string[] {

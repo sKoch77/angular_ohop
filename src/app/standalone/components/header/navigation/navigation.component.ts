@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { CommonModule } from '@angular/common';
 import { Observable } from 'rxjs';
@@ -16,12 +16,10 @@ const importModules = [CommonModule, TranslatePipe, RouterModule];
   imports: [...importModules],
 })
 export class NavigationComponent implements OnInit {
-  user$!: Observable<User | undefined>;
+  private authFacade = inject(AuthFacade);
+  private router = inject(Router);
 
-  constructor(
-    private authFacade: AuthFacade,
-    private router: Router
-  ) {}
+  user$!: Observable<User | undefined>;
 
   ngOnInit(): void {
     this.user$ = this.authFacade.user$;

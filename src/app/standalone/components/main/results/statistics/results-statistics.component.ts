@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
 import { map, Observable } from 'rxjs';
 import { StatisticsFacade } from '../../../../../core/facades/statistics.facade';
 import { TeamsFacade } from '../../../../../core/facades/teams.facade';
@@ -37,14 +37,14 @@ import { TravelDistanceComponent } from './travel-distance/travel-distance.compo
   ],
 })
 export class ResultsStatisticsComponent implements OnInit {
+  private statisticsFacade = inject(StatisticsFacade);
+  private teamsFacade = inject(TeamsFacade);
+
   raceStatistics$!: Observable<RaceStatistics[]>;
   teamStatistics$!: Observable<TeamStatistics[]>;
   teams$!: Observable<Team[]>;
 
-  constructor(
-    private statisticsFacade: StatisticsFacade,
-    private teamsFacade: TeamsFacade
-  ) {
+  constructor() {
     this.statisticsFacade.loadStatistics();
     this.teamsFacade.loadTeams();
   }

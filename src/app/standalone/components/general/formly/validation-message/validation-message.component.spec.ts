@@ -81,8 +81,8 @@ describe('ValidationMessageComponent', () => {
   it('should call message functions with the error and the field', () => {
     const messageFn = jasmine.createSpy('message').and.returnValue('general.validation.min-length');
     const field: FormlyFieldConfig = {
-      formControl: new FormControl('ab', Validators.minLength(5)),
-      validation: { messages: { minlength: messageFn } },
+      formControl: invalidControl({ minLength: { requiredLength: 5, actualLength: 2 } }),
+      validation: { messages: { minLength: messageFn } },
     };
 
     expect(render(field)).toBe('general.validation.min-length');

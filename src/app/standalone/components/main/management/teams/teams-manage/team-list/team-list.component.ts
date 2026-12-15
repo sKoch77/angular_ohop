@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, TemplateRef, ChangeDetectionStrategy, input } from '@angular/core';
+import { Component, OnInit, TemplateRef, ChangeDetectionStrategy, input, inject } from '@angular/core';
 
 import { BehaviorSubject, combineLatest, map, Observable, startWith, switchMap } from 'rxjs';
 
@@ -28,6 +28,9 @@ import { TeamUpdateComponent } from '../team-update/team-update.component';
   ],
 })
 export class TeamListComponent implements OnInit {
+  private modalService = inject(NgbModal);
+  private teamsFacade = inject(TeamsFacade);
+
   readonly teams$ = input.required<Observable<Team[]>>();
 
   filteredTeams$!: Observable<Team[]>;
@@ -50,11 +53,6 @@ export class TeamListComponent implements OnInit {
   sortDirection: 'asc' | 'desc' | null = null;
   selectedTeam?: Team;
   openUpdateSlot = false;
-
-  constructor(
-    private modalService: NgbModal,
-    private teamsFacade: TeamsFacade
-  ) {}
 
   ngOnInit(): void {
     this.filteredTeams$ = combineLatest([

@@ -37,7 +37,7 @@
         </tr>
       </thead>
       <tbody>
-        @for (team of teamsOnPage$ | async; track team; let i = $index) {
+        @for (team of teamsOnPage$ | async; track team.id; let i = $index) {
           <tr>
             <td>
               <ngb-highlight [result]="team.name" [term]="filter.value" />

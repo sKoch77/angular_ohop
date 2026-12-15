@@ -1,6 +1,6 @@
 import { CdkDrag } from '@angular/cdk/drag-drop';
 
-import { Component, TemplateRef, ChangeDetectionStrategy, input } from '@angular/core';
+import { Component, TemplateRef, ChangeDetectionStrategy, input, inject } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
 import { TasksFacade } from '../../../../../../../core/facades/tasks.facade';
@@ -16,13 +16,11 @@ import { TaskUpdateComponent } from '../task-update/task-update.component';
   imports: [CdkDrag, TranslatePipe, ConfirmDialogComponent, TaskUpdateComponent],
 })
 export class TaskItemComponent {
+  private modalService = inject(NgbModal);
+  private tasksFacade = inject(TasksFacade);
+
   readonly task = input.required<Task>();
   readonly projectId = input.required<string>();
-
-  constructor(
-    private modalService: NgbModal,
-    private tasksFacade: TasksFacade
-  ) {}
 
   open(content: TemplateRef<unknown>): void {
     this.modalService.open(content, { centered: true });

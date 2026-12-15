@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpParams } from '@angular/common/http';
 import { ChatEntry } from '../../models/chats/chat-entry.model';
 import { map, Observable } from 'rxjs';
@@ -34,7 +34,7 @@ import { ApiService } from '../api.service';
  */
 @Injectable({ providedIn: 'root' })
 export class ChatService {
-  constructor(private apiService: ApiService) {}
+  private apiService = inject(ApiService);
 
   loadChatEntitiesList(type?: string): Observable<ChatEntry[]> {
     return this.apiService

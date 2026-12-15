@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { AuthFacade } from '../../../../../core/facades/auth.facade';
 import { KeycloakUser } from '../../../../../models/keycloak/keycloak-user.interface';
@@ -14,9 +14,11 @@ import { UserListComponent } from './user-list/user-list.component';
   imports: [UserListComponent, PageHeaderComponent, PageSectionComponent],
 })
 export class UsersManagementComponent implements OnInit {
+  private authFacade = inject(AuthFacade);
+
   users$!: Observable<KeycloakUser[]>;
 
-  constructor(private authFacade: AuthFacade) {
+  constructor() {
     this.authFacade.loadKeycloakUsers();
   }
 

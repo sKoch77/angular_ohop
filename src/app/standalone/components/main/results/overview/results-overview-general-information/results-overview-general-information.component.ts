@@ -1,4 +1,4 @@
-import { Component, DestroyRef, OnInit, ChangeDetectionStrategy, output, input } from '@angular/core';
+import { Component, DestroyRef, OnInit, ChangeDetectionStrategy, output, input, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { TranslatePipe } from '@ngx-translate/core';
 import { combineLatest, map, ReplaySubject } from 'rxjs';
@@ -18,6 +18,10 @@ import { ResultsOverviewSelectBoxComponent } from './results-overview-select-box
   imports: [TranslatePipe, PageSectionTitleComponent, ResultsOverviewSelectBoxComponent],
 })
 export class ResultsOverviewGeneralInformationComponent implements OnInit {
+  private destroyRef = inject(DestroyRef);
+  private racesFacade = inject(RacesFacade);
+  private accountFacade = inject(AccountFacade);
+
   readonly results = input.required<Result[] | null>();
   readonly selectedRace = output<Race>();
 
@@ -26,12 +30,6 @@ export class ResultsOverviewGeneralInformationComponent implements OnInit {
   selectedRaceDescription!: string;
 
   private readonly displayedRace$ = new ReplaySubject<Race>(1);
-
-  constructor(
-    private destroyRef: DestroyRef,
-    private racesFacade: RacesFacade,
-    private accountFacade: AccountFacade
-  ) {}
 
   ngOnInit(): void {
     this.racesFacade.races$

@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { forkJoin, map, Observable, of } from 'rxjs';
 import { Task } from '../../models/tasks/tasks.model';
 import { TasksMapper } from '../../models/tasks/tasks.mapper';
@@ -11,7 +11,7 @@ import { HttpParams } from '@angular/common/http';
  */
 @Injectable({ providedIn: 'root' })
 export class TasksService {
-  constructor(private apiService: ApiService) {}
+  private apiService = inject(ApiService);
 
   /**
    * Get a list of tasks for given project stored in the ohop micro service.

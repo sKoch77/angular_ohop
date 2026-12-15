@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, inject, OnInit, TemplateRef, output
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { TeamsFacade } from '../../../../../../../core/facades/teams.facade';
 import { TeamModel } from '../../../../../../../models/formly/teams/teams-formly.model';
 import { Team } from '../../../../../../../models/teams/teams.model';
@@ -25,6 +25,9 @@ import { TeamConfirmationDialogComponent } from '../team-confirmation-dialog/tea
   ],
 })
 export class TeamUpdateComponent implements OnInit {
+  private teamsFacade = inject(TeamsFacade);
+  private modalService = inject(NgbModal);
+
   readonly team = input.required<Team>();
   readonly closeSlot = output<void>();
 
@@ -32,11 +35,8 @@ export class TeamUpdateComponent implements OnInit {
   teamModel: TeamModel;
   teamFields!: Array<FormlyFieldConfig>;
 
-  constructor(
-    private teamsFacade: TeamsFacade,
-    private modalService: NgbModal
-  ) {
-    this.teamModel = new TeamModel(inject(TranslateService));
+  constructor() {
+    this.teamModel = new TeamModel();
     this.teamForm = new FormGroup({});
     this.teamFields = this.teamModel.getFormFields();
   }

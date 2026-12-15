@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { select, Store } from '@ngrx/store';
 
 import { StatisticsState } from '../../store/core/statistics/statistics.reducer';
@@ -6,7 +6,7 @@ import { getAllRacesStatistics, getAllTeamsStatistics, loadStatistics } from '..
 
 @Injectable({ providedIn: 'root' })
 export class StatisticsFacade {
-  constructor(private store: Store<{ statistics: StatisticsState }>) {}
+  private store = inject<Store<{ statistics: StatisticsState }>>(Store);
 
   raceStatistics$ = this.store.pipe(select(getAllRacesStatistics));
   teamStatistics$ = this.store.pipe(select(getAllTeamsStatistics));

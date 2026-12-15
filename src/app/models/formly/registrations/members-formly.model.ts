@@ -1,3 +1,4 @@
+import { inject } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { SpecialValidators } from '../../../standalone/components/general/formly/validator/special-validators';
 import { Member } from '../../race-registrations/race-registrations.model';
@@ -25,24 +26,21 @@ export function toMembers(members: (MemberFormModel | undefined)[]): Member[] {
 }
 
 export class MembersFormlyModel {
-  members: MemberFormModel[] = [];
+  // Initialize members array with 22 separate empty Member objects
+  members: MemberFormModel[] = Array(22)
+    .fill(null)
+    .map(
+      () =>
+        ({
+          firstName: '',
+          lastName: '',
+        }) as MemberFormModel
+    );
 
   // A private field keeps ngx-formly from deep-cloning the service together with the model.
-  readonly #translateService: TranslateService;
+  readonly #translateService = inject(TranslateService);
 
-  constructor(translateService: TranslateService, membersData: Member[] = []) {
-    this.#translateService = translateService;
-    // Initialize members array with 22 separate empty Member objects
-    this.members = Array(22)
-      .fill(null)
-      .map(
-        () =>
-          ({
-            firstName: '',
-            lastName: '',
-          }) as MemberFormModel
-      );
-
+  fullFillModel(membersData: Member[] = []): void {
     if (membersData && membersData.length > 0) {
       // Copy provided members to the beginning of the array
       membersData.forEach((member, index) => {

@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { map, switchMap, mergeMap, concatMap } from 'rxjs/operators';
 import { merge, EMPTY } from 'rxjs';
@@ -28,11 +28,9 @@ import { UsersService } from '../../../services/users/users.service';
 
 @Injectable()
 export class KeycloakEffects {
-  constructor(
-    private actions$: Actions,
-    private authenticationService: KeycloakService,
-    private usersService: UsersService
-  ) {}
+  private actions$ = inject(Actions);
+  private authenticationService = inject(KeycloakService);
+  private usersService = inject(UsersService);
 
   loadKeyCloakUserList$ = createEffect(() =>
     this.actions$.pipe(

@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { combineLatest, concatMap, map, Observable, of } from 'rxjs';
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { ConfigurationsFacade } from '../core/facades/configurations.facade';
@@ -8,13 +8,13 @@ import { ConfigurationsFacade } from '../core/facades/configurations.facade';
  */
 @Injectable({ providedIn: 'root' })
 export class ApiService {
+  private httpClient = inject(HttpClient);
+  private configurationsFacade = inject(ConfigurationsFacade);
+
   static AUTHORIZATION_HEADER_KEY = 'Authorization';
   private baseURL$!: Observable<string>;
 
-  constructor(
-    private httpClient: HttpClient,
-    private configurationsFacade: ConfigurationsFacade
-  ) {
+  constructor() {
     this.baseURL$ = this.configurationsFacade.baseURL$.pipe(map(url => (url ? url : '')));
   }
 

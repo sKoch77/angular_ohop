@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, TemplateRef, ChangeDetectionStrategy, input } from '@angular/core';
+import { Component, OnInit, TemplateRef, ChangeDetectionStrategy, input, inject } from '@angular/core';
 import { ArticlesFacade } from '../../../../../../core/facades/articles.facade';
 
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -25,6 +25,9 @@ import { ConfirmDialogComponent } from '../../../../general/confirm-dialog/confi
   ],
 })
 export class ArticlesListComponent implements OnInit {
+  private articlesFacade = inject(ArticlesFacade);
+  private modalService = inject(NgbModal);
+
   readonly articles$ = input.required<Observable<Articles[]>>();
 
   filteredArticles$!: Observable<Articles[]>;
@@ -47,11 +50,6 @@ export class ArticlesListComponent implements OnInit {
   sortDirection: 'asc' | 'desc' | null = null;
 
   selectedArticle!: Articles;
-
-  constructor(
-    private articlesFacade: ArticlesFacade,
-    private modalService: NgbModal
-  ) {}
 
   ngOnInit(): void {
     this.filteredArticles$ = combineLatest([

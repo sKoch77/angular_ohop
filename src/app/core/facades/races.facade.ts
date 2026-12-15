@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { select, Store } from '@ngrx/store';
 
 import {
@@ -29,7 +29,7 @@ import { ResultState } from '../../store/core/results/results.reducer';
 
 @Injectable({ providedIn: 'root' })
 export class RacesFacade {
-  constructor(private store: Store<{ races: RaceState; core: CoreState; results: ResultState }>) {}
+  private store = inject<Store<{ races: RaceState; core: CoreState; results: ResultState }>>(Store);
 
   races$ = this.store.pipe(select(getAllRaces));
   currentRace$ = this.store.pipe(select(getCurrentRace));

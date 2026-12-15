@@ -1,4 +1,4 @@
-import { Component, OnInit, TemplateRef, ChangeDetectionStrategy, output, input } from '@angular/core';
+import { Component, OnInit, TemplateRef, ChangeDetectionStrategy, output, input, inject } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
 import { RacesFacade } from '../../../../../../../core/facades/races.facade';
@@ -18,6 +18,9 @@ import { StatusSelectBoxComponent } from './status-select-box/status-select-box.
   imports: [TranslatePipe, StatusSelectBoxComponent, PageSectionTitleComponent, ConfirmDialogComponent],
 })
 export class RegistrationStatusUpdateComponent implements OnInit {
+  private racesFacade = inject(RacesFacade);
+  private modalService = inject(NgbModal);
+
   readonly currentRaceRegistration = input.required<RaceRegistration>();
   readonly currentRaceId = input.required<string>();
   readonly closeSlot = output<void>();
@@ -29,11 +32,6 @@ export class RegistrationStatusUpdateComponent implements OnInit {
     APPROVED: 'race.registration.status.approved',
     OBSOLETE: 'race.registration.status.obsolete',
   };
-
-  constructor(
-    private racesFacade: RacesFacade,
-    private modalService: NgbModal
-  ) {}
 
   ngOnInit(): void {
     this.selectedStatus = this.currentRaceRegistration().status;

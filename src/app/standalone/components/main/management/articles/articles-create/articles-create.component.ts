@@ -3,7 +3,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { AccountFacade } from '../../../../../../core/facades/account.facade';
 import { ArticlesFacade } from '../../../../../../core/facades/articles.facade';
 import { Articles } from '../../../../../../models/articles/articles.model';
@@ -27,6 +27,10 @@ import { ArticleCreateConfirmationDialogComponent } from './article-create-confi
   ],
 })
 export class ArticlesCreateComponent implements OnInit {
+  private accountFacade = inject(AccountFacade);
+  private articlesFacade = inject(ArticlesFacade);
+  private modalService = inject(NgbModal);
+
   readonly terminated = output<void>();
   createArticlesForm = new FormGroup({});
   createArticlesModel: ArticlesModel;
@@ -35,12 +39,8 @@ export class ArticlesCreateComponent implements OnInit {
 
   private destroyRef = inject(DestroyRef);
 
-  constructor(
-    private accountFacade: AccountFacade,
-    private articlesFacade: ArticlesFacade,
-    private modalService: NgbModal
-  ) {
-    this.createArticlesModel = new ArticlesModel(inject(TranslateService));
+  constructor() {
+    this.createArticlesModel = new ArticlesModel();
   }
 
   ngOnInit(): void {

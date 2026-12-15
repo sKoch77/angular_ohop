@@ -1,4 +1,4 @@
-import { Component, OnInit, TemplateRef, ChangeDetectionStrategy, input } from '@angular/core';
+import { Component, OnInit, TemplateRef, ChangeDetectionStrategy, input, inject } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Gallery, GalleryItem, GalleryModule, ImageItem } from 'ng-gallery';
 
@@ -10,6 +10,9 @@ import { Gallery, GalleryItem, GalleryModule, ImageItem } from 'ng-gallery';
   imports: [GalleryModule],
 })
 export class PicturesComponent implements OnInit {
+  gallery = inject(Gallery);
+  private modalService = inject(NgbModal);
+
   readonly imageData = input.required<
     | {
         srcUrl: string;
@@ -19,11 +22,6 @@ export class PicturesComponent implements OnInit {
   >();
   items: GalleryItem[] = [];
   selectedImagePath!: string;
-
-  constructor(
-    public gallery: Gallery,
-    private modalService: NgbModal
-  ) {}
 
   ngOnInit(): void {
     const imageData = this.imageData();

@@ -1,6 +1,5 @@
 import { TemplateRef } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { provideTranslateService } from '@ngx-translate/core';
 import { CookiesService } from '../../../../services/cookies/cookies.service';
@@ -10,6 +9,8 @@ describe('CookiesBannerComponent', () => {
   let fixture: ComponentFixture<CookiesBannerComponent>;
   let cookiesService: jasmine.SpyObj<CookiesService>;
   let modalService: jasmine.SpyObj<NgbModal>;
+  let slideOut: jasmine.Spy;
+  let finishSlideOut: () => void;
 
   beforeEach(async () => {
     cookiesService = jasmine.createSpyObj<CookiesService>('CookiesService', [
@@ -18,12 +19,15 @@ describe('CookiesBannerComponent', () => {
       'setCookiesConsentForAll',
     ]);
     modalService = jasmine.createSpyObj<NgbModal>('NgbModal', ['open']);
+    slideOut = spyOn(HTMLElement.prototype, 'animate').and.callFake(() => {
+      const finished = new Promise<Animation>(resolve => (finishSlideOut = () => resolve({} as Animation)));
+      return { finished } as Animation;
+    });
 
     await TestBed.configureTestingModule({
       imports: [CookiesBannerComponent],
       providers: [
         provideTranslateService(),
-        provideNoopAnimations(),
         { provide: CookiesService, useValue: cookiesService },
         { provide: NgbModal, useValue: modalService },
       ],
@@ -48,6 +52,7 @@ describe('CookiesBannerComponent', () => {
   async function clickAndFinishAnimation(button: HTMLButtonElement): Promise<void> {
     button.click();
     fixture.detectChanges();
+    finishSlideOut();
     await fixture.whenStable();
   }
 
@@ -94,6 +99,21 @@ describe('CookiesBannerComponent', () => {
 
       expect(cookiesService.setCookiesConsentForAll).not.toHaveBeenCalled();
       expect(cookiesService.setCookiesConsentFor).not.toHaveBeenCalled();
+    });
+
+    it('should slide the banner out before the consent is stored', async () => {
+      const element = render();
+
+      (element.querySelector('[data-testing-id="acceptAllButton"]') as HTMLButtonElement).click();
+      await fixture.whenStable();
+
+      expect(slideOut).toHaveBeenCalledOnceWith([{ transform: 'translateY(0)' }, { transform: 'translateY(100%)' }], {
+        duration: 1000,
+        easing: 'ease-out',
+        fill: 'forwards',
+      });
+      expect(slideOut.calls.mostRecent().object).toBe(banner(element) as HTMLElement);
+      expect(cookiesService.setCookiesConsentForAll).not.toHaveBeenCalled();
     });
   });
 

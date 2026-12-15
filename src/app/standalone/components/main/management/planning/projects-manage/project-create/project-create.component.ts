@@ -1,8 +1,8 @@
-import { Component, TemplateRef, ChangeDetectionStrategy, output } from '@angular/core';
+import { Component, TemplateRef, ChangeDetectionStrategy, output, inject } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { ProjectsFacade } from '../../../../../../../core/facades/projects.facade';
 import { ProjectsModel } from '../../../../../../../models/formly/projects/projects-formly.model';
 import { ConfirmDialogComponent } from '../../../../../general/confirm-dialog/confirm-dialog.component';
@@ -16,17 +16,16 @@ import { PageSectionTitleComponent } from '../../../../../general/page-section/p
   imports: [ConfirmDialogComponent, ReactiveFormsModule, FormlyModule, TranslatePipe, PageSectionTitleComponent],
 })
 export class ProjectCreateComponent {
+  private modalService = inject(NgbModal);
+  private projectFacade = inject(ProjectsFacade);
+
   readonly terminated = output<void>();
   projectForm: FormGroup;
   projectModel: ProjectsModel;
   projectFields!: Array<FormlyFieldConfig>;
 
-  constructor(
-    private modalService: NgbModal,
-    private projectFacade: ProjectsFacade,
-    private translateService: TranslateService
-  ) {
-    this.projectModel = new ProjectsModel(this.translateService);
+  constructor() {
+    this.projectModel = new ProjectsModel();
     this.projectForm = new FormGroup({});
     this.projectFields = this.projectModel.getFormFields();
   }

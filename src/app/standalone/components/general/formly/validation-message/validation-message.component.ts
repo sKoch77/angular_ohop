@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, inject } from '@angular/core';
 import { FormlyConfig, FormlyFieldConfig } from '@ngx-formly/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { Observable, isObservable, of } from 'rxjs';
@@ -15,6 +15,8 @@ import { startWith, switchMap } from 'rxjs/operators';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ValidationMessageComponent {
+  private config = inject(FormlyConfig);
+
   readonly field = input.required<FormlyFieldConfig>();
   // UC-004 BR-003: The error messages are derived from the input instead of a change hook.
   readonly errorMessage$ = computed<Observable<string>>(
@@ -24,8 +26,6 @@ export class ValidationMessageComponent {
         switchMap(() => (isObservable(this.errorMessage) ? this.errorMessage : of(this.errorMessage)))
       ) ?? of('')
   );
-
-  constructor(private config: FormlyConfig) {}
 
   get errorMessage(): string | Observable<string> {
     const fieldForm = this.field().formControl;

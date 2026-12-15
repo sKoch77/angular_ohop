@@ -17,6 +17,9 @@ import { Team } from '../../../../../../../models/teams/teams.model';
   imports: [CommonModule, RouterLink, TranslatePipe],
 })
 export class TeamsTileComponent implements OnInit {
+  private authFacade = inject(AuthFacade);
+  private racesFacade = inject(RacesFacade);
+
   readonly team = input.required<Team>();
   readonly position = input.required<number>();
   readonly teamStatistics = input.required<TeamStatistics[]>();
@@ -29,11 +32,6 @@ export class TeamsTileComponent implements OnInit {
   isSmallScreen: boolean = this.checkIsSmallScreen();
 
   private destroyRef = inject(DestroyRef);
-
-  constructor(
-    private authFacade: AuthFacade,
-    private racesFacade: RacesFacade
-  ) {}
 
   beautifyName(teamStatistics: TeamStatistics | undefined): string {
     const bestRanking = teamStatistics?.bestRanking;

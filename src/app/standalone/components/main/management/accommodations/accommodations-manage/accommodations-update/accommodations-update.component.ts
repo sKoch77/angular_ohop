@@ -13,7 +13,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { AccommodationsFacade } from '../../../../../../../core/facades/accommodations.facade';
 import { AccountFacade } from '../../../../../../../core/facades/account.facade';
 import { Accommodations } from '../../../../../../../models/accommodations/accommodations.model';
@@ -37,6 +37,10 @@ import { AccommodationsConfirmationDialogComponent } from '../accommodations-con
   ],
 })
 export class AccommodationsUpdateComponent implements OnInit {
+  private accommodationsFacade = inject(AccommodationsFacade);
+  private accountFacade = inject(AccountFacade);
+  private modalService = inject(NgbModal);
+
   readonly accommodation = input.required<Accommodations>();
   readonly closeSlot = output<void>();
 
@@ -48,12 +52,8 @@ export class AccommodationsUpdateComponent implements OnInit {
   private destroyRef = inject(DestroyRef);
   private cdr = inject(ChangeDetectorRef);
 
-  constructor(
-    private accommodationsFacade: AccommodationsFacade,
-    private accountFacade: AccountFacade,
-    private modalService: NgbModal
-  ) {
-    this.accommodationFormlyModel = new AccommodationFormlyModel(inject(TranslateService));
+  constructor() {
+    this.accommodationFormlyModel = new AccommodationFormlyModel();
     this.accommodationForm = new FormGroup({});
   }
 

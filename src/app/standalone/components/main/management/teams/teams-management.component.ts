@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import { TeamsFacade } from '../../../../../core/facades/teams.facade';
@@ -16,10 +16,12 @@ import { TeamListComponent } from './teams-manage/team-list/team-list.component'
   imports: [TranslatePipe, TeamListComponent, TeamCreateComponent, PageHeaderComponent, PageSectionComponent],
 })
 export class TeamsManagementComponent implements OnInit {
+  private teamsFacade = inject(TeamsFacade);
+
   teams$!: Observable<Team[]>;
   createTeamsVisible: boolean = false;
 
-  constructor(private teamsFacade: TeamsFacade) {
+  constructor() {
     this.teamsFacade.loadTeams();
   }
 

@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { map, Observable } from 'rxjs';
 import { MetricsFacade } from '../../../../../../core/facades/metrics.facade';
@@ -14,13 +14,11 @@ import { AuthFacade } from '../../../../../../core/facades/auth.facade';
   imports: [CommonModule, TranslatePipe],
 })
 export class MetricsMonitoringComponent implements OnInit {
+  private authFacade = inject(AuthFacade);
+  private metricsFacade = inject(MetricsFacade);
+
   metrics$!: Observable<Metrics>;
   numberOfUsers$!: Observable<number>;
-
-  constructor(
-    private authFacade: AuthFacade,
-    private metricsFacade: MetricsFacade
-  ) {}
 
   ngOnInit(): void {
     this.metricsFacade.loadMetrics();

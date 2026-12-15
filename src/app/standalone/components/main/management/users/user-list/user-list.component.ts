@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, TemplateRef, ChangeDetectionStrategy, input } from '@angular/core';
+import { Component, OnInit, TemplateRef, ChangeDetectionStrategy, input, inject } from '@angular/core';
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NgbHighlight, NgbModal, NgbPaginationModule } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -26,6 +26,9 @@ import { UserRoleUpdateComponent } from '../user-role-update/user-role-update.co
   ],
 })
 export class UserListComponent implements OnInit {
+  private authFacade = inject(AuthFacade);
+  private modalService = inject(NgbModal);
+
   readonly users$ = input.required<Observable<KeycloakUser[]>>();
 
   faSort = 'bi-arrow-down-up';
@@ -51,11 +54,6 @@ export class UserListComponent implements OnInit {
   sortDirection: 'asc' | 'desc' | null = null;
 
   openRoleUpdateSlot = false;
-
-  constructor(
-    private authFacade: AuthFacade,
-    private modalService: NgbModal
-  ) {}
 
   ngOnInit(): void {
     this.filteredUsers$ = combineLatest([

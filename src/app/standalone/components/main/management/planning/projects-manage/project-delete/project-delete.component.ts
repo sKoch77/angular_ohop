@@ -1,4 +1,4 @@
-import { Component, DestroyRef, OnInit, ChangeDetectionStrategy, output, input } from '@angular/core';
+import { Component, DestroyRef, OnInit, ChangeDetectionStrategy, output, input, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -16,17 +16,15 @@ import { ConfirmDialogComponent } from '../../../../../general/confirm-dialog/co
   imports: [TranslatePipe, ConfirmDialogComponent],
 })
 export class ProjectDeleteComponent implements OnInit {
+  private destroyRef = inject(DestroyRef);
+  private modalService = inject(NgbModal);
+  private projectFacade = inject(ProjectsFacade);
+  private taskFacade = inject(TasksFacade);
+
   readonly projectId = input.required<string>();
   readonly closeModal = output<void>();
   projectTasks: Task[] = [];
   project!: Project;
-
-  constructor(
-    private destroyRef: DestroyRef,
-    private modalService: NgbModal,
-    private projectFacade: ProjectsFacade,
-    private taskFacade: TasksFacade
-  ) {}
 
   ngOnInit(): void {
     const projectId = this.projectId();

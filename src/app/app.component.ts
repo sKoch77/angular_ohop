@@ -21,14 +21,14 @@ const importModules = [RouterOutlet];
   imports: [...importComponents, ...importModules],
 })
 export class AppComponent implements OnInit {
+  private store = inject<Store<{ core: CoreState }>>(Store);
+  private translateService = inject(TranslateService);
+  private authFacade = inject(AuthFacade);
+
   private destroyRef = inject(DestroyRef);
   private themeFacade = inject(ThemeFacade);
 
-  constructor(
-    private store: Store<{ core: CoreState }>,
-    private translateService: TranslateService,
-    private authFacade: AuthFacade
-  ) {
+  constructor() {
     this.themeFacade.loadTheme();
     this.store.dispatch(loadConfigurations());
     this.store.pipe(select(getConfigurationState), takeUntilDestroyed(this.destroyRef)).subscribe(config => {

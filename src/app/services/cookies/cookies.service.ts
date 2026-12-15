@@ -1,5 +1,5 @@
 import { APP_BASE_HREF } from '@angular/common';
-import { Inject, Injectable, DOCUMENT } from '@angular/core';
+import { Injectable, DOCUMENT, inject } from '@angular/core';
 import { Subject } from 'rxjs';
 
 import { CookieConsentOptions, CookieConsentSettings } from '../../models/cookies/cookies.model';
@@ -21,16 +21,16 @@ interface CookiesOptions {
  */
 @Injectable({ providedIn: 'root' })
 export class CookiesService {
+  private baseHref = inject(APP_BASE_HREF);
+  private document = inject<Document>(DOCUMENT);
+
   cookieConsentOptions!: CookieConsentOptions;
   private functionalConsentRevoked = new Subject<void>();
 
   /** Emits before the page reloads when the visitor withdraws a given consent for functional cookies. */
   readonly functionalConsentRevoked$ = this.functionalConsentRevoked.asObservable();
 
-  constructor(
-    @Inject(APP_BASE_HREF) private baseHref: string,
-    @Inject(DOCUMENT) private document: Document
-  ) {
+  constructor() {
     this.cookieConsentOptions = {
       options: {
         required: {
