@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { NgClass } from '@angular/common';
 import { Component, inject, OnInit, ChangeDetectionStrategy, output, input } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { FormlyFieldConfig, FormlyFormOptions, FormlyModule } from '@ngx-formly/core';
@@ -12,7 +12,7 @@ import { User } from '../../../../../models/users/users.model';
   templateUrl: './chat-entry-create.component.html',
   styleUrls: ['./chat-entry-create.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [CommonModule, ReactiveFormsModule, FormlyModule, TranslatePipe],
+  imports: [NgClass, ReactiveFormsModule, FormlyModule, TranslatePipe],
 })
 export class ChatEntryCreateComponent implements OnInit {
   private chatsFacade = inject(ChatsFacade);

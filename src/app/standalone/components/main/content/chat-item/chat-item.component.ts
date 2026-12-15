@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { AsyncPipe, NgClass } from '@angular/common';
 import { Component, computed, input, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
@@ -13,7 +13,7 @@ import { ChatEntryCreateComponent } from '../chat-entry-create/chat-entry-create
   templateUrl: './chat-item.component.html',
   styleUrls: ['./chat-item.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [CommonModule, TranslatePipe, ChatEntryCreateComponent],
+  imports: [AsyncPipe, NgClass, TranslatePipe, ChatEntryCreateComponent],
 })
 export class ChatItemComponent implements OnInit {
   private chatFacade = inject(ChatsFacade);

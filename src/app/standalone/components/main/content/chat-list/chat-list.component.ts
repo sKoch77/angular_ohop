@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { AsyncPipe, NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, OnInit, input } from '@angular/core';
 import { map, Observable } from 'rxjs';
 import { getTree } from '../../../../../models/chats/chat-entry-sorting';
@@ -9,7 +9,7 @@ import { ChatItemComponent } from '../chat-item/chat-item.component';
   selector: 'app-chat-list',
   templateUrl: './chat-list.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule, ChatItemComponent],
+  imports: [AsyncPipe, NgTemplateOutlet, ChatItemComponent],
 })
 export class ChatListComponent implements OnInit {
   readonly chats$ = input.required<Observable<ChatEntry[]>>();

@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { AsyncPipe, NgClass } from '@angular/common';
 import { Component, DestroyRef, OnInit, ChangeDetectionStrategy, input, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
@@ -18,7 +18,7 @@ import {
   templateUrl: './home-registration.component.html',
   styleUrls: ['./home-registration.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [CommonModule, RouterLink, TranslatePipe],
+  imports: [AsyncPipe, NgClass, RouterLink, TranslatePipe],
 })
 export class HomeRegistrationComponent implements OnInit {
   private authFacade = inject(AuthFacade);

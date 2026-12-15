@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { AsyncPipe, NgClass } from '@angular/common';
 import { Component, OnInit, TemplateRef, ChangeDetectionStrategy, input, inject } from '@angular/core';
 import { ArticlesFacade } from '../../../../../../core/facades/articles.facade';
 
@@ -15,7 +15,8 @@ import { ConfirmDialogComponent } from '../../../../general/confirm-dialog/confi
   styleUrls: ['./articles-list.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
-    CommonModule,
+    AsyncPipe,
+    NgClass,
     ReactiveFormsModule,
     FormsModule,
     NgbHighlight,

@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import { Component, OnInit, TemplateRef, ChangeDetectionStrategy, inject } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -19,7 +19,7 @@ import { TaskBoardComponent } from './tasks-manage/task-board/task-board.compone
   styleUrls: ['./planning-management.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
-    CommonModule,
+    AsyncPipe,
     TranslatePipe,
     TaskBoardComponent,
     ProjectDeleteComponent,

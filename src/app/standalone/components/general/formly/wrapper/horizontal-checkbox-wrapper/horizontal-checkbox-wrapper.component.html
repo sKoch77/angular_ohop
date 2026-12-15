@@ -3,7 +3,7 @@
     <div class="col-form-label" [ngClass]="props['titleClass'] ? props['titleClass'] : dprops.titleClass">
       <span
         >{{ props['titleNoTranslate'] ? props['title'] : (props['title'] | translate) }}
-        <!-- <span *ngIf="props['required'] && !props['hideRequiredMarker']" class="required">*</span> -->
+        <!-- @if (props['required'] && !props['hideRequiredMarker']) { <span class="required">*</span> } -->
         @if (props['tooltip']) {
           <app-field-tooltip [tooltipInfo]="props['tooltip']" />
         }

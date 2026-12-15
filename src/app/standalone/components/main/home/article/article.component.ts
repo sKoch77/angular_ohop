@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { DatePipe } from '@angular/common';
 import { Component, DestroyRef, inject, OnInit, ChangeDetectionStrategy, input } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -12,7 +12,7 @@ import { ImageComponent } from '../../../general/image/image.component';
   templateUrl: './article.component.html',
   styleUrls: ['./article.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [CommonModule, TranslatePipe, ImageComponent],
+  imports: [DatePipe, TranslatePipe, ImageComponent],
 })
 export class ArticleComponent implements OnInit {
   private accountFacade = inject(AccountFacade);

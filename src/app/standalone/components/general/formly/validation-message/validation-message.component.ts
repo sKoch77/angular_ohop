@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, input, inject } from '@angular/core';
 import { FormlyConfig, FormlyFieldConfig } from '@ngx-formly/core';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -10,7 +10,7 @@ import { startWith, switchMap } from 'rxjs/operators';
  */
 @Component({
   selector: 'app-validation-message',
-  imports: [CommonModule, TranslatePipe],
+  imports: [AsyncPipe, TranslatePipe],
   template: '<small class="my-1">{{ (errorMessage$() | async) || "" | translate }} </small>',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

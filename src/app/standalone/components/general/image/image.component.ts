@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { NgClass } from '@angular/common';
 import { Component, DestroyRef, OnInit, ChangeDetectionStrategy, input, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -8,7 +8,7 @@ import { ConfigurationsFacade } from '../../../../core/facades/configurations.fa
   selector: 'app-image',
   templateUrl: './image.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [CommonModule, TranslatePipe],
+  imports: [NgClass, TranslatePipe],
 })
 export class ImageComponent implements OnInit {
   private configurationsFacade = inject(ConfigurationsFacade);

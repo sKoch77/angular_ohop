@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { AsyncPipe, DecimalPipe, NgClass } from '@angular/common';
 import { Component, OnInit, TemplateRef, ChangeDetectionStrategy, input, inject } from '@angular/core';
 
 import { BehaviorSubject, combineLatest, map, Observable, startWith, switchMap } from 'rxjs';
@@ -17,7 +17,9 @@ import { TeamUpdateComponent } from '../team-update/team-update.component';
   styleUrls: ['./team-list.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
-    CommonModule,
+    AsyncPipe,
+    DecimalPipe,
+    NgClass,
     ReactiveFormsModule,
     FormsModule,
     NgbHighlight,

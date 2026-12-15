@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { map, Observable } from 'rxjs';
@@ -11,7 +11,7 @@ import { AuthFacade } from '../../../../../../core/facades/auth.facade';
   templateUrl: './metrics-monitoring.component.html',
   styleUrls: ['./metrics-monitoring.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [CommonModule, TranslatePipe],
+  imports: [AsyncPipe, TranslatePipe],
 })
 export class MetricsMonitoringComponent implements OnInit {
   private authFacade = inject(AuthFacade);

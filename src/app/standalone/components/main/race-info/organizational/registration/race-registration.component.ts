@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { NgClass } from '@angular/common';
 import { Component, DestroyRef, inject, OnInit, ChangeDetectionStrategy, computed, input, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
@@ -22,7 +22,7 @@ import { RaceRegistrationInfoComponent } from './info/race-registration-info.com
     RaceRegistrationFormComponent,
     RaceRegistrationInfoComponent,
     TeamMembersFormComponent,
-    CommonModule,
+    NgClass,
     TranslatePipe,
   ],
 })

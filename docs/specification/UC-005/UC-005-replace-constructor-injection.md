@@ -6,8 +6,7 @@
 **Use Case Name:** Replace Constructor Injection  
 **Primary Actor:** Developer  
 **Goal:** The developer replaces constructor injection by field-based injection, so that injection is uniform and no class needs a constructor only for its dependencies.  
-**Trigger:** The developer requests the replacement of the constructor injection in the project.  
-**Status:** Reviewed
+**Trigger:** The developer requests the replacement of the constructor injection in the project.
 
 ## Preconditions
 
