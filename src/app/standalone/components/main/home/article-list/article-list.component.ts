@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import { Component, ChangeDetectionStrategy, input } from '@angular/core';
 import { Articles } from '../../../../../models/articles/articles.model';
 import { ArticleComponent } from '../article/article.component';
@@ -9,7 +9,7 @@ import { Observable } from 'rxjs';
   templateUrl: './article-list.component.html',
   styleUrls: ['./article-list.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [CommonModule, ArticleComponent],
+  imports: [AsyncPipe, ArticleComponent],
 })
 export class ArticleListComponent {
   readonly articles$ = input.required<Observable<Articles[]>>();

@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { DecimalPipe, NgClass } from '@angular/common';
 import { ChangeDetectionStrategy, Component, DestroyRef, HostListener, inject, OnInit, input } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
@@ -14,7 +14,7 @@ import { Team } from '../../../../../../../models/teams/teams.model';
   templateUrl: './teams-tile.component.html',
   styleUrls: ['./teams-tile.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [CommonModule, RouterLink, TranslatePipe],
+  imports: [DecimalPipe, NgClass, RouterLink, TranslatePipe],
 })
 export class TeamsTileComponent implements OnInit {
   private authFacade = inject(AuthFacade);

@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { NgClass } from '@angular/common';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { NgbPopoverModule } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -19,7 +19,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 @Component({
   selector: 'app-field-tooltip',
   templateUrl: './field-tooltip.component.html',
-  imports: [CommonModule, TranslatePipe, NgbPopoverModule],
+  imports: [NgClass, TranslatePipe, NgbPopoverModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FieldTooltipComponent {

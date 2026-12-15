@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, OnInit, input } from '@angular/core';
 
-import { CommonModule } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { TranslatePipe } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
@@ -12,7 +12,7 @@ import { TeamsTileComponent } from './teams-tile/teams-tile.component';
   selector: 'app-teams-starting-lineup',
   templateUrl: './teams-starting-lineup.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [TeamsTileComponent, CommonModule, TranslatePipe],
+  imports: [TeamsTileComponent, AsyncPipe, TranslatePipe],
 })
 export class TeamsStartingLineupComponent implements OnInit {
   private readonly EMPTY_TEAM: Team = {

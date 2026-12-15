@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { NgClass } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FieldWrapper } from '@ngx-formly/core';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -26,7 +26,7 @@ import { FieldTooltipComponent } from '../../field-tooltip/field-tooltip.compone
 @Component({
   selector: 'app-horizontal-checkbox-wrapper',
   templateUrl: './horizontal-checkbox-wrapper.component.html',
-  imports: [CommonModule, TranslatePipe, FieldTooltipComponent, ValidationMessageComponent],
+  imports: [NgClass, TranslatePipe, FieldTooltipComponent, ValidationMessageComponent],
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class HorizontalCheckboxWrapperComponent extends FieldWrapper {

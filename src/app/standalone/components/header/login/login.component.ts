@@ -3,7 +3,7 @@ import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/cor
 import { Observable } from 'rxjs';
 
 import { TranslatePipe } from '@ngx-translate/core';
-import { CommonModule } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import { User } from '../../../../models/users/users.model';
 import { AuthFacade } from '../../../../core/facades/auth.facade';
 
@@ -11,7 +11,7 @@ import { AuthFacade } from '../../../../core/facades/auth.facade';
   selector: 'app-login',
   templateUrl: './login.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule, TranslatePipe],
+  imports: [AsyncPipe, TranslatePipe],
 })
 export class LoginComponent implements OnInit {
   private authFacade = inject(AuthFacade);

@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { AuthFacade } from '../../../../../core/facades/auth.facade';
@@ -14,7 +14,7 @@ import { ChatListComponent } from '../chat-list/chat-list.component';
   selector: 'app-paddle-market-main',
   templateUrl: './paddle-market-main.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [CommonModule, ChatEntryCreateComponent, ChatListComponent, PageHeaderComponent, PageSectionComponent],
+  imports: [AsyncPipe, ChatEntryCreateComponent, ChatListComponent, PageHeaderComponent, PageSectionComponent],
 })
 export class PaddleMarketMainComponent implements OnInit {
   private authFacade = inject(AuthFacade);

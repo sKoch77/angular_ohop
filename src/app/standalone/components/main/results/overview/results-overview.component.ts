@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import { Component, OnInit, TemplateRef, ChangeDetectionStrategy, inject } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -22,7 +22,7 @@ import { ResultsOverviewTableComponent } from './results-overview-table/results-
   templateUrl: './results-overview.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
-    CommonModule,
+    AsyncPipe,
     TranslatePipe,
     PicturesComponent,
     RacePublishComponent,

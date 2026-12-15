@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import { Component, DestroyRef, OnInit, TemplateRef, ChangeDetectionStrategy, input, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
@@ -21,7 +21,7 @@ import { RaceTableHeaderComponent } from './race-table-header/race-table-header.
   styleUrls: ['./race-table.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
-    CommonModule,
+    AsyncPipe,
     FormsModule,
     NgbPaginationModule,
     TranslatePipe,

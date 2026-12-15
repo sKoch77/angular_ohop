@@ -1,6 +1,6 @@
 import { Component, DestroyRef, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
 import { map, Observable } from 'rxjs';
-import { CommonModule } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { Articles } from '../../../../models/articles/articles.model';
 import { ArticlesFacade } from '../../../../core/facades/articles.facade';
@@ -17,7 +17,7 @@ import { TeamsFacade } from '../../../../core/facades/teams.facade';
   styleUrls: ['./home.component.scss'],
   templateUrl: './home.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [CommonModule, RouterLink, TranslatePipe, ArticleListComponent, HomeRegistrationComponent],
+  imports: [AsyncPipe, RouterLink, TranslatePipe, ArticleListComponent, HomeRegistrationComponent],
 })
 export class HomeComponent implements OnInit {
   private articlesFacade = inject(ArticlesFacade);

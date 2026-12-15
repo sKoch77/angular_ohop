@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
 import { map, Observable } from 'rxjs';
 import { AccommodationsFacade } from '../../../../core/facades/accommodations.facade';
@@ -11,7 +11,7 @@ import { AccommodationsDetailsComponent } from './accommodations-details/accommo
   selector: 'app-accommodations',
   templateUrl: './accommodations.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [CommonModule, AccommodationsDetailsComponent, PageHeaderComponent, PageSectionComponent],
+  imports: [AsyncPipe, AccommodationsDetailsComponent, PageHeaderComponent, PageSectionComponent],
 })
 export class AccommodationsComponent implements OnInit {
   private accommodationsFacade = inject(AccommodationsFacade);

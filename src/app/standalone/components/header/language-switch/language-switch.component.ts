@@ -1,5 +1,5 @@
 import { BreakpointObserver } from '@angular/cdk/layout';
-import { CommonModule } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { map, Observable } from 'rxjs';
@@ -11,7 +11,7 @@ import { Language } from '../../../../models/configurations/configurations.model
   templateUrl: './language-switch.component.html',
   styleUrls: ['./language-switch.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule, TranslatePipe],
+  imports: [AsyncPipe, TranslatePipe],
 })
 export class LanguageSwitchComponent implements OnInit {
   private accountFacade = inject(AccountFacade);

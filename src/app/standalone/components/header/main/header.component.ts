@@ -1,5 +1,4 @@
 import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { TranslatePipe } from '@ngx-translate/core';
 import { LanguageSwitchComponent } from '../language-switch/language-switch.component';
 import { LoginComponent } from '../login/login.component';
@@ -16,7 +15,7 @@ const importComponents = [
   NavigationComponent,
   ImageComponent,
 ];
-const importModules = [CommonModule, TranslatePipe, BackToTopComponent];
+const importModules = [TranslatePipe, BackToTopComponent];
 
 @Component({
   selector: 'app-header',

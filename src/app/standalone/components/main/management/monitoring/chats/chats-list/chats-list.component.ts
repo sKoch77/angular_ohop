@@ -1,5 +1,5 @@
 import { Component, OnInit, ChangeDetectionStrategy, input } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { AsyncPipe, NgClass } from '@angular/common';
 
 import { combineLatest, map, Observable, startWith, switchMap, BehaviorSubject } from 'rxjs';
 
@@ -13,7 +13,7 @@ import { ChatEntry } from '../../../../../../../models/chats/chat-entry.model';
   templateUrl: './chats-list.component.html',
   styleUrls: ['./chats-list.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [CommonModule, ReactiveFormsModule, FormsModule, NgbHighlight, NgbPaginationModule, TranslatePipe],
+  imports: [AsyncPipe, NgClass, ReactiveFormsModule, FormsModule, NgbHighlight, NgbPaginationModule, TranslatePipe],
 })
 export class ChatsListComponent implements OnInit {
   readonly chats$ = input.required<Observable<ChatEntry[]>>();

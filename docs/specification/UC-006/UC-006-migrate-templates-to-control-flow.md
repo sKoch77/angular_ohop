@@ -6,11 +6,7 @@
 **Use Case Name:** Migrate Templates to Control Flow  
 **Primary Actor:** Developer  
 **Goal:** The developer migrates all existing templates to the built-in control flow, so that all templates of the project use the current syntax.  
-**Trigger:** The developer requests the migration of the templates of the project.  
-**Status:** Draft
-
-**Requirements:** [FR-008, NFR-001, NFR-002, NFR-003, NFR-005](../requirements.md)  
-**Layers:** UI
+**Trigger:** The developer requests the migration of the templates of the project.
 
 ## Preconditions
 

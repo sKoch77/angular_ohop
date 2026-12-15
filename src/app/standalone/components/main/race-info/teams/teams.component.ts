@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { filter, map, Observable, switchMap } from 'rxjs';
@@ -15,7 +15,7 @@ import { TeamsStartingLineupComponent } from './teams-starting-lineup/teams-star
   templateUrl: './teams.component.html',
   styleUrls: ['./teams.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [CommonModule, TranslatePipe, TeamsStartingLineupComponent, PageHeaderComponent, PageSectionComponent],
+  imports: [AsyncPipe, TranslatePipe, TeamsStartingLineupComponent, PageHeaderComponent, PageSectionComponent],
 })
 export class TeamsComponent implements OnInit {
   private statisticsFacade = inject(StatisticsFacade);

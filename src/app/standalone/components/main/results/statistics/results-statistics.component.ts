@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
 import { map, Observable } from 'rxjs';
 import { StatisticsFacade } from '../../../../../core/facades/statistics.facade';
@@ -23,7 +23,7 @@ import { TravelDistanceComponent } from './travel-distance/travel-distance.compo
   styleUrls: ['./results-statistics.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
-    CommonModule,
+    AsyncPipe,
     AverageSpeedComponent,
     GeneralNumbersComponent,
     MostParticipationsComponent,

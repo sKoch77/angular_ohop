@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { NgClass } from '@angular/common';
 import { Component, ChangeDetectionStrategy, input } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { Result } from '../../../../../../models/results/results.model';
@@ -8,7 +8,7 @@ import { Result } from '../../../../../../models/results/results.model';
   styleUrls: ['./results-overview-table.component.scss'],
   templateUrl: './results-overview-table.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [CommonModule, TranslatePipe],
+  imports: [NgClass, TranslatePipe],
 })
 export class ResultsOverviewTableComponent {
   readonly results = input.required<Result[]>();
