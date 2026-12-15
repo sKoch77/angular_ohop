@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectionStrategy, input } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, input, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { NgxChartsModule } from '@swimlane/ngx-charts';
@@ -13,13 +13,13 @@ import { Team } from '../../../../../../models/teams/teams.model';
   imports: [FormsModule, NgxChartsModule, TranslatePipe],
 })
 export class TeamPlacesComponent implements OnInit {
+  private translateService = inject(TranslateService);
+
   readonly teamStatistics = input.required<TeamStatistics[]>();
   readonly teams = input.required<Team[]>();
   selectedTeamId!: string;
   teamName!: string;
   chartData!: { name: string; series: Array<{ name: string; value: number }> }[];
-
-  constructor(private translateService: TranslateService) {}
 
   ngOnInit(): void {
     const teams = this.teams();

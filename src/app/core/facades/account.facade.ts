@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { select, Store } from '@ngrx/store';
 import { Observable } from 'rxjs';
 import { Language } from '../../models/configurations/configurations.model';
@@ -10,10 +10,8 @@ import { getLanguages, getSelectedLanguage } from '../../store/core/core/core.se
 
 @Injectable({ providedIn: 'root' })
 export class AccountFacade {
-  constructor(
-    private store: Store<{ core: CoreState }>,
-    private imageService: ImagesService
-  ) {}
+  private store = inject<Store<{ core: CoreState }>>(Store);
+  private imageService = inject(ImagesService);
 
   selectedLanguage$ = this.store.pipe(select(getSelectedLanguage));
   languages$ = this.store.pipe(select(getLanguages));

@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, DestroyRef, OnInit, ChangeDetectionStrategy, input } from '@angular/core';
+import { Component, DestroyRef, OnInit, ChangeDetectionStrategy, input, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
@@ -21,6 +21,11 @@ import {
   imports: [CommonModule, RouterLink, TranslatePipe],
 })
 export class HomeRegistrationComponent implements OnInit {
+  private authFacade = inject(AuthFacade);
+  private racesFacade = inject(RacesFacade);
+  private translateService = inject(TranslateService);
+  private destroyRef = inject(DestroyRef);
+
   readonly race = input.required<Race>();
   counter: Observable<number> = EMPTY;
   userId!: string;
@@ -28,13 +33,6 @@ export class HomeRegistrationComponent implements OnInit {
   targetDate: Date = new Date();
   registrationStatus!: RaceRegistrationCompleteness;
   registrationInfoText: string = '';
-
-  constructor(
-    private authFacade: AuthFacade,
-    private racesFacade: RacesFacade,
-    private translateService: TranslateService,
-    private destroyRef: DestroyRef
-  ) {}
 
   ngOnInit(): void {
     const race = this.race();

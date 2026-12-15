@@ -1,6 +1,6 @@
 import { CdkDragDrop, CdkDropList, transferArrayItem } from '@angular/cdk/drag-drop';
 import { CommonModule } from '@angular/common';
-import { Component, DestroyRef, OnInit, TemplateRef, ChangeDetectionStrategy, input } from '@angular/core';
+import { Component, DestroyRef, OnInit, TemplateRef, ChangeDetectionStrategy, input, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NgbModal, NgbOffcanvas } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -20,6 +20,11 @@ import { TaskItemComponent } from '../task-item/task-item.component';
   imports: [CdkDropList, CommonModule, TranslatePipe, TaskCreateComponent, TaskItemComponent, ProjectNotesComponent],
 })
 export class TaskBoardComponent implements OnInit {
+  private destroyRef = inject(DestroyRef);
+  private modalService = inject(NgbModal);
+  private offcanvasService = inject(NgbOffcanvas);
+  private tasksFacade = inject(TasksFacade);
+
   readonly tasks$ = input.required<Observable<Task[]>>();
   readonly project = input.required<Project>();
   newTasks!: Task[];
@@ -28,13 +33,6 @@ export class TaskBoardComponent implements OnInit {
   allTasksCount$!: Observable<number>;
   activeTasksCount$!: Observable<number>;
   resolvedTasksCount$!: Observable<number>;
-
-  constructor(
-    private destroyRef: DestroyRef,
-    private modalService: NgbModal,
-    private offcanvasService: NgbOffcanvas,
-    private tasksFacade: TasksFacade
-  ) {}
 
   ngOnInit(): void {
     this.tasks$()

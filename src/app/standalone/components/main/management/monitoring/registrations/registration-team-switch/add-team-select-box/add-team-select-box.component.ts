@@ -7,6 +7,7 @@ import {
   computed,
   output,
   input,
+  inject,
 } from '@angular/core';
 import { Team } from '../../../../../../../../models/teams/teams.model';
 
@@ -17,6 +18,8 @@ import { Team } from '../../../../../../../../models/teams/teams.model';
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class AddTeamSelectBoxComponent implements OnInit {
+  private elementRef = inject(ElementRef);
+
   readonly teams = input.required<Team[]>();
   readonly selectedTeamId = output<string>();
 
@@ -25,8 +28,6 @@ export class AddTeamSelectBoxComponent implements OnInit {
 
   selectedTeam!: Team;
   isDropdownOpen = false;
-
-  constructor(private elementRef: ElementRef) {}
 
   ngOnInit(): void {
     if (this.sortedTeams().length > 0) {

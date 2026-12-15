@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnInit, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, output, inject } from '@angular/core';
 import { CookieConsentOptions, CookieConsentSettings } from '../../../../../models/cookies/cookies.model';
 import { CookiesService } from '../../../../../services/cookies/cookies.service';
 import { CommonModule } from '@angular/common';
@@ -14,12 +14,14 @@ import { TranslatePipe } from '@ngx-translate/core';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CookiesModalComponent implements OnInit {
+  private cookiesService = inject(CookiesService);
+
   readonly closeModal = output<void>();
   cookieConsentOptions!: CookieConsentOptions;
   cookieConsentSettings?: CookieConsentSettings;
   selectedIds: { [id: string]: boolean } = {};
 
-  constructor(private cookiesService: CookiesService) {
+  constructor() {
     this.cookieConsentOptions = {
       options: {
         required: {

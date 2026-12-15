@@ -101,6 +101,7 @@ Component → Facade → NgRx Store (Actions → Effects → Service → ApiServ
 
 - Strict TypeScript typing, avoid `any` (exception: existing generic NgRx helpers).
 - Formatting according to `.prettierrc.json` (e.g. `printWidth` 120, single quotes, `arrowParens: avoid`, `trailingComma: es5`); linting according to `eslint.config.js` including template accessibility rules.
+- No deprecated APIs: `@typescript-eslint/no-deprecated` rejects them (type-aware). The only exceptions are `provideAnimations`/`provideNoopAnimations`, which ngx-charts and ng-gallery still need; use native `animate.enter`/`animate.leave` or the Web Animations API instead of `@angular/animations`.
 - Name observables with a `$` suffix.
 - Add comments only where they add real value; match the comment language of the surrounding file.
 

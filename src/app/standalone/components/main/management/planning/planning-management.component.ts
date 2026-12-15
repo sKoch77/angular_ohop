@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, TemplateRef, ChangeDetectionStrategy, inject } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
@@ -29,17 +29,17 @@ import { TaskBoardComponent } from './tasks-manage/task-board/task-board.compone
   ],
 })
 export class PlanningManagementComponent implements OnInit {
+  private modalService = inject(NgbModal);
+  private projectFacade = inject(ProjectsFacade);
+  private tasksFacade = inject(TasksFacade);
+
   projects$!: Observable<Project[]>;
   tasks$!: Observable<Task[]>;
   createProjectVisible = false;
   selectedProjectId!: string;
   selectedProject$!: Observable<Project | undefined>;
 
-  constructor(
-    private modalService: NgbModal,
-    private projectFacade: ProjectsFacade,
-    private tasksFacade: TasksFacade
-  ) {
+  constructor() {
     this.projectFacade.loadProjects();
     this.tasksFacade.loadAllTasks();
   }

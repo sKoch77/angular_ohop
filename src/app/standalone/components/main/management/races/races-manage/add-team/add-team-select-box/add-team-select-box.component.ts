@@ -1,4 +1,13 @@
-import { Component, ElementRef, HostListener, OnInit, ChangeDetectionStrategy, output, input } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  HostListener,
+  OnInit,
+  ChangeDetectionStrategy,
+  output,
+  input,
+  inject,
+} from '@angular/core';
 import { Team } from '../../../../../../../../models/teams/teams.model';
 
 @Component({
@@ -8,13 +17,13 @@ import { Team } from '../../../../../../../../models/teams/teams.model';
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class AddTeamSelectBoxComponent implements OnInit {
+  private elementRef = inject(ElementRef);
+
   readonly teams = input.required<Team[]>();
   readonly selectedTeamId = output<string>();
 
   selectedTeam!: Team;
   isDropdownOpen = false;
-
-  constructor(private elementRef: ElementRef) {}
 
   ngOnInit(): void {
     if (this.teams()?.length > 0) {

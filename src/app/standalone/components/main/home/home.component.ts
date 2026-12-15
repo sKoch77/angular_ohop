@@ -1,4 +1,4 @@
-import { Component, DestroyRef, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, DestroyRef, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
 import { map, Observable } from 'rxjs';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
@@ -20,17 +20,17 @@ import { TeamsFacade } from '../../../../core/facades/teams.facade';
   imports: [CommonModule, RouterLink, TranslatePipe, ArticleListComponent, HomeRegistrationComponent],
 })
 export class HomeComponent implements OnInit {
+  private articlesFacade = inject(ArticlesFacade);
+  private racesFacade = inject(RacesFacade);
+  private teamsFacade = inject(TeamsFacade);
+  private translateService = inject(TranslateService);
+  private destroyRef = inject(DestroyRef);
+
   articles$!: Observable<Articles[]>;
   race!: Race | undefined;
   attendees$!: Observable<number | undefined>;
 
-  constructor(
-    private articlesFacade: ArticlesFacade,
-    private racesFacade: RacesFacade,
-    private teamsFacade: TeamsFacade,
-    private translateService: TranslateService,
-    private destroyRef: DestroyRef
-  ) {
+  constructor() {
     this.articlesFacade.loadArticles();
     this.racesFacade.loadRaces();
     this.teamsFacade.loadTeams();

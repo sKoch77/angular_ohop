@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { RaceStatisticsData } from '../../models/statistics/races/race-statistics.interface';
 import { RaceStatistics } from '../../models/statistics/races/race-statistics.model';
 import { map, Observable } from 'rxjs';
@@ -13,7 +13,7 @@ import { ApiService } from '../api.service';
  */
 @Injectable({ providedIn: 'root' })
 export class StatisticsService {
-  constructor(private apiService: ApiService) {}
+  private apiService = inject(ApiService);
 
   /**
    * Get a list of race statistics stored in the ohop micro service.

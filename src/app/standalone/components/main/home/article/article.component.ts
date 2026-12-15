@@ -15,14 +15,14 @@ import { ImageComponent } from '../../../general/image/image.component';
   imports: [CommonModule, TranslatePipe, ImageComponent],
 })
 export class ArticleComponent implements OnInit {
+  private accountFacade = inject(AccountFacade);
+
   readonly article = input.required<Articles>();
   readonly imagePathPrefix = 'content/';
 
   private destroyRef = inject(DestroyRef);
   private selectedLanguage!: Language;
   moreDetailed: boolean = false;
-
-  constructor(private accountFacade: AccountFacade) {}
 
   ngOnInit(): void {
     this.accountFacade

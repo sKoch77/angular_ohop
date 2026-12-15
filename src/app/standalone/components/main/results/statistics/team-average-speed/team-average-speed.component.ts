@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy, effect, input, untracked } from '@angular/core';
+import { Component, ChangeDetectionStrategy, effect, input, untracked, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { NgxChartsModule } from '@swimlane/ngx-charts';
@@ -13,13 +13,15 @@ import { Team } from '../../../../../../models/teams/teams.model';
   imports: [FormsModule, NgxChartsModule, TranslatePipe],
 })
 export class TeamAverageSpeedComponent {
+  private translateService = inject(TranslateService);
+
   readonly teamStatistics = input.required<TeamStatistics[]>();
   readonly teams = input.required<Team[]>();
   selectedTeamId!: string;
   teamName!: string;
   chartData!: { name: string; series: Array<{ name: string; value: number }> }[];
 
-  constructor(private translateService: TranslateService) {
+  constructor() {
     // UC-004 BR-003: A change of the teams triggers a reaction instead of a change hook.
     effect(() => {
       this.teams();

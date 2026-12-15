@@ -43,7 +43,7 @@
               <ngb-highlight [result]="user.email" [term]="filter.value" />
             </td>
             <td>
-              @for (role of user.roles; track role) {
+              @for (role of user.roles; track role.id) {
                 <span><ngb-highlight [result]="role.name" [term]="filter.value" />&nbsp;</span>
               }
             </td>

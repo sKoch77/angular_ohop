@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
 
 import { Observable } from 'rxjs';
 
@@ -14,9 +14,9 @@ import { AuthFacade } from '../../../../core/facades/auth.facade';
   imports: [CommonModule, TranslatePipe],
 })
 export class LoginComponent implements OnInit {
-  user$!: Observable<User | undefined>;
+  private authFacade = inject(AuthFacade);
 
-  constructor(private authFacade: AuthFacade) {}
+  user$!: Observable<User | undefined>;
 
   ngOnInit(): void {
     this.authFacade.initKeycloak();

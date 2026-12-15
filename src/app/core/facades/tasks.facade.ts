@@ -1,13 +1,13 @@
 import { select, Store } from '@ngrx/store';
 import { TaskState } from '../../store/core/tasks/tasks.reducer';
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { getAllTasks, getTaskById, getTasksByProjectId } from '../../store/core/tasks/tasks.selectors';
 import { Task } from '../../models/tasks/tasks.model';
 import { loadTasks, createTask, updateTask, deleteTask, loadAllTasks } from '../../store/core/tasks';
 
 @Injectable({ providedIn: 'root' })
 export class TasksFacade {
-  constructor(private store: Store<{ tasks: TaskState }>) {}
+  private store = inject<Store<{ tasks: TaskState }>>(Store);
 
   tasks$ = this.store.pipe(select(getAllTasks));
 

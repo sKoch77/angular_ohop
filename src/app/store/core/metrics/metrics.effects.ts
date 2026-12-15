@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { map, switchMap } from 'rxjs';
 import { mapErrorToAction } from '../../../utils/operators';
@@ -7,10 +7,8 @@ import { loadMetrics, loadMetricsFail, loadMetricsSuccessful } from './metrics.a
 
 @Injectable()
 export class MetricsEffects {
-  constructor(
-    private actions$: Actions,
-    private metricsService: MetricsService
-  ) {}
+  private actions$ = inject(Actions);
+  private metricsService = inject(MetricsService);
 
   getMetricsList$ = createEffect(() =>
     this.actions$.pipe(

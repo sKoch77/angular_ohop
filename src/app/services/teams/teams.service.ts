@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Team } from '../../models/teams/teams.model';
 import { map, Observable } from 'rxjs';
 import { TeamsMapper } from '../../models/teams/teams.mapper';
@@ -10,7 +10,7 @@ import { ApiService } from '../api.service';
  */
 @Injectable({ providedIn: 'root' })
 export class TeamsService {
-  constructor(private apiService: ApiService) {}
+  private apiService = inject(ApiService);
 
   /**
    * Get a list of teams stored in the ohop micro service.

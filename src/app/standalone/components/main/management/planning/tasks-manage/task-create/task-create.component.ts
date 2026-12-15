@@ -1,7 +1,7 @@
 import { Component, inject, OnInit, ChangeDetectionStrategy, output, input } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { TasksFacade } from '../../../../../../../core/facades/tasks.facade';
 import { TasksModel } from '../../../../../../../models/formly/tasks/tasks-formly.model';
 
@@ -13,6 +13,8 @@ import { TasksModel } from '../../../../../../../models/formly/tasks/tasks-forml
   imports: [ReactiveFormsModule, FormlyModule, TranslatePipe],
 })
 export class TaskCreateComponent implements OnInit {
+  private tasksFacade = inject(TasksFacade);
+
   readonly projectId = input.required<string>();
   readonly closeModal = output<boolean>();
 
@@ -20,8 +22,8 @@ export class TaskCreateComponent implements OnInit {
   taskModel: TasksModel;
   taskFields!: Array<FormlyFieldConfig>;
 
-  constructor(private tasksFacade: TasksFacade) {
-    this.taskModel = new TasksModel(inject(TranslateService));
+  constructor() {
+    this.taskModel = new TasksModel();
     this.taskForm = new FormGroup({});
     this.taskFields = this.taskModel.getFormFields();
   }

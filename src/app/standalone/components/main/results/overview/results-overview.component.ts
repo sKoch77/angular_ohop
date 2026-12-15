@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, TemplateRef, ChangeDetectionStrategy, inject } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
 import { distinctUntilChanged, filter, Observable } from 'rxjs';
@@ -33,6 +33,12 @@ import { ResultsOverviewTableComponent } from './results-overview-table/results-
   ],
 })
 export class ResultsOverviewComponent implements OnInit {
+  private accountFacade = inject(AccountFacade);
+  private authFacade = inject(AuthFacade);
+  private modalService = inject(NgbModal);
+  private racesFacade = inject(RacesFacade);
+  private resultFacade = inject(ResultFacade);
+
   races$!: Observable<Race[]>;
   results$!: Observable<Result[]>;
   imageNameList$!: Observable<{ srcUrl: string; previewUrl: string }[]>;
@@ -40,13 +46,7 @@ export class ResultsOverviewComponent implements OnInit {
   user$!: Observable<User | undefined>;
   race!: Race;
 
-  constructor(
-    private accountFacade: AccountFacade,
-    private authFacade: AuthFacade,
-    private modalService: NgbModal,
-    private racesFacade: RacesFacade,
-    private resultFacade: ResultFacade
-  ) {
+  constructor() {
     this.racesFacade.loadRaces();
   }
 

@@ -12,6 +12,10 @@ module.exports = defineConfig([
     files: ['**/*.ts'],
     extends: [eslint.configs.recommended, tseslint.configs.recommended, angular.configs.tsRecommended],
     processor: angular.processInlineTemplates,
+    languageOptions: {
+      // no-deprecated needs type information
+      parserOptions: { projectService: true, tsconfigRootDir: __dirname },
+    },
     rules: {
       '@angular-eslint/directive-selector': [
         'error',
@@ -30,11 +34,23 @@ module.exports = defineConfig([
         },
       ],
       '@typescript-eslint/no-unused-vars': 'warn',
-      '@angular-eslint/prefer-inject': 'off',
+      '@angular-eslint/prefer-inject': 'error',
       '@angular-eslint/prefer-on-push-component-change-detection': 'off',
-      // UC-004 BR-001: Inputs and outputs are signal-based only, never mixed with decorators.
       '@angular-eslint/prefer-signals': ['error', { preferReadonlySignalProperties: false }],
       '@angular-eslint/prefer-output-emitter-ref': 'error',
+      '@typescript-eslint/no-deprecated': [
+        'error',
+        {
+          allow: [
+            // ngx-charts and ng-gallery still use @angular/animations and need an animations provider.
+            {
+              from: 'package',
+              package: '@angular/platform-browser',
+              name: ['provideAnimations', 'provideNoopAnimations'],
+            },
+          ],
+        },
+      ],
     },
   },
   {

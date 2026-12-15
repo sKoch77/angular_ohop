@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { select, Store } from '@ngrx/store';
 
 import { getAllResultsOfRace, loadResultsOfRace, setResultOfRace } from '../../store/core/results';
@@ -7,7 +7,7 @@ import { Result } from '../../models/results/results.model';
 
 @Injectable({ providedIn: 'root' })
 export class ResultFacade {
-  constructor(private store: Store<{ results: ResultState }>) {}
+  private store = inject<Store<{ results: ResultState }>>(Store);
 
   results$ = (id: string) => this.store.pipe(select(getAllResultsOfRace(id)));
 

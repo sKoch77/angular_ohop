@@ -1,3 +1,4 @@
+import { APP_BASE_HREF } from '@angular/common';
 import { Injector, DOCUMENT } from '@angular/core';
 
 import { Configurations, Language } from '../../models/configurations/configurations.model';
@@ -117,10 +118,10 @@ describe('LanguageService', () => {
       },
     });
     Object.defineProperty(fakeDocument, 'defaultView', { value: { sessionStorage: storage } });
-    const cookieService = new CookiesService('/', fakeDocument);
     const injector = Injector.create({
       providers: [
-        { provide: CookiesService, useValue: cookieService },
+        { provide: APP_BASE_HREF, useValue: '/' },
+        { provide: CookiesService, useClass: CookiesService, deps: [] },
         { provide: DOCUMENT, useValue: fakeDocument },
         { provide: LanguageService, useClass: LanguageService, deps: [] },
       ],

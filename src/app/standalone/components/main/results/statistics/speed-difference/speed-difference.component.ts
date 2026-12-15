@@ -12,12 +12,12 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
   imports: [NgxChartsModule, TranslatePipe],
 })
 export class SpeedDifferenceComponent implements OnInit {
+  private translateService = inject(TranslateService);
+
   readonly statistics$ = input.required<Observable<RaceStatistics[]>>();
 
   speedDifferenceSeries!: { name: string; series: Array<{ name: string; value: number }> }[];
   private destroyRef = inject(DestroyRef);
-
-  constructor(private translateService: TranslateService) {}
 
   ngOnInit(): void {
     this.speedDifferenceSeries = this.createSpeedDifferenceSeries([]);

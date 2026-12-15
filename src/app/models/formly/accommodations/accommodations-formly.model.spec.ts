@@ -3,7 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { FormGroup } from '@angular/forms';
 import { FormlyBootstrapModule } from '@ngx-formly/bootstrap';
 import { FormlyFieldConfig, FormlyFormBuilder, provideFormlyCore } from '@ngx-formly/core';
-import { provideTranslateService, TranslateService } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { Accommodations } from '../../accommodations/accommodations.model';
 import { AccommodationFormlyModel } from './accommodations-formly.model';
 
@@ -33,7 +33,7 @@ describe('AccommodationFormlyModel', () => {
     TestBed.configureTestingModule({
       providers: [provideTranslateService(), provideFormlyCore(), importProvidersFrom(FormlyBootstrapModule)],
     });
-    model = new AccommodationFormlyModel(TestBed.inject(TranslateService));
+    model = TestBed.runInInjectionContext(() => new AccommodationFormlyModel());
   });
 
   function buildForm(): FormGroup {

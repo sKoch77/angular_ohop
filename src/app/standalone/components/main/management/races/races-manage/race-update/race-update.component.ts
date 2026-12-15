@@ -2,7 +2,7 @@ import { Component, inject, OnInit, TemplateRef, ChangeDetectionStrategy, output
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { RacesFacade } from '../../../../../../../core/facades/races.facade';
 import { RacesModel } from '../../../../../../../models/formly/races/races-formly.model';
 import { RaceObject } from '../../../../../../../models/races/races.interface';
@@ -25,17 +25,17 @@ import { RaceConfirmationDialogComponent } from '../race-confirmation-dialog/rac
   ],
 })
 export class RaceUpdateComponent implements OnInit {
+  private racesFacade = inject(RacesFacade);
+  private modalService = inject(NgbModal);
+
   readonly currentRace = input.required<RaceObject>();
   readonly closeComponent = output<void>();
   raceForm: FormGroup;
   raceModel: RacesModel;
   raceFields!: Array<FormlyFieldConfig>;
 
-  constructor(
-    private racesFacade: RacesFacade,
-    private modalService: NgbModal
-  ) {
-    this.raceModel = new RacesModel(inject(TranslateService));
+  constructor() {
+    this.raceModel = new RacesModel();
     this.raceForm = new FormGroup({});
     this.raceFields = this.raceModel.getMainFormFields();
   }

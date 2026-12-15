@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TranslatePipe } from '@ngx-translate/core';
 import { LanguageSwitchComponent } from '../language-switch/language-switch.component';
@@ -26,10 +26,10 @@ const importModules = [CommonModule, TranslatePipe, BackToTopComponent];
   imports: [...importComponents, ...importModules],
 })
 export class HeaderComponent implements OnInit {
+  private racesFacade = inject(RacesFacade);
+
   instagram_url: string = 'https://www.instagram.com/onehourofpower/';
   youtube_url: string = 'https://www.youtube.com/@DracoJenensis';
-
-  constructor(private racesFacade: RacesFacade) {}
 
   ngOnInit(): void {
     this.racesFacade.loadRaceRegistrations();

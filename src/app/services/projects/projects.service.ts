@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { map, Observable } from 'rxjs';
 import { Project } from '../../models/projects/projects.model';
 import { ProjectsMapper } from '../../models/projects/projects.mapper';
@@ -10,7 +10,7 @@ import { ApiService } from '../api.service';
  */
 @Injectable({ providedIn: 'root' })
 export class ProjectsService {
-  constructor(private apiService: ApiService) {}
+  private apiService = inject(ApiService);
 
   /**
    * Get a list of projects stored in the ohop micro service.

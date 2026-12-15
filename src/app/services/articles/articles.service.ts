@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { map, Observable } from 'rxjs';
 import { Articles } from '../../models/articles/articles.model';
 import { ArticlesData, ArticlesListData } from '../../models/articles/articles.interface';
@@ -6,7 +6,7 @@ import { ApiService } from '../api.service';
 
 @Injectable({ providedIn: 'root' })
 export class ArticlesService {
-  constructor(private apiService: ApiService) {}
+  private apiService = inject(ApiService);
 
   loadArticlesEntitiesList(): Observable<Articles[]> {
     return this.apiService

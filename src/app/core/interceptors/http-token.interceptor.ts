@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpErrorResponse, HttpEvent, HttpHandler, HttpInterceptor, HttpRequest } from '@angular/common/http';
 import { catchError, defer, Observable, switchMap, throwError } from 'rxjs';
 import { KeycloakService } from '../../services/keycloak/keycloak.service';
@@ -8,7 +8,7 @@ const FORCE_TOKEN_REFRESH = -1;
 
 @Injectable()
 export class HttpTokenInterceptor implements HttpInterceptor {
-  constructor(private oauthService: KeycloakService) {}
+  private oauthService = inject(KeycloakService);
 
   intercept(request: HttpRequest<unknown>, next: HttpHandler): Observable<HttpEvent<unknown>> {
     // Nicht eingeloggt, Request ohne Token durchführen

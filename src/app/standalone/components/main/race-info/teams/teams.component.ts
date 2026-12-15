@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { filter, map, Observable, switchMap } from 'rxjs';
 import { StatisticsFacade } from '../../../../../core/facades/statistics.facade';
@@ -18,6 +18,9 @@ import { TeamsStartingLineupComponent } from './teams-starting-lineup/teams-star
   imports: [CommonModule, TranslatePipe, TeamsStartingLineupComponent, PageHeaderComponent, PageSectionComponent],
 })
 export class TeamsComponent implements OnInit {
+  private statisticsFacade = inject(StatisticsFacade);
+  private teamsFacade = inject(TeamsFacade);
+
   readonly raceCapacity = 20;
 
   teams$!: Observable<Team[]>;
@@ -25,10 +28,7 @@ export class TeamsComponent implements OnInit {
   attendees$!: Observable<number>;
   startingPlaces$!: Observable<{ registered: number; free: number }>;
 
-  constructor(
-    private statisticsFacade: StatisticsFacade,
-    private teamsFacade: TeamsFacade
-  ) {
+  constructor() {
     this.statisticsFacade.loadStatistics();
     this.teamsFacade.loadTeams();
   }

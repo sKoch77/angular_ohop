@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import { AccommodationsFacade } from '../../../../../core/facades/accommodations.facade';
@@ -22,10 +22,12 @@ import { AccommodationsListComponent } from './accommodations-manage/accommodati
   ],
 })
 export class AccommodationsManagementComponent implements OnInit {
+  private accommodationsFacade = inject(AccommodationsFacade);
+
   accommodations$!: Observable<Accommodations[]>;
   createAccommodationsVisible: boolean = false;
 
-  constructor(private accommodationsFacade: AccommodationsFacade) {
+  constructor() {
     this.accommodationsFacade.loadAccommodations();
   }
 

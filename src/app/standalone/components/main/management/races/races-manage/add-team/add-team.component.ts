@@ -1,4 +1,13 @@
-import { Component, DestroyRef, OnInit, TemplateRef, ChangeDetectionStrategy, output, input } from '@angular/core';
+import {
+  Component,
+  DestroyRef,
+  OnInit,
+  TemplateRef,
+  ChangeDetectionStrategy,
+  output,
+  input,
+  inject,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -19,6 +28,11 @@ import { AddTeamSelectBoxComponent } from './add-team-select-box/add-team-select
   imports: [TranslatePipe, ConfirmDialogComponent, PageSectionTitleComponent, AddTeamSelectBoxComponent],
 })
 export class AddTeamComponent implements OnInit {
+  private modalService = inject(NgbModal);
+  private racesFacade = inject(RacesFacade);
+  private teamsFacade = inject(TeamsFacade);
+  private destroyRef = inject(DestroyRef);
+
   readonly currentRace = input.required<RaceObject>();
   readonly closeComponent = output<void>();
 
@@ -26,12 +40,7 @@ export class AddTeamComponent implements OnInit {
   selectedTeam?: Team;
   selectedTeamId?: string;
 
-  constructor(
-    private modalService: NgbModal,
-    private racesFacade: RacesFacade,
-    private teamsFacade: TeamsFacade,
-    private destroyRef: DestroyRef
-  ) {
+  constructor() {
     this.teamsFacade.loadTeams();
   }
 

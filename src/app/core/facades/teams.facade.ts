@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { select, Store } from '@ngrx/store';
 import {
   createTeam,
@@ -17,7 +17,7 @@ import { TeamState } from '../../store/core/team/team.reducer';
 
 @Injectable({ providedIn: 'root' })
 export class TeamsFacade {
-  constructor(private store: Store<{ teams: TeamState }>) {}
+  private store = inject<Store<{ teams: TeamState }>>(Store);
 
   teams$ = this.store.pipe(select(getAllTeams));
   notRegisteredTeams$ = this.store.pipe(select(getNotRegisteredTeams));

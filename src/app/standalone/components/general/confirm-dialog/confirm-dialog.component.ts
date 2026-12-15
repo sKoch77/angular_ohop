@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, output, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, output, input, inject } from '@angular/core';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 @Component({
@@ -9,6 +9,8 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
   imports: [TranslatePipe],
 })
 export class ConfirmDialogComponent {
+  private translateService = inject(TranslateService);
+
   readonly titleLocalizationKey = input<string>('general.confirmation.header');
   readonly textLocalization = input<string>();
   readonly innerHtmlTextLocalization = input<string>();
@@ -18,8 +20,6 @@ export class ConfirmDialogComponent {
   readonly canBeCanceled = input<boolean>(true);
 
   readonly closeModal = output<boolean>();
-
-  constructor(private translateService: TranslateService) {}
 
   getConfirmationButtonText(): string {
     const confirmationButtonTextKey = this.confirmationButtonTextKey();

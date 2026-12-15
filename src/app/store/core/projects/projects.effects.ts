@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { map, switchMap, mergeMap } from 'rxjs/operators';
 import { mapErrorToAction } from '../../../utils/operators';
@@ -24,11 +24,9 @@ import { deleteAllProjectTaskSuccessful } from '../tasks';
 
 @Injectable()
 export class ProjectsEffects {
-  constructor(
-    private actions$: Actions,
-    private projectsService: ProjectsService,
-    private tasksService: TasksService
-  ) {}
+  private actions$ = inject(Actions);
+  private projectsService = inject(ProjectsService);
+  private tasksService = inject(TasksService);
 
   getProjectsList$ = createEffect(() =>
     this.actions$.pipe(

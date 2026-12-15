@@ -1,8 +1,8 @@
-import { Component, TemplateRef, ChangeDetectionStrategy, output, input } from '@angular/core';
+import { Component, TemplateRef, ChangeDetectionStrategy, output, input, inject } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { RacesFacade } from '../../../../../../../../core/facades/races.facade';
 import { RaceRegistrationsFormlyModel } from '../../../../../../../../models/formly/registrations/race-registrations-formly.model';
 import { ConfirmDialogComponent } from '../../../../../../general/confirm-dialog/confirm-dialog.component';
@@ -16,6 +16,9 @@ import { PageSectionTitleComponent } from '../../../../../../general/page-sectio
   imports: [ConfirmDialogComponent, PageSectionTitleComponent, ReactiveFormsModule, FormlyModule, TranslatePipe],
 })
 export class RaceRegistrationFormComponent {
+  private modalService = inject(NgbModal);
+  private racesFacade = inject(RacesFacade);
+
   readonly userId = input.required<string | undefined>();
   readonly closeSlot = output<void>();
 
@@ -23,12 +26,8 @@ export class RaceRegistrationFormComponent {
   raceRegistrationFormlyModel!: RaceRegistrationsFormlyModel;
   raceRegistrationFormFields!: Array<FormlyFieldConfig>;
 
-  constructor(
-    private modalService: NgbModal,
-    private racesFacade: RacesFacade,
-    private translateService: TranslateService
-  ) {
-    this.raceRegistrationFormlyModel = new RaceRegistrationsFormlyModel(this.translateService);
+  constructor() {
+    this.raceRegistrationFormlyModel = new RaceRegistrationsFormlyModel();
     this.raceRegistrationForm = new FormGroup({});
     this.raceRegistrationFormFields = this.raceRegistrationFormlyModel.getFormFields();
   }

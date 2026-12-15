@@ -35,6 +35,9 @@ import { RaceUpdateComponent } from './races-manage/race-update/race-update.comp
   ],
 })
 export class RacesManagementComponent implements OnInit {
+  private racesFacade = inject(RacesFacade);
+  private resultFacade = inject(ResultFacade);
+
   currentRace!: Race;
   private modalService = inject(NgbModal);
   private translateService = inject(TranslateService);
@@ -44,10 +47,7 @@ export class RacesManagementComponent implements OnInit {
   publishRaceVisible = false;
   private destroyRef = inject(DestroyRef);
 
-  constructor(
-    private racesFacade: RacesFacade,
-    private resultFacade: ResultFacade
-  ) {
+  constructor() {
     this.racesFacade.loadRaces();
   }
 

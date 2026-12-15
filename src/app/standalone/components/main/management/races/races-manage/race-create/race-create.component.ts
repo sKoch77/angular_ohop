@@ -3,7 +3,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { catchError, combineLatest, distinctUntilChanged, map, of, startWith } from 'rxjs';
 import { AccountFacade } from '../../../../../../../core/facades/account.facade';
 import { ArticlesFacade } from '../../../../../../../core/facades/articles.facade';
@@ -36,6 +36,13 @@ const sameEntries = (previous: string[], current: string[]): boolean =>
   ],
 })
 export class RaceCreateComponent implements OnInit {
+  private modalService = inject(NgbModal);
+  private accountFacade = inject(AccountFacade);
+  private articlesFacade = inject(ArticlesFacade);
+  private racesFacade = inject(RacesFacade);
+  private configurationsFacade = inject(ConfigurationsFacade);
+  private teamsFacade = inject(TeamsFacade);
+
   readonly terminated = output<boolean | undefined>();
   raceForm = new FormGroup({});
   articleForm = new FormGroup({});
@@ -53,17 +60,10 @@ export class RaceCreateComponent implements OnInit {
 
   private destroyRef = inject(DestroyRef);
 
-  constructor(
-    private modalService: NgbModal,
-    private accountFacade: AccountFacade,
-    private articlesFacade: ArticlesFacade,
-    private racesFacade: RacesFacade,
-    private configurationsFacade: ConfigurationsFacade,
-    private teamsFacade: TeamsFacade
-  ) {
-    this.raceModel = new RacesModel(inject(TranslateService));
-    this.articleModel = new ArticlesModel(inject(TranslateService));
-    this.emailModel = new EmailsModel(inject(TranslateService));
+  constructor() {
+    this.raceModel = new RacesModel();
+    this.articleModel = new ArticlesModel();
+    this.emailModel = new EmailsModel();
     this.teamsFacade.loadTeams();
   }
 

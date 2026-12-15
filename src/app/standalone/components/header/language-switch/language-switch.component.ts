@@ -14,6 +14,8 @@ import { Language } from '../../../../models/configurations/configurations.model
   imports: [CommonModule, TranslatePipe],
 })
 export class LanguageSwitchComponent implements OnInit {
+  private accountFacade = inject(AccountFacade);
+
   languages$!: Observable<Language[]>;
   currentLang$!: Observable<Language>;
 
@@ -21,8 +23,6 @@ export class LanguageSwitchComponent implements OnInit {
   compact$ = inject(BreakpointObserver)
     .observe('(max-width: 767.98px)')
     .pipe(map(state => state.matches));
-
-  constructor(private accountFacade: AccountFacade) {}
 
   ngOnInit(): void {
     this.currentLang$ = this.accountFacade.selectedLanguage$;

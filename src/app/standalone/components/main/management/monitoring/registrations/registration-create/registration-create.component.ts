@@ -3,7 +3,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { AuthFacade } from '../../../../../../../core/facades/auth.facade';
 import { RacesFacade } from '../../../../../../../core/facades/races.facade';
 import { RaceRegistrationsFormlyModel } from '../../../../../../../models/formly/registrations/race-registrations-formly.model';
@@ -26,6 +26,10 @@ import { RegistrationCreateConfirmationDialogComponent } from './registration-cr
   ],
 })
 export class RegistrationCreateComponent implements OnInit {
+  private modalService = inject(NgbModal);
+  private authFacade = inject(AuthFacade);
+  private racesFacade = inject(RacesFacade);
+
   readonly terminated = output<void>();
 
   private destroyRef = inject(DestroyRef);
@@ -34,13 +38,8 @@ export class RegistrationCreateComponent implements OnInit {
   raceRegistrationFormlyModel!: RaceRegistrationsFormlyModel;
   raceRegistrationFormFields!: Array<FormlyFieldConfig>;
 
-  constructor(
-    private modalService: NgbModal,
-    private authFacade: AuthFacade,
-    private racesFacade: RacesFacade,
-    private translateService: TranslateService
-  ) {
-    this.raceRegistrationFormlyModel = new RaceRegistrationsFormlyModel(this.translateService);
+  constructor() {
+    this.raceRegistrationFormlyModel = new RaceRegistrationsFormlyModel();
     this.raceRegistrationForm = new FormGroup({});
     this.raceRegistrationFormFields = this.raceRegistrationFormlyModel.getFormFields(true);
   }

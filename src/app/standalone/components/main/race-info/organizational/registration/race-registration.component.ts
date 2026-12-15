@@ -27,6 +27,9 @@ import { RaceRegistrationInfoComponent } from './info/race-registration-info.com
   ],
 })
 export class RaceRegistrationComponent implements OnInit {
+  private racesFacade = inject(RacesFacade);
+  private route = inject(ActivatedRoute);
+
   readonly userId = input<string>();
   // UC-004 BR-004: The id of the query parameters overrides the input without writing it.
   private readonly queryUserId = signal<string | undefined>(undefined);
@@ -37,11 +40,6 @@ export class RaceRegistrationComponent implements OnInit {
   completenessStatus!: RaceRegistrationCompleteness;
 
   private destroyRef = inject(DestroyRef);
-
-  constructor(
-    private racesFacade: RacesFacade,
-    private route: ActivatedRoute
-  ) {}
 
   ngOnInit() {
     // Check query parameters for openForm

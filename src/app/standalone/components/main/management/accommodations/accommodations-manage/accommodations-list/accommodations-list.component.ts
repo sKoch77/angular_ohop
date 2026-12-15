@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, TemplateRef, ChangeDetectionStrategy, input } from '@angular/core';
+import { Component, OnInit, TemplateRef, ChangeDetectionStrategy, input, inject } from '@angular/core';
 
 import { BehaviorSubject, combineLatest, map, Observable, startWith, switchMap } from 'rxjs';
 
@@ -28,6 +28,9 @@ import { AccommodationsUpdateComponent } from '../accommodations-update/accommod
   ],
 })
 export class AccommodationsListComponent implements OnInit {
+  private modalService = inject(NgbModal);
+  private accommodationsFacade = inject(AccommodationsFacade);
+
   readonly accommodations$ = input.required<Observable<Accommodations[]>>();
 
   filteredAccommodations$!: Observable<Accommodations[]>;
@@ -50,11 +53,6 @@ export class AccommodationsListComponent implements OnInit {
   sortDirection: 'asc' | 'desc' | null = null;
   selectedAccommodation?: Accommodations;
   openUpdateSlot = false;
-
-  constructor(
-    private modalService: NgbModal,
-    private accommodationsFacade: AccommodationsFacade
-  ) {}
 
   ngOnInit(): void {
     this.filteredAccommodations$ = combineLatest([

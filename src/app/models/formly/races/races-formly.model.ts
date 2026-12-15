@@ -1,3 +1,4 @@
+import { inject } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { RaceObject } from '../../races/races.interface';
 
@@ -14,11 +15,7 @@ export class RacesModel {
   sendAnnouncementEmail: boolean = false;
 
   // A private field keeps ngx-formly from deep-cloning the service together with the model.
-  readonly #translateService: TranslateService;
-
-  constructor(translateService: TranslateService) {
-    this.#translateService = translateService;
-  }
+  readonly #translateService = inject(TranslateService);
 
   fullFillModel(race: RaceObject): void {
     this.year = race.year.toString();

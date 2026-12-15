@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, DestroyRef, OnInit, TemplateRef, ChangeDetectionStrategy, input } from '@angular/core';
+import { Component, DestroyRef, OnInit, TemplateRef, ChangeDetectionStrategy, input, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { NgbModal, NgbPaginationModule } from '@ng-bootstrap/ng-bootstrap';
@@ -31,6 +31,12 @@ import { RaceTableHeaderComponent } from './race-table-header/race-table-header.
   ],
 })
 export class RaceTableComponent implements OnInit {
+  private resultFacade = inject(ResultFacade);
+  private teamFacade = inject(TeamsFacade);
+  private racesFacade = inject(RacesFacade);
+  private modalService = inject(NgbModal);
+  private destroyRef = inject(DestroyRef);
+
   readonly currentRace = input.required<Race>();
 
   resultsOnPage$!: Observable<Result[]>;
@@ -48,13 +54,7 @@ export class RaceTableComponent implements OnInit {
 
   openTimeSlot = false;
 
-  constructor(
-    private resultFacade: ResultFacade,
-    private teamFacade: TeamsFacade,
-    private racesFacade: RacesFacade,
-    private modalService: NgbModal,
-    private destroyRef: DestroyRef
-  ) {
+  constructor() {
     this.teamFacade.loadTeams();
   }
 

@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, DestroyRef, OnInit, ChangeDetectionStrategy, input } from '@angular/core';
+import { Component, DestroyRef, OnInit, ChangeDetectionStrategy, input, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { TranslatePipe } from '@ngx-translate/core';
 import { ConfigurationsFacade } from '../../../../core/facades/configurations.facade';
@@ -11,6 +11,9 @@ import { ConfigurationsFacade } from '../../../../core/facades/configurations.fa
   imports: [CommonModule, TranslatePipe],
 })
 export class ImageComponent implements OnInit {
+  private configurationsFacade = inject(ConfigurationsFacade);
+  private destroyRef = inject(DestroyRef);
+
   readonly imageName = input<string | null>(null);
   readonly src = input<string>('');
   readonly width = input<string>('100%');
@@ -18,11 +21,6 @@ export class ImageComponent implements OnInit {
   readonly cssClass = input<string>();
   readonly imagePath = input<string>();
   baseURL: string = '';
-
-  constructor(
-    private configurationsFacade: ConfigurationsFacade,
-    private destroyRef: DestroyRef
-  ) {}
 
   ngOnInit(): void {
     this.configurationsFacade.baseURL$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(url => {

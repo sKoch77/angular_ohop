@@ -1,4 +1,13 @@
-import { Component, ElementRef, HostListener, OnInit, ChangeDetectionStrategy, output, input } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  HostListener,
+  OnInit,
+  ChangeDetectionStrategy,
+  output,
+  input,
+  inject,
+} from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { RaceRegistrationStatus } from '../../../../../../../../models/race-registrations/race-registrations.model';
 
@@ -9,6 +18,9 @@ import { RaceRegistrationStatus } from '../../../../../../../../models/race-regi
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class StatusSelectBoxComponent implements OnInit {
+  private elementRef = inject(ElementRef);
+  private translateService = inject(TranslateService);
+
   readonly currentStatus = input.required<RaceRegistrationStatus>();
   readonly selectStatus = output<RaceRegistrationStatus>();
 
@@ -17,10 +29,7 @@ export class StatusSelectBoxComponent implements OnInit {
 
   isDropdownOpen = false;
 
-  constructor(
-    private elementRef: ElementRef,
-    private translateService: TranslateService
-  ) {
+  constructor() {
     this.selectableStatuses = [
       { value: 'NEW', label: this.translateService.instant('race.registration.status.new') },
       { value: 'APPROVED', label: this.translateService.instant('race.registration.status.approved') },

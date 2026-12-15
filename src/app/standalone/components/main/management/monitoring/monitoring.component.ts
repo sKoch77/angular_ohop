@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import { ChatsFacade } from '../../../../../core/facades/chats.facade';
@@ -30,6 +30,10 @@ import { RegistrationsMonitoringComponent } from './registrations/registrations-
   ],
 })
 export class MonitoringComponent implements OnInit {
+  private chatsFacade = inject(ChatsFacade);
+  private racesFacade = inject(RacesFacade);
+  private teamsFacade = inject(TeamsFacade);
+
   raceRegistrations$!: Observable<RaceRegistration[] | undefined>;
   currentRace$!: Observable<Race | undefined>;
   paddleMarketChats$!: Observable<ChatEntry[]>;
@@ -37,11 +41,7 @@ export class MonitoringComponent implements OnInit {
 
   createRegistrationVisible = false;
 
-  constructor(
-    private chatsFacade: ChatsFacade,
-    private racesFacade: RacesFacade,
-    private teamsFacade: TeamsFacade
-  ) {
+  constructor() {
     this.racesFacade.loadRaceRegistrations();
     this.teamsFacade.loadTeams();
     this.racesFacade.loadRaces();
