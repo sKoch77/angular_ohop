@@ -32,7 +32,7 @@ RUN sed -i 's/\r$//' /docker-entrypoint.d/40-env-config.sh && chmod +x /docker-e
 
 # Security headers, included by the server configuration below
 COPY docker/security-headers.conf /etc/nginx/snippets/security-headers.conf
-COPY docker/csp-report-only.conf /etc/nginx/snippets/csp.conf
+COPY docker/csp.conf /etc/nginx/snippets/csp.conf
 
 # Configure Angular routing with Nginx
 RUN echo 'server {\
