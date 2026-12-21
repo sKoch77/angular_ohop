@@ -30,15 +30,18 @@ COPY --from=build /app/dist/angular/browser /usr/share/nginx/html
 COPY docker/env-config.sh /docker-entrypoint.d/40-env-config.sh
 RUN sed -i 's/\r$//' /docker-entrypoint.d/40-env-config.sh && chmod +x /docker-entrypoint.d/40-env-config.sh
 
-# Copy custom nginx configuration if you have one
-# COPY nginx.conf /etc/nginx/conf.d/default.conf
+# Security headers, included by the server configuration below
+COPY docker/security-headers.conf /etc/nginx/snippets/security-headers.conf
+COPY docker/csp-report-only.conf /etc/nginx/snippets/csp.conf
 
 # Configure Angular routing with Nginx
 RUN echo 'server {\
     listen 80;\
     server_name _;\
+    server_tokens off;\
     root /usr/share/nginx/html;\
     index index.html;\
+    include /etc/nginx/snippets/security-headers.conf;\
     location / {\
         try_files $uri $uri/ /index.html;\
     }\
@@ -46,10 +49,16 @@ RUN echo 'server {\
     gzip on;\
     gzip_min_length 1000;\
     gzip_types text/plain text/css application/json application/javascript text/xml application/xml application/xml+rss text/javascript;\
+    # Scripts without a content hash in the file name are revalidated on every load\
+    location ~ ^/(theme-init\.js|silent-refresh\.js|assets/env-config\.js)$ {\
+        add_header Cache-Control "no-cache";\
+        include /etc/nginx/snippets/security-headers.conf;\
+    }\
     # Cache static assets\
-    location ~* \.(jpg|jpeg|png|gif|ico|css|js)$ {\
+    location ~* \.(jpg|jpeg|png|gif|ico|css|js|woff|woff2)$ {\
         expires 1y;\
         add_header Cache-Control "public, max-age=31536000";\
+        include /etc/nginx/snippets/security-headers.conf;\
     }\
 }' > /etc/nginx/conf.d/default.conf
 

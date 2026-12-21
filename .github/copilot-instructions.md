@@ -12,7 +12,7 @@ Reply to the user in the language they write in (usually German). UI texts are m
 - Forms: ngx-formly (Bootstrap theme) with custom field types/wrappers/validators
 - Translations: ngx-translate (`src/assets/i18n/de_DE.json`, `src/assets/i18n/en_US.json`)
 - Authentication: Keycloak via `keycloak-js`, encapsulated in `KeycloakService`
-- Other libraries: ngx-echarts / ngx-charts (charts), jsPDF + jspdf-autotable (PDF export), ng-gallery, @angular/google-maps
+- Other libraries: ngx-echarts / ngx-charts (charts), jsPDF + jspdf-autotable (PDF export), ng-gallery, @fontsource (locally served fonts, no Google Fonts)
 - Tests: Jasmine + Karma
 - Deployment: Docker image (nginx); the manually triggered workflow `release.yml` merges `develop` into `master`, pushes the image to GHCR and creates the tag/GitHub release
 
@@ -38,7 +38,7 @@ Component → Facade → NgRx Store (Actions → Effects → Service → ApiServ
 | Path                                                 | Content                                                                                                         |
 | ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
 | `src/app/core/facades/`                              | One facade per feature                                                                                          |
-| `src/app/core/guards/`, `src/app/core/interceptors/` | `authGuard`, `HttpTokenInterceptor` (bearer token + token refresh on 401)                                       |
+| `src/app/core/guards/`, `src/app/core/interceptors/` | `authGuard`, `roleGuard`, `HttpTokenInterceptor` (bearer token for backend/Keycloak + token refresh on 401)     |
 | `src/app/store/core/<feature>/`                      | `<feature>.actions.ts`, `.reducer.ts`, `.selectors.ts`, `.effects.ts`, `index.ts` (exports actions + selectors) |
 | `src/app/services/<feature>/`                        | REST services based on `ApiService`                                                                             |
 | `src/app/models/<feature>/`                          | `<feature>.interface.ts` (API data), `<feature>.model.ts` (domain model), `<feature>.mapper.ts` (mapping)       |
@@ -92,8 +92,8 @@ Component → Facade → NgRx Store (Actions → Effects → Service → ApiServ
 
 ## Authentication and Configuration
 
-- Login/token logic exclusively via `KeycloakService` (`src/app/services/keycloak/`); protect routes with `authGuard`.
-- Do not attach tokens to requests manually – `HttpTokenInterceptor` does that.
+- Login/token logic exclusively via `KeycloakService` (`src/app/services/keycloak/`); protect routes with `authGuard`, routes for certain roles (administration) with `roleGuard('admin', ...)`. The guards only complement the authorization of the backend.
+- Do not attach tokens to requests manually – `HttpTokenInterceptor` does that, and only for requests to the backend (`dataServerBaseURL`) and Keycloak.
 - Runtime configuration (backend URL, locales, Keycloak) comes from `window.__env` (`src/assets/env-config.js`, generated in Docker by `docker/env-config.sh`). Add new configuration values consistently to `environment.model.ts`, `environment.ts` (defaults + `window.__env` type) and `env-config.sh`.
 - Never write secrets, passwords or real credentials into code, `environment*.ts` or `env-config.js`.
 

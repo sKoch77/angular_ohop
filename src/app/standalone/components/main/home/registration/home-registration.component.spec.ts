@@ -172,7 +172,7 @@ describe('HomeRegistrationComponent', () => {
       expect(link.classList).toContain('btn-primary');
       expect(link.classList).not.toContain('disabled');
       expect(link.querySelector('.link-text-secondary')).toBeNull();
-      expect(link.getAttribute('href')).toBe('/race-info?openForm=true&id=user-1#registration-section');
+      expect(link.getAttribute('href')).toBe('/race-info?openForm=true#registration-section');
     });
   });
 
@@ -181,7 +181,7 @@ describe('HomeRegistrationComponent', () => {
       const link = registrationLink(render(user, registration));
 
       expect(link.classList).toContain('btn-info');
-      expect(link.getAttribute('href')).toBe('/race-info?openForm=true&id=user-1#team-section');
+      expect(link.getAttribute('href')).toBe('/race-info?openForm=true#team-section');
       expect(texts(link, '.link-text-primary')).toEqual(['race.registration.form.member.button']);
       expect(texts(link, '.link-text-secondary')).toEqual(['race.registration.info.new']);
     });
@@ -217,7 +217,7 @@ describe('HomeRegistrationComponent', () => {
 
       const link = registrationLink(element);
       expect(link.classList).toContain('disabled');
-      expect(link.getAttribute('href')).toBe('/race-info?openForm=true&id=#registration-section');
+      expect(link.getAttribute('href')).toBe('/race-info?openForm=true#registration-section');
       expect(texts(link, '.link-text-secondary')).toEqual(['race.registration.button.online.disabled']);
     });
   });

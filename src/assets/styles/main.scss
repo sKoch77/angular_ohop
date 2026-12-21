@@ -23,9 +23,8 @@
 @use 'component/forms/chat-entry-form';
 @use 'component/forms/team-members-form';
 
-// google fonts - imported once globally; variables.scss is used by every component style and must not
-// contain it, otherwise the production build downloads and inlines the fonts once per component
-@import url('https://fonts.googleapis.com/css2?family=Righteous&family=Roboto:wght@400;500;700&family=Saira:wght@400;700&display=swap');
+// The fonts Roboto, Saira and Righteous are served locally via @fontsource (styles in angular.json),
+// so no visitor data is sent to Google.
 
 body {
   font-size: 18px;

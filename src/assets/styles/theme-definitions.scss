@@ -1,7 +1,7 @@
 // Emits the CSS custom properties of every theme defined in `themes.scss` (UC-001). Used once by `main.scss`.
 // The default theme applies on `:root` as well, so the site has colours before a theme attribute is set; every
-// other theme only overrides what differs. The attribute is set on <html> by the script in `index.html` and by
-// the ThemeService.
+// other theme only overrides what differs. The attribute is set on <html> by `theme-init.js` (loaded by `index.html`)
+// and by the ThemeService.
 @use 'sass:color';
 @use 'sass:map';
 @use 'sass:math';

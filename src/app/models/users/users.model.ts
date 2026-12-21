@@ -1,6 +1,4 @@
 export interface User {
-  // access_token
-  token?: string;
   // type of the user
   // user's username
   username?: string;
