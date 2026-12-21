@@ -11,7 +11,8 @@ applyTo: 'docker/**,.github/workflows/**,src/environments/**,src/assets/env-conf
 - Both Dockerfiles include the security headers from `docker/security-headers.conf` in the `server` block and again in every `location` block that sets its own `add_header` (nginx does not inherit `add_header` into such blocks); `server_tokens` stays `off`.
 - Values from environment variables are written into `env-config.js` only through `js_escape` in `docker/env-config.sh`.
 - Multi-stage build: `node:26-alpine` (Node.js version of `.nvmrc`) builds with `npm ci` and `npm run build -- --configuration production`, `nginx:alpine` serves `dist/angular/browser`.
-- nginx must support SPA routing (`try_files $uri $uri/ /index.html`); cache only static assets, not `index.html` and `assets/env-config.js`. Scripts without a content hash in the file name (`theme-init.js`, `silent-refresh.js`, `assets/env-config.js`) get `Cache-Control: no-cache`.
+- nginx must support SPA routing (`try_files $uri $uri/ /index.html`); cache only static assets (`public, max-age=31536000, immutable`), not `index.html` and `assets/env-config.js`. `index.html` and scripts without a content hash in the file name (`theme-init.js`, `silent-refresh.js`, `assets/env-config.js`) get `Cache-Control: no-cache`.
+- The server must not mount its own nginx configuration into the frontend container; it would replace the security headers and the CSP of the image.
 - The CSP (`docker/csp-report-only.conf`, written again at runtime by `docker/env-config.sh`) allows scripts only via `script-src 'self'`. No inline `<script>` blocks or `on…` event handlers in `src/index.html` or `src/silent-refresh.html` – put the code into a separate `.js` file under `src/` and add it to the `assets` in `angular.json`. Critical CSS inlining stays off (`inlineCritical: false`), because it emits an inline script.
 - Keep changes consistent across both Dockerfiles if they affect both.
 
