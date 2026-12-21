@@ -2,17 +2,29 @@ import { Injectable, inject } from '@angular/core';
 import { HttpErrorResponse, HttpEvent, HttpHandler, HttpInterceptor, HttpRequest } from '@angular/common/http';
 import { catchError, defer, Observable, switchMap, throwError } from 'rxjs';
 import { KeycloakService } from '../../services/keycloak/keycloak.service';
+import { environment } from '../../../environments/environment';
 
 // -1 erzwingt bei keycloak-js eine Erneuerung, auch wenn das Token noch gültig erscheint
 const FORCE_TOKEN_REFRESH = -1;
+
+function toOrigin(url: string): string | undefined {
+  try {
+    return new URL(url, window.location.origin).origin;
+  } catch {
+    return undefined;
+  }
+}
 
 @Injectable()
 export class HttpTokenInterceptor implements HttpInterceptor {
   private oauthService = inject(KeycloakService);
 
+  // Das Token wird nur an das eigene Backend und an Keycloak gesendet, nie an Dritte
+  private readonly trustedOrigins = [environment.dataServerBaseURL, environment.keycloak.baseUrl].map(toOrigin);
+
   intercept(request: HttpRequest<unknown>, next: HttpHandler): Observable<HttpEvent<unknown>> {
-    // Nicht eingeloggt, Request ohne Token durchführen
-    if (!this.oauthService.isLoggedIn()) {
+    // Nicht eingeloggt oder fremdes Ziel, Request ohne Token durchführen
+    if (!this.oauthService.isLoggedIn() || !this.isTrustedUrl(request.url)) {
       return next.handle(request);
     }
 
@@ -29,6 +41,11 @@ export class HttpTokenInterceptor implements HttpInterceptor {
         return this.updateToken(FORCE_TOKEN_REFRESH).pipe(switchMap(() => next.handle(this.addToken(request))));
       })
     );
+  }
+
+  private isTrustedUrl(url: string): boolean {
+    const origin = toOrigin(url);
+    return !!origin && this.trustedOrigins.includes(origin);
   }
 
   private updateToken(minValidity: number): Observable<boolean> {

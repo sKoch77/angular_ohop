@@ -13,6 +13,7 @@ describe('KeycloakService', () => {
 
   let service: KeycloakService;
   let store: MockStore;
+  let httpClient: jasmine.SpyObj<HttpClient>;
   let configurationsFacade: { keycloakData$: Observable<KeycloakData | undefined> };
   let keycloak: {
     init: jasmine.Spy<(options: KeycloakInitOptions) => Promise<boolean>>;
@@ -21,6 +22,8 @@ describe('KeycloakService', () => {
     onTokenExpired?: () => void;
     token?: string;
     tokenParsed?: KeycloakTokenParsed;
+    authServerUrl?: string;
+    realm?: string;
   };
 
   beforeEach(() => {
@@ -30,12 +33,13 @@ describe('KeycloakService', () => {
       loadUserProfile: jasmine.createSpy('loadUserProfile').and.callFake(async () => ({ ...profile })),
     };
     configurationsFacade = { keycloakData$: of(undefined) };
+    httpClient = jasmine.createSpyObj<HttpClient>('HttpClient', ['get']);
 
     TestBed.configureTestingModule({
       providers: [
         provideMockStore(),
         { provide: ConfigurationsFacade, useValue: configurationsFacade },
-        { provide: HttpClient, useValue: {} },
+        { provide: HttpClient, useValue: httpClient },
       ],
     });
 
@@ -124,13 +128,14 @@ describe('KeycloakService', () => {
       expect(dispatch).not.toHaveBeenCalled();
     });
 
-    it('should load the profile with the access token and dispatch the login of the authenticated user', async () => {
+    it('should load the profile without the access token and dispatch the login of the authenticated user', async () => {
       logInWithRoles([]);
       const dispatch = spyOn(store, 'dispatch');
 
       await service.init();
 
-      expect(service.profile).toEqual(jasmine.objectContaining({ ...profile, token: 'access-token' }));
+      expect(service.profile).toEqual(jasmine.objectContaining({ ...profile }));
+      expect(Object.keys(service.profile)).not.toContain('token');
       expect(dispatch).toHaveBeenCalledOnceWith(ssoLoginSuccessful({ user: service.profile }));
     });
 
@@ -171,6 +176,44 @@ describe('KeycloakService', () => {
       await service.init();
 
       expect(service.isLoggedIn()).toBeFalse();
+    });
+  });
+
+  describe('hasAnyRealmRole', () => {
+    it('should return true when the token contains one of the roles', async () => {
+      logInWithRoles(['member']);
+      await service.init();
+
+      expect(service.hasAnyRealmRole(['admin', 'member'])).toBeTrue();
+    });
+
+    it('should return false when the token contains none of the roles', async () => {
+      logInWithRoles(['member']);
+      await service.init();
+
+      expect(service.hasAnyRealmRole(['admin'])).toBeFalse();
+    });
+
+    it('should return false when the user is not logged in', async () => {
+      keycloak.tokenParsed = { realm_access: { roles: ['admin'] } };
+      await service.init();
+
+      expect(service.hasAnyRealmRole(['admin'])).toBeFalse();
+    });
+  });
+
+  describe('admin api', () => {
+    it('should call the admin api of the realm the user is logged in to', () => {
+      keycloak.authServerUrl = 'http://keycloak';
+      keycloak.realm = 'event realm';
+      httpClient.get.and.returnValue(of([]));
+
+      service.getRealmRoles().subscribe();
+
+      expect(httpClient.get).toHaveBeenCalledOnceWith(
+        'http://keycloak/admin/realms/event%20realm/roles',
+        jasmine.any(Object)
+      );
     });
   });
 

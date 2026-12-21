@@ -10,16 +10,30 @@ interface BrowserTab {
 }
 
 describe('index.html', () => {
+  let indexDocument: Document;
+
+  beforeAll(async () => {
+    const html = await (await fetch('/index.html')).text();
+    indexDocument = new DOMParser().parseFromString(html, 'text/html');
+  });
+
+  it("should contain no inline scripts or event handlers, so that the CSP allows script-src 'self'", () => {
+    const inlineScripts = Array.from(indexDocument.querySelectorAll('script:not([src])'));
+    const eventHandlers = Array.from(indexDocument.querySelectorAll('*')).flatMap(element =>
+      element.getAttributeNames().filter(name => name.startsWith('on'))
+    );
+
+    expect(inlineScripts).toEqual([]);
+    expect(eventHandlers).toEqual([]);
+  });
+
   describe('UC-001: Theme wählen', () => {
-    let indexDocument: Document;
-    let themeScript: HTMLScriptElement | undefined;
+    let themeScriptElement: HTMLScriptElement | null;
+    let themeScript: string;
 
     beforeAll(async () => {
-      const html = await (await fetch('/index.html')).text();
-      indexDocument = new DOMParser().parseFromString(html, 'text/html');
-      themeScript = Array.from(indexDocument.querySelectorAll<HTMLScriptElement>('script:not([src])')).find(script =>
-        script.textContent?.includes('data-theme')
-      );
+      themeScriptElement = indexDocument.querySelector<HTMLScriptElement>('script[src="theme-init.js"]');
+      themeScript = await (await fetch('/theme-init.js')).text();
     });
 
     /** Runs the theme script of index.html as the browser does when a page is called in a tab. */
@@ -39,14 +53,17 @@ describe('index.html', () => {
           return { getItem: (key: string) => (key === 'preferredTheme' ? (tab.tabChoice ?? null) : null) };
         },
       };
-      new Function('document', 'window', themeScript?.textContent ?? '')(fakeDocument, fakeWindow);
+      new Function('document', 'window', themeScript)(fakeDocument, fakeWindow);
       return attributes.get('data-theme') ?? null;
     }
 
     it('NFR-005: should set the theme in the head, before the application starts', () => {
-      expect(themeScript).withContext('inline theme script').toBeDefined();
-      expect(themeScript?.parentElement).toBe(indexDocument.head);
-      expect(themeScript?.type).toBe('');
+      expect(themeScriptElement).withContext('theme script').not.toBeNull();
+      expect(themeScriptElement?.parentElement).toBe(indexDocument.head);
+      expect(themeScriptElement?.type).toBe('');
+      expect(themeScriptElement?.async).toBeFalse();
+      expect(themeScriptElement?.defer).toBeFalse();
+      expect(themeScript).toContain('data-theme');
       expect(indexDocument.body.querySelector('app-root')).not.toBeNull();
     });
 

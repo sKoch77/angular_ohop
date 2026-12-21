@@ -10,11 +10,12 @@ import {
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { fakeAsync, flushMicrotasks, TestBed } from '@angular/core/testing';
 import Keycloak from 'keycloak-js';
+import { environment } from '../../../environments/environment';
 import { KeycloakService } from '../../services/keycloak/keycloak.service';
 import { HttpTokenInterceptor } from './http-token.interceptor';
 
 describe('HttpTokenInterceptor', () => {
-  const url = '/api/races';
+  const url = `${environment.dataServerBaseURL}/races`;
   const unauthorized = { status: 401, statusText: 'Unauthorized' };
 
   let httpClient: HttpClient;
@@ -70,6 +71,28 @@ describe('HttpTokenInterceptor', () => {
     expect(request.request.headers.get('Authorization')).toBe('Bearer old-token');
     request.flush({});
   }));
+
+  it('should add the bearer token to requests to keycloak', fakeAsync(() => {
+    const keycloakUrl = `${environment.keycloak.baseUrl}/admin/realms/realm/users`;
+
+    httpClient.get(keycloakUrl).subscribe();
+    flushMicrotasks();
+
+    const request = httpTestingController.expectOne(keycloakUrl);
+    expect(request.request.headers.get('Authorization')).toBe('Bearer old-token');
+    request.flush([]);
+  }));
+
+  it('should not send the token to other hosts', () => {
+    const thirdPartyUrl = 'https://third-party.example.com/data';
+
+    httpClient.get(thirdPartyUrl).subscribe();
+
+    const request = httpTestingController.expectOne(thirdPartyUrl);
+    expect(request.request.headers.has('Authorization')).toBeFalse();
+    expect(keycloak.updateToken).not.toHaveBeenCalled();
+    request.flush({});
+  });
 
   it('should refresh an expiring token before sending the request', fakeAsync(() => {
     refreshTokenTo('new-token');

@@ -12,7 +12,7 @@ import { CookiesService } from '../cookies/cookies.service';
 /**
  * Reads, applies and stores the theme choice of the visitor (UC-001 Theme wählen).
  * The persistent choice lives in a functional cookie, the choice of a browser tab in the session storage.
- * The script in `index.html` resolves the theme in the same way before Angular starts (NFR-005).
+ * The script `theme-init.js`, loaded by `index.html`, resolves the theme in the same way before Angular starts (NFR-005).
  */
 @Injectable({ providedIn: 'root' })
 export class ThemeService {

@@ -7,9 +7,12 @@ applyTo: 'docker/**,.github/workflows/**,src/environments/**,src/assets/env-conf
 
 ## Docker Image (`docker/`)
 
-- `docker/Dockerfile` is the production image (used by the workflow); `docker/Dockerfile.env` is a variant with additional security headers.
+- `docker/Dockerfile` is the production image (used by the workflow); `docker/Dockerfile.env` is a variant for local use.
+- Both Dockerfiles include the security headers from `docker/security-headers.conf` in the `server` block and again in every `location` block that sets its own `add_header` (nginx does not inherit `add_header` into such blocks); `server_tokens` stays `off`.
+- Values from environment variables are written into `env-config.js` only through `js_escape` in `docker/env-config.sh`.
 - Multi-stage build: `node:26-alpine` (Node.js version of `.nvmrc`) builds with `npm ci` and `npm run build -- --configuration production`, `nginx:alpine` serves `dist/angular/browser`.
-- nginx must support SPA routing (`try_files $uri $uri/ /index.html`); cache only static assets, not `index.html` and `assets/env-config.js`.
+- nginx must support SPA routing (`try_files $uri $uri/ /index.html`); cache only static assets, not `index.html` and `assets/env-config.js`. Scripts without a content hash in the file name (`theme-init.js`, `silent-refresh.js`, `assets/env-config.js`) get `Cache-Control: no-cache`.
+- The CSP (`docker/csp-report-only.conf`, written again at runtime by `docker/env-config.sh`) allows scripts only via `script-src 'self'`. No inline `<script>` blocks or `on…` event handlers in `src/index.html` or `src/silent-refresh.html` – put the code into a separate `.js` file under `src/` and add it to the `assets` in `angular.json`. Critical CSS inlining stays off (`inlineCritical: false`), because it emits an inline script.
 - Keep changes consistent across both Dockerfiles if they affect both.
 
 ## Runtime Configuration
@@ -22,11 +25,11 @@ Configuration is set **at runtime**, not at build time – one image runs in eve
 
 A new configuration value is always added in **all** places:
 
-| Location                                | Change                                                                    |
-| --------------------------------------- | ------------------------------------------------------------------------- |
-| `src/environments/environment.model.ts` | Property in the `Environment` interface                                   |
-| `src/environments/environment.ts`       | Type in `Window.__env`, default in `defaults`, merge in `environment`     |
-| `docker/env-config.sh`                  | Assignment `window.__env.<name> = '${ENV_VAR}'` (lists via `.split(',')`) |
+| Location                                | Change                                                                                   |
+| --------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `src/environments/environment.model.ts` | Property in the `Environment` interface                                                  |
+| `src/environments/environment.ts`       | Type in `Window.__env`, default in `defaults`, merge in `environment`                    |
+| `docker/env-config.sh`                  | Assignment `window.__env.<name> = '$(js_escape "${ENV_VAR}")'` (lists via `.split(',')`) |
 
 The server-side `docker-compose.yml` is **not** part of this repository and must never be added under `src/` (everything in `src/assets` is publicly served). Mention new environment variables in the pull request so they can be added to the server configuration.
 
