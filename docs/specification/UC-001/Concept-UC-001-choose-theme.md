@@ -23,7 +23,7 @@ therefore means changing one attribute; the browser re-renders the page with the
 | Concern                       | Building block                                                                |
 | ----------------------------- | ----------------------------------------------------------------------------- |
 | Theme catalogue               | `THEMES` in `src/app/models/theme/theme.model.ts`                             |
-| Theme before Angular starts   | Inline script in `src/index.html`                                             |
+| Theme before Angular starts   | Script `src/theme-init.js`, loaded by `src/index.html`                        |
 | Resolve, apply and store      | `ThemeService` (`src/app/services/theme/theme.service.ts`)                    |
 | State and orchestration       | NgRx feature `theme` (`src/app/store/core/theme/`) and `ThemeFacade`          |
 | Theme selection in the header | `ThemeSwitchComponent` (`src/app/standalone/components/header/theme-switch/`) |
@@ -34,7 +34,7 @@ therefore means changing one attribute; the browser re-renders the page with the
 ```mermaid
 flowchart LR
   subgraph Browser
-    IDX[index.html inline script]
+    IDX[theme-init.js]
     HTML[(html data-theme)]
     CK[(Cookie preferredTheme)]
     SS[(sessionStorage preferredTheme)]
@@ -110,8 +110,10 @@ A cookie that exists without functional consent is ignored and deleted by `Theme
 
 ### 5.1 First frame without flashing (NFR-005)
 
-Angular boots only after the bundles are loaded, so it cannot set the theme early enough. An inline script in the
-`<head>` of `src/index.html` therefore runs synchronously before the first paint:
+Angular boots only after the bundles are loaded, so it cannot set the theme early enough. The script
+`src/theme-init.js` is therefore loaded without `async`/`defer` in the `<head>` of `src/index.html` and runs
+synchronously before the first paint. It is a separate file instead of an inline script, so that the Content Security
+Policy can restrict scripts to `script-src 'self'`:
 
 1. Parse `document.cookie` and the `cookieConsent` cookie.
 2. Read `sessionStorage.preferredTheme` (guarded by `try/catch`).
@@ -127,7 +129,7 @@ site shows Theme Dark colours even before the attribute is set.
 ### 5.2 Application start
 
 `AppComponent` calls `ThemeFacade.loadTheme()` in its constructor. The `loadTheme$` effect resolves the theme with
-`ThemeService.resolveInitialTheme()` (same rules as the inline script), re-applies it and stores it in the NgRx state
+`ThemeService.resolveInitialTheme()` (same rules as `theme-init.js`), re-applies it and stores it in the NgRx state
 with `loadThemeSuccessful`. From then on the store is the source of truth for the UI. Navigation within the single
 page application does not dispatch `loadTheme` again, so it never changes the theme (BR-002).
 
@@ -179,7 +181,7 @@ withdrawn – **before** it deletes cookies and reloads the page. The non-dispat
 1. removes the `preferredTheme` cookie (it is listed in `allowedCookies` and would otherwise survive the cleanup), and
 2. writes the current `data-theme` value into `sessionStorage`.
 
-After the reload the inline script finds no consent, falls back to the tab value, and the revoking tab keeps its
+After the reload `theme-init.js` finds no consent, falls back to the tab value, and the revoking tab keeps its
 theme. Other open tabs fall back to BR-002 the next time a page is called in them.
 
 Giving consent after a choice does not make that choice persistent (BR-004): the cookie is only written by the next

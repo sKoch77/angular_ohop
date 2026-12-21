@@ -114,16 +114,19 @@ describe('ChatEntryCreateComponent', () => {
       expect(element.querySelector('.formly-textarea-counter')?.textContent).toContain('5/1500 general.symbols');
     });
 
+    it('should not allow changing the prefilled creator', () => {
+      expect(creatorInput(render({ type: 'CHAT', currentUser: user })).readOnly).toBeTrue();
+    });
+
     it('should create a root entry with the entered data and emit terminated', () => {
       const element = render({ type: 'CHAT', currentUser: user });
       const values = terminatedValues();
-      enter(creatorInput(element), 'Maxi');
       enter(contentTextarea(element), 'Hallo zusammen');
 
       buttons(element)[0].click();
 
       expect(chatsFacade.createChatEntry).toHaveBeenCalledOnceWith({
-        creator: 'Maxi',
+        creator: 'max',
         content: 'Hallo zusammen',
         type: 'CHAT',
         reference: '',
@@ -186,8 +189,10 @@ describe('ChatEntryCreateComponent', () => {
 
   describe('paddle market entry', () => {
     it('should let the user choose between offer and search', () => {
-      const select = typeSelect(render({ currentUser: user }));
+      const element = render({ currentUser: user });
+      const select = typeSelect(element);
 
+      expect(creatorInput(element).readOnly).toBeTrue();
       expect(Array.from(select?.options ?? []).map(option => option.textContent?.trim())).toContain(
         'chats.entry.type.paddle_market_offer'
       );

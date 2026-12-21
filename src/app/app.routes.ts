@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 import { NotFoundComponent } from './standalone/components/general/not-found.component';
-import { authGuard } from './core/guards/auth.guard';
+import { roleGuard } from './core/guards/auth.guard';
 
 export const ROUTES: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
@@ -14,7 +14,7 @@ export const ROUTES: Routes = [
       import('./standalone/components/main/management/monitoring/monitoring.component').then(
         c => c.MonitoringComponent
       ),
-    canActivate: [authGuard],
+    canActivate: [roleGuard('admin', 'member')],
   },
   {
     path: 'accommodations-management',
@@ -22,7 +22,7 @@ export const ROUTES: Routes = [
       import('./standalone/components/main/management/accommodations/accommodations-management.component').then(
         c => c.AccommodationsManagementComponent
       ),
-    canActivate: [authGuard],
+    canActivate: [roleGuard('admin')],
   },
   {
     path: 'users-management',
@@ -30,7 +30,7 @@ export const ROUTES: Routes = [
       import('./standalone/components/main/management/users/users-management.component').then(
         c => c.UsersManagementComponent
       ),
-    canActivate: [authGuard],
+    canActivate: [roleGuard('admin')],
   },
   {
     path: 'races-management',
@@ -38,7 +38,7 @@ export const ROUTES: Routes = [
       import('./standalone/components/main/management/races/races-management.component').then(
         c => c.RacesManagementComponent
       ),
-    canActivate: [authGuard],
+    canActivate: [roleGuard('admin')],
   },
   {
     path: 'teams-management',
@@ -46,7 +46,7 @@ export const ROUTES: Routes = [
       import('./standalone/components/main/management/teams/teams-management.component').then(
         c => c.TeamsManagementComponent
       ),
-    canActivate: [authGuard],
+    canActivate: [roleGuard('admin')],
   },
   {
     path: 'news-management',
@@ -54,7 +54,7 @@ export const ROUTES: Routes = [
       import('./standalone/components/main/management/articles/articles-management.component').then(
         c => c.ArticlesManagementComponent
       ),
-    canActivate: [authGuard],
+    canActivate: [roleGuard('admin')],
   },
   {
     path: 'planning-management',
@@ -62,7 +62,7 @@ export const ROUTES: Routes = [
       import('./standalone/components/main/management/planning/planning-management.component').then(
         c => c.PlanningManagementComponent
       ),
-    canActivate: [authGuard],
+    canActivate: [roleGuard('admin', 'member')],
   },
   {
     path: 'results',
@@ -111,7 +111,7 @@ export const ROUTES: Routes = [
         c => c.JourneyComponent
       ),
   },
- {
+  {
     path: 'rules',
     loadComponent: () =>
       import('./standalone/components/main/race-info/organizational/rules/rules.component').then(c => c.RulesComponent),

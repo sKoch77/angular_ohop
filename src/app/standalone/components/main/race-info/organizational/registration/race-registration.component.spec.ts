@@ -221,13 +221,13 @@ describe('RaceRegistrationComponent', () => {
       expect(registrationForm()).toBeUndefined();
     });
 
-    it('UC-004 A7 BR-004: should use the query id while preserving the passed input', () => {
-      queryParams$.next({ id: 'user-2' });
+    it('should ignore a user id in the query parameters', () => {
+      queryParams$.next({ id: 'user-2', openForm: 'true' });
 
       render('user-1');
 
-      expect(racesFacade.raceRegistration$).toHaveBeenCalledOnceWith('user-2');
-      expect(fixture.componentInstance.userId()).toBe('user-1');
+      expect(racesFacade.raceRegistration$).toHaveBeenCalledOnceWith('user-1');
+      expect(registrationForm()?.userId()).toBe('user-1');
     });
 
     it('should open the registration form without user id for anonymous users', () => {

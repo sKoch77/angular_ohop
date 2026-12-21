@@ -22,10 +22,12 @@
     "@angular/compiler": "^22.3.3",
     "@angular/core": "^22.3.3",
     "@angular/forms": "^22.3.3",
-    "@angular/google-maps": "^22.3.3",
     "@angular/platform-browser": "^22.3.3",
     "@angular/platform-browser-dynamic": "^22.3.3",
     "@angular/router": "^22.3.3",
+    "@fontsource/righteous": "^5.3.1",
+    "@fontsource/roboto": "^5.3.1",
+    "@fontsource/saira": "^5.3.1",
     "@ng-bootstrap/ng-bootstrap": "^21.0.0",
     "@ngrx/effects": "^22.0.1",
     "@ngrx/entity": "^22.0.1",
@@ -39,7 +41,6 @@
     "@ngx-translate/http-loader": "^18.1.0",
     "@popperjs/core": "^2.11.8",
     "@swimlane/ngx-charts": "25.0.4",
-    "angular-oauth2-oidc": "^22.0.2",
     "bootstrap": "^5.3.9",
     "bootstrap-icons": "^1.13.2",
     "echarts": "^6.1.0",
@@ -50,7 +51,6 @@
     "ngx-echarts": "^22.0.0",
     "ngx-toastr": "^20.0.5",
     "rxjs": "~7.8.0",
-    "save": "^2.9.0",
     "tslib": "^2.3.0",
     "zone.js": "~0.16.4"
   },
@@ -79,6 +79,7 @@
     "typescript-eslint": "^8.75.0"
   },
   "overrides": {
+    "dompurify": "^3.5.1",
     "ngx-toastr": {
       "@angular/common": "$@angular/common",
       "@angular/core": "$@angular/core"

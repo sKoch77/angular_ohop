@@ -51,6 +51,12 @@ export class KeycloakService {
     return this._keycloak;
   }
 
+  /** Base URL of the Keycloak Admin REST API for the realm the user is logged in to */
+  private get adminRealmUrl(): string {
+    const realm = this.keycloak.realm ?? this.keyCloakConfig.realm;
+    return `${this.keycloak.authServerUrl}/admin/realms/${encodeURIComponent(realm)}`;
+  }
+
   get isInitialized(): boolean {
     return this.initialized;
   }
@@ -100,7 +106,6 @@ export class KeycloakService {
 
       if (authenticated) {
         this._profile = (await this.keycloak.loadUserProfile()) as User;
-        this._profile.token = this.keycloak.token;
 
         // Add role information to the user profile
         if (this.keycloak.tokenParsed) {
@@ -130,6 +135,12 @@ export class KeycloakService {
     return !!this.keycloak.token;
   }
 
+  /** Checks whether the access token contains at least one of the given realm roles */
+  hasAnyRealmRole(roles: string[]): boolean {
+    const realmRoles = this.isLoggedIn() ? (this.keycloak.tokenParsed?.realm_access?.roles ?? []) : [];
+    return roles.some(role => realmRoles.includes(role));
+  }
+
   /**
    * Stellt ein gültiges Access Token sicher und erneuert es bei Bedarf über das Refresh Token.
    * @returns false, wenn der Benutzer nicht eingeloggt ist oder die Erneuerung fehlschlägt
@@ -156,7 +167,7 @@ export class KeycloakService {
 
   getAllUsers(): Observable<KeycloakUser[]> {
     return this.httpClient
-      .get<KeycloakUserData[]>(`${this.keycloak.authServerUrl}/admin/realms/db_event/users`, {
+      .get<KeycloakUserData[]>(`${this.adminRealmUrl}/users`, {
         headers: {
           Authorization: `Bearer ${this.keycloak.token}`,
           'Content-Type': 'application/json',
@@ -167,15 +178,12 @@ export class KeycloakService {
           // Fetch realm roles for each user
           const userObservables = users.map(user => {
             return this.httpClient
-              .get<KeycloakRealmRoleData[]>(
-                `${this.keycloak.authServerUrl}/admin/realms/db_event/users/${user.id}/role-mappings/realm`,
-                {
-                  headers: {
-                    Authorization: `Bearer ${this.keycloak.token}`,
-                    'Content-Type': 'application/json',
-                  },
-                }
-              )
+              .get<KeycloakRealmRoleData[]>(`${this.adminRealmUrl}/users/${user.id}/role-mappings/realm`, {
+                headers: {
+                  Authorization: `Bearer ${this.keycloak.token}`,
+                  'Content-Type': 'application/json',
+                },
+              })
               .pipe(map(roles => KeycloakUserMapper.mapKeycloakUserData(user, roles)));
           });
 
@@ -185,7 +193,7 @@ export class KeycloakService {
   }
 
   getUserById(userId: string): Observable<KeycloakUser> {
-    const userUrl = `${this.keycloak.authServerUrl}/admin/realms/db_event/users/${userId}`;
+    const userUrl = `${this.adminRealmUrl}/users/${userId}`;
 
     return this.httpClient
       .get<KeycloakUserData>(userUrl, {
@@ -197,23 +205,19 @@ export class KeycloakService {
       .pipe(
         switchMap(user => {
           return this.httpClient
-            .get<KeycloakRealmRoleData[]>(
-              `${this.keycloak.authServerUrl}/admin/realms/db_event/users/${userId}/role-mappings/realm`,
-              {
-                headers: {
-                  Authorization: `Bearer ${this.keycloak.token}`,
-                  'Content-Type': 'application/json',
-                },
-              }
-            )
+            .get<KeycloakRealmRoleData[]>(`${this.adminRealmUrl}/users/${userId}/role-mappings/realm`, {
+              headers: {
+                Authorization: `Bearer ${this.keycloak.token}`,
+                'Content-Type': 'application/json',
+              },
+            })
             .pipe(map(roles => KeycloakUserMapper.mapKeycloakUserData(user, roles)));
         })
       );
   }
 
   getRealmRoles(): Observable<KeycloakRealmRole[]> {
-    const realm = 'db_event';
-    const rolesUrl = `${this.keycloak.authServerUrl}/admin/realms/${realm}/roles`;
+    const rolesUrl = `${this.adminRealmUrl}/roles`;
 
     return this.httpClient
       .get<KeycloakRealmRoleData[]>(rolesUrl, {
@@ -226,7 +230,7 @@ export class KeycloakService {
   }
 
   unassignRealmRole(userId: string, roles: KeycloakRealmRole[]) {
-    const roleUrl = `${this.keycloak.authServerUrl}/admin/realms/db_event/users/${userId}/role-mappings/realm`;
+    const roleUrl = `${this.adminRealmUrl}/users/${userId}/role-mappings/realm`;
     return this.httpClient.delete<void>(`${roleUrl}`, {
       headers: {
         Authorization: `Bearer ${this.keycloak.token}`,
@@ -237,7 +241,7 @@ export class KeycloakService {
   }
 
   assignRealmRole(userId: string, roles: KeycloakRealmRole[]) {
-    const roleUrl = `${this.keycloak.authServerUrl}/admin/realms/db_event/users/${userId}/role-mappings/realm`;
+    const roleUrl = `${this.adminRealmUrl}/users/${userId}/role-mappings/realm`;
     return this.httpClient.post<void>(`${roleUrl}`, roles, {
       headers: {
         Authorization: `Bearer ${this.keycloak.token}`,
@@ -247,8 +251,7 @@ export class KeycloakService {
   }
 
   deleteUser(id: string): Observable<void> {
-    const realm = 'db_event';
-    const userUrl = `${this.keycloak.authServerUrl}/admin/realms/${realm}/users/${id}`;
+    const userUrl = `${this.adminRealmUrl}/users/${id}`;
 
     return this.httpClient.delete<void>(userUrl, {
       headers: {

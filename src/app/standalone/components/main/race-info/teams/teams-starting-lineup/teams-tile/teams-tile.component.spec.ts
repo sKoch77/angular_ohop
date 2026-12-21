@@ -180,7 +180,7 @@ describe('TeamsTileComponent', () => {
 
       expect(racesFacade.raceRegistration$).toHaveBeenCalledOnceWith('user-1');
       expect(link.classList).not.toContain('disabled');
-      expect(link.getAttribute('href')).toBe('/race-info?openForm=true&id=user-1#registration-section');
+      expect(link.getAttribute('href')).toBe('/race-info?openForm=true#registration-section');
     });
 
     it('should disable the online registration for already registered users', () => {

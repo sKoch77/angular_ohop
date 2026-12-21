@@ -1,5 +1,5 @@
 import { NgClass } from '@angular/common';
-import { Component, DestroyRef, inject, OnInit, ChangeDetectionStrategy, computed, input, signal } from '@angular/core';
+import { Component, DestroyRef, inject, OnInit, ChangeDetectionStrategy, input } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -31,9 +31,6 @@ export class RaceRegistrationComponent implements OnInit {
   private route = inject(ActivatedRoute);
 
   readonly userId = input<string>();
-  // UC-004 BR-004: The id of the query parameters overrides the input without writing it.
-  private readonly queryUserId = signal<string | undefined>(undefined);
-  readonly currentUserId = computed(() => this.queryUserId() ?? this.userId());
   openTeamSlot: boolean = false;
 
   raceRegistration!: RaceRegistration;
@@ -42,17 +39,15 @@ export class RaceRegistrationComponent implements OnInit {
   private destroyRef = inject(DestroyRef);
 
   ngOnInit() {
-    // Check query parameters for openForm
+    // Check query parameters for openForm. The registration always belongs to the logged in user,
+    // so a user id in the URL is ignored.
     this.route.queryParams.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(params => {
       if (params['openForm'] === 'true') {
         this.openTeamSlot = true;
       }
-      if (params['id']) {
-        this.queryUserId.set(params['id']);
-      }
     });
 
-    const userId = this.currentUserId();
+    const userId = this.userId();
     if (userId) {
       this.racesFacade
         .raceRegistration$(userId)

@@ -1,10 +1,16 @@
 import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
-import { ApplicationConfig, importProvidersFrom, Optional, provideZoneChangeDetection, SkipSelf } from '@angular/core';
+import {
+  ApplicationConfig,
+  importProvidersFrom,
+  isDevMode,
+  Optional,
+  provideZoneChangeDetection,
+  SkipSelf,
+} from '@angular/core';
 import { provideAnimations } from '@angular/platform-browser/animations';
 import { provideRouter, withInMemoryScrolling } from '@angular/router';
 import { provideRouterStore } from '@ngrx/router-store';
 import { provideStore } from '@ngrx/store';
-import { OAuthModule } from 'angular-oauth2-oidc';
 import { provideToastr } from 'ngx-toastr';
 import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
 import { provideTranslateService } from '@ngx-translate/core';
@@ -68,7 +74,6 @@ export const appConfig: ApplicationConfig = {
         { name: 'validation', component: ValidationWrapperComponent },
       ],
     }),
-    importProvidersFrom(OAuthModule.forRoot()),
     provideStore({
       core: coreReducer,
       keycloak: keycloakReducer,
@@ -85,7 +90,8 @@ export const appConfig: ApplicationConfig = {
       theme: themeReducer,
     }),
     provideRouterStore(),
-    provideStoreDevtools(),
+    // The Redux DevTools expose the whole state (users, registrations) and allow dispatching actions.
+    ...(isDevMode() ? [provideStoreDevtools()] : []),
     provideEffects([
       AccommodationsEffects,
       ArticlesEffects,

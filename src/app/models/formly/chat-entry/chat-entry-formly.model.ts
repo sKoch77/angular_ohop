@@ -33,6 +33,8 @@ export class ChatEntryModel {
         props: {
           label: this.getTranslation('chats.general.creator.label'),
           required: true,
+          // The author is the logged in user and cannot be changed.
+          readonly: true,
         },
       },
       {
@@ -69,6 +71,7 @@ export class ChatEntryModel {
           props: {
             label: this.getTranslation('chats.general.creator.label'),
             required: true,
+            readonly: true,
           },
         },
         {

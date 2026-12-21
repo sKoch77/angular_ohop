@@ -49,6 +49,7 @@ node_modules
 /schematics/src/**/files/**
 /schematics/dist
 nginx.conf
+/docker/*.conf
 /nginx/**/*.conf
 /nginx/**/*.tmpl
 /nginx/docker-entrypoint.d/.shellspec
