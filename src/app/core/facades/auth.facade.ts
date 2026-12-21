@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { select, Store } from '@ngrx/store';
 import { CoreState } from '../../store/core/core/core.reducer';
 import { getUser, ssoLoginSuccessful, logout } from '../../store/core/core';
@@ -18,10 +18,8 @@ import { KeycloakService } from '../../services/keycloak/keycloak.service';
 
 @Injectable({ providedIn: 'root' })
 export class AuthFacade {
-  constructor(
-    private store: Store<{ core: CoreState; keycloak: KeycloakState }>,
-    private keycloakService: KeycloakService
-  ) {}
+  private store = inject<Store<{ core: CoreState; keycloak: KeycloakState }>>(Store);
+  private keycloakService = inject(KeycloakService);
 
   async initKeycloak() {
     await this.keycloakService.init();

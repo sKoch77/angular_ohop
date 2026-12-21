@@ -1,8 +1,7 @@
-import { CommonModule } from '@angular/common';
-import { Component, DestroyRef, inject, OnInit, TemplateRef } from '@angular/core';
+import { Component, DestroyRef, inject, OnInit, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import { first, map } from 'rxjs';
@@ -20,12 +19,11 @@ import { RaceUpdateComponent } from './races-manage/race-update/race-update.comp
 
 @Component({
   selector: 'app-races-management',
-  standalone: true,
   templateUrl: './races-management.component.html',
   styleUrls: ['./races-management.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
-    CommonModule,
-    TranslateModule,
+    TranslatePipe,
     AddTeamComponent,
     RaceCreateComponent,
     RaceUpdateComponent,
@@ -37,6 +35,9 @@ import { RaceUpdateComponent } from './races-manage/race-update/race-update.comp
   ],
 })
 export class RacesManagementComponent implements OnInit {
+  private racesFacade = inject(RacesFacade);
+  private resultFacade = inject(ResultFacade);
+
   currentRace!: Race;
   private modalService = inject(NgbModal);
   private translateService = inject(TranslateService);
@@ -46,10 +47,7 @@ export class RacesManagementComponent implements OnInit {
   publishRaceVisible = false;
   private destroyRef = inject(DestroyRef);
 
-  constructor(
-    private racesFacade: RacesFacade,
-    private resultFacade: ResultFacade
-  ) {
+  constructor() {
     this.racesFacade.loadRaces();
   }
 

@@ -25,7 +25,8 @@
 <ng-template #confirmation let-modal>
   <app-confirm-dialog
     [innerHtmlTextLocalization]="
-      'races.management.component.add-team.confirmation.title' | translate: { teamName: selectedTeam?.name }
+      'races.management.component.add-team.confirmation.title'
+        | translate: { teamName: $safeNavigationMigration(selectedTeam?.name) }
     "
     [errorModal]="selectedTeamId ? false : true"
     [confirmationButtonTextKey]="'general.add'"

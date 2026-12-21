@@ -1,6 +1,5 @@
-import { CommonModule } from '@angular/common';
-import { Component, DestroyRef, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { Component, DestroyRef, OnInit, ChangeDetectionStrategy, output, input, inject } from '@angular/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { ProjectsFacade } from '../../../../../../../core/facades/projects.facade';
 import { Project } from '../../../../../../../models/projects/projects.model';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -9,13 +8,17 @@ import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
 
 @Component({
   selector: 'app-project-notes',
-  standalone: true,
   templateUrl: './project-notes.component.html',
-  imports: [CommonModule, TranslateModule, ReactiveFormsModule, FormlyModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [TranslatePipe, ReactiveFormsModule, FormlyModule],
 })
 export class ProjectNotesComponent implements OnInit {
-  @Input() projectId!: string;
-  @Output() closeModal = new EventEmitter<void>();
+  private destroyRef = inject(DestroyRef);
+  private projectFacade = inject(ProjectsFacade);
+  private translateService = inject(TranslateService);
+
+  readonly projectId = input.required<string>();
+  readonly closeModal = output<void>();
   project?: Project;
   fields = [
     {
@@ -35,18 +38,12 @@ export class ProjectNotesComponent implements OnInit {
   projectFormlyModel!: { title: string; notes: string };
   projectFormFields!: Array<FormlyFieldConfig>;
 
-  constructor(
-    private destroyRef: DestroyRef,
-    private projectFacade: ProjectsFacade,
-    private translateService: TranslateService
-  ) {}
-
   ngOnInit(): void {
     this.projectFormlyModel = { title: '', notes: '' };
     this.projectForm = new FormGroup({});
     this.projectFormFields = this.fields;
     this.projectFacade
-      .getProjectById(this.projectId)
+      .getProjectById(this.projectId())
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe(project => {
         if (project) {

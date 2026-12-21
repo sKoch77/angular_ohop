@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { BarVerticalComponent } from '@swimlane/ngx-charts';
 import { BehaviorSubject } from 'rxjs';
 import { RaceData, TeamStatistics } from '../../../../../../models/statistics/teams/team-statistics.model';
@@ -30,8 +30,8 @@ describe('MostWinsComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [MostWinsComponent, TranslateModule.forRoot()],
-      providers: [provideNoopAnimations()],
+      imports: [MostWinsComponent],
+      providers: [provideTranslateService(), provideNoopAnimations()],
     }).compileComponents();
 
     statistics$ = new BehaviorSubject<TeamStatistics[]>([

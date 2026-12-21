@@ -1,8 +1,8 @@
-import { Component, input, output } from '@angular/core';
+import { Component, input, output, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { Observable, of } from 'rxjs';
 import { ChatsFacade } from '../../../../../core/facades/chats.facade';
 import { RacesFacade } from '../../../../../core/facades/races.facade';
@@ -16,21 +16,41 @@ import { MonitoringComponent } from './monitoring.component';
 import { RegistrationCreateComponent } from './registrations/registration-create/registration-create.component';
 import { RegistrationsMonitoringComponent } from './registrations/registrations-monitoring.component';
 
-@Component({ selector: 'app-metrics-monitoring', standalone: true, template: '' })
+@Component({
+  selector: 'app-metrics-monitoring',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: '',
+})
 class MetricsMonitoringStubComponent {}
 
-@Component({ selector: 'app-registration-create', standalone: true, template: '' })
+@Component({
+  selector: 'app-registration-create',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: '',
+})
 class RegistrationCreateStubComponent {
   terminated = output<boolean>();
 }
 
-@Component({ selector: 'app-registrations-monitoring', standalone: true, template: '' })
+@Component({
+  selector: 'app-registrations-monitoring',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: '',
+})
 class RegistrationsMonitoringStubComponent {
   raceRegistrations$ = input<Observable<RaceRegistration[] | undefined>>();
   currentRace$ = input<Observable<Race | undefined>>();
 }
 
-@Component({ selector: 'app-chats-monitoring', standalone: true, template: '' })
+@Component({
+  selector: 'app-chats-monitoring',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: '',
+})
 class ChatsMonitoringStubComponent {
   paddleMarketChats$ = input<Observable<ChatEntry[]>>();
   guestBookChats$ = input<Observable<ChatEntry[]>>();
@@ -56,8 +76,9 @@ describe('MonitoringComponent', () => {
     chatsFacade = jasmine.createSpyObj<ChatsFacade>('ChatsFacade', ['loadChats'], { paddleMarketChats$, chatChats$ });
 
     await TestBed.configureTestingModule({
-      imports: [MonitoringComponent, TranslateModule.forRoot()],
+      imports: [MonitoringComponent],
       providers: [
+        provideTranslateService(),
         provideRouter([]),
         { provide: RacesFacade, useValue: racesFacade },
         { provide: TeamsFacade, useValue: teamsFacade },

@@ -1,20 +1,20 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { FieldType, FieldTypeConfig, FormlyFieldConfig, FormlyModule, provideFormlyCore } from '@ngx-formly/core';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { provideTranslateService, TranslateService } from '@ngx-translate/core';
 import { HorizontalCheckboxWrapperComponent } from './horizontal-checkbox-wrapper.component';
 
 @Component({
-  standalone: true,
   imports: [ReactiveFormsModule, FormlyModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<input type="checkbox" class="test-checkbox" [formControl]="formControl" [formlyAttributes]="field" />`,
 })
 class TestCheckboxTypeComponent extends FieldType<FieldTypeConfig> {}
 
 @Component({
-  standalone: true,
   imports: [ReactiveFormsModule, FormlyModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<form [formGroup]="form"><formly-form [form]="form" [fields]="fields" [model]="model" /></form>`,
 })
 class HostComponent {
@@ -28,8 +28,9 @@ describe('HorizontalCheckboxWrapperComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [HostComponent, TranslateModule.forRoot()],
+      imports: [HostComponent],
       providers: [
+        provideTranslateService(),
         provideFormlyCore({
           types: [
             { name: 'test-checkbox', component: TestCheckboxTypeComponent },

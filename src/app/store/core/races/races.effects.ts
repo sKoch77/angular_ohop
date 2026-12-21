@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { RacesService } from '../../../services/races/races.services';
 import {
@@ -21,10 +21,8 @@ import { successMessage } from '../messages';
 
 @Injectable()
 export class RacesEffects {
-  constructor(
-    private actions$: Actions,
-    private racesService: RacesService
-  ) {}
+  private actions$ = inject(Actions);
+  private racesService = inject(RacesService);
 
   getRaceList$ = createEffect(() =>
     this.actions$.pipe(

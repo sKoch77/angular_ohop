@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NgbConfig } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { FieldTooltipComponent } from './field-tooltip.component';
 
 describe('FieldTooltipComponent', () => {
@@ -8,7 +8,8 @@ describe('FieldTooltipComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [FieldTooltipComponent, TranslateModule.forRoot()],
+      providers: [provideTranslateService()],
+      imports: [FieldTooltipComponent],
     }).compileComponents();
 
     TestBed.inject(NgbConfig).animation = false;
@@ -17,7 +18,7 @@ describe('FieldTooltipComponent', () => {
 
   afterEach(() => fixture.destroy());
 
-  function render(tooltipInfo: FieldTooltipComponent['tooltipInfo'] | undefined): HTMLElement {
+  function render(tooltipInfo: ReturnType<FieldTooltipComponent['tooltipInfo']> | undefined): HTMLElement {
     fixture.componentRef.setInput('tooltipInfo', tooltipInfo);
     fixture.detectChanges();
     return fixture.nativeElement;

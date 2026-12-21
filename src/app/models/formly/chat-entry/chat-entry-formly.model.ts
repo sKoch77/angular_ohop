@@ -1,3 +1,4 @@
+import { inject } from '@angular/core';
 import { FormlyFieldConfig } from '@ngx-formly/core';
 import { TranslateService } from '@ngx-translate/core';
 import { ChatEntry } from '../../chats/chat-entry.model';
@@ -9,7 +10,8 @@ export class ChatEntryModel {
   reference!: string;
   deep!: number;
 
-  constructor(private translateService: TranslateService) {}
+  // A private field keeps ngx-formly from deep-cloning the service together with the model.
+  readonly #translateService = inject(TranslateService);
 
   fullFillModel(
     chatEntry: ChatEntry,
@@ -118,7 +120,7 @@ export class ChatEntryModel {
   }
 
   getTranslation(key: string): string {
-    return this.translateService.instant(key);
+    return this.#translateService.instant(key);
   }
 
   toChatEntry(): ChatEntry {

@@ -1,25 +1,25 @@
-import { CommonModule } from '@angular/common';
-import { Component, Input } from '@angular/core';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { DecimalPipe } from '@angular/common';
+import { Component, ChangeDetectionStrategy, input, inject } from '@angular/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { Accommodations } from '../../../../../models/accommodations/accommodations.model';
 import { ImageComponent } from '../../../general/image/image.component';
 
 @Component({
   selector: 'app-accommodations-details',
-  standalone: true,
   templateUrl: './accommodations-details.component.html',
   styleUrls: ['./accommodations-details.component.scss'],
-  imports: [CommonModule, TranslateModule, ImageComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [DecimalPipe, TranslatePipe, ImageComponent],
 })
 export class AccommodationsDetailsComponent {
-  readonly imagePathPrefix = 'accommodations/';
-  @Input() accommodation!: Accommodations;
+  private translateService = inject(TranslateService);
 
-  constructor(private translateService: TranslateService) {}
+  readonly imagePathPrefix = 'accommodations/';
+  readonly accommodation = input.required<Accommodations>();
 
   getDescription(): string {
     return this.translateService.getCurrentLang() === 'en_US'
-      ? this.accommodation.description_en
-      : this.accommodation.description_de;
+      ? this.accommodation().description_en
+      : this.accommodation().description_de;
   }
 }

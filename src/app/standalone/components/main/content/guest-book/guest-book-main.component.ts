@@ -1,5 +1,5 @@
-import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { AsyncPipe } from '@angular/common';
+import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { AuthFacade } from '../../../../../core/facades/auth.facade';
 import { ChatsFacade } from '../../../../../core/facades/chats.facade';
@@ -12,18 +12,16 @@ import { ChatListComponent } from '../chat-list/chat-list.component';
 
 @Component({
   selector: 'app-guest-book-main',
-  standalone: true,
   templateUrl: './guest-book-main.component.html',
-  imports: [CommonModule, ChatEntryCreateComponent, ChatListComponent, PageHeaderComponent, PageSectionComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [AsyncPipe, ChatEntryCreateComponent, ChatListComponent, PageHeaderComponent, PageSectionComponent],
 })
 export class GuestBookMainComponent implements OnInit {
+  private authFacade = inject(AuthFacade);
+  private chatsFacade = inject(ChatsFacade);
+
   chats$!: Observable<ChatEntry[]>;
   user$!: Observable<User | undefined>;
-
-  constructor(
-    private authFacade: AuthFacade,
-    private chatsFacade: ChatsFacade
-  ) {}
 
   ngOnInit(): void {
     this.chatsFacade.loadChats();

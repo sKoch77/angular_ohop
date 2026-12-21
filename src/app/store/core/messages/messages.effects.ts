@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { TranslateService } from '@ngx-translate/core';
 import { failureMessage, successMessage } from './messages.actions';
@@ -7,11 +7,9 @@ import { ToastrService } from 'ngx-toastr';
 
 @Injectable()
 export class MessageEffects {
-  constructor(
-    private actions$: Actions,
-    private toastr: ToastrService,
-    private translateService: TranslateService
-  ) {}
+  private actions$ = inject(Actions);
+  private toastr = inject(ToastrService);
+  private translateService = inject(TranslateService);
 
   showMessage$ = createEffect(
     () =>

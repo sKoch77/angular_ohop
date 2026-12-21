@@ -1,22 +1,20 @@
+import { inject } from '@angular/core';
 import { FormlyFieldConfig } from '@ngx-formly/core';
 import { TranslateService } from '@ngx-translate/core';
 import { Team } from '../../teams/teams.model';
 
 export class TeamModel {
-  name: string;
-  club: string;
+  name = '';
+  club = '';
   id?: string;
-  registered: string;
+  registered = 'false';
   contact?: string;
   arrivalDistance?: number | null;
   homepage?: string;
   coefficient?: string;
 
-  constructor(private translateService: TranslateService) {
-    this.name = '';
-    this.club = '';
-    this.registered = 'false';
-  }
+  // A private field keeps ngx-formly from deep-cloning the service together with the model.
+  readonly #translateService = inject(TranslateService);
 
   fullFillModel(team: Team): void {
     this.name = team.name;
@@ -142,7 +140,7 @@ export class TeamModel {
   }
 
   getTranslation(key: string): string {
-    return this.translateService.instant(key);
+    return this.#translateService.instant(key);
   }
 
   toTeam(): Team {

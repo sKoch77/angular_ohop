@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { provideTranslateService, TranslateService } from '@ngx-translate/core';
 import { LineChartComponent } from '@swimlane/ngx-charts';
 import { RaceData, TeamStatistics } from '../../../../../../models/statistics/teams/team-statistics.model';
 import { Team } from '../../../../../../models/teams/teams.model';
@@ -36,8 +36,8 @@ describe('TeamAverageSpeedComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [TeamAverageSpeedComponent, TranslateModule.forRoot()],
-      providers: [provideNoopAnimations()],
+      imports: [TeamAverageSpeedComponent],
+      providers: [provideTranslateService(), provideNoopAnimations()],
     }).compileComponents();
 
     const translateService = TestBed.inject(TranslateService);
@@ -116,7 +116,7 @@ describe('TeamAverageSpeedComponent', () => {
     ]);
   });
 
-  it('should preselect the first team when the teams arrive later', async () => {
+  it('UC-004 A2 BR-003: should react to teams that arrive later', async () => {
     await render([]);
     expect(chart()).toBeUndefined();
 

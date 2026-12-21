@@ -1,14 +1,14 @@
-import { CommonModule } from '@angular/common';
+import { NgClass } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FieldWrapper } from '@ngx-formly/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
+// UC-004 BR-002: Formly field types and wrappers keep the inputs of their base class.
 @Component({
   selector: 'app-horizontal-wrapper',
   templateUrl: './horizontal-wrapper.component.html',
-  standalone: true,
-  imports: [CommonModule, TranslateModule],
-  changeDetection: ChangeDetectionStrategy.Default,
+  imports: [NgClass, TranslatePipe],
+  changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class HorizontalWrapperComponent extends FieldWrapper {
   dprops = {

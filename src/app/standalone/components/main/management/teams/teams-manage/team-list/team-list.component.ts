@@ -1,11 +1,11 @@
-import { CommonModule } from '@angular/common';
-import { Component, Input, OnInit, TemplateRef } from '@angular/core';
+import { AsyncPipe, DecimalPipe, NgClass } from '@angular/common';
+import { Component, OnInit, TemplateRef, ChangeDetectionStrategy, input, inject } from '@angular/core';
 
 import { BehaviorSubject, combineLatest, map, Observable, startWith, switchMap } from 'rxjs';
 
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NgbHighlight, NgbModal, NgbPaginationModule } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { TeamsFacade } from '../../../../../../../core/facades/teams.facade';
 import { Team } from '../../../../../../../models/teams/teams.model';
 import { ConfirmDialogComponent } from '../../../../../general/confirm-dialog/confirm-dialog.component';
@@ -13,22 +13,27 @@ import { TeamUpdateComponent } from '../team-update/team-update.component';
 
 @Component({
   selector: 'app-team-list',
-  standalone: true,
   templateUrl: './team-list.component.html',
   styleUrls: ['./team-list.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
-    CommonModule,
+    AsyncPipe,
+    DecimalPipe,
+    NgClass,
     ReactiveFormsModule,
     FormsModule,
     NgbHighlight,
     NgbPaginationModule,
-    TranslateModule,
+    TranslatePipe,
     TeamUpdateComponent,
     ConfirmDialogComponent,
   ],
 })
 export class TeamListComponent implements OnInit {
-  @Input() teams$!: Observable<Team[]>;
+  private modalService = inject(NgbModal);
+  private teamsFacade = inject(TeamsFacade);
+
+  readonly teams$ = input.required<Observable<Team[]>>();
 
   filteredTeams$!: Observable<Team[]>;
   teamsOnPage$!: Observable<Team[]>;
@@ -51,11 +56,6 @@ export class TeamListComponent implements OnInit {
   selectedTeam?: Team;
   openUpdateSlot = false;
 
-  constructor(
-    private modalService: NgbModal,
-    private teamsFacade: TeamsFacade
-  ) {}
-
   ngOnInit(): void {
     this.filteredTeams$ = combineLatest([
       this.filter.valueChanges.pipe(startWith('')),
@@ -66,7 +66,7 @@ export class TeamListComponent implements OnInit {
         this.page = 1;
         this.pageSubject.next(1);
         const term = text.toLowerCase();
-        return this.teams$.pipe(
+        return this.teams$().pipe(
           map(list => list || []),
           map(list => {
             // First filter

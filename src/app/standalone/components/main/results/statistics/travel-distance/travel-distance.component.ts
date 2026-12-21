@@ -1,22 +1,21 @@
-import { CommonModule } from '@angular/common';
-import { Component, Input, OnInit } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { Component, OnInit, ChangeDetectionStrategy, input } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { NgxChartsModule } from '@swimlane/ngx-charts';
 import { Team } from '../../../../../../models/teams/teams.model';
 
 @Component({
   selector: 'app-statistics-travel-distance',
-  standalone: true,
   templateUrl: './travel-distance.component.html',
-  imports: [CommonModule, NgxChartsModule, TranslateModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [NgxChartsModule, TranslatePipe],
 })
 export class TravelDistanceComponent implements OnInit {
-  @Input() teams!: Team[];
+  readonly teams = input.required<Team[]>();
 
   travelDistanceSeries = new Array<{ name: string; value: number }>();
 
   ngOnInit(): void {
-    this.teams
+    this.teams()
       .map(team => {
         return { ...team, arrivalDistance: team.arrivalDistance ? team.arrivalDistance : 0 };
       })

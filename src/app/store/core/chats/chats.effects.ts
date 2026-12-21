@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { map, switchMap, mergeMap } from 'rxjs/operators';
 import { mapErrorToAction } from '../../../utils/operators';
@@ -18,10 +18,8 @@ import {
 
 @Injectable()
 export class ChatsEffects {
-  constructor(
-    private actions$: Actions,
-    private chatService: ChatService
-  ) {}
+  private actions$ = inject(Actions);
+  private chatService = inject(ChatService);
 
   loadChatList$ = createEffect(() =>
     this.actions$.pipe(

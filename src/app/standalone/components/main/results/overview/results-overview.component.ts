@@ -1,7 +1,7 @@
-import { CommonModule } from '@angular/common';
-import { Component, OnInit, TemplateRef } from '@angular/core';
+import { AsyncPipe } from '@angular/common';
+import { Component, OnInit, TemplateRef, ChangeDetectionStrategy, inject } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { distinctUntilChanged, filter, Observable } from 'rxjs';
 import { AccountFacade } from '../../../../../core/facades/account.facade';
 import { AuthFacade } from '../../../../../core/facades/auth.facade';
@@ -19,11 +19,11 @@ import { ResultsOverviewTableComponent } from './results-overview-table/results-
 
 @Component({
   selector: 'app-race-results',
-  standalone: true,
   templateUrl: './results-overview.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
-    CommonModule,
-    TranslateModule,
+    AsyncPipe,
+    TranslatePipe,
     PicturesComponent,
     RacePublishComponent,
     PageHeaderComponent,
@@ -33,6 +33,12 @@ import { ResultsOverviewTableComponent } from './results-overview-table/results-
   ],
 })
 export class ResultsOverviewComponent implements OnInit {
+  private accountFacade = inject(AccountFacade);
+  private authFacade = inject(AuthFacade);
+  private modalService = inject(NgbModal);
+  private racesFacade = inject(RacesFacade);
+  private resultFacade = inject(ResultFacade);
+
   races$!: Observable<Race[]>;
   results$!: Observable<Result[]>;
   imageNameList$!: Observable<{ srcUrl: string; previewUrl: string }[]>;
@@ -40,13 +46,7 @@ export class ResultsOverviewComponent implements OnInit {
   user$!: Observable<User | undefined>;
   race!: Race;
 
-  constructor(
-    private accountFacade: AccountFacade,
-    private authFacade: AuthFacade,
-    private modalService: NgbModal,
-    private racesFacade: RacesFacade,
-    private resultFacade: ResultFacade
-  ) {
+  constructor() {
     this.racesFacade.loadRaces();
   }
 

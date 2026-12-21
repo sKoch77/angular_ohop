@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { BehaviorSubject, Subject } from 'rxjs';
 import { AuthFacade } from '../../../../../../core/facades/auth.facade';
 import { MetricsFacade } from '../../../../../../core/facades/metrics.facade';
@@ -33,8 +33,9 @@ describe('MetricsMonitoringComponent', () => {
     metricsFacade = jasmine.createSpyObj<MetricsFacade>('MetricsFacade', ['loadMetrics'], { metrics$ });
 
     await TestBed.configureTestingModule({
-      imports: [MetricsMonitoringComponent, TranslateModule.forRoot()],
+      imports: [MetricsMonitoringComponent],
       providers: [
+        provideTranslateService(),
         { provide: AuthFacade, useValue: authFacade },
         { provide: MetricsFacade, useValue: metricsFacade },
       ],

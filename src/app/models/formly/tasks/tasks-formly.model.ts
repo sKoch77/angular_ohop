@@ -1,3 +1,4 @@
+import { inject } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { Task } from '../../tasks/tasks.model';
 
@@ -9,7 +10,8 @@ export class TasksModel {
   members?: string;
   projectId?: string;
 
-  constructor(private translateService: TranslateService) {}
+  // A private field keeps ngx-formly from deep-cloning the service together with the model.
+  readonly #translateService = inject(TranslateService);
 
   fullFillModel(task?: Task): void {
     this.id = task?.id ? task.id : '';
@@ -71,7 +73,7 @@ export class TasksModel {
   }
 
   getTranslation(key: string): string {
-    return this.translateService.instant(key);
+    return this.#translateService.instant(key);
   }
 
   toTask(): Task {

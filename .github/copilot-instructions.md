@@ -72,7 +72,7 @@ Component → Facade → NgRx Store (Actions → Effects → Service → ApiServ
 
 - Use the signal APIs exclusively: `input()`, `input.required()`, `model()` (two-way binding) and `output()`.
 - **No** `@Input()` / `@Output()` decorators and no `EventEmitter` in new or modified code.
-- Existing components with `@Input`/`@Output` are migrated step by step. When touching such a component, migrate all of its inputs/outputs completely (do not mix) and update all usages in the template (`value()` instead of `value`) and in parent components.
+- All components use signal-based inputs/outputs; the ESLint rules `@angular-eslint/prefer-signals` and `@angular-eslint/prefer-output-emitter-ref` reject `@Input()`/`@Output()`. A component never writes its own input – keep a changed value as `computed()` or as its own field.
 - Derived values with `computed()` instead of setter inputs or `ngOnChanges`; side effects on input changes with `effect()`. Do not introduce new `ngOnChanges`.
 - Input transformations via the `transform` option (e.g. `input(false, { transform: booleanAttribute })`), aliases via `alias`.
 - Create outputs from observables with `outputFromObservable()` (`@angular/core/rxjs-interop`) when needed.
@@ -100,7 +100,8 @@ Component → Facade → NgRx Store (Actions → Effects → Service → ApiServ
 ## Code Style
 
 - Strict TypeScript typing, avoid `any` (exception: existing generic NgRx helpers).
-- Formatting according to `.prettierrc.json` (e.g. `printWidth` 120, single quotes, `arrowParens: avoid`, `trailingComma: es5`); linting according to `.eslintrc.json` including template accessibility rules.
+- Formatting according to `.prettierrc.json` (e.g. `printWidth` 120, single quotes, `arrowParens: avoid`, `trailingComma: es5`); linting according to `eslint.config.js` including template accessibility rules.
+- No deprecated APIs: `@typescript-eslint/no-deprecated` rejects them (type-aware). The only exceptions are `provideAnimations`/`provideNoopAnimations`, which ngx-charts and ng-gallery still need; use native `animate.enter`/`animate.leave` or the Web Animations API instead of `@angular/animations`.
 - Name observables with a `$` suffix.
 - Add comments only where they add real value; match the comment language of the surrounding file.
 

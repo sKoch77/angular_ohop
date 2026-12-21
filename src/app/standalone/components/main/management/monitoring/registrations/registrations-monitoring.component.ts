@@ -1,8 +1,8 @@
-import { CommonModule } from '@angular/common';
-import { Component, Input, OnInit, TemplateRef } from '@angular/core';
+import { AsyncPipe, NgClass } from '@angular/common';
+import { Component, OnInit, TemplateRef, ChangeDetectionStrategy, input, inject } from '@angular/core';
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NgbHighlight, NgbModal, NgbPaginationModule } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { jsPDF } from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import { BehaviorSubject, combineLatest, map, Observable, startWith, switchMap } from 'rxjs';
@@ -16,16 +16,17 @@ import { RegistrationTeamSwitchComponent } from './registration-team-switch/regi
 
 @Component({
   selector: 'app-registrations-monitoring',
-  standalone: true,
   templateUrl: './registrations-monitoring.component.html',
   styleUrls: ['./registrations-monitoring.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
-    CommonModule,
+    AsyncPipe,
+    NgClass,
     ReactiveFormsModule,
     FormsModule,
     NgbHighlight,
     NgbPaginationModule,
-    TranslateModule,
+    TranslatePipe,
     RegistrationMemberListUpdateComponent,
     RegistrationStatusUpdateComponent,
     RegistrationTeamSwitchComponent,
@@ -34,8 +35,11 @@ import { RegistrationTeamSwitchComponent } from './registration-team-switch/regi
   ],
 })
 export class RegistrationsMonitoringComponent implements OnInit {
-  @Input() raceRegistrations$!: Observable<RaceRegistration[] | undefined>;
-  @Input() currentRace$!: Observable<Race | undefined>;
+  private translateService = inject(TranslateService);
+  private modalService = inject(NgbModal);
+
+  readonly raceRegistrations$ = input.required<Observable<RaceRegistration[] | undefined>>();
+  readonly currentRace$ = input.required<Observable<Race | undefined>>();
 
   currentRaceRegistration!: RaceRegistration;
 
@@ -62,11 +66,6 @@ export class RegistrationsMonitoringComponent implements OnInit {
   openMemberListUpdateSlot = false;
   openTeamSwitchSlot = false;
 
-  constructor(
-    private translateService: TranslateService,
-    private modalService: NgbModal
-  ) {}
-
   ngOnInit() {
     this.filteredRaceRegistrations$ = combineLatest([
       this.filter.valueChanges.pipe(startWith('')),
@@ -77,7 +76,7 @@ export class RegistrationsMonitoringComponent implements OnInit {
         this.page = 1;
         this.pageSubject.next(1);
         const term = text.toLowerCase();
-        return this.raceRegistrations$.pipe(
+        return this.raceRegistrations$().pipe(
           map(list => list || []),
           map(list => {
             // First filter

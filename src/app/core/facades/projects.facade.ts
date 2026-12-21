@@ -1,5 +1,5 @@
 import { select, Store } from '@ngrx/store';
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { ProjectState } from '../../store/core/projects/projects.reducer';
 import {
   createProject,
@@ -14,7 +14,7 @@ import { deleteAllProjectTasks } from '../../store/core/tasks';
 
 @Injectable({ providedIn: 'root' })
 export class ProjectsFacade {
-  constructor(private store: Store<{ projects: ProjectState }>) {}
+  private store = inject<Store<{ projects: ProjectState }>>(Store);
 
   projects$ = this.store.pipe(select(getAllProjects));
 

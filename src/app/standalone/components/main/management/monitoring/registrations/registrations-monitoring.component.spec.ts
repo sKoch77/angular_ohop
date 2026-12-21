@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { jsPDF } from 'jspdf';
 
 import { RaceRegistration } from '../../../../../../models/race-registrations/race-registrations.model';
@@ -36,8 +36,9 @@ describe('RegistrationsMonitoringComponent', () => {
       };
 
       await TestBed.configureTestingModule({
-        imports: [RegistrationsMonitoringComponent, TranslateModule.forRoot()],
+        imports: [RegistrationsMonitoringComponent],
         providers: [
+          provideTranslateService(),
           { provide: NgbModal, useValue: jasmine.createSpyObj<NgbModal>('NgbModal', ['open', 'dismissAll']) },
         ],
       }).compileComponents();

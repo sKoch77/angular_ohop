@@ -1,7 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { provideNoopAnimations } from '@angular/platform-browser/animations';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { NumberCardComponent } from '@swimlane/ngx-charts';
 import { RaceStatistics } from '../../../../../../models/statistics/races/race-statistics.model';
 import { RaceData, TeamStatistics } from '../../../../../../models/statistics/teams/team-statistics.model';
@@ -44,8 +43,8 @@ describe('GeneralNumbersComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [GeneralNumbersComponent, TranslateModule.forRoot()],
-      providers: [provideNoopAnimations()],
+      imports: [GeneralNumbersComponent],
+      providers: [provideTranslateService()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(GeneralNumbersComponent);

@@ -1,16 +1,15 @@
-import { CommonModule } from '@angular/common';
-import { Component, Input } from '@angular/core';
+import { Component, ChangeDetectionStrategy, input } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-race-confirmation-dialog',
-  standalone: true,
   templateUrl: './race-confirmation-dialog.component.html',
   styleUrls: ['./race-confirmation-dialog.component.scss'],
-  imports: [CommonModule, TranslateModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [TranslatePipe],
 })
 export class RaceConfirmationDialogComponent {
-  @Input({ required: true }) formGroup!: FormGroup;
-  @Input() mode: 'create' | 'update' | 'publish' = 'create';
+  readonly formGroup = input.required<FormGroup>();
+  readonly mode = input<'create' | 'update' | 'publish'>('create');
 }

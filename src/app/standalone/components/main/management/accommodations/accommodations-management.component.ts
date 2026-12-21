@@ -1,6 +1,5 @@
-import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import { AccommodationsFacade } from '../../../../../core/facades/accommodations.facade';
 import { Accommodations } from '../../../../../models/accommodations/accommodations.model';
@@ -11,12 +10,11 @@ import { AccommodationsListComponent } from './accommodations-manage/accommodati
 
 @Component({
   selector: 'app-accommodations-management',
-  standalone: true,
   templateUrl: './accommodations-management.component.html',
   styleUrls: ['./accommodations-management.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
-    CommonModule,
-    TranslateModule,
+    TranslatePipe,
     AccommodationsCreateComponent,
     AccommodationsListComponent,
     PageHeaderComponent,
@@ -24,10 +22,12 @@ import { AccommodationsListComponent } from './accommodations-manage/accommodati
   ],
 })
 export class AccommodationsManagementComponent implements OnInit {
+  private accommodationsFacade = inject(AccommodationsFacade);
+
   accommodations$!: Observable<Accommodations[]>;
   createAccommodationsVisible: boolean = false;
 
-  constructor(private accommodationsFacade: AccommodationsFacade) {
+  constructor() {
     this.accommodationsFacade.loadAccommodations();
   }
 

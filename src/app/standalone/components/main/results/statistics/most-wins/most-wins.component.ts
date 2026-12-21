@@ -1,6 +1,5 @@
-import { CommonModule } from '@angular/common';
-import { Component, DestroyRef, inject, Input, OnInit } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { Component, DestroyRef, inject, OnInit, ChangeDetectionStrategy, input } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { NgxChartsModule } from '@swimlane/ngx-charts';
 import { Observable } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -9,28 +8,30 @@ import { Team } from '../../../../../../models/teams/teams.model';
 
 @Component({
   selector: 'app-statistics-most-wins',
-  standalone: true,
   templateUrl: './most-wins.component.html',
-  imports: [CommonModule, NgxChartsModule, TranslateModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [NgxChartsModule, TranslatePipe],
 })
 export class MostWinsComponent implements OnInit {
-  @Input() statistics$!: Observable<TeamStatistics[]>;
-  @Input() teams!: Team[];
+  readonly statistics$ = input.required<Observable<TeamStatistics[]>>();
+  readonly teams = input.required<Team[]>();
 
   wins = new Array<{ name: string; value: number }>();
   private destroyRef = inject(DestroyRef);
 
   ngOnInit(): void {
-    this.statistics$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(statistics => {
-      if (statistics) {
-        this.wins = statistics
-          .filter(statistics => this.hasWins(statistics.places))
-          .map(statistic => ({
-            name: this.teams.find(t => t.id === statistic.teamId)?.name ?? statistic.teamId,
-            value: this.numberOfWins(statistic.places),
-          }));
-      }
-    });
+    this.statistics$()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(statistics => {
+        if (statistics) {
+          this.wins = statistics
+            .filter(statistics => this.hasWins(statistics.places))
+            .map(statistic => ({
+              name: this.teams().find(t => t.id === statistic.teamId)?.name ?? statistic.teamId,
+              value: this.numberOfWins(statistic.places),
+            }));
+        }
+      });
   }
 
   hasWins(places: Array<RaceData>): boolean {

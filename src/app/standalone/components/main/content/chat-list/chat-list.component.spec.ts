@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { BehaviorSubject, of } from 'rxjs';
 import { AuthFacade } from '../../../../../core/facades/auth.facade';
 import { ChatsFacade } from '../../../../../core/facades/chats.facade';
@@ -26,8 +26,9 @@ describe('ChatListComponent', () => {
     chats$ = new BehaviorSubject<ChatEntry[]>([]);
 
     await TestBed.configureTestingModule({
-      imports: [ChatListComponent, TranslateModule.forRoot()],
+      imports: [ChatListComponent],
       providers: [
+        provideTranslateService(),
         { provide: AuthFacade, useValue: { user$: of(member) } },
         { provide: ChatsFacade, useValue: jasmine.createSpyObj<ChatsFacade>('ChatsFacade', ['deleteChatEntry']) },
       ],

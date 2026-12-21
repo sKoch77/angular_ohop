@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { BehaviorSubject } from 'rxjs';
 import { ConfigurationsFacade } from '../../../../core/facades/configurations.facade';
 import { ImageComponent } from './image.component';
@@ -12,8 +12,8 @@ describe('ImageComponent', () => {
     baseURL$ = new BehaviorSubject<string | undefined>('http://api');
 
     await TestBed.configureTestingModule({
-      imports: [ImageComponent, TranslateModule.forRoot()],
-      providers: [{ provide: ConfigurationsFacade, useValue: { baseURL$ } }],
+      imports: [ImageComponent],
+      providers: [provideTranslateService(), { provide: ConfigurationsFacade, useValue: { baseURL$ } }],
     }).compileComponents();
 
     fixture = TestBed.createComponent(ImageComponent);

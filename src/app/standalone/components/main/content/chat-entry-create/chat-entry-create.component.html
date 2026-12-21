@@ -1,4 +1,4 @@
-<div class="create-entry-slot" [ngClass]="parent ? 'answer-border' : ''">
+<div class="create-entry-slot" [ngClass]="parent() ? 'answer-border' : ''">
   <form [formGroup]="createEntryForm">
     <formly-form
       [form]="createEntryForm"
@@ -10,17 +10,19 @@
       <button
         type="button"
         class="btn btn-primary"
-        [ngClass]="canBeCancelled ? 'me-2' : ''"
+        [ngClass]="canBeCancelled() ? 'me-2' : ''"
         (click)="submit()"
         [disabled]="createEntryForm.invalid"
       >
         <i class="bi bi-send-fill"></i>
         {{ 'chats.general.entry.button.create.label' | translate }}
       </button>
-      <button *ngIf="canBeCancelled" type="button" class="btn btn-outline-primary" (click)="close()">
-        <i class="bi bi-x-square"></i>
-        {{ 'general.cancel' | translate }}
-      </button>
+      @if (canBeCancelled()) {
+        <button type="button" class="btn btn-outline-primary" (click)="close()">
+          <i class="bi bi-x-square"></i>
+          {{ 'general.cancel' | translate }}
+        </button>
+      }
     </div>
   </form>
 </div>

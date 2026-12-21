@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { concatLatestFrom } from '@ngrx/operators';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { RacesService } from '../../../services/races/races.services';
@@ -32,11 +32,9 @@ import { TeamState } from '../team/team.reducer';
 
 @Injectable()
 export class ResultsEffects {
-  constructor(
-    private actions$: Actions,
-    private racesService: RacesService,
-    private store: Store<{ races: RaceState; results: ResultState; teams: TeamState }>
-  ) {}
+  private actions$ = inject(Actions);
+  private racesService = inject(RacesService);
+  private store = inject<Store<{ races: RaceState; results: ResultState; teams: TeamState }>>(Store);
 
   getResultsOfRace$ = createEffect(() =>
     this.actions$.pipe(

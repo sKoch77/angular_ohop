@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject, OnInit } from '@angular/core';
+import { Component, DestroyRef, inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { HeaderComponent } from './standalone/components/header/main/header.component';
 import { RouterOutlet } from '@angular/router';
 import { select, Store } from '@ngrx/store';
@@ -16,25 +16,25 @@ const importModules = [RouterOutlet];
 
 @Component({
   selector: 'app-root',
-  standalone: true,
   templateUrl: './app.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [...importComponents, ...importModules],
 })
 export class AppComponent implements OnInit {
+  private store = inject<Store<{ core: CoreState }>>(Store);
+  private translateService = inject(TranslateService);
+  private authFacade = inject(AuthFacade);
+
   private destroyRef = inject(DestroyRef);
   private themeFacade = inject(ThemeFacade);
 
-  constructor(
-    private store: Store<{ core: CoreState }>,
-    private translateService: TranslateService,
-    private authFacade: AuthFacade
-  ) {
+  constructor() {
     this.themeFacade.loadTheme();
     this.store.dispatch(loadConfigurations());
     this.store.pipe(select(getConfigurationState), takeUntilDestroyed(this.destroyRef)).subscribe(config => {
       this.translateService.use(config.selectedLanguage.id);
       this.translateService.addLangs(config.languages.map(entry => entry.id));
-      this.translateService.setDefaultLang(config.selectedLanguage.id);
+      this.translateService.setFallbackLang(config.selectedLanguage.id);
     });
   }
 

@@ -1,6 +1,5 @@
-import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, inject, Input, OnInit, Output, TemplateRef } from '@angular/core';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { Component, inject, OnInit, TemplateRef, ChangeDetectionStrategy, output, input } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { RaceObject } from '../../../../../../../models/races/races.interface';
 
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
@@ -16,36 +15,35 @@ import { RaceConfirmationDialogComponent } from '../race-confirmation-dialog/rac
   selector: 'app-race-publish',
   templateUrl: './race-publish.component.html',
   styleUrls: ['./race-publish.component.scss'],
-  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
-    CommonModule,
     ReactiveFormsModule,
     FormlyModule,
-    TranslateModule,
+    TranslatePipe,
     ConfirmDialogComponent,
     PageSectionTitleComponent,
     RaceConfirmationDialogComponent,
   ],
 })
 export class RacePublishComponent implements OnInit {
-  @Input() currentRace!: RaceObject;
-  @Output() closeComponent = new EventEmitter<void>();
+  private racesFacade = inject(RacesFacade);
+  private modalService = inject(NgbModal);
+
+  readonly currentRace = input.required<RaceObject>();
+  readonly closeComponent = output<void>();
 
   raceForm: FormGroup;
   raceModel: RacesModel;
   raceFields!: Array<FormlyFieldConfig>;
 
-  constructor(
-    private racesFacade: RacesFacade,
-    private modalService: NgbModal
-  ) {
-    this.raceModel = new RacesModel(inject(TranslateService));
+  constructor() {
+    this.raceModel = new RacesModel();
     this.raceForm = new FormGroup({});
     this.raceFields = this.raceModel.getMainFormFields();
   }
 
   ngOnInit(): void {
-    this.raceModel.fullFillModel(this.currentRace);
+    this.raceModel.fullFillModel(this.currentRace());
     this.raceForm.patchValue(this.raceModel);
   }
 
@@ -67,7 +65,7 @@ export class RacePublishComponent implements OnInit {
   }
 
   publish(confirmed: boolean): void {
-    if (confirmed && this.currentRace) {
+    if (confirmed && this.currentRace()) {
       this.racesFacade.updateRace({ ...this.raceModel.toRace(), status: 'FINISHED' });
       this.close();
     }

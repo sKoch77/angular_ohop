@@ -1,28 +1,37 @@
-import { CommonModule } from '@angular/common';
-import { Component, ElementRef, EventEmitter, HostListener, Input, OnInit, Output } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import {
+  Component,
+  ElementRef,
+  HostListener,
+  OnInit,
+  ChangeDetectionStrategy,
+  computed,
+  output,
+  input,
+  inject,
+} from '@angular/core';
 import { Team } from '../../../../../../../../models/teams/teams.model';
 
 @Component({
   selector: 'app-add-team-select-box',
-  standalone: true,
   styleUrls: ['./add-team-select-box.component.scss'],
   templateUrl: './add-team-select-box.component.html',
-  imports: [CommonModule, TranslateModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class AddTeamSelectBoxComponent implements OnInit {
-  @Input({ required: true }) teams!: Team[];
-  @Output() readonly selectedTeamId = new EventEmitter<string>();
+  private elementRef = inject(ElementRef);
+
+  readonly teams = input.required<Team[]>();
+  readonly selectedTeamId = output<string>();
+
+  // UC-004 BR-004: The sorted teams are derived; the received input stays unchanged.
+  readonly sortedTeams = computed(() => [...this.teams()].sort((a, b) => a.name.localeCompare(b.name)));
 
   selectedTeam!: Team;
   isDropdownOpen = false;
 
-  constructor(private elementRef: ElementRef) {}
-
   ngOnInit(): void {
-    if (this.teams?.length > 0) {
-      this.teams = [...this.teams].sort((a, b) => a.name.localeCompare(b.name));
-      this.selectedTeam = this.teams[0];
+    if (this.sortedTeams().length > 0) {
+      this.selectedTeam = this.sortedTeams()[0];
     }
   }
 

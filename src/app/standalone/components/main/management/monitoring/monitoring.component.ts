@@ -1,6 +1,5 @@
-import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import { ChatsFacade } from '../../../../../core/facades/chats.facade';
 import { RacesFacade } from '../../../../../core/facades/races.facade';
@@ -17,12 +16,11 @@ import { RegistrationsMonitoringComponent } from './registrations/registrations-
 
 @Component({
   selector: 'app-monitoring',
-  standalone: true,
   templateUrl: './monitoring.component.html',
   styleUrls: ['./monitoring.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
-    CommonModule,
-    TranslateModule,
+    TranslatePipe,
     ChatsMonitoringComponent,
     RegistrationCreateComponent,
     RegistrationsMonitoringComponent,
@@ -32,6 +30,10 @@ import { RegistrationsMonitoringComponent } from './registrations/registrations-
   ],
 })
 export class MonitoringComponent implements OnInit {
+  private chatsFacade = inject(ChatsFacade);
+  private racesFacade = inject(RacesFacade);
+  private teamsFacade = inject(TeamsFacade);
+
   raceRegistrations$!: Observable<RaceRegistration[] | undefined>;
   currentRace$!: Observable<Race | undefined>;
   paddleMarketChats$!: Observable<ChatEntry[]>;
@@ -39,11 +41,7 @@ export class MonitoringComponent implements OnInit {
 
   createRegistrationVisible = false;
 
-  constructor(
-    private chatsFacade: ChatsFacade,
-    private racesFacade: RacesFacade,
-    private teamsFacade: TeamsFacade
-  ) {
+  constructor() {
     this.racesFacade.loadRaceRegistrations();
     this.teamsFacade.loadTeams();
     this.racesFacade.loadRaces();

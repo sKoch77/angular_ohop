@@ -1,3 +1,5 @@
+@use '../variables' as *;
+
 .btn.btn-outline-primary {
   color: theme-color('primary', 'text') !important;
   border-color: theme-color('primary', 'control') !important;

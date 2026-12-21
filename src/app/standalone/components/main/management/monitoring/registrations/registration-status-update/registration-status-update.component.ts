@@ -1,7 +1,6 @@
-import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, OnInit, Output, TemplateRef } from '@angular/core';
+import { Component, OnInit, TemplateRef, ChangeDetectionStrategy, output, input, inject } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { RacesFacade } from '../../../../../../../core/facades/races.facade';
 import {
   RaceRegistration,
@@ -13,15 +12,18 @@ import { StatusSelectBoxComponent } from './status-select-box/status-select-box.
 
 @Component({
   selector: 'app-registration-status-update',
-  standalone: true,
   templateUrl: './registration-status-update.component.html',
   styleUrls: ['./registration-status-update.component.scss'],
-  imports: [CommonModule, TranslateModule, StatusSelectBoxComponent, PageSectionTitleComponent, ConfirmDialogComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [TranslatePipe, StatusSelectBoxComponent, PageSectionTitleComponent, ConfirmDialogComponent],
 })
 export class RegistrationStatusUpdateComponent implements OnInit {
-  @Input() currentRaceRegistration!: RaceRegistration;
-  @Input() currentRaceId!: string;
-  @Output() closeSlot = new EventEmitter<void>();
+  private racesFacade = inject(RacesFacade);
+  private modalService = inject(NgbModal);
+
+  readonly currentRaceRegistration = input.required<RaceRegistration>();
+  readonly currentRaceId = input.required<string>();
+  readonly closeSlot = output<void>();
 
   selectedStatus!: RaceRegistrationStatus;
 
@@ -31,24 +33,19 @@ export class RegistrationStatusUpdateComponent implements OnInit {
     OBSOLETE: 'race.registration.status.obsolete',
   };
 
-  constructor(
-    private racesFacade: RacesFacade,
-    private modalService: NgbModal
-  ) {}
-
   ngOnInit(): void {
-    this.selectedStatus = this.currentRaceRegistration.status;
+    this.selectedStatus = this.currentRaceRegistration().status;
   }
 
   updateRegistration(): void {
     this.racesFacade.updateRaceRegistration(
       {
-        ...this.currentRaceRegistration,
+        ...this.currentRaceRegistration(),
         status: this.selectedStatus,
-        raceId: this.currentRaceId,
+        raceId: this.currentRaceId(),
       },
       undefined,
-      this.currentRaceRegistration.status
+      this.currentRaceRegistration().status
     );
   }
 

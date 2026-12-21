@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import {
   createAccommodation,
   createAccommodationFail,
@@ -21,10 +21,8 @@ import { successMessage } from '../messages';
 
 @Injectable()
 export class AccommodationsEffects {
-  constructor(
-    private actions$: Actions,
-    private accommodationsService: AccommodationsService
-  ) {}
+  private actions$ = inject(Actions);
+  private accommodationsService = inject(AccommodationsService);
 
   getAccommodationsList$ = createEffect(() =>
     this.actions$.pipe(

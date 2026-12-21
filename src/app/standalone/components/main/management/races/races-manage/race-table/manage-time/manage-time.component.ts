@@ -1,8 +1,8 @@
-import { Component, EventEmitter, inject, Input, OnInit, Output, TemplateRef } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input, OnInit, output, TemplateRef } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { ResultFacade } from '../../../../../../../../core/facades/result.facade';
 import { Result } from '../../../../../../../../models/results/results.model';
 import { ConfirmDialogComponent } from '../../../../../../general/confirm-dialog/confirm-dialog.component';
@@ -11,7 +11,8 @@ import { PageSectionTitleComponent } from '../../../../../../general/page-sectio
 class RaceTimeFormlyModel {
   time!: string;
 
-  constructor(private translateService: TranslateService) {}
+  // A private field keeps ngx-formly from deep-cloning the service together with the model.
+  readonly #translateService = inject(TranslateService);
 
   fullFillModel(time: string): void {
     this.time = time ? time : '';
@@ -40,20 +41,23 @@ class RaceTimeFormlyModel {
   }
 
   getTranslation(key: string): string {
-    return this.translateService.instant(key);
+    return this.#translateService.instant(key);
   }
 }
 
 @Component({
   selector: 'app-race-manage-time',
-  standalone: true,
   templateUrl: './manage-time.component.html',
   styleUrls: ['./manage-time.component.scss'],
-  imports: [ReactiveFormsModule, FormlyModule, TranslateModule, ConfirmDialogComponent, PageSectionTitleComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [ReactiveFormsModule, FormlyModule, TranslatePipe, ConfirmDialogComponent, PageSectionTitleComponent],
 })
 export class ManageTimeComponent implements OnInit {
-  @Input() result!: Result;
-  @Output() closeModal = new EventEmitter<void>();
+  private resultFacade = inject(ResultFacade);
+  private modalService = inject(NgbModal);
+
+  readonly result = input.required<Result>();
+  readonly closeModal = output<void>();
 
   timeForm: FormGroup;
   timeFormlyModel: RaceTimeFormlyModel;
@@ -62,16 +66,13 @@ export class ManageTimeComponent implements OnInit {
   currentResult!: Result;
   time!: string;
 
-  constructor(
-    private resultFacade: ResultFacade,
-    private modalService: NgbModal
-  ) {
+  constructor() {
     this.timeForm = new FormGroup({});
-    this.timeFormlyModel = new RaceTimeFormlyModel(inject(TranslateService));
+    this.timeFormlyModel = new RaceTimeFormlyModel();
   }
 
   ngOnInit(): void {
-    this.currentResult = this.result;
+    this.currentResult = this.result();
     this.time = this.currentResult.time;
     this.teamName = this.currentResult.teamName;
     this.initializeForm();

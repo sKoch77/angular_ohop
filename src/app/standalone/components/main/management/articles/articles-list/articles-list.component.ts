@@ -1,31 +1,35 @@
-import { CommonModule } from '@angular/common';
-import { Component, Input, OnInit, TemplateRef } from '@angular/core';
+import { AsyncPipe, NgClass } from '@angular/common';
+import { Component, OnInit, TemplateRef, ChangeDetectionStrategy, input, inject } from '@angular/core';
 import { ArticlesFacade } from '../../../../../../core/facades/articles.facade';
 
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NgbHighlight, NgbModal, NgbPaginationModule } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { BehaviorSubject, combineLatest, map, Observable, startWith, switchMap } from 'rxjs';
 import { Articles } from '../../../../../../models/articles/articles.model';
 import { ConfirmDialogComponent } from '../../../../general/confirm-dialog/confirm-dialog.component';
 
 @Component({
   selector: 'app-articles-list',
-  standalone: true,
   templateUrl: './articles-list.component.html',
   styleUrls: ['./articles-list.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
-    CommonModule,
+    AsyncPipe,
+    NgClass,
     ReactiveFormsModule,
     FormsModule,
     NgbHighlight,
     NgbPaginationModule,
     ConfirmDialogComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class ArticlesListComponent implements OnInit {
-  @Input() articles$!: Observable<Articles[]>;
+  private articlesFacade = inject(ArticlesFacade);
+  private modalService = inject(NgbModal);
+
+  readonly articles$ = input.required<Observable<Articles[]>>();
 
   filteredArticles$!: Observable<Articles[]>;
   articlesOnPage$!: Observable<Articles[]>;
@@ -48,11 +52,6 @@ export class ArticlesListComponent implements OnInit {
 
   selectedArticle!: Articles;
 
-  constructor(
-    private articlesFacade: ArticlesFacade,
-    private modalService: NgbModal
-  ) {}
-
   ngOnInit(): void {
     this.filteredArticles$ = combineLatest([
       this.filter.valueChanges.pipe(startWith('')),
@@ -63,7 +62,7 @@ export class ArticlesListComponent implements OnInit {
         this.page = 1;
         this.pageSubject.next(1);
         const term = text.toLowerCase();
-        return this.articles$.pipe(
+        return this.articles$().pipe(
           map(list => list || []),
           map(list => {
             // First filter

@@ -1,16 +1,15 @@
-import { CommonModule } from '@angular/common';
-import { Component, Input } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { Component, ChangeDetectionStrategy, input } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { Race } from '../../../../../../../../models/races/races.model';
 
 @Component({
   selector: 'app-race-table-header',
-  standalone: true,
   templateUrl: './race-table-header.component.html',
   styleUrls: ['./race-table-header.component.scss'],
-  imports: [CommonModule, TranslateModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [TranslatePipe],
 })
 export class RaceTableHeaderComponent {
-  @Input() currentRace!: Race;
-  @Input() attendees!: number;
+  readonly currentRace = input<Race>();
+  readonly attendees = input<number>();
 }

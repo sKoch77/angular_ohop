@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { provideTranslateService, TranslateService } from '@ngx-translate/core';
 import { Race } from '../../../../../../../../models/races/races.model';
 import { RaceTableHeaderComponent } from './race-table-header.component';
 
@@ -21,7 +21,8 @@ describe('RaceTableHeaderComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [RaceTableHeaderComponent, TranslateModule.forRoot()],
+      providers: [provideTranslateService()],
+      imports: [RaceTableHeaderComponent],
     }).compileComponents();
 
     fixture = TestBed.createComponent(RaceTableHeaderComponent);

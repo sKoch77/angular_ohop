@@ -1,5 +1,5 @@
-import { APP_BASE_HREF, DOCUMENT } from '@angular/common';
-import { Inject, Injectable } from '@angular/core';
+import { APP_BASE_HREF } from '@angular/common';
+import { Injectable, DOCUMENT, inject } from '@angular/core';
 import { Subject } from 'rxjs';
 
 import { CookieConsentOptions, CookieConsentSettings } from '../../models/cookies/cookies.model';
@@ -21,16 +21,16 @@ interface CookiesOptions {
  */
 @Injectable({ providedIn: 'root' })
 export class CookiesService {
+  private baseHref = inject(APP_BASE_HREF);
+  private document = inject<Document>(DOCUMENT);
+
   cookieConsentOptions!: CookieConsentOptions;
   private functionalConsentRevoked = new Subject<void>();
 
   /** Emits before the page reloads when the visitor withdraws a given consent for functional cookies. */
   readonly functionalConsentRevoked$ = this.functionalConsentRevoked.asObservable();
 
-  constructor(
-    @Inject(APP_BASE_HREF) private baseHref: string,
-    @Inject(DOCUMENT) private document: Document
-  ) {
+  constructor() {
     this.cookieConsentOptions = {
       options: {
         required: {
@@ -147,7 +147,6 @@ export class CookiesService {
     };
   }
 
-  // eslint-disable-next-line complexity
   private buildCookieString(name: string, value: string | undefined, opts: CookiesOptions = {}): string {
     let path = opts.path;
     if (!path) {
@@ -176,12 +175,10 @@ export class CookiesService {
     str += `;SameSite=${window.parent !== window ? 'None' : opts.sameSite || 'Strict'}`;
 
     // if in http mode (should only be in development) or if explicitly set to false do not set the cookie secure, default to secure
-    // eslint-disable-next-line @typescript-eslint/no-unnecessary-boolean-literal-compare
     str += window.location.protocol === 'http:' || opts.secure === false ? '' : ';secure';
 
     const cookiesLength = str.length + 1;
     if (cookiesLength > 4096) {
-      // eslint-disable-next-line no-console
       console.log(`Cookie '${name}' possibly not set or overflowed because it was too
       large (${cookiesLength} > 4096 bytes)!`);
     }

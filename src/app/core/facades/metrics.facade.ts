@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { select, Store } from '@ngrx/store';
 
 import { MetricsState } from '../../store/core/metrics/metrics.reducer';
@@ -7,7 +7,7 @@ import { loadMetrics } from '../../store/core/metrics/metrics.actions';
 
 @Injectable({ providedIn: 'root' })
 export class MetricsFacade {
-  constructor(private store: Store<{ metrics: MetricsState }>) {}
+  private store = inject<Store<{ metrics: MetricsState }>>(Store);
 
   metrics$ = this.store.pipe(select(getMetrics));
 

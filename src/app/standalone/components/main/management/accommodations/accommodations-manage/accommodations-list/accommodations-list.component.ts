@@ -1,11 +1,11 @@
-import { CommonModule } from '@angular/common';
-import { Component, Input, OnInit, TemplateRef } from '@angular/core';
+import { AsyncPipe, NgClass } from '@angular/common';
+import { Component, OnInit, TemplateRef, ChangeDetectionStrategy, input, inject } from '@angular/core';
 
 import { BehaviorSubject, combineLatest, map, Observable, startWith, switchMap } from 'rxjs';
 
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NgbHighlight, NgbModal, NgbPaginationModule } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { AccommodationsFacade } from '../../../../../../../core/facades/accommodations.facade';
 import { Accommodations } from '../../../../../../../models/accommodations/accommodations.model';
 import { ConfirmDialogComponent } from '../../../../../general/confirm-dialog/confirm-dialog.component';
@@ -13,22 +13,26 @@ import { AccommodationsUpdateComponent } from '../accommodations-update/accommod
 
 @Component({
   selector: 'app-accommodations-list',
-  standalone: true,
   templateUrl: './accommodations-list.component.html',
   styleUrls: ['./accommodations-list.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
-    CommonModule,
+    AsyncPipe,
+    NgClass,
     ReactiveFormsModule,
     FormsModule,
     NgbHighlight,
     NgbPaginationModule,
-    TranslateModule,
+    TranslatePipe,
     AccommodationsUpdateComponent,
     ConfirmDialogComponent,
   ],
 })
 export class AccommodationsListComponent implements OnInit {
-  @Input() accommodations$!: Observable<Accommodations[]>;
+  private modalService = inject(NgbModal);
+  private accommodationsFacade = inject(AccommodationsFacade);
+
+  readonly accommodations$ = input.required<Observable<Accommodations[]>>();
 
   filteredAccommodations$!: Observable<Accommodations[]>;
   accommodationsOnPage$!: Observable<Accommodations[]>;
@@ -51,11 +55,6 @@ export class AccommodationsListComponent implements OnInit {
   selectedAccommodation?: Accommodations;
   openUpdateSlot = false;
 
-  constructor(
-    private modalService: NgbModal,
-    private accommodationsFacade: AccommodationsFacade
-  ) {}
-
   ngOnInit(): void {
     this.filteredAccommodations$ = combineLatest([
       this.filter.valueChanges.pipe(startWith('')),
@@ -66,7 +65,7 @@ export class AccommodationsListComponent implements OnInit {
         this.page = 1;
         this.pageSubject.next(1);
         const term = text.toLowerCase();
-        return this.accommodations$.pipe(
+        return this.accommodations$().pipe(
           map(list => list || []),
           map(list => {
             // First filter

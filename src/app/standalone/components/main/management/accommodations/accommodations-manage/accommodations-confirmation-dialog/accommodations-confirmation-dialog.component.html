@@ -1,17 +1,19 @@
 <div class="d-flex flex-column justify-content-center align-items-start mt-2">
-  @if (formGroup.valid) {
+  @if (formGroup().valid) {
     <p
       [innerHTML]="
-        creationMode
-          ? ('accommodations.management.create.modal.description' | translate: { name: formGroup.get('name')?.value })
-          : ('accommodations.management.update.modal.description' | translate: { name: formGroup.get('name')?.value })
+        creationMode()
+          ? ('accommodations.management.create.modal.description'
+            | translate: { name: $safeNavigationMigration(formGroup().get('name')?.value) })
+          : ('accommodations.management.update.modal.description'
+            | translate: { name: $safeNavigationMigration(formGroup().get('name')?.value) })
       "
     ></p>
     <h4>{{ 'general.form.data' | translate }}:</h4>
   }
 
   <ul class="list-unstyled">
-    @if (formGroup.get('name')?.invalid) {
+    @if (formGroup().get('name')?.invalid) {
       <li
         class="text-danger list-element"
         [innerHTML]="
@@ -20,14 +22,14 @@
         "
       ></li>
     } @else {
-      @if (formGroup.get('name')?.value) {
+      @if (formGroup().get('name')?.value) {
         <li class="list-element">
           <strong>{{ 'accommodations.create.name.label' | translate }}:</strong
-          ><span class="value">{{ formGroup.get('name')?.value }}</span>
+          ><span class="value">{{ formGroup().get('name')?.value }}</span>
         </li>
       }
     }
-    @if (formGroup.get('description_de')?.invalid) {
+    @if (formGroup().get('description_de')?.invalid) {
       <li
         class="text-danger list-element"
         [innerHTML]="
@@ -36,14 +38,14 @@
         "
       ></li>
     } @else {
-      @if (formGroup.get('description_de')?.value) {
+      @if (formGroup().get('description_de')?.value) {
         <li class="list-element">
           <strong>{{ 'accommodations.create.description-de.label' | translate }}:</strong
-          ><span class="value">{{ formGroup.get('description_de')?.value }}</span>
+          ><span class="value">{{ formGroup().get('description_de')?.value }}</span>
         </li>
       }
     }
-    @if (formGroup.get('description_en')?.invalid) {
+    @if (formGroup().get('description_en')?.invalid) {
       <li
         class="text-danger list-element"
         [innerHTML]="
@@ -52,14 +54,14 @@
         "
       ></li>
     } @else {
-      @if (formGroup.get('description_en')?.value) {
+      @if (formGroup().get('description_en')?.value) {
         <li class="list-element">
           <strong>{{ 'accommodations.create.description-en.label' | translate }}:</strong
-          ><span class="value">{{ formGroup.get('description_en')?.value }}</span>
+          ><span class="value">{{ formGroup().get('description_en')?.value }}</span>
         </li>
       }
     }
-    @if (formGroup.get('homepage')?.invalid) {
+    @if (formGroup().get('homepage')?.invalid) {
       <li
         class="text-danger list-element"
         [innerHTML]="
@@ -68,14 +70,14 @@
         "
       ></li>
     } @else {
-      @if (formGroup.get('homepage')?.value) {
+      @if (formGroup().get('homepage')?.value) {
         <li class="list-element">
           <strong>{{ 'accommodations.create.homepage.label' | translate }}:</strong
-          ><span class="value">{{ formGroup.get('homepage')?.value }}</span>
+          ><span class="value">{{ formGroup().get('homepage')?.value }}</span>
         </li>
       }
     }
-    @if (formGroup.get('distanceToLocation')?.invalid) {
+    @if (formGroup().get('distanceToLocation')?.invalid) {
       <li
         class="text-danger list-element"
         [innerHTML]="
@@ -84,14 +86,14 @@
         "
       ></li>
     } @else {
-      @if (formGroup.get('distanceToLocation')?.value) {
+      @if (formGroup().get('distanceToLocation')?.value) {
         <li class="list-element">
           <strong>{{ 'accommodations.create.distance.label' | translate }}:</strong
-          ><span class="value">{{ formGroup.get('distanceToLocation')?.value }}</span>
+          ><span class="value">{{ formGroup().get('distanceToLocation')?.value }}</span>
         </li>
       }
     }
-    @if (formGroup.get('guestsNumber')?.invalid) {
+    @if (formGroup().get('guestsNumber')?.invalid) {
       <li
         class="text-danger list-element"
         [innerHTML]="
@@ -100,14 +102,14 @@
         "
       ></li>
     } @else {
-      @if (formGroup.get('guestsNumber')?.value) {
+      @if (formGroup().get('guestsNumber')?.value) {
         <li class="list-element">
           <strong>{{ 'accommodations.create.guests-number.label' | translate }}:</strong
-          ><span class="value">{{ formGroup.get('guestsNumber')?.value }}</span>
+          ><span class="value">{{ formGroup().get('guestsNumber')?.value }}</span>
         </li>
       }
     }
-    @if (formGroup.get('addressLine')?.invalid) {
+    @if (formGroup().get('addressLine')?.invalid) {
       <li
         class="text-danger list-element"
         [innerHTML]="
@@ -116,14 +118,14 @@
         "
       ></li>
     } @else {
-      @if (formGroup.get('addressLine')?.value) {
+      @if (formGroup().get('addressLine')?.value) {
         <li class="list-element">
           <strong>{{ 'accommodations.create.address-line.label' | translate }}:</strong
-          ><span class="value">{{ formGroup.get('addressLine')?.value }}</span>
+          ><span class="value">{{ formGroup().get('addressLine')?.value }}</span>
         </li>
       }
     }
-    @if (formGroup.get('postalCode')?.invalid) {
+    @if (formGroup().get('postalCode')?.invalid) {
       <li
         class="text-danger list-element"
         [innerHTML]="
@@ -132,14 +134,14 @@
         "
       ></li>
     } @else {
-      @if (formGroup.get('postalCode')?.value) {
+      @if (formGroup().get('postalCode')?.value) {
         <li class="list-element">
           <strong>{{ 'accommodations.create.postal-code.label' | translate }}:</strong
-          ><span class="value">{{ formGroup.get('postalCode')?.value }}</span>
+          ><span class="value">{{ formGroup().get('postalCode')?.value }}</span>
         </li>
       }
     }
-    @if (formGroup.get('city')?.invalid) {
+    @if (formGroup().get('city')?.invalid) {
       <li
         class="text-danger list-element"
         [innerHTML]="
@@ -148,36 +150,36 @@
         "
       ></li>
     } @else {
-      @if (formGroup.get('city')?.value) {
+      @if (formGroup().get('city')?.value) {
         <li class="list-element">
           <strong>{{ 'accommodations.create.city.label' | translate }}:</strong
-          ><span class="value">{{ formGroup.get('city')?.value }}</span>
+          ><span class="value">{{ formGroup().get('city')?.value }}</span>
         </li>
       }
     }
     <!--optional values-->
-    @if (formGroup.get('image_url')?.value) {
+    @if (formGroup().get('image_url')?.value) {
       <li class="list-element">
         <strong>{{ 'accommodations.create.image.label' | translate }}:</strong
-        ><span class="value">{{ formGroup.get('image_url')?.value }}</span>
+        ><span class="value">{{ formGroup().get('image_url')?.value }}</span>
       </li>
     }
-    @if (formGroup.get('phone')?.value) {
+    @if (formGroup().get('phone')?.value) {
       <li class="list-element">
         <strong>{{ 'accommodations.create.phone.label' | translate }}:</strong
-        ><span class="value">{{ formGroup.get('phone')?.value }}</span>
+        ><span class="value">{{ formGroup().get('phone')?.value }}</span>
       </li>
     }
-    @if (formGroup.get('firstName')?.value) {
+    @if (formGroup().get('firstName')?.value) {
       <li class="list-element">
         <strong>{{ 'accommodations.create.first-name.label' | translate }}:</strong
-        ><span class="value">{{ formGroup.get('firstName')?.value }}</span>
+        ><span class="value">{{ formGroup().get('firstName')?.value }}</span>
       </li>
     }
-    @if (formGroup.get('lastName')?.value) {
+    @if (formGroup().get('lastName')?.value) {
       <li class="list-element">
         <strong>{{ 'accommodations.create.last-name.label' | translate }}:</strong
-        ><span class="value">{{ formGroup.get('lastName')?.value }}</span>
+        ><span class="value">{{ formGroup().get('lastName')?.value }}</span>
       </li>
     }
   </ul>

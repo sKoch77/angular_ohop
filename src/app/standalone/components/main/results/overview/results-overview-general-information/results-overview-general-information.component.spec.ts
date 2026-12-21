@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { AccountFacade } from '../../../../../../core/facades/account.facade';
 import { RacesFacade } from '../../../../../../core/facades/races.facade';
@@ -48,8 +48,9 @@ describe('ResultsOverviewGeneralInformationComponent', () => {
     accountFacade.getSelectedLanguage.and.returnValue(language$ as Observable<Language>);
 
     await TestBed.configureTestingModule({
-      imports: [ResultsOverviewGeneralInformationComponent, TranslateModule.forRoot()],
+      imports: [ResultsOverviewGeneralInformationComponent],
       providers: [
+        provideTranslateService(),
         { provide: RacesFacade, useValue: jasmine.createSpyObj<RacesFacade>('RacesFacade', [], { races$ }) },
         { provide: AccountFacade, useValue: accountFacade },
       ],

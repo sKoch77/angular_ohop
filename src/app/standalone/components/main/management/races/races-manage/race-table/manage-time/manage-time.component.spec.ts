@@ -2,8 +2,8 @@ import { ApplicationRef, importProvidersFrom } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NgbConfig, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormlyBootstrapModule } from '@ngx-formly/bootstrap';
-import { provideFormlyCore } from '@ngx-formly/core';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { provideFormlyCore, ɵclone as clone } from '@ngx-formly/core';
+import { provideTranslateService, TranslateService } from '@ngx-translate/core';
 import { ResultFacade } from '../../../../../../../../core/facades/result.facade';
 import { Result } from '../../../../../../../../models/results/results.model';
 import { ManageTimeComponent } from './manage-time.component';
@@ -25,8 +25,9 @@ describe('ManageTimeComponent', () => {
     resultFacade = jasmine.createSpyObj<ResultFacade>('ResultFacade', ['setResult']);
 
     await TestBed.configureTestingModule({
-      imports: [ManageTimeComponent, TranslateModule.forRoot()],
+      imports: [ManageTimeComponent],
       providers: [
+        provideTranslateService(),
         provideFormlyCore(),
         importProvidersFrom(FormlyBootstrapModule),
         { provide: ResultFacade, useValue: resultFacade },
@@ -95,6 +96,13 @@ describe('ManageTimeComponent', () => {
   it('should prefill the time of the result', () => {
     expect(timeInput().value).toBe('00:58:12');
     expect(timeInput().placeholder).toBe('hh:mm:ss');
+  });
+
+  it('should keep the translate service out of the model copy of ngx-formly', () => {
+    const copy = clone(fixture.componentInstance.timeFormlyModel);
+
+    expect(Object.values(copy).some(value => value instanceof TranslateService)).toBeFalse();
+    expect(copy.time).toBe('00:58:12');
   });
 
   it('should save the changed time after confirmation and close the time slot', async () => {

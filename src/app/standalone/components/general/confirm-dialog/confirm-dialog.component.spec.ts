@@ -1,11 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { ConfirmDialogComponent } from './confirm-dialog.component';
 
 @Component({
-  standalone: true,
   imports: [ConfirmDialogComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<app-confirm-dialog><span class="projected">Zusätzlicher Inhalt</span></app-confirm-dialog>`,
 })
 class HostComponent {}
@@ -15,7 +15,8 @@ describe('ConfirmDialogComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ConfirmDialogComponent, HostComponent, TranslateModule.forRoot()],
+      providers: [provideTranslateService()],
+      imports: [ConfirmDialogComponent, HostComponent],
     }).compileComponents();
 
     fixture = TestBed.createComponent(ConfirmDialogComponent);

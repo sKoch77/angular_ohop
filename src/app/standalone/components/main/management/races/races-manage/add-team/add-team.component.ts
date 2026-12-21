@@ -1,8 +1,16 @@
-import { CommonModule } from '@angular/common';
-import { Component, DestroyRef, EventEmitter, Input, OnInit, Output, TemplateRef } from '@angular/core';
+import {
+  Component,
+  DestroyRef,
+  OnInit,
+  TemplateRef,
+  ChangeDetectionStrategy,
+  output,
+  input,
+  inject,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { map } from 'rxjs';
 import { RacesFacade } from '../../../../../../../core/facades/races.facade';
 import { TeamsFacade } from '../../../../../../../core/facades/teams.facade';
@@ -14,31 +22,25 @@ import { AddTeamSelectBoxComponent } from './add-team-select-box/add-team-select
 
 @Component({
   selector: 'app-add-team',
-  standalone: true,
   templateUrl: './add-team.component.html',
   styleUrls: ['./add-team.component.scss'],
-  imports: [
-    CommonModule,
-    TranslateModule,
-    ConfirmDialogComponent,
-    PageSectionTitleComponent,
-    AddTeamSelectBoxComponent,
-  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [TranslatePipe, ConfirmDialogComponent, PageSectionTitleComponent, AddTeamSelectBoxComponent],
 })
 export class AddTeamComponent implements OnInit {
-  @Input() currentRace!: RaceObject;
-  @Output() closeComponent = new EventEmitter<void>();
+  private modalService = inject(NgbModal);
+  private racesFacade = inject(RacesFacade);
+  private teamsFacade = inject(TeamsFacade);
+  private destroyRef = inject(DestroyRef);
+
+  readonly currentRace = input.required<RaceObject>();
+  readonly closeComponent = output<void>();
 
   teams!: Team[];
   selectedTeam?: Team;
   selectedTeamId?: string;
 
-  constructor(
-    private modalService: NgbModal,
-    private racesFacade: RacesFacade,
-    private teamsFacade: TeamsFacade,
-    private destroyRef: DestroyRef
-  ) {
+  constructor() {
     this.teamsFacade.loadTeams();
   }
 
@@ -64,7 +66,7 @@ export class AddTeamComponent implements OnInit {
   submit(): void {
     if (this.selectedTeam) {
       // update the team to mark it as registered
-      this.racesFacade.addTeamToRace({ ...this.selectedTeam, registered: 'true' }, this.currentRace.id);
+      this.racesFacade.addTeamToRace({ ...this.selectedTeam, registered: 'true' }, this.currentRace().id);
     }
     this.close();
   }

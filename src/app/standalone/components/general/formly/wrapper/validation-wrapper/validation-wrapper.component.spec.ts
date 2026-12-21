@@ -1,20 +1,20 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { FieldType, FieldTypeConfig, FormlyFieldConfig, FormlyModule, provideFormlyCore } from '@ngx-formly/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { ValidationWrapperComponent } from './validation-wrapper.component';
 
 @Component({
-  standalone: true,
   imports: [ReactiveFormsModule, FormlyModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<input class="test-input" [formControl]="formControl" [formlyAttributes]="field" />`,
 })
 class TestInputTypeComponent extends FieldType<FieldTypeConfig> {}
 
 @Component({
-  standalone: true,
   imports: [ReactiveFormsModule, FormlyModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<form [formGroup]="form"><formly-form [form]="form" [fields]="fields" [model]="model" /></form>`,
 })
 class HostComponent {
@@ -28,8 +28,9 @@ describe('ValidationWrapperComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [HostComponent, TranslateModule.forRoot()],
+      imports: [HostComponent],
       providers: [
+        provideTranslateService(),
         provideFormlyCore({
           types: [{ name: 'test-input', component: TestInputTypeComponent }],
           wrappers: [{ name: 'validation', component: ValidationWrapperComponent }],

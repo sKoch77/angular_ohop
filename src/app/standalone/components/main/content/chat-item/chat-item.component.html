@@ -40,15 +40,12 @@
         ></app-chat-entry-create>
       } @else {
         <div class="d-flex align-items-center">
-          <button
-            *ngIf="!showCreateEntrySlot"
-            class="btn btn-outline-primary me-2"
-            style="width: 150px"
-            (click)="toggleCreationSlot()"
-          >
-            <i class="bi bi-arrow-90deg-left me-2"></i>
-            {{ 'chats.create.comment.answer.button' | translate }}
-          </button>
+          @if (!showCreateEntrySlot) {
+            <button class="btn btn-outline-primary me-2" style="width: 150px" (click)="toggleCreationSlot()">
+              <i class="bi bi-arrow-90deg-left me-2"></i>
+              {{ 'chats.create.comment.answer.button' | translate }}
+            </button>
+          }
           @if (user.isAdmin) {
             <button class="btn btn-outline-primary me-2" style="width: 150px" (click)="deleteChatEntry()">
               <i class="bi bi-trash me-2"></i>

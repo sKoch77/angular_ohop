@@ -1,7 +1,7 @@
 import { BreakpointObserver } from '@angular/cdk/layout';
-import { CommonModule } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { map, Observable } from 'rxjs';
 import { AccountFacade } from '../../../../core/facades/account.facade';
 import { Language } from '../../../../models/configurations/configurations.model';
@@ -11,10 +11,11 @@ import { Language } from '../../../../models/configurations/configurations.model
   templateUrl: './language-switch.component.html',
   styleUrls: ['./language-switch.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [CommonModule, TranslateModule],
+  imports: [AsyncPipe, TranslatePipe],
 })
 export class LanguageSwitchComponent implements OnInit {
+  private accountFacade = inject(AccountFacade);
+
   languages$!: Observable<Language[]>;
   currentLang$!: Observable<Language>;
 
@@ -22,8 +23,6 @@ export class LanguageSwitchComponent implements OnInit {
   compact$ = inject(BreakpointObserver)
     .observe('(max-width: 767.98px)')
     .pipe(map(state => state.matches));
-
-  constructor(private accountFacade: AccountFacade) {}
 
   ngOnInit(): void {
     this.currentLang$ = this.accountFacade.selectedLanguage$;

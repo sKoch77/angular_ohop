@@ -1,21 +1,19 @@
-import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
   DestroyRef,
-  EventEmitter,
   inject,
-  Input,
   OnInit,
-  Output,
   TemplateRef,
+  output,
+  input,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { AccommodationsFacade } from '../../../../../../../core/facades/accommodations.facade';
 import { AccountFacade } from '../../../../../../../core/facades/account.facade';
 import { Accommodations } from '../../../../../../../models/accommodations/accommodations.model';
@@ -28,21 +26,23 @@ import { AccommodationsConfirmationDialogComponent } from '../accommodations-con
   selector: 'app-update-accommodations',
   templateUrl: './accommodations-update.component.html',
   styleUrls: ['./accommodations-update.component.scss'],
-  standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    CommonModule,
     ReactiveFormsModule,
     FormlyModule,
-    TranslateModule,
+    TranslatePipe,
     ConfirmDialogComponent,
     PageSectionTitleComponent,
     AccommodationsConfirmationDialogComponent,
   ],
 })
 export class AccommodationsUpdateComponent implements OnInit {
-  @Input() accommodation!: Accommodations;
-  @Output() closeSlot = new EventEmitter<void>();
+  private accommodationsFacade = inject(AccommodationsFacade);
+  private accountFacade = inject(AccountFacade);
+  private modalService = inject(NgbModal);
+
+  readonly accommodation = input.required<Accommodations>();
+  readonly closeSlot = output<void>();
 
   accommodationForm: FormGroup;
   accommodationFormlyModel: AccommodationFormlyModel;
@@ -52,12 +52,8 @@ export class AccommodationsUpdateComponent implements OnInit {
   private destroyRef = inject(DestroyRef);
   private cdr = inject(ChangeDetectorRef);
 
-  constructor(
-    private accommodationsFacade: AccommodationsFacade,
-    private accountFacade: AccountFacade,
-    private modalService: NgbModal
-  ) {
-    this.accommodationFormlyModel = new AccommodationFormlyModel(inject(TranslateService));
+  constructor() {
+    this.accommodationFormlyModel = new AccommodationFormlyModel();
     this.accommodationForm = new FormGroup({});
   }
 
@@ -78,13 +74,13 @@ export class AccommodationsUpdateComponent implements OnInit {
   }
 
   private initializeForm(): void {
-    this.accommodationFormlyModel.fullFillModel(this.imageNameList, this.accommodation);
+    this.accommodationFormlyModel.fullFillModel(this.imageNameList, this.accommodation());
     this.accommodationFormFields = this.accommodationFormlyModel.getFormFields();
     this.accommodationForm.patchValue(this.accommodationFormlyModel);
   }
 
   updateAccommodation(): void {
-    if (this.accommodation) {
+    if (this.accommodation()) {
       this.accommodationsFacade.updateAccommodation(this.accommodationFormlyModel.toAccommodation() as Accommodations);
     }
     this.close();

@@ -1,20 +1,20 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { FieldType, FieldTypeConfig, FormlyFieldConfig, FormlyModule, provideFormlyCore } from '@ngx-formly/core';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { provideTranslateService, TranslateService } from '@ngx-translate/core';
 import { HorizontalWrapperComponent } from './horizontal-wrapper.component';
 
 @Component({
-  standalone: true,
   imports: [ReactiveFormsModule, FormlyModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<input class="test-input" [formControl]="formControl" [formlyAttributes]="field" />`,
 })
 class TestInputTypeComponent extends FieldType<FieldTypeConfig> {}
 
 @Component({
-  standalone: true,
   imports: [ReactiveFormsModule, FormlyModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<form [formGroup]="form"><formly-form [form]="form" [fields]="fields" [model]="model" /></form>`,
 })
 class HostComponent {
@@ -28,8 +28,9 @@ describe('HorizontalWrapperComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [HostComponent, TranslateModule.forRoot()],
+      imports: [HostComponent],
       providers: [
+        provideTranslateService(),
         provideFormlyCore({
           types: [{ name: 'test-input', component: TestInputTypeComponent }],
           wrappers: [{ name: 'form-field-horizontal', component: HorizontalWrapperComponent }],
@@ -61,6 +62,13 @@ describe('HorizontalWrapperComponent', () => {
 
     expect(fieldColumn?.classList).toContain('col-md-9');
     expect(fieldColumn?.querySelector('input.test-input')).not.toBeNull();
+  });
+
+  it('UC-004 A3 BR-002: should receive Formly props through the inherited field input', () => {
+    const wrapper = render({ label: 'member.first-name.label', labelPosition: 'before', fieldClass: 'col-md-6' });
+
+    expect(wrapper.querySelector('label')?.textContent?.trim()).toBe('Vorname:');
+    expect(wrapper.querySelector('div')?.classList).toContain('col-md-6');
   });
 
   it('should apply a custom field class', () => {

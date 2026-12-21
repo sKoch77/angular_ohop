@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { select, Store } from '@ngrx/store';
 import {
   getAllChats,
@@ -13,7 +13,7 @@ import { map } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class ChatsFacade {
-  constructor(private store: Store<{ chats: ChatState }>) {}
+  private store = inject<Store<{ chats: ChatState }>>(Store);
 
   paddleMarketOfferChats$ = this.store.pipe(select(getPaddleMarketOfferChats));
   paddleMarketSearchChats$ = this.store.pipe(select(getPaddleMarketSearchChats));

@@ -1,4 +1,4 @@
-import { HTTP_INTERCEPTORS, HttpClient, HttpClientModule } from '@angular/common/http';
+import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 import { ApplicationConfig, importProvidersFrom, Optional, provideZoneChangeDetection, SkipSelf } from '@angular/core';
 import { provideAnimations } from '@angular/platform-browser/animations';
 import { provideRouter, withInMemoryScrolling } from '@angular/router';
@@ -6,8 +6,8 @@ import { provideRouterStore } from '@ngrx/router-store';
 import { provideStore } from '@ngrx/store';
 import { OAuthModule } from 'angular-oauth2-oidc';
 import { provideToastr } from 'ngx-toastr';
-import { TranslateHttpLoader } from '@ngx-translate/http-loader';
-import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
+import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
+import { provideTranslateService } from '@ngx-translate/core';
 import { ROUTES } from './app.routes';
 import { provideStoreDevtools } from '@ngrx/store-devtools';
 import { provideEffects } from '@ngrx/effects';
@@ -48,9 +48,6 @@ import { HorizontalWrapperComponent } from './standalone/components/general/form
 import { ValidationWrapperComponent } from './standalone/components/general/formly/wrapper/validation-wrapper/validation-wrapper.component';
 import { HorizontalCheckboxWrapperComponent } from './standalone/components/general/formly/wrapper/horizontal-checkbox-wrapper/horizontal-checkbox-wrapper.component';
 
-const httpLoaderFactory: (http: HttpClient) => TranslateHttpLoader = (http: HttpClient) =>
-  new TranslateHttpLoader(http, './assets/i18n/', '.json');
-
 export const appConfig: ApplicationConfig = {
   providers: [
     provideZoneChangeDetection({ eventCoalescing: true }),
@@ -61,7 +58,7 @@ export const appConfig: ApplicationConfig = {
         anchorScrolling: 'enabled', // Fragment-Scrolling aktivieren
       })
     ),
-    importProvidersFrom(HttpClientModule),
+    provideHttpClient(withXhr(), withInterceptorsFromDi()),
     importProvidersFrom(ReactiveFormsModule),
     importProvidersFrom(FormlyBootstrapModule),
     provideFormlyCore({
@@ -107,16 +104,11 @@ export const appConfig: ApplicationConfig = {
     ]),
     provideAnimations(),
     provideToastr(), // Toastr providers
-    importProvidersFrom(
-      TranslateModule.forRoot({
-        defaultLanguage: 'de_DE',
-        loader: {
-          provide: TranslateLoader,
-          useFactory: httpLoaderFactory,
-          deps: [HttpClient],
-        },
-      })
-    ),
+    provideTranslateService({
+      fallbackLang: 'de_DE',
+      // failOnError keeps the loading behaviour of the previous loader: a missing file fails the language load.
+      loader: provideTranslateHttpLoader({ prefix: './assets/i18n/', suffix: '.json', failOnError: true }),
+    }),
     {
       provide: HTTP_INTERCEPTORS,
       useClass: HttpTokenInterceptor,

@@ -1,3 +1,4 @@
+import { inject } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { Accommodations } from '../../accommodations/accommodations.model';
 
@@ -18,7 +19,8 @@ export class AccommodationFormlyModel {
   city!: string;
   image_url_options!: Array<{ label: string; value: string }>;
 
-  constructor(private translateService: TranslateService) {}
+  // A private field keeps ngx-formly from deep-cloning the service together with the model.
+  readonly #translateService = inject(TranslateService);
 
   fullFillModel(imageNameList: Array<string>, accommodation?: Accommodations): void {
     this.id = accommodation?.id ? accommodation.id : '';
@@ -262,7 +264,7 @@ export class AccommodationFormlyModel {
   }
 
   getTranslation(key: string): string {
-    return this.translateService.instant(key);
+    return this.#translateService.instant(key);
   }
 
   toAccommodation(): Partial<Accommodations> {

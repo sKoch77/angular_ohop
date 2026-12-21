@@ -1,7 +1,7 @@
-import { CommonModule } from '@angular/common';
-import { Component, OnInit, TemplateRef } from '@angular/core';
+import { AsyncPipe } from '@angular/common';
+import { Component, OnInit, TemplateRef, ChangeDetectionStrategy, inject } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import { ProjectsFacade } from '../../../../../core/facades/projects.facade';
 import { TasksFacade } from '../../../../../core/facades/tasks.facade';
@@ -15,12 +15,12 @@ import { TaskBoardComponent } from './tasks-manage/task-board/task-board.compone
 
 @Component({
   selector: 'app-planning-management',
-  standalone: true,
   templateUrl: './planning-management.component.html',
   styleUrls: ['./planning-management.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
-    CommonModule,
-    TranslateModule,
+    AsyncPipe,
+    TranslatePipe,
     TaskBoardComponent,
     ProjectDeleteComponent,
     PageHeaderComponent,
@@ -29,17 +29,17 @@ import { TaskBoardComponent } from './tasks-manage/task-board/task-board.compone
   ],
 })
 export class PlanningManagementComponent implements OnInit {
+  private modalService = inject(NgbModal);
+  private projectFacade = inject(ProjectsFacade);
+  private tasksFacade = inject(TasksFacade);
+
   projects$!: Observable<Project[]>;
   tasks$!: Observable<Task[]>;
   createProjectVisible = false;
   selectedProjectId!: string;
   selectedProject$!: Observable<Project | undefined>;
 
-  constructor(
-    private modalService: NgbModal,
-    private projectFacade: ProjectsFacade,
-    private tasksFacade: TasksFacade
-  ) {
+  constructor() {
     this.projectFacade.loadProjects();
     this.tasksFacade.loadAllTasks();
   }

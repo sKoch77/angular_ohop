@@ -1,6 +1,6 @@
 import { AsyncPipe, NgClass } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { combineLatest, map } from 'rxjs';
 
 import { ThemeFacade } from '../../../../core/facades/theme.facade';
@@ -8,10 +8,9 @@ import { ThemeId } from '../../../../models/theme/theme.model';
 
 @Component({
   selector: 'app-theme-switch',
-  standalone: true,
   templateUrl: './theme-switch.component.html',
   styleUrls: ['./theme-switch.component.scss'],
-  imports: [AsyncPipe, NgClass, TranslateModule],
+  imports: [AsyncPipe, NgClass, TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ThemeSwitchComponent {

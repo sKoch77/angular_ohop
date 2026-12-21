@@ -1,7 +1,7 @@
-import { CommonModule } from '@angular/common';
-import { Component, DestroyRef, inject, Input, OnInit } from '@angular/core';
+import { DatePipe } from '@angular/common';
+import { Component, DestroyRef, inject, OnInit, ChangeDetectionStrategy, input } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { AccountFacade } from '../../../../../core/facades/account.facade';
 import { Articles } from '../../../../../models/articles/articles.model';
 import { Language } from '../../../../../models/configurations/configurations.model';
@@ -9,20 +9,20 @@ import { ImageComponent } from '../../../general/image/image.component';
 
 @Component({
   selector: 'app-article',
-  standalone: true,
   templateUrl: './article.component.html',
   styleUrls: ['./article.component.scss'],
-  imports: [CommonModule, TranslateModule, ImageComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [DatePipe, TranslatePipe, ImageComponent],
 })
 export class ArticleComponent implements OnInit {
-  @Input() article!: Articles;
+  private accountFacade = inject(AccountFacade);
+
+  readonly article = input.required<Articles>();
   readonly imagePathPrefix = 'content/';
 
   private destroyRef = inject(DestroyRef);
   private selectedLanguage!: Language;
   moreDetailed: boolean = false;
-
-  constructor(private accountFacade: AccountFacade) {}
 
   ngOnInit(): void {
     this.accountFacade
@@ -34,9 +34,9 @@ export class ArticleComponent implements OnInit {
   }
 
   getDescription(): string {
-    let description = this.article.description_de;
+    let description = this.article().description_de;
     if (this.selectedLanguage.id === 'en_US') {
-      description = this.article.description_en;
+      description = this.article().description_en;
     }
     if (description.length <= 250 || this.moreDetailed) {
       return description;
@@ -46,9 +46,9 @@ export class ArticleComponent implements OnInit {
 
   getHeadline(): string {
     if (this.selectedLanguage.id === 'en_US') {
-      return this.article.headline_en;
+      return this.article().headline_en;
     }
-    return this.article.headline_de;
+    return this.article().headline_de;
   }
 
   clickMoreDetails(): void {

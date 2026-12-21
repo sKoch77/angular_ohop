@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { BehaviorSubject } from 'rxjs';
 
 import { ThemeFacade } from '../../../../core/facades/theme.facade';
@@ -22,8 +22,8 @@ describe('ThemeSwitchComponent', () => {
       });
 
       await TestBed.configureTestingModule({
-        imports: [ThemeSwitchComponent, TranslateModule.forRoot()],
-        providers: [{ provide: ThemeFacade, useValue: themeFacade }],
+        imports: [ThemeSwitchComponent],
+        providers: [provideTranslateService(), { provide: ThemeFacade, useValue: themeFacade }],
       }).compileComponents();
 
       fixture = TestBed.createComponent(ThemeSwitchComponent);

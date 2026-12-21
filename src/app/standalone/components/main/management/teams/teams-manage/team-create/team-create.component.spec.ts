@@ -3,7 +3,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NgbConfig, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormlyBootstrapModule } from '@ngx-formly/bootstrap';
 import { provideFormlyCore } from '@ngx-formly/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { TeamsFacade } from '../../../../../../../core/facades/teams.facade';
 import { TeamCreateComponent } from './team-create.component';
 
@@ -16,8 +16,9 @@ describe('TeamCreateComponent', () => {
     teamsFacade = jasmine.createSpyObj<TeamsFacade>('TeamsFacade', ['createTeam']);
 
     await TestBed.configureTestingModule({
-      imports: [TeamCreateComponent, TranslateModule.forRoot()],
+      imports: [TeamCreateComponent],
       providers: [
+        provideTranslateService(),
         provideFormlyCore(),
         importProvidersFrom(FormlyBootstrapModule),
         { provide: TeamsFacade, useValue: teamsFacade },

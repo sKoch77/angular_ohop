@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { RaceRegistration } from '../../../../../../../models/race-registrations/race-registrations.model';
 import { RegistrationDetailsComponent } from './registration-details.component';
 
@@ -17,7 +17,8 @@ describe('RegistrationDetailsComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [RegistrationDetailsComponent, TranslateModule.forRoot()],
+      providers: [provideTranslateService()],
+      imports: [RegistrationDetailsComponent],
     }).compileComponents();
 
     fixture = TestBed.createComponent(RegistrationDetailsComponent);

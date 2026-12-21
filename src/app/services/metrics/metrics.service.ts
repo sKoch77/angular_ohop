@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { map, Observable } from 'rxjs';
 import { MetricsMapper } from '../../models/metrics/metrics.mapper';
 import { Metrics } from '../../models/metrics/metrics.model';
@@ -10,7 +10,7 @@ import { MetricsRaw } from '../../models/metrics/metrics.interface';
  */
 @Injectable({ providedIn: 'root' })
 export class MetricsService {
-  constructor(private apiService: ApiService) {}
+  private apiService = inject(ApiService);
 
   getMetrics(): Observable<Metrics> {
     return this.apiService

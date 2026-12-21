@@ -1,32 +1,34 @@
-import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, inject, Input, OnInit, Output } from '@angular/core';
+import { NgClass } from '@angular/common';
+import { Component, inject, OnInit, ChangeDetectionStrategy, output, input } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { FormlyFieldConfig, FormlyFormOptions, FormlyModule } from '@ngx-formly/core';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { ChatsFacade } from '../../../../../core/facades/chats.facade';
 import { ChatEntry } from '../../../../../models/chats/chat-entry.model';
 import { ChatEntryModel } from '../../../../../models/formly/chat-entry/chat-entry-formly.model';
 import { User } from '../../../../../models/users/users.model';
 @Component({
   selector: 'app-chat-entry-create',
-  standalone: true,
   templateUrl: './chat-entry-create.component.html',
   styleUrls: ['./chat-entry-create.component.scss'],
-  imports: [CommonModule, ReactiveFormsModule, FormlyModule, TranslateModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [NgClass, ReactiveFormsModule, FormlyModule, TranslatePipe],
 })
 export class ChatEntryCreateComponent implements OnInit {
-  @Input() canBeCancelled: boolean = false;
-  @Input() parent!: ChatEntry;
-  @Input() currentUser!: User;
-  @Input() type!: 'PADDLE_MARKET_OFFER' | 'PADDLE_MARKET_SEARCH' | 'CHAT';
-  @Output() terminated = new EventEmitter<boolean>();
+  private chatsFacade = inject(ChatsFacade);
+
+  readonly canBeCancelled = input<boolean>(false);
+  readonly parent = input<ChatEntry>();
+  readonly currentUser = input<User>();
+  readonly type = input<'PADDLE_MARKET_OFFER' | 'PADDLE_MARKET_SEARCH' | 'CHAT'>();
+  readonly terminated = output<boolean>();
   options: FormlyFormOptions = {};
   createEntryForm = new FormGroup({});
   createEntryModel: ChatEntryModel;
   createEntryFields!: Array<FormlyFieldConfig>;
 
-  constructor(private chatsFacade: ChatsFacade) {
-    this.createEntryModel = new ChatEntryModel(inject(TranslateService));
+  constructor() {
+    this.createEntryModel = new ChatEntryModel();
   }
 
   ngOnInit(): void {
@@ -34,16 +36,17 @@ export class ChatEntryCreateComponent implements OnInit {
   }
 
   private initializeForm(): void {
-    this.createEntryModel.fullFillModel(this.parent, this.type, this.initialCreator());
+    this.createEntryModel.fullFillModel(this.parent()!, this.type()!, this.initialCreator());
     this.createEntryFields = this.createEntryModel.getFormFields();
   }
 
   private initialCreator(): string | undefined {
-    return this.currentUser ? this.currentUser.username : 'anonym';
+    const currentUser = this.currentUser();
+    return currentUser ? currentUser.username : 'anonym';
   }
 
   private resetForm(): void {
-    this.createEntryForm.reset({ creator: this.initialCreator(), type: this.type });
+    this.createEntryForm.reset({ creator: this.initialCreator(), type: this.type() });
   }
 
   submit() {

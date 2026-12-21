@@ -1,28 +1,35 @@
-import { CommonModule } from '@angular/common';
-import { Component, ElementRef, EventEmitter, HostListener, Input, OnInit, Output } from '@angular/core';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import {
+  Component,
+  ElementRef,
+  HostListener,
+  OnInit,
+  ChangeDetectionStrategy,
+  output,
+  input,
+  inject,
+} from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
 import { RaceRegistrationStatus } from '../../../../../../../../models/race-registrations/race-registrations.model';
 
 @Component({
   selector: 'app-status-select-box',
-  standalone: true,
   styleUrls: ['./status-select-box.component.scss'],
   templateUrl: './status-select-box.component.html',
-  imports: [CommonModule, TranslateModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class StatusSelectBoxComponent implements OnInit {
-  @Input() currentStatus!: RaceRegistrationStatus;
-  @Output() readonly selectStatus = new EventEmitter<RaceRegistrationStatus>();
+  private elementRef = inject(ElementRef);
+  private translateService = inject(TranslateService);
+
+  readonly currentStatus = input.required<RaceRegistrationStatus>();
+  readonly selectStatus = output<RaceRegistrationStatus>();
 
   selectableStatuses: { value: RaceRegistrationStatus; label: RaceRegistrationStatus }[];
   selectedStatus!: RaceRegistrationStatus;
 
   isDropdownOpen = false;
 
-  constructor(
-    private elementRef: ElementRef,
-    private translateService: TranslateService
-  ) {
+  constructor() {
     this.selectableStatuses = [
       { value: 'NEW', label: this.translateService.instant('race.registration.status.new') },
       { value: 'APPROVED', label: this.translateService.instant('race.registration.status.approved') },
@@ -31,7 +38,7 @@ export class StatusSelectBoxComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.selectedStatus = this.currentStatus;
+    this.selectedStatus = this.currentStatus();
   }
 
   @HostListener('document:click', ['$event'])

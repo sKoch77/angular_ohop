@@ -1,9 +1,8 @@
-import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Output, TemplateRef } from '@angular/core';
+import { Component, TemplateRef, ChangeDetectionStrategy, output, inject } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { ProjectsFacade } from '../../../../../../../core/facades/projects.facade';
 import { ProjectsModel } from '../../../../../../../models/formly/projects/projects-formly.model';
 import { ConfirmDialogComponent } from '../../../../../general/confirm-dialog/confirm-dialog.component';
@@ -11,30 +10,22 @@ import { PageSectionTitleComponent } from '../../../../../general/page-section/p
 
 @Component({
   selector: 'app-project-create',
-  standalone: true,
   templateUrl: './project-create.component.html',
   styleUrls: ['./project-create.component.scss'],
-  imports: [
-    ConfirmDialogComponent,
-    CommonModule,
-    ReactiveFormsModule,
-    FormlyModule,
-    TranslateModule,
-    PageSectionTitleComponent,
-  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [ConfirmDialogComponent, ReactiveFormsModule, FormlyModule, TranslatePipe, PageSectionTitleComponent],
 })
 export class ProjectCreateComponent {
-  @Output() terminated = new EventEmitter<boolean>();
+  private modalService = inject(NgbModal);
+  private projectFacade = inject(ProjectsFacade);
+
+  readonly terminated = output<void>();
   projectForm: FormGroup;
   projectModel: ProjectsModel;
   projectFields!: Array<FormlyFieldConfig>;
 
-  constructor(
-    private modalService: NgbModal,
-    private projectFacade: ProjectsFacade,
-    private translateService: TranslateService
-  ) {
-    this.projectModel = new ProjectsModel(this.translateService);
+  constructor() {
+    this.projectModel = new ProjectsModel();
     this.projectForm = new FormGroup({});
     this.projectFields = this.projectModel.getFormFields();
   }
@@ -51,12 +42,14 @@ export class ProjectCreateComponent {
       this.projectFacade.createProject(this.projectModel.toProject());
       this.projectForm.reset();
       this.modalService.dismissAll();
+      // TODO: The 'emit' function requires a mandatory boolean argument
       this.terminated.emit();
     }
     this.modalService.dismissAll();
   }
 
   close(): void {
+    // TODO: The 'emit' function requires a mandatory boolean argument
     this.terminated.emit();
   }
 }

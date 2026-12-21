@@ -2,7 +2,7 @@ import { importProvidersFrom } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormlyBootstrapModule } from '@ngx-formly/bootstrap';
 import { provideFormlyCore } from '@ngx-formly/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { ChatsFacade } from '../../../../../core/facades/chats.facade';
 import { ChatEntry } from '../../../../../models/chats/chat-entry.model';
 import { User } from '../../../../../models/users/users.model';
@@ -27,8 +27,9 @@ describe('ChatEntryCreateComponent', () => {
     chatsFacade = jasmine.createSpyObj<ChatsFacade>('ChatsFacade', ['createChatEntry']);
 
     await TestBed.configureTestingModule({
-      imports: [ChatEntryCreateComponent, TranslateModule.forRoot()],
+      imports: [ChatEntryCreateComponent],
       providers: [
+        provideTranslateService(),
         provideFormlyCore(),
         importProvidersFrom(FormlyBootstrapModule),
         { provide: ChatsFacade, useValue: chatsFacade },
@@ -103,10 +104,12 @@ describe('ChatEntryCreateComponent', () => {
       expect(submit.disabled).toBeFalse();
     });
 
-    it('should show the number of entered symbols', () => {
+    it('should show the number of entered symbols', async () => {
       const element = render({ type: 'CHAT', currentUser: user });
 
       enter(contentTextarea(element), 'Hallo');
+      await fixture.whenStable();
+      fixture.detectChanges();
 
       expect(element.querySelector('.formly-textarea-counter')?.textContent).toContain('5/1500 general.symbols');
     });

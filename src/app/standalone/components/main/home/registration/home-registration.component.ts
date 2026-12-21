@@ -1,8 +1,8 @@
-import { CommonModule } from '@angular/common';
-import { Component, DestroyRef, Input, OnInit } from '@angular/core';
+import { AsyncPipe, NgClass } from '@angular/common';
+import { Component, DestroyRef, OnInit, ChangeDetectionStrategy, input, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { distinctUntilChanged, EMPTY, filter, interval, map, Observable, of, startWith, switchMap, tap } from 'rxjs';
 import { AuthFacade } from '../../../../../core/facades/auth.facade';
 import { RacesFacade } from '../../../../../core/facades/races.facade';
@@ -15,13 +15,18 @@ import {
 
 @Component({
   selector: 'app-home-registration',
-  standalone: true,
   templateUrl: './home-registration.component.html',
   styleUrls: ['./home-registration.component.scss'],
-  imports: [CommonModule, RouterLink, TranslateModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [AsyncPipe, NgClass, RouterLink, TranslatePipe],
 })
 export class HomeRegistrationComponent implements OnInit {
-  @Input() race!: Race;
+  private authFacade = inject(AuthFacade);
+  private racesFacade = inject(RacesFacade);
+  private translateService = inject(TranslateService);
+  private destroyRef = inject(DestroyRef);
+
+  readonly race = input.required<Race>();
   counter: Observable<number> = EMPTY;
   userId!: string;
   raceRegistration!: RaceRegistration | undefined;
@@ -29,18 +34,12 @@ export class HomeRegistrationComponent implements OnInit {
   registrationStatus!: RaceRegistrationCompleteness;
   registrationInfoText: string = '';
 
-  constructor(
-    private authFacade: AuthFacade,
-    private racesFacade: RacesFacade,
-    private translateService: TranslateService,
-    private destroyRef: DestroyRef
-  ) {}
-
   ngOnInit(): void {
-    if (this.race?.day) {
-      const date = this.race.day.split('.');
+    const race = this.race();
+    if (race?.day) {
+      const date = race.day.split('.');
       if (date.length > 1) {
-        this.targetDate = new Date(this.race.year, parseInt(date[1], 10) - 1, parseInt(date[0], 10), 11, 0, 0);
+        this.targetDate = new Date(race.year, parseInt(date[1], 10) - 1, parseInt(date[0], 10), 11, 0, 0);
         // emit the remaining time immediately and then every second, never below zero
         this.counter = interval(1000).pipe(
           startWith(0),

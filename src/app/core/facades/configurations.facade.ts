@@ -1,11 +1,11 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { select, Store } from '@ngrx/store';
 import { CoreState } from '../../store/core/core/core.reducer';
 import { getConfiguration, getDataServerBaseURL, getKeycloakData } from '../../store/core/core';
 
 @Injectable({ providedIn: 'root' })
 export class ConfigurationsFacade {
-  constructor(private store: Store<{ core: CoreState }>) {}
+  private store = inject<Store<{ core: CoreState }>>(Store);
 
   configurations$ = this.store.pipe(select(getConfiguration));
 

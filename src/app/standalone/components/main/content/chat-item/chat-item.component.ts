@@ -1,6 +1,6 @@
-import { CommonModule } from '@angular/common';
-import { Component, computed, input, OnInit } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { AsyncPipe, NgClass } from '@angular/common';
+import { Component, computed, input, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import { AuthFacade } from '../../../../../core/facades/auth.facade';
 import { ChatsFacade } from '../../../../../core/facades/chats.facade';
@@ -10,12 +10,15 @@ import { ChatEntryCreateComponent } from '../chat-entry-create/chat-entry-create
 
 @Component({
   selector: 'app-chat-item',
-  standalone: true,
   templateUrl: './chat-item.component.html',
   styleUrls: ['./chat-item.component.scss'],
-  imports: [CommonModule, TranslateModule, ChatEntryCreateComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [AsyncPipe, NgClass, TranslatePipe, ChatEntryCreateComponent],
 })
 export class ChatItemComponent implements OnInit {
+  private chatFacade = inject(ChatsFacade);
+  private authFacade = inject(AuthFacade);
+
   item = input.required<ChatEntry>();
   answerCount = input<number>();
   user$!: Observable<User | undefined>;
@@ -31,11 +34,6 @@ export class ChatItemComponent implements OnInit {
     const lightness = `calc(var(--ohop-reply-lightness-base) + ${deep} * var(--ohop-reply-lightness-step))`;
     return `hsl(216, 60%, clamp(0%, ${lightness}, 100%))`;
   });
-
-  constructor(
-    private chatFacade: ChatsFacade,
-    private authFacade: AuthFacade
-  ) {}
 
   ngOnInit(): void {
     this.user$ = this.authFacade.user$;

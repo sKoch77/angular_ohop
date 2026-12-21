@@ -1,8 +1,16 @@
-import { CommonModule } from '@angular/common';
-import { Component, DestroyRef, EventEmitter, Input, OnInit, Output, TemplateRef } from '@angular/core';
+import {
+  Component,
+  DestroyRef,
+  OnInit,
+  TemplateRef,
+  ChangeDetectionStrategy,
+  output,
+  input,
+  inject,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { RacesFacade } from '../../../../../../../core/facades/races.facade';
 import { TeamsFacade } from '../../../../../../../core/facades/teams.facade';
 import { RaceRegistration } from '../../../../../../../models/race-registrations/race-registrations.model';
@@ -13,30 +21,22 @@ import { AddTeamSelectBoxComponent } from './add-team-select-box/add-team-select
 
 @Component({
   selector: 'app-registration-team-switch',
-  standalone: true,
   templateUrl: './registration-team-switch.component.html',
   styleUrls: ['./registration-team-switch.component.scss'],
-  imports: [
-    CommonModule,
-    TranslateModule,
-    AddTeamSelectBoxComponent,
-    PageSectionTitleComponent,
-    ConfirmDialogComponent,
-  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [TranslatePipe, AddTeamSelectBoxComponent, PageSectionTitleComponent, ConfirmDialogComponent],
 })
 export class RegistrationTeamSwitchComponent implements OnInit {
-  @Input({ required: true }) registration!: RaceRegistration;
-  @Output() closeSlot = new EventEmitter<boolean>();
+  private racesFacade = inject(RacesFacade);
+  private teamsFacade = inject(TeamsFacade);
+  private modalService = inject(NgbModal);
+  private destroyRef = inject(DestroyRef);
+
+  readonly registration = input.required<RaceRegistration>();
+  readonly closeSlot = output<void>();
 
   teams!: Team[];
   selectedTeam!: Team;
-
-  constructor(
-    private racesFacade: RacesFacade,
-    private teamsFacade: TeamsFacade,
-    private modalService: NgbModal,
-    private destroyRef: DestroyRef
-  ) {}
 
   ngOnInit(): void {
     this.teamsFacade.teams$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(teams => {
@@ -53,7 +53,7 @@ export class RegistrationTeamSwitchComponent implements OnInit {
   }
 
   assignTeam(): void {
-    this.racesFacade.updateRaceRegistration(this.registration, this.selectedTeam);
+    this.racesFacade.updateRaceRegistration(this.registration(), this.selectedTeam);
     this.close();
   }
 
@@ -62,6 +62,7 @@ export class RegistrationTeamSwitchComponent implements OnInit {
   }
 
   close(): void {
+    // TODO: The 'emit' function requires a mandatory boolean argument
     this.closeSlot.emit();
   }
 

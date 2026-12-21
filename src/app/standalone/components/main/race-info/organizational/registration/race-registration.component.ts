@@ -1,8 +1,8 @@
-import { CommonModule } from '@angular/common';
-import { Component, DestroyRef, inject, Input, OnInit } from '@angular/core';
+import { NgClass } from '@angular/common';
+import { Component, DestroyRef, inject, OnInit, ChangeDetectionStrategy, computed, input, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { RacesFacade } from '../../../../../../core/facades/races.facade';
 import { RaceRegistration } from '../../../../../../models/race-registrations/race-registrations.model';
 import {
@@ -15,30 +15,31 @@ import { RaceRegistrationInfoComponent } from './info/race-registration-info.com
 
 @Component({
   selector: 'app-race-registration',
-  standalone: true,
   templateUrl: './race-registration.component.html',
   styleUrls: ['./race-registration.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     RaceRegistrationFormComponent,
     RaceRegistrationInfoComponent,
     TeamMembersFormComponent,
-    CommonModule,
-    TranslateModule,
+    NgClass,
+    TranslatePipe,
   ],
 })
 export class RaceRegistrationComponent implements OnInit {
-  @Input() userId?: string;
+  private racesFacade = inject(RacesFacade);
+  private route = inject(ActivatedRoute);
+
+  readonly userId = input<string>();
+  // UC-004 BR-004: The id of the query parameters overrides the input without writing it.
+  private readonly queryUserId = signal<string | undefined>(undefined);
+  readonly currentUserId = computed(() => this.queryUserId() ?? this.userId());
   openTeamSlot: boolean = false;
 
   raceRegistration!: RaceRegistration;
   completenessStatus!: RaceRegistrationCompleteness;
 
   private destroyRef = inject(DestroyRef);
-
-  constructor(
-    private racesFacade: RacesFacade,
-    private route: ActivatedRoute
-  ) {}
 
   ngOnInit() {
     // Check query parameters for openForm
@@ -47,13 +48,14 @@ export class RaceRegistrationComponent implements OnInit {
         this.openTeamSlot = true;
       }
       if (params['id']) {
-        this.userId = params['id'];
+        this.queryUserId.set(params['id']);
       }
     });
 
-    if (this.userId) {
+    const userId = this.currentUserId();
+    if (userId) {
       this.racesFacade
-        .raceRegistration$(this.userId)
+        .raceRegistration$(userId)
         .pipe(takeUntilDestroyed(this.destroyRef))
         .subscribe(registration => {
           if (registration) {

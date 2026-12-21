@@ -1,9 +1,9 @@
-import { ApplicationRef } from '@angular/core';
+import { ApplicationRef, NgZone } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { NgbConfig, NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { ImageItem } from 'ng-gallery';
 import { PicturesComponent } from './pictures.component';
 
@@ -18,8 +18,8 @@ describe('PicturesComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [PicturesComponent, TranslateModule.forRoot()],
-      providers: [provideNoopAnimations()],
+      imports: [PicturesComponent],
+      providers: [provideTranslateService(), provideNoopAnimations()],
     }).compileComponents();
 
     TestBed.inject(NgbConfig).animation = false;
@@ -40,7 +40,7 @@ describe('PicturesComponent', () => {
 
   function clickImage(index: number): void {
     fixture.debugElement.query(By.css('gallery')).triggerEventHandler('itemClick', index);
-    TestBed.inject(ApplicationRef).tick();
+    TestBed.inject(NgZone).run(() => TestBed.inject(ApplicationRef).tick());
   }
 
   function largeImage(): HTMLImageElement | null {

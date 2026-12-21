@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { NgClass } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { FieldType, FieldTypeConfig, FormlyModule } from '@ngx-formly/core';
@@ -13,11 +13,12 @@ import { FieldType, FieldTypeConfig, FormlyModule } from '@ngx-formly/core';
  * @usageNotes
  * Refer to the form-field-checkbox-horizontal wrapper for more info on relevant props.
  */
+// UC-004 BR-002: Formly field types and wrappers keep the inputs of their base class.
 @Component({
   selector: 'app-checkbox-field',
   templateUrl: './checkbox-field.component.html',
   standalone: true,
-  imports: [CommonModule, FormlyModule, ReactiveFormsModule],
+  imports: [NgClass, FormlyModule, ReactiveFormsModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CheckboxFieldComponent extends FieldType<FieldTypeConfig> {}

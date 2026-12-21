@@ -1,15 +1,14 @@
-import { CommonModule } from '@angular/common';
-import { Component, Input } from '@angular/core';
+import { Component, ChangeDetectionStrategy, input } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-article-create-confirmation-dialog',
-  standalone: true,
   templateUrl: './article-create-confirmation-dialog.component.html',
   styleUrls: ['./article-create-confirmation-dialog.component.scss'],
-  imports: [CommonModule, TranslateModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [TranslatePipe],
 })
 export class ArticleCreateConfirmationDialogComponent {
-  @Input({ required: true }) formGroup!: FormGroup;
+  readonly formGroup = input.required<FormGroup>();
 }

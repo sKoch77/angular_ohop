@@ -1,38 +1,38 @@
-import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { ChangeDetectionStrategy, Component, output, input, inject } from '@angular/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-confirm-dialog',
   templateUrl: './confirm-dialog.component.html',
   styleUrls: ['./confirm-dialog.component.scss'],
-  standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule, TranslateModule],
+  imports: [TranslatePipe],
 })
 export class ConfirmDialogComponent {
-  @Input() titleLocalizationKey: string = 'general.confirmation.header';
-  @Input() textLocalization!: string;
-  @Input() innerHtmlTextLocalization!: string;
-  @Input() errorModal: boolean = false;
-  @Input() confirmationButtonTextKey!: string;
-  @Input() cancelButtonTextKey!: string;
-  @Input() canBeCanceled: boolean = true;
+  private translateService = inject(TranslateService);
 
-  @Output() closeModal = new EventEmitter<boolean>();
+  readonly titleLocalizationKey = input<string>('general.confirmation.header');
+  readonly textLocalization = input<string>();
+  readonly innerHtmlTextLocalization = input<string>();
+  readonly errorModal = input<boolean>(false);
+  readonly confirmationButtonTextKey = input<string>();
+  readonly cancelButtonTextKey = input<string>();
+  readonly canBeCanceled = input<boolean>(true);
 
-  constructor(private translateService: TranslateService) {}
+  readonly closeModal = output<boolean>();
 
   getConfirmationButtonText(): string {
-    if (this.confirmationButtonTextKey) {
-      return this.translateService.instant(this.confirmationButtonTextKey);
+    const confirmationButtonTextKey = this.confirmationButtonTextKey();
+    if (confirmationButtonTextKey) {
+      return this.translateService.instant(confirmationButtonTextKey);
     }
     return this.translateService.instant('general.save');
   }
 
   getCancelButtonText(): string {
-    if (this.cancelButtonTextKey) {
-      return this.translateService.instant(this.cancelButtonTextKey);
+    const cancelButtonTextKey = this.cancelButtonTextKey();
+    if (cancelButtonTextKey) {
+      return this.translateService.instant(cancelButtonTextKey);
     }
     return this.translateService.instant('general.cancel');
   }

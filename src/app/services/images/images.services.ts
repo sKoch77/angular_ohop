@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { catchError, map, Observable, of, take } from 'rxjs';
 import { ImageNameListData } from '../../models/configurations/configurations.interface';
 import { Email } from '../../models/emails/emails.model';
@@ -10,10 +10,8 @@ import { ApiService } from '../api.service';
  */
 @Injectable({ providedIn: 'root' })
 export class ImagesService {
-  constructor(
-    private apiService: ApiService,
-    private http: HttpClient
-  ) {}
+  private apiService = inject(ApiService);
+  private http = inject(HttpClient);
 
   getImageNameList(): Observable<string[]> {
     return this.apiService.get<ImageNameListData>('/files').pipe(map(result => result.data));

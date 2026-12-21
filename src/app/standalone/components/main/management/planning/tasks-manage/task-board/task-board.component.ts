@@ -1,9 +1,9 @@
 import { CdkDragDrop, CdkDropList, transferArrayItem } from '@angular/cdk/drag-drop';
-import { CommonModule } from '@angular/common';
-import { Component, DestroyRef, Input, OnInit, TemplateRef } from '@angular/core';
+import { AsyncPipe } from '@angular/common';
+import { Component, DestroyRef, OnInit, TemplateRef, ChangeDetectionStrategy, input, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NgbModal, NgbOffcanvas } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { map, Observable } from 'rxjs';
 import { TasksFacade } from '../../../../../../../core/facades/tasks.facade';
 import { Project } from '../../../../../../../models/projects/projects.model';
@@ -14,14 +14,19 @@ import { TaskItemComponent } from '../task-item/task-item.component';
 
 @Component({
   selector: 'app-task-board',
-  standalone: true,
   templateUrl: './task-board.component.html',
   styleUrls: ['./task-board.component.scss'],
-  imports: [CdkDropList, CommonModule, TranslateModule, TaskCreateComponent, TaskItemComponent, ProjectNotesComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [CdkDropList, AsyncPipe, TranslatePipe, TaskCreateComponent, TaskItemComponent, ProjectNotesComponent],
 })
 export class TaskBoardComponent implements OnInit {
-  @Input() tasks$!: Observable<Task[]>;
-  @Input() project!: Project;
+  private destroyRef = inject(DestroyRef);
+  private modalService = inject(NgbModal);
+  private offcanvasService = inject(NgbOffcanvas);
+  private tasksFacade = inject(TasksFacade);
+
+  readonly tasks$ = input.required<Observable<Task[]>>();
+  readonly project = input.required<Project>();
   newTasks!: Task[];
   inProgressTasks!: Task[];
   resolvedTasks!: Task[];
@@ -29,22 +34,21 @@ export class TaskBoardComponent implements OnInit {
   activeTasksCount$!: Observable<number>;
   resolvedTasksCount$!: Observable<number>;
 
-  constructor(
-    private destroyRef: DestroyRef,
-    private modalService: NgbModal,
-    private offcanvasService: NgbOffcanvas,
-    private tasksFacade: TasksFacade
-  ) {}
-
   ngOnInit(): void {
-    this.tasks$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(tasks => {
-      this.newTasks = tasks ? tasks.filter(task => task.status === 'New') : [];
-      this.inProgressTasks = tasks ? tasks.filter(task => task.status === 'InProgress') : [];
-      this.resolvedTasks = tasks ? tasks.filter(task => task.status === 'Resolved') : [];
-    });
-    this.allTasksCount$ = this.tasks$.pipe(map(tasks => (tasks.length ? tasks.length : 0)));
-    this.activeTasksCount$ = this.tasks$.pipe(map(tasks => tasks.filter(task => task.status === 'InProgress').length));
-    this.resolvedTasksCount$ = this.tasks$.pipe(map(tasks => tasks.filter(task => task.status === 'Resolved').length));
+    this.tasks$()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(tasks => {
+        this.newTasks = tasks ? tasks.filter(task => task.status === 'New') : [];
+        this.inProgressTasks = tasks ? tasks.filter(task => task.status === 'InProgress') : [];
+        this.resolvedTasks = tasks ? tasks.filter(task => task.status === 'Resolved') : [];
+      });
+    this.allTasksCount$ = this.tasks$().pipe(map(tasks => (tasks.length ? tasks.length : 0)));
+    this.activeTasksCount$ = this.tasks$().pipe(
+      map(tasks => tasks.filter(task => task.status === 'InProgress').length)
+    );
+    this.resolvedTasksCount$ = this.tasks$().pipe(
+      map(tasks => tasks.filter(task => task.status === 'Resolved').length)
+    );
   }
 
   drop(event: CdkDragDrop<Task[]>) {

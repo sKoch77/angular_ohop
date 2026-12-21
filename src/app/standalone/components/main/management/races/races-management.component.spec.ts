@@ -1,9 +1,9 @@
-import { ApplicationRef, Component, input, output, Type } from '@angular/core';
+import { ApplicationRef, Component, input, output, Type, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
 import { NgbConfig, NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { provideTranslateService, TranslateService } from '@ngx-translate/core';
 import jsPDF from 'jspdf';
 import { BehaviorSubject, of } from 'rxjs';
 import { RacesFacade } from '../../../../../core/facades/races.facade';
@@ -17,30 +17,50 @@ import { RacePublishComponent } from './races-manage/race-publish/race-publish.c
 import { RaceTableComponent } from './races-manage/race-table/race-table.component';
 import { RaceUpdateComponent } from './races-manage/race-update/race-update.component';
 
-@Component({ selector: 'app-race-create', standalone: true, template: '' })
+@Component({
+  selector: 'app-race-create',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: '',
+})
 class RaceCreateStubComponent {
   terminated = output<boolean>();
 }
 
-@Component({ selector: 'app-race-update', standalone: true, template: '' })
+@Component({
+  selector: 'app-race-update',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: '',
+})
 class RaceUpdateStubComponent {
   currentRace = input<Race>();
   closeComponent = output<void>();
 }
 
-@Component({ selector: 'app-add-team', standalone: true, template: '' })
+@Component({ selector: 'app-add-team', standalone: true, changeDetection: ChangeDetectionStrategy.Eager, template: '' })
 class AddTeamStubComponent {
   currentRace = input<Race>();
   closeComponent = output<void>();
 }
 
-@Component({ selector: 'app-race-publish', standalone: true, template: '' })
+@Component({
+  selector: 'app-race-publish',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: '',
+})
 class RacePublishStubComponent {
   currentRace = input<Race>();
   closeComponent = output<void>();
 }
 
-@Component({ selector: 'app-race-table', standalone: true, template: '' })
+@Component({
+  selector: 'app-race-table',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: '',
+})
 class RaceTableStubComponent {
   currentRace = input<Race>();
 }
@@ -73,8 +93,9 @@ describe('RacesManagementComponent', () => {
     resultFacade.results$.and.returnValue(of(results));
 
     await TestBed.configureTestingModule({
-      imports: [RacesManagementComponent, TranslateModule.forRoot()],
+      imports: [RacesManagementComponent],
       providers: [
+        provideTranslateService(),
         provideRouter([]),
         { provide: RacesFacade, useValue: racesFacade },
         { provide: ResultFacade, useValue: resultFacade },

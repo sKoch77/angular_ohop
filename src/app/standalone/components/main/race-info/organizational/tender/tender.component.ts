@@ -1,13 +1,12 @@
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { TranslateModule } from '@ngx-translate/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
+
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-tender',
-  standalone: true,
   styleUrls: ['./tender.component.scss'],
   templateUrl: './tender.component.html',
-  imports: [CommonModule, TranslateModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [TranslatePipe],
 })
-export class TenderComponent {
-}
+export class TenderComponent {}

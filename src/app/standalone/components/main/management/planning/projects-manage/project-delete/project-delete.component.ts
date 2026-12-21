@@ -1,8 +1,7 @@
-import { CommonModule } from '@angular/common';
-import { Component, DestroyRef, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, DestroyRef, OnInit, ChangeDetectionStrategy, output, input, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { withLatestFrom } from 'rxjs';
 import { ProjectsFacade } from '../../../../../../../core/facades/projects.facade';
 import { TasksFacade } from '../../../../../../../core/facades/tasks.facade';
@@ -12,28 +11,27 @@ import { ConfirmDialogComponent } from '../../../../../general/confirm-dialog/co
 
 @Component({
   selector: 'app-project-delete',
-  standalone: true,
   templateUrl: './project-delete.component.html',
-  imports: [CommonModule, TranslateModule, ConfirmDialogComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [TranslatePipe, ConfirmDialogComponent],
 })
 export class ProjectDeleteComponent implements OnInit {
-  @Input() projectId!: string;
-  @Output() closeModal = new EventEmitter<void>();
+  private destroyRef = inject(DestroyRef);
+  private modalService = inject(NgbModal);
+  private projectFacade = inject(ProjectsFacade);
+  private taskFacade = inject(TasksFacade);
+
+  readonly projectId = input.required<string>();
+  readonly closeModal = output<void>();
   projectTasks: Task[] = [];
   project!: Project;
 
-  constructor(
-    private destroyRef: DestroyRef,
-    private modalService: NgbModal,
-    private projectFacade: ProjectsFacade,
-    private taskFacade: TasksFacade
-  ) {}
-
   ngOnInit(): void {
-    if (this.projectId) {
+    const projectId = this.projectId();
+    if (projectId) {
       this.projectFacade
-        .getProjectById(this.projectId)
-        .pipe(withLatestFrom(this.taskFacade.getTasksByProjectId(this.projectId)), takeUntilDestroyed(this.destroyRef))
+        .getProjectById(projectId)
+        .pipe(withLatestFrom(this.taskFacade.getTasksByProjectId(projectId)), takeUntilDestroyed(this.destroyRef))
         .subscribe(([project, tasks]) => {
           this.projectTasks = tasks;
           if (project) {

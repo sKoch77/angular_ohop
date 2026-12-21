@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { Team } from '../../../../../../../../models/teams/teams.model';
 import { AddTeamSelectBoxComponent } from './add-team-select-box.component';
 
@@ -14,7 +14,8 @@ describe('AddTeamSelectBoxComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [AddTeamSelectBoxComponent, TranslateModule.forRoot()],
+      providers: [provideTranslateService()],
+      imports: [AddTeamSelectBoxComponent],
     }).compileComponents();
 
     fixture = TestBed.createComponent(AddTeamSelectBoxComponent);
@@ -114,7 +115,7 @@ describe('AddTeamSelectBoxComponent', () => {
     expect(trigger()).toBeNull();
   });
 
-  it('should not reorder the given teams', () => {
+  it('UC-004 BR-004: should not reorder the given teams', () => {
     const teams = createTeams();
 
     render(teams);

@@ -1,9 +1,8 @@
-import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, EventEmitter, inject, Output, TemplateRef } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, TemplateRef, output } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { TeamsFacade } from '../../../../../../../core/facades/teams.facade';
 import { TeamModel } from '../../../../../../../models/formly/teams/teams-formly.model';
 import { ConfirmDialogComponent } from '../../../../../general/confirm-dialog/confirm-dialog.component';
@@ -14,30 +13,28 @@ import { TeamConfirmationDialogComponent } from '../team-confirmation-dialog/tea
   selector: 'app-create-team',
   templateUrl: './team-create.component.html',
   styleUrls: ['./team-create.component.scss'],
-  standalone: true,
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     ConfirmDialogComponent,
-    CommonModule,
     ReactiveFormsModule,
     FormlyModule,
-    TranslateModule,
+    TranslatePipe,
     PageSectionTitleComponent,
     TeamConfirmationDialogComponent,
   ],
 })
 export class TeamCreateComponent {
-  @Output() terminated = new EventEmitter<void>();
+  private modalService = inject(NgbModal);
+  private teamsFacade = inject(TeamsFacade);
+
+  readonly terminated = output<void>();
 
   teamForm: FormGroup;
   teamModel: TeamModel;
   teamFields!: Array<FormlyFieldConfig>;
 
-  constructor(
-    private modalService: NgbModal,
-    private teamsFacade: TeamsFacade
-  ) {
-    this.teamModel = new TeamModel(inject(TranslateService));
+  constructor() {
+    this.teamModel = new TeamModel();
     this.teamForm = new FormGroup({});
     this.teamFields = this.teamModel.getFormFields();
   }

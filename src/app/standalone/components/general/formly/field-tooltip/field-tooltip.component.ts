@@ -1,7 +1,7 @@
-import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { NgClass } from '@angular/common';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { NgbPopoverModule } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 /**
  * Component that renders a tooltip.
@@ -19,16 +19,15 @@ import { TranslateModule } from '@ngx-translate/core';
 @Component({
   selector: 'app-field-tooltip',
   templateUrl: './field-tooltip.component.html',
-  standalone: true,
-  imports: [CommonModule, TranslateModule, NgbPopoverModule],
+  imports: [NgClass, TranslatePipe, NgbPopoverModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FieldTooltipComponent {
-  @Input({ required: true }) tooltipInfo!: {
+  readonly tooltipInfo = input.required<{
     text: string;
     link: string;
     title?: string;
     class?: string;
     iconSize?: string;
-  };
+  }>();
 }

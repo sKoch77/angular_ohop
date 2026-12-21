@@ -1,8 +1,8 @@
-import { Component, input } from '@angular/core';
+import { Component, input, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { BehaviorSubject } from 'rxjs';
 import { AuthFacade } from '../../../../../core/facades/auth.facade';
 import { ChatsFacade } from '../../../../../core/facades/chats.facade';
@@ -11,7 +11,12 @@ import { User } from '../../../../../models/users/users.model';
 import { ChatEntryCreateComponent } from '../chat-entry-create/chat-entry-create.component';
 import { GuestBookMainComponent } from './guest-book-main.component';
 
-@Component({ selector: 'app-chat-entry-create', standalone: true, template: '' })
+@Component({
+  selector: 'app-chat-entry-create',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: '',
+})
 class ChatEntryCreateStubComponent {
   type = input<ChatEntry['type']>();
   currentUser = input<User>();
@@ -53,8 +58,9 @@ describe('GuestBookMainComponent', () => {
     });
 
     await TestBed.configureTestingModule({
-      imports: [GuestBookMainComponent, TranslateModule.forRoot()],
+      imports: [GuestBookMainComponent],
       providers: [
+        provideTranslateService(),
         provideRouter([]),
         { provide: AuthFacade, useValue: { user$: user$.asObservable() } },
         { provide: ChatsFacade, useValue: chatsFacade },

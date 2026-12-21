@@ -1,3 +1,4 @@
+import { inject } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 
 import { Member } from '../../race-registrations/race-registrations.model';
@@ -13,7 +14,9 @@ export class RegistrationsFormlyModel {
   acceptTerms: boolean = false;
   allowContact: boolean = false;
 
-  constructor(private translateService: TranslateService) {}
+  // Private fields keep ngx-formly from deep-cloning the service together with the model.
+  readonly #translateService = inject(TranslateService);
+  readonly #membersFormlyModel = new MembersFormlyModel();
 
   getMembersFormFields() {
     return {
@@ -163,7 +166,7 @@ export class RegistrationsFormlyModel {
             .fill(0)
             .map((_, index) => ({
               key: `members[${index}]`,
-              ...new MembersFormlyModel(this.translateService).getMembersFormFields(index),
+              ...this.#membersFormlyModel.getMembersFormFields(index),
             })),
         ],
       },
@@ -171,7 +174,7 @@ export class RegistrationsFormlyModel {
   }
 
   getTranslation(key: string): string {
-    return this.translateService.instant(key);
+    return this.#translateService.instant(key);
   }
 
   toRegistration(status: 'NEW' | 'APPROVED' | 'INCOMPLETE' | 'COMPLETE' | 'OBSOLETE' = 'NEW') {

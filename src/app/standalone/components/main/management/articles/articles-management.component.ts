@@ -1,6 +1,5 @@
-import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import { ArticlesFacade } from '../../../../../core/facades/articles.facade';
 import { Articles } from '../../../../../models/articles/articles.model';
@@ -11,23 +10,18 @@ import { ArticlesListComponent } from './articles-list/articles-list.component';
 
 @Component({
   selector: 'app-articles-management',
-  standalone: true,
   templateUrl: './articles-management.component.html',
   styleUrls: ['./articles-management.component.scss'],
-  imports: [
-    CommonModule,
-    TranslateModule,
-    ArticlesCreateComponent,
-    ArticlesListComponent,
-    PageHeaderComponent,
-    PageSectionComponent,
-  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [TranslatePipe, ArticlesCreateComponent, ArticlesListComponent, PageHeaderComponent, PageSectionComponent],
 })
 export class ArticlesManagementComponent implements OnInit {
+  private articlesFacade = inject(ArticlesFacade);
+
   articles$!: Observable<Articles[]>;
   createArticlesVisible: boolean = false;
 
-  constructor(private articlesFacade: ArticlesFacade) {
+  constructor() {
     this.articlesFacade.loadArticles();
   }
 

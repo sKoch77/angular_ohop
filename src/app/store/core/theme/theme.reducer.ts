@@ -15,12 +15,8 @@ export const initialThemeState: ThemeState = {
 
 export const themeReducer = createReducer(
   initialThemeState,
-  on(
-    loadThemeSuccessful,
-    chooseThemeSuccessful,
-    (state, action): ThemeState => ({
-      ...state,
-      activeTheme: action.payload.theme,
-    })
-  )
+  on(loadThemeSuccessful, chooseThemeSuccessful, (state, action): ThemeState => ({
+    ...state,
+    activeTheme: action.payload.theme,
+  }))
 );

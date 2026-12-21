@@ -1,5 +1,5 @@
-import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { AsyncPipe } from '@angular/common';
+import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
 import { map, Observable } from 'rxjs';
 import { AccommodationsFacade } from '../../../../core/facades/accommodations.facade';
 import { Accommodations } from '../../../../models/accommodations/accommodations.model';
@@ -9,14 +9,16 @@ import { AccommodationsDetailsComponent } from './accommodations-details/accommo
 
 @Component({
   selector: 'app-accommodations',
-  standalone: true,
   templateUrl: './accommodations.component.html',
-  imports: [CommonModule, AccommodationsDetailsComponent, PageHeaderComponent, PageSectionComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [AsyncPipe, AccommodationsDetailsComponent, PageHeaderComponent, PageSectionComponent],
 })
 export class AccommodationsComponent implements OnInit {
+  private accommodationsFacade = inject(AccommodationsFacade);
+
   accommodations$!: Observable<Accommodations[]>;
 
-  constructor(private accommodationsFacade: AccommodationsFacade) {
+  constructor() {
     this.accommodationsFacade.loadAccommodations();
   }
 

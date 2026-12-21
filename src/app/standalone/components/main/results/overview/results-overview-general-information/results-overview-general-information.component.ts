@@ -1,7 +1,6 @@
-import { CommonModule } from '@angular/common';
-import { Component, DestroyRef, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, DestroyRef, OnInit, ChangeDetectionStrategy, output, input, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { combineLatest, map, ReplaySubject } from 'rxjs';
 import { AccountFacade } from '../../../../../../core/facades/account.facade';
 import { RacesFacade } from '../../../../../../core/facades/races.facade';
@@ -13,26 +12,24 @@ import { ResultsOverviewSelectBoxComponent } from './results-overview-select-box
 
 @Component({
   selector: 'app-results-overview-general-information',
-  standalone: true,
   styleUrls: ['./results-overview-general-information.component.scss'],
   templateUrl: './results-overview-general-information.component.html',
-  imports: [CommonModule, TranslateModule, PageSectionTitleComponent, ResultsOverviewSelectBoxComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [TranslatePipe, PageSectionTitleComponent, ResultsOverviewSelectBoxComponent],
 })
 export class ResultsOverviewGeneralInformationComponent implements OnInit {
-  @Input({ required: true }) results!: Result[] | null;
-  @Output() readonly selectedRace = new EventEmitter<Race>();
+  private destroyRef = inject(DestroyRef);
+  private racesFacade = inject(RacesFacade);
+  private accountFacade = inject(AccountFacade);
+
+  readonly results = input.required<Result[] | null>();
+  readonly selectedRace = output<Race>();
 
   race!: Race;
   races: Race[] = [];
   selectedRaceDescription!: string;
 
   private readonly displayedRace$ = new ReplaySubject<Race>(1);
-
-  constructor(
-    private destroyRef: DestroyRef,
-    private racesFacade: RacesFacade,
-    private accountFacade: AccountFacade
-  ) {}
 
   ngOnInit(): void {
     this.racesFacade.races$

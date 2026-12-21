@@ -1,4 +1,4 @@
-@import '../../../../../../../../assets/styles/variables.scss';
+@use '../../../../../../../../assets/styles/variables' as *;
 
 .update-dialog-header {
   background: theme-color('dark-blue-1', 'surface');

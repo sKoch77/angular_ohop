@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { select, Store } from '@ngrx/store';
 import { ArticlesState } from '../../store/core/articles/articles.reducer';
 import { getArticles } from '../../store/core/articles/articles.selectors';
@@ -7,7 +7,7 @@ import { Articles } from '../../models/articles/articles.model';
 
 @Injectable({ providedIn: 'root' })
 export class ArticlesFacade {
-  constructor(private store: Store<{ articles: ArticlesState }>) {}
+  private store = inject<Store<{ articles: ArticlesState }>>(Store);
 
   articles$ = this.store.pipe(select(getArticles));
 

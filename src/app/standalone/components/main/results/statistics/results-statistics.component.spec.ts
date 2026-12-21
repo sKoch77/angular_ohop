@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { provideRouter } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { LineChartComponent } from '@swimlane/ngx-charts';
 import { Observable, of, Subject } from 'rxjs';
 import { StatisticsFacade } from '../../../../../core/facades/statistics.facade';
@@ -57,8 +57,9 @@ describe('ResultsStatisticsComponent', () => {
     teamsFacade = jasmine.createSpyObj<TeamsFacade>('TeamsFacade', ['loadTeams'], { teams$ });
 
     await TestBed.configureTestingModule({
-      imports: [ResultsStatisticsComponent, TranslateModule.forRoot()],
+      imports: [ResultsStatisticsComponent],
       providers: [
+        provideTranslateService(),
         provideRouter([]),
         provideNoopAnimations(),
         { provide: StatisticsFacade, useValue: statisticsFacade },
@@ -114,7 +115,7 @@ describe('ResultsStatisticsComponent', () => {
       By.css('app-statistics-average-speed ngx-charts-line-chart')
     ).componentInstance;
 
-    expect(generalNumbers.raceStatistics.map(statistic => statistic.year)).toEqual([2023, 2024, 2025]);
+    expect(generalNumbers.raceStatistics().map(statistic => statistic.year)).toEqual([2023, 2024, 2025]);
     expect(averageSpeedChart.results[0].series.map((point: { name: string }) => point.name)).toEqual([
       '2023',
       '2024',
@@ -135,8 +136,8 @@ describe('ResultsStatisticsComponent', () => {
       By.directive(TeamPlacesComponent)
     ).componentInstance;
 
-    expect(teamPlaces.teams).toBe(teams);
-    expect(teamPlaces.teamStatistics).toBe(teamStatistics);
+    expect(teamPlaces.teams()).toBe(teams);
+    expect(teamPlaces.teamStatistics()).toBe(teamStatistics);
   });
 
   it('should not show any statistics before the teams are loaded', async () => {

@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, Validators } from '@angular/forms';
 import { FormlyConfig, FormlyFieldConfig } from '@ngx-formly/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 import { ValidationMessageComponent } from './validation-message.component';
 
@@ -14,8 +14,8 @@ describe('ValidationMessageComponent', () => {
     formlyConfig.getValidatorMessage.and.callFake(name => (name === 'required' ? 'general.validation.required' : ''));
 
     await TestBed.configureTestingModule({
-      imports: [ValidationMessageComponent, TranslateModule.forRoot()],
-      providers: [{ provide: FormlyConfig, useValue: formlyConfig }],
+      imports: [ValidationMessageComponent],
+      providers: [provideTranslateService(), { provide: FormlyConfig, useValue: formlyConfig }],
     }).compileComponents();
 
     fixture = TestBed.createComponent(ValidationMessageComponent);
@@ -81,8 +81,8 @@ describe('ValidationMessageComponent', () => {
   it('should call message functions with the error and the field', () => {
     const messageFn = jasmine.createSpy('message').and.returnValue('general.validation.min-length');
     const field: FormlyFieldConfig = {
-      formControl: new FormControl('ab', Validators.minLength(5)),
-      validation: { messages: { minlength: messageFn } },
+      formControl: invalidControl({ minLength: { requiredLength: 5, actualLength: 2 } }),
+      validation: { messages: { minLength: messageFn } },
     };
 
     expect(render(field)).toBe('general.validation.min-length');

@@ -5,7 +5,7 @@ import { By } from '@angular/platform-browser';
 import { NgbConfig, NgbModal, NgbOffcanvas } from '@ng-bootstrap/ng-bootstrap';
 import { FormlyBootstrapModule } from '@ngx-formly/bootstrap';
 import { provideFormlyCore } from '@ngx-formly/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { BehaviorSubject, defer, of } from 'rxjs';
 import { ProjectsFacade } from '../../../../../../../core/facades/projects.facade';
 import { TasksFacade } from '../../../../../../../core/facades/tasks.facade';
@@ -34,8 +34,9 @@ describe('TaskBoardComponent', () => {
     projectsFacade.getProjectById.and.returnValue(of(project));
 
     await TestBed.configureTestingModule({
-      imports: [TaskBoardComponent, TranslateModule.forRoot()],
+      imports: [TaskBoardComponent],
       providers: [
+        provideTranslateService(),
         provideFormlyCore(),
         importProvidersFrom(FormlyBootstrapModule),
         { provide: TasksFacade, useValue: tasksFacade },

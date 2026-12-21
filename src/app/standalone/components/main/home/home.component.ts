@@ -1,6 +1,6 @@
-import { Component, DestroyRef, OnInit } from '@angular/core';
+import { Component, DestroyRef, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
 import { map, Observable } from 'rxjs';
-import { CommonModule } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { Articles } from '../../../../models/articles/articles.model';
 import { ArticlesFacade } from '../../../../core/facades/articles.facade';
@@ -8,29 +8,29 @@ import { HomeRegistrationComponent } from './registration/home-registration.comp
 import { ArticleListComponent } from './article-list/article-list.component';
 import { RacesFacade } from '../../../../core/facades/races.facade';
 import { Race } from '../../../../models/races/races.model';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { TeamsFacade } from '../../../../core/facades/teams.facade';
 
 @Component({
   selector: 'app-home',
-  standalone: true,
   styleUrls: ['./home.component.scss'],
   templateUrl: './home.component.html',
-  imports: [CommonModule, RouterLink, TranslateModule, ArticleListComponent, HomeRegistrationComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [AsyncPipe, RouterLink, TranslatePipe, ArticleListComponent, HomeRegistrationComponent],
 })
 export class HomeComponent implements OnInit {
+  private articlesFacade = inject(ArticlesFacade);
+  private racesFacade = inject(RacesFacade);
+  private teamsFacade = inject(TeamsFacade);
+  private translateService = inject(TranslateService);
+  private destroyRef = inject(DestroyRef);
+
   articles$!: Observable<Articles[]>;
   race!: Race | undefined;
   attendees$!: Observable<number | undefined>;
 
-  constructor(
-    private articlesFacade: ArticlesFacade,
-    private racesFacade: RacesFacade,
-    private teamsFacade: TeamsFacade,
-    private translateService: TranslateService,
-    private destroyRef: DestroyRef
-  ) {
+  constructor() {
     this.articlesFacade.loadArticles();
     this.racesFacade.loadRaces();
     this.teamsFacade.loadTeams();

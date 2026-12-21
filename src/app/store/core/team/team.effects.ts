@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { map, switchMap, mergeMap, filter, withLatestFrom } from 'rxjs/operators';
 import { mapErrorToAction } from '../../../utils/operators';
@@ -23,11 +23,9 @@ import { RacesFacade } from '../../../core/facades/races.facade';
 
 @Injectable()
 export class TeamEffects {
-  constructor(
-    private actions$: Actions,
-    private racesFacade: RacesFacade,
-    private teamsService: TeamsService
-  ) {}
+  private actions$ = inject(Actions);
+  private racesFacade = inject(RacesFacade);
+  private teamsService = inject(TeamsService);
 
   getTeamList$ = createEffect(() =>
     this.actions$.pipe(

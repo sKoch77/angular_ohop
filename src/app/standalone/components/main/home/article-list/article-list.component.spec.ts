@@ -1,7 +1,7 @@
 import { registerLocaleData } from '@angular/common';
 import localeDe from '@angular/common/locales/de';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { BehaviorSubject, of } from 'rxjs';
 import { AccountFacade } from '../../../../../core/facades/account.facade';
 import { ConfigurationsFacade } from '../../../../../core/facades/configurations.facade';
@@ -32,8 +32,9 @@ describe('ArticleListComponent', () => {
     accountFacade.getSelectedLanguage.and.returnValue(of({ id: 'de_DE', shortName: 'DE' }));
 
     await TestBed.configureTestingModule({
-      imports: [ArticleListComponent, TranslateModule.forRoot()],
+      imports: [ArticleListComponent],
       providers: [
+        provideTranslateService(),
         { provide: AccountFacade, useValue: accountFacade },
         { provide: ConfigurationsFacade, useValue: { baseURL$: of('') } },
       ],

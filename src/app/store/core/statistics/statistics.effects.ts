@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { concatMap, map, switchMap } from 'rxjs';
 import { mapErrorToAction } from '../../../utils/operators';
@@ -15,10 +15,8 @@ import { StatisticsService } from '../../../services/statistics/statistics.servi
 
 @Injectable()
 export class StatisticsEffects {
-  constructor(
-    private actions$: Actions,
-    private statisticsService: StatisticsService
-  ) {}
+  private actions$ = inject(Actions);
+  private statisticsService = inject(StatisticsService);
 
   loadStatistics$ = createEffect(() =>
     this.actions$.pipe(

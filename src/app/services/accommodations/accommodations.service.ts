@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { map, Observable } from 'rxjs';
 import { Accommodations } from '../../models/accommodations/accommodations.model';
 import { AccommodationsData } from '../../models/accommodations/accommodations.interface';
@@ -10,7 +10,7 @@ import { ApiService } from '../api.service';
  */
 @Injectable({ providedIn: 'root' })
 export class AccommodationsService {
-  constructor(private apiService: ApiService) {}
+  private apiService = inject(ApiService);
 
   /**
    * Get a list of accommodations stored in the ohop micro service.

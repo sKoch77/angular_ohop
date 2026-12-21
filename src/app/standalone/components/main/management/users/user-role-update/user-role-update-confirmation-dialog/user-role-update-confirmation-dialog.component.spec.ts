@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { UserRoleUpdateConfirmationDialogComponent } from './user-role-update-confirmation-dialog.component';
 
 describe('UserRoleUpdateConfirmationDialogComponent', () => {
@@ -8,7 +8,8 @@ describe('UserRoleUpdateConfirmationDialogComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [UserRoleUpdateConfirmationDialogComponent, TranslateModule.forRoot()],
+      providers: [provideTranslateService()],
+      imports: [UserRoleUpdateConfirmationDialogComponent],
     }).compileComponents();
 
     fixture = TestBed.createComponent(UserRoleUpdateConfirmationDialogComponent);

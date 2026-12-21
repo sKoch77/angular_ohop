@@ -1,4 +1,4 @@
-@import '../../../../../assets/styles/variables';
+@use '../../../../../assets/styles/variables' as *;
 
 // Custom styling for Bootstrap 5 icons
 ::ng-deep .bi.bi-youtube {

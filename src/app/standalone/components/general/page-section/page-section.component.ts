@@ -1,15 +1,14 @@
-import { Component, Input } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { Component, ChangeDetectionStrategy, input } from '@angular/core';
 import { PageSectionTitleComponent } from './page-section-title/page-section-title.component';
 
 @Component({
   selector: 'app-page-section',
-  standalone: true,
   styleUrls: ['./page-section.component.scss'],
   templateUrl: './page-section.component.html',
-  imports: [PageSectionTitleComponent, TranslateModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [PageSectionTitleComponent],
 })
 export class PageSectionComponent {
-  @Input() subtitle!: string;
-  @Input() showDivider: boolean = true;
+  readonly subtitle = input<string>();
+  readonly showDivider = input<boolean>(true);
 }

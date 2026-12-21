@@ -1,6 +1,5 @@
-import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { TranslateModule } from '@ngx-translate/core';
+import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { LanguageSwitchComponent } from '../language-switch/language-switch.component';
 import { LoginComponent } from '../login/login.component';
 import { BackToTopComponent } from '../../general/back-to-top/back-to-top.component';
@@ -16,20 +15,20 @@ const importComponents = [
   NavigationComponent,
   ImageComponent,
 ];
-const importModules = [CommonModule, TranslateModule, BackToTopComponent];
+const importModules = [TranslatePipe, BackToTopComponent];
 
 @Component({
   selector: 'app-header',
-  standalone: true,
   templateUrl: './header.component.html',
   styleUrls: ['./header.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [...importComponents, ...importModules],
 })
 export class HeaderComponent implements OnInit {
+  private racesFacade = inject(RacesFacade);
+
   instagram_url: string = 'https://www.instagram.com/onehourofpower/';
   youtube_url: string = 'https://www.youtube.com/@DracoJenensis';
-
-  constructor(private racesFacade: RacesFacade) {}
 
   ngOnInit(): void {
     this.racesFacade.loadRaceRegistrations();

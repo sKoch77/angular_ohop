@@ -20,12 +20,9 @@ export const initialState: TaskState = taskAdapter.getInitialState({});
 
 export const taskReducer = createReducer(
   initialState,
-  on(
-    loadTasksFail,
-    (state): TaskState => ({
-      ...state,
-    })
-  ),
+  on(loadTasksFail, (state): TaskState => ({
+    ...state,
+  })),
   on(loadTasksSuccessful, (state, action): TaskState => {
     const data = action.payload.tasks as Task[];
     return taskAdapter.setAll(data, state);

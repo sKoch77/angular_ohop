@@ -1,17 +1,17 @@
-import { CommonModule } from '@angular/common';
-import { Component, Input } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { NgClass } from '@angular/common';
+import { Component, ChangeDetectionStrategy, input } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { Result } from '../../../../../../models/results/results.model';
 
 @Component({
   selector: 'app-results-overview-table',
-  standalone: true,
   styleUrls: ['./results-overview-table.component.scss'],
   templateUrl: './results-overview-table.component.html',
-  imports: [CommonModule, TranslateModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [NgClass, TranslatePipe],
 })
 export class ResultsOverviewTableComponent {
-  @Input({ required: true }) results!: Result[];
+  readonly results = input.required<Result[]>();
 
   readonly medalColors: Record<number, { color: string; light: string }> = {
     0: { color: '#f59e0b', light: '#fbbf24' }, // GOLD

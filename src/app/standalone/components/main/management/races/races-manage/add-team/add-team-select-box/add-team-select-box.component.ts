@@ -1,27 +1,33 @@
-import { CommonModule } from '@angular/common';
-import { Component, ElementRef, EventEmitter, HostListener, Input, OnInit, Output } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import {
+  Component,
+  ElementRef,
+  HostListener,
+  OnInit,
+  ChangeDetectionStrategy,
+  output,
+  input,
+  inject,
+} from '@angular/core';
 import { Team } from '../../../../../../../../models/teams/teams.model';
 
 @Component({
   selector: 'app-add-team-select-box',
-  standalone: true,
   styleUrls: ['./add-team-select-box.component.scss'],
   templateUrl: './add-team-select-box.component.html',
-  imports: [CommonModule, TranslateModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class AddTeamSelectBoxComponent implements OnInit {
-  @Input({ required: true }) teams!: Team[];
-  @Output() readonly selectedTeamId = new EventEmitter<string>();
+  private elementRef = inject(ElementRef);
+
+  readonly teams = input.required<Team[]>();
+  readonly selectedTeamId = output<string>();
 
   selectedTeam!: Team;
   isDropdownOpen = false;
 
-  constructor(private elementRef: ElementRef) {}
-
   ngOnInit(): void {
-    if (this.teams?.length > 0) {
-      this.selectedTeam = this.teams[0];
+    if (this.teams()?.length > 0) {
+      this.selectedTeam = this.teams()[0];
     }
   }
 

@@ -1,8 +1,8 @@
-import { Component, input, output } from '@angular/core';
+import { Component, input, output, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { ActivatedRoute, Params } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { BehaviorSubject, Observable, of } from 'rxjs';
 import { RacesFacade } from '../../../../../../core/facades/races.facade';
 import { Member, RaceRegistration } from '../../../../../../models/race-registrations/race-registrations.model';
@@ -10,13 +10,23 @@ import { RaceRegistrationFormComponent } from './form/race-registration-form/rac
 import { TeamMembersFormComponent } from './form/team-members-form/team-members-form.component';
 import { RaceRegistrationComponent } from './race-registration.component';
 
-@Component({ selector: 'app-race-registration-form', standalone: true, template: '' })
+@Component({
+  selector: 'app-race-registration-form',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: '',
+})
 class RaceRegistrationFormStubComponent {
   userId = input<string | undefined>();
   closeSlot = output<void>();
 }
 
-@Component({ selector: 'app-team-members-form', standalone: true, template: '' })
+@Component({
+  selector: 'app-team-members-form',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: '',
+})
 class TeamMembersFormStubComponent {
   currentRaceRegistration = input<RaceRegistration>();
   closeSlot = output<void>();
@@ -52,8 +62,9 @@ describe('RaceRegistrationComponent', () => {
     racesFacade.raceRegistration$.and.returnValue(of(undefined));
 
     await TestBed.configureTestingModule({
-      imports: [RaceRegistrationComponent, TranslateModule.forRoot()],
+      imports: [RaceRegistrationComponent],
       providers: [
+        provideTranslateService(),
         { provide: RacesFacade, useValue: racesFacade },
         { provide: ActivatedRoute, useValue: { queryParams: queryParams$.asObservable() } },
       ],
@@ -210,12 +221,13 @@ describe('RaceRegistrationComponent', () => {
       expect(registrationForm()).toBeUndefined();
     });
 
-    it('should use the user id of the query parameters', () => {
+    it('UC-004 A7 BR-004: should use the query id while preserving the passed input', () => {
       queryParams$.next({ id: 'user-2' });
 
       render('user-1');
 
       expect(racesFacade.raceRegistration$).toHaveBeenCalledOnceWith('user-2');
+      expect(fixture.componentInstance.userId()).toBe('user-1');
     });
 
     it('should open the registration form without user id for anonymous users', () => {

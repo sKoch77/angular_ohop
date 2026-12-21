@@ -1,9 +1,8 @@
-import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, OnInit, Output, TemplateRef } from '@angular/core';
+import { Component, OnInit, TemplateRef, ChangeDetectionStrategy, output, input, inject } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { RacesFacade } from '../../../../../../../core/facades/races.facade';
 import { MembersFormlyModel } from '../../../../../../../models/formly/registrations/members-formly.model';
 import { RaceRegistration } from '../../../../../../../models/race-registrations/race-registrations.model';
@@ -12,33 +11,23 @@ import { PageSectionTitleComponent } from '../../../../../general/page-section/p
 
 @Component({
   selector: 'app-registration-member-list-update',
-  standalone: true,
   templateUrl: './registration-member-list-update.component.html',
   styleUrls: ['./registration-member-list-update.component.scss'],
-  imports: [
-    ConfirmDialogComponent,
-    CommonModule,
-    PageSectionTitleComponent,
-    ReactiveFormsModule,
-    FormlyModule,
-    TranslateModule,
-  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [ConfirmDialogComponent, PageSectionTitleComponent, ReactiveFormsModule, FormlyModule, TranslatePipe],
 })
 export class RegistrationMemberListUpdateComponent implements OnInit {
-  @Input() currentRaceRegistration!: RaceRegistration;
-  @Output() closeSlot = new EventEmitter<void>();
+  private racesFacade = inject(RacesFacade);
+  private modalService = inject(NgbModal);
+
+  readonly currentRaceRegistration = input.required<RaceRegistration>();
+  readonly closeSlot = output<void>();
   membersForm!: FormGroup;
-  membersFormlyModel!: MembersFormlyModel;
+  membersFormlyModel = new MembersFormlyModel();
   membersFormFields!: Array<FormlyFieldConfig>;
 
-  constructor(
-    private racesFacade: RacesFacade,
-    private modalService: NgbModal,
-    private translateService: TranslateService
-  ) {}
-
   ngOnInit() {
-    this.membersFormlyModel = new MembersFormlyModel(this.translateService, this.currentRaceRegistration.members);
+    this.membersFormlyModel.fullFillModel(this.currentRaceRegistration().members);
     this.membersForm = new FormGroup({});
     this.membersFormFields = this.membersFormlyModel.getFormFields();
   }
@@ -50,7 +39,7 @@ export class RegistrationMemberListUpdateComponent implements OnInit {
   updateTeamMemberList() {
     if (this.membersForm.valid) {
       this.racesFacade.updateRaceRegistration({
-        ...this.currentRaceRegistration,
+        ...this.currentRaceRegistration(),
         members: this.membersFormlyModel.toMemberArray(),
       });
     } else {

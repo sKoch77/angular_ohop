@@ -20,12 +20,9 @@ export const initialState: ProjectState = projectAdapter.getInitialState({});
 
 export const projectReducer = createReducer(
   initialState,
-  on(
-    loadProjectsFail,
-    (state): ProjectState => ({
-      ...state,
-    })
-  ),
+  on(loadProjectsFail, (state): ProjectState => ({
+    ...state,
+  })),
   on(loadProjectsSuccessful, (state, action): ProjectState => {
     const data = action.payload.projects as Project[];
     return projectAdapter.setAll(data, state);

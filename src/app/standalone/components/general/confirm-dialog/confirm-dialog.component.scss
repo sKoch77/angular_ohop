@@ -1,4 +1,4 @@
-@import '../../../../../assets/styles/variables.scss';
+@use '../../../../../assets/styles/variables' as *;
 
 .confirmation-dialog-validation-error-header {
   background-color: theme-color('red', 'surface');

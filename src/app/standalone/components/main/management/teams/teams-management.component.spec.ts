@@ -3,7 +3,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { FormlyBootstrapModule } from '@ngx-formly/bootstrap';
 import { provideFormlyCore } from '@ngx-formly/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 import { TeamsFacade } from '../../../../../core/facades/teams.facade';
 import { Team } from '../../../../../models/teams/teams.model';
@@ -26,8 +26,9 @@ describe('TeamsManagementComponent', () => {
     );
 
     await TestBed.configureTestingModule({
-      imports: [TeamsManagementComponent, TranslateModule.forRoot()],
+      imports: [TeamsManagementComponent],
       providers: [
+        provideTranslateService(),
         provideRouter([]),
         provideFormlyCore(),
         importProvidersFrom(FormlyBootstrapModule),

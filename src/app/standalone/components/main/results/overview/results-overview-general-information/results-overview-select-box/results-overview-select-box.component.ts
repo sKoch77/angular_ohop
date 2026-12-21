@@ -1,27 +1,33 @@
-import { CommonModule } from '@angular/common';
-import { Component, ElementRef, EventEmitter, HostListener, Input, OnInit, Output } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import {
+  Component,
+  ElementRef,
+  HostListener,
+  OnInit,
+  ChangeDetectionStrategy,
+  output,
+  input,
+  inject,
+} from '@angular/core';
 import { Race } from '../../../../../../../models/races/races.model';
 
 @Component({
   selector: 'app-results-overview-select-box',
-  standalone: true,
   styleUrls: ['./results-overview-select-box.component.scss'],
   templateUrl: './results-overview-select-box.component.html',
-  imports: [CommonModule, TranslateModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ResultsOverviewSelectBoxComponent implements OnInit {
-  @Input({ required: true }) races!: Race[];
-  @Output() readonly selectedRaceId = new EventEmitter<string>();
+  private elementRef = inject(ElementRef);
+
+  readonly races = input.required<Race[]>();
+  readonly selectedRaceId = output<string>();
 
   selectedRace!: Race;
   isDropdownOpen = false;
 
-  constructor(private elementRef: ElementRef) {}
-
   ngOnInit(): void {
-    if (this.races?.length > 0) {
-      this.selectedRace = this.races[0];
+    if (this.races()?.length > 0) {
+      this.selectedRace = this.races()[0];
     }
   }
 

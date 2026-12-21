@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { BehaviorSubject, of } from 'rxjs';
 import { AccommodationsFacade } from '../../../../core/facades/accommodations.facade';
 import { ConfigurationsFacade } from '../../../../core/facades/configurations.facade';
@@ -40,8 +40,9 @@ describe('AccommodationsComponent', () => {
     });
 
     await TestBed.configureTestingModule({
-      imports: [AccommodationsComponent, TranslateModule.forRoot()],
+      imports: [AccommodationsComponent],
       providers: [
+        provideTranslateService(),
         provideRouter([]),
         { provide: AccommodationsFacade, useValue: accommodationsFacade },
         { provide: ConfigurationsFacade, useValue: { baseURL$: of('') } },

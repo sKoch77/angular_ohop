@@ -1,8 +1,9 @@
-import { Component } from "@angular/core";
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
-  selector: "app-not-found",
+  selector: 'app-not-found',
   standalone: true,
-  templateUrl: "./not-found.component.html",
+  changeDetection: ChangeDetectionStrategy.Eager,
+  templateUrl: './not-found.component.html',
 })
 export class NotFoundComponent {}

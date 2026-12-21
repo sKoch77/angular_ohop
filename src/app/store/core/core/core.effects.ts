@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { Store } from '@ngrx/store';
 import { EMPTY, filter, iif, map, mergeMap, of, switchMap, tap, withLatestFrom } from 'rxjs';
@@ -46,17 +46,15 @@ import { getSelectedLanguage } from './core.selectors';
 
 @Injectable()
 export class CoreEffects {
-  constructor(
-    private actions$: Actions,
-    private racesService: RacesService,
-    private configurationService: ConfigurationService,
-    private authenticationService: KeycloakService,
-    private imagesService: ImagesService,
-    private teamsFacade: TeamsFacade,
-    private languageService: LanguageService,
-    private cookiesService: CookiesService,
-    private store: Store<{ core: CoreState }>
-  ) {}
+  private actions$ = inject(Actions);
+  private racesService = inject(RacesService);
+  private configurationService = inject(ConfigurationService);
+  private authenticationService = inject(KeycloakService);
+  private imagesService = inject(ImagesService);
+  private teamsFacade = inject(TeamsFacade);
+  private languageService = inject(LanguageService);
+  private cookiesService = inject(CookiesService);
+  private store = inject<Store<{ core: CoreState }>>(Store);
 
   loadConfigurations$ = createEffect(() =>
     this.actions$.pipe(

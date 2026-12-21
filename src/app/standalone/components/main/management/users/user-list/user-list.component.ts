@@ -1,8 +1,8 @@
-import { CommonModule } from '@angular/common';
-import { Component, Input, OnInit, TemplateRef } from '@angular/core';
+import { AsyncPipe, NgClass } from '@angular/common';
+import { Component, OnInit, TemplateRef, ChangeDetectionStrategy, input, inject } from '@angular/core';
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NgbHighlight, NgbModal, NgbPaginationModule } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { BehaviorSubject, combineLatest, map, Observable, startWith, switchMap } from 'rxjs';
 import { AuthFacade } from '../../../../../../core/facades/auth.facade';
 import { KeycloakUser } from '../../../../../../models/keycloak/keycloak-user.interface';
@@ -11,22 +11,26 @@ import { UserRoleUpdateComponent } from '../user-role-update/user-role-update.co
 
 @Component({
   selector: 'app-user-list',
-  standalone: true,
   templateUrl: './user-list.component.html',
   styleUrls: ['./user-list.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
-    CommonModule,
+    AsyncPipe,
+    NgClass,
     ReactiveFormsModule,
     FormsModule,
     NgbHighlight,
     NgbPaginationModule,
-    TranslateModule,
+    TranslatePipe,
     ConfirmDialogComponent,
     UserRoleUpdateComponent,
   ],
 })
 export class UserListComponent implements OnInit {
-  @Input() users$!: Observable<KeycloakUser[]>;
+  private authFacade = inject(AuthFacade);
+  private modalService = inject(NgbModal);
+
+  readonly users$ = input.required<Observable<KeycloakUser[]>>();
 
   faSort = 'bi-arrow-down-up';
   faSortUp = 'bi-arrow-up';
@@ -52,11 +56,6 @@ export class UserListComponent implements OnInit {
 
   openRoleUpdateSlot = false;
 
-  constructor(
-    private authFacade: AuthFacade,
-    private modalService: NgbModal
-  ) {}
-
   ngOnInit(): void {
     this.filteredUsers$ = combineLatest([
       this.filter.valueChanges.pipe(startWith('')),
@@ -67,7 +66,7 @@ export class UserListComponent implements OnInit {
         this.page = 1;
         this.pageSubject.next(1);
         const term = text.toLowerCase();
-        return this.users$.pipe(
+        return this.users$().pipe(
           map(list => list || []),
           map(list => {
             // First filter

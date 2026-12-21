@@ -2,7 +2,7 @@ import { importProvidersFrom } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormlyBootstrapModule } from '@ngx-formly/bootstrap';
 import { provideFormlyCore } from '@ngx-formly/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { TasksFacade } from '../../../../../../../core/facades/tasks.facade';
 import { Task } from '../../../../../../../models/tasks/tasks.model';
 import { TaskUpdateComponent } from './task-update.component';
@@ -24,8 +24,9 @@ describe('TaskUpdateComponent', () => {
     tasksFacade = jasmine.createSpyObj<TasksFacade>('TasksFacade', ['updateTask']);
 
     await TestBed.configureTestingModule({
-      imports: [TaskUpdateComponent, TranslateModule.forRoot()],
+      imports: [TaskUpdateComponent],
       providers: [
+        provideTranslateService(),
         provideFormlyCore(),
         importProvidersFrom(FormlyBootstrapModule),
         { provide: TasksFacade, useValue: tasksFacade },

@@ -1,8 +1,8 @@
-import { Component, input, OnInit } from '@angular/core';
+import { Component, input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { BehaviorSubject, of } from 'rxjs';
 import { AuthFacade } from '../../../../../core/facades/auth.facade';
 import { ConfigurationsFacade } from '../../../../../core/facades/configurations.facade';
@@ -12,7 +12,12 @@ import { User } from '../../../../../models/users/users.model';
 import { OrganizationalComponent } from './organizational.component';
 import { RaceRegistrationComponent } from './registration/race-registration.component';
 
-@Component({ selector: 'app-race-registration', standalone: true, template: '' })
+@Component({
+  selector: 'app-race-registration',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: '',
+})
 class RaceRegistrationStubComponent implements OnInit {
   userId = input<string>();
   // like the real component, which reads the user id only on initialization
@@ -37,8 +42,9 @@ describe('OrganizationalComponent', () => {
     teamsFacade = jasmine.createSpyObj<TeamsFacade>('TeamsFacade', ['loadTeams']);
 
     await TestBed.configureTestingModule({
-      imports: [OrganizationalComponent, TranslateModule.forRoot()],
+      imports: [OrganizationalComponent],
       providers: [
+        provideTranslateService(),
         provideRouter([]),
         { provide: AuthFacade, useValue: { user$: user$.asObservable() } },
         { provide: RacesFacade, useValue: racesFacade },

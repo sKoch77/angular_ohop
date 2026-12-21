@@ -1,8 +1,8 @@
-import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, DestroyRef, HostListener, inject, Input, OnInit } from '@angular/core';
+import { DecimalPipe, NgClass } from '@angular/common';
+import { ChangeDetectionStrategy, Component, DestroyRef, HostListener, inject, OnInit, input } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { combineLatest, distinctUntilChanged, filter, of, switchMap } from 'rxjs';
 import { AuthFacade } from '../../../../../../../core/facades/auth.facade';
 import { RacesFacade } from '../../../../../../../core/facades/races.facade';
@@ -13,14 +13,16 @@ import { Team } from '../../../../../../../models/teams/teams.model';
   selector: 'app-teams-tile',
   templateUrl: './teams-tile.component.html',
   styleUrls: ['./teams-tile.component.scss'],
-  standalone: true,
-  changeDetection: ChangeDetectionStrategy.Default,
-  imports: [CommonModule, RouterLink, TranslateModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [DecimalPipe, NgClass, RouterLink, TranslatePipe],
 })
 export class TeamsTileComponent implements OnInit {
-  @Input() team!: Team;
-  @Input() position!: number;
-  @Input() teamStatistics!: TeamStatistics[];
+  private authFacade = inject(AuthFacade);
+  private racesFacade = inject(RacesFacade);
+
+  readonly team = input.required<Team>();
+  readonly position = input.required<number>();
+  readonly teamStatistics = input.required<TeamStatistics[]>();
   statistics: TeamStatistics | null = null;
   yearOfLastRace: string = '';
   placeOfLastRace: number = 0;
@@ -31,11 +33,6 @@ export class TeamsTileComponent implements OnInit {
 
   private destroyRef = inject(DestroyRef);
 
-  constructor(
-    private authFacade: AuthFacade,
-    private racesFacade: RacesFacade
-  ) {}
-
   beautifyName(teamStatistics: TeamStatistics | undefined): string {
     const bestRanking = teamStatistics?.bestRanking;
     if (bestRanking) {
@@ -45,9 +42,10 @@ export class TeamsTileComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    if (this.teamStatistics) {
-      if (this.teamStatistics.length) {
-        this.statistics = this.getTeamStatistics(this.team);
+    const teamStatistics = this.teamStatistics();
+    if (teamStatistics) {
+      if (teamStatistics.length) {
+        this.statistics = this.getTeamStatistics(this.team());
 
         if (this.statistics) {
           this.yearOfLastRace = this.statistics.places[this.statistics.places.length - 1].year;
@@ -70,12 +68,14 @@ export class TeamsTileComponent implements OnInit {
   }
 
   isRegisteredTeam(): boolean {
-    return this.team && this.team.name !== 'empty';
+    const team = this.team();
+    return team && team.name !== 'empty';
   }
 
   getTeamStatistics(team: Team) {
-    if (this.teamStatistics) {
-      return this.teamStatistics.find(stat => stat.teamId === team.id) || null;
+    const teamStatistics = this.teamStatistics();
+    if (teamStatistics) {
+      return teamStatistics.find(stat => stat.teamId === team.id) || null;
     }
     return null;
   }

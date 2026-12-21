@@ -1,6 +1,5 @@
-import { CommonModule } from '@angular/common';
-import { Component, Input } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { Component, ChangeDetectionStrategy, input } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   RaceRegistration,
   RaceRegistrationStatus,
@@ -8,14 +7,14 @@ import {
 
 @Component({
   selector: 'app-registration-details',
-  standalone: true,
   templateUrl: './registration-details.component.html',
   styleUrls: ['./registration-details.component.scss'],
-  imports: [CommonModule, TranslateModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [TranslatePipe],
 })
 export class RegistrationDetailsComponent {
-  @Input({ required: true }) registration!: RaceRegistration;
-  @Input({ required: true }) memberListStatus!: string;
+  readonly registration = input.required<RaceRegistration>();
+  readonly memberListStatus = input.required<string>();
 
   readonly statusLabelKeys: Record<RaceRegistrationStatus, string> = {
     NEW: 'race.registration.status.new',

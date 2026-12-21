@@ -1,6 +1,4 @@
-import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { AuthFacade } from '../../../../../core/facades/auth.facade';
 import { KeycloakUser } from '../../../../../models/keycloak/keycloak-user.interface';
@@ -10,15 +8,17 @@ import { UserListComponent } from './user-list/user-list.component';
 
 @Component({
   selector: 'app-users-management',
-  standalone: true,
   templateUrl: './users-management.component.html',
   styleUrls: ['./users-management.component.scss'],
-  imports: [CommonModule, TranslateModule, UserListComponent, PageHeaderComponent, PageSectionComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [UserListComponent, PageHeaderComponent, PageSectionComponent],
 })
 export class UsersManagementComponent implements OnInit {
+  private authFacade = inject(AuthFacade);
+
   users$!: Observable<KeycloakUser[]>;
 
-  constructor(private authFacade: AuthFacade) {
+  constructor() {
     this.authFacade.loadKeycloakUsers();
   }
 

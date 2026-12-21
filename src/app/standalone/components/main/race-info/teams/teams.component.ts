@@ -1,6 +1,6 @@
-import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { AsyncPipe } from '@angular/common';
+import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { filter, map, Observable, switchMap } from 'rxjs';
 import { StatisticsFacade } from '../../../../../core/facades/statistics.facade';
 import { TeamsFacade } from '../../../../../core/facades/teams.facade';
@@ -12,12 +12,15 @@ import { TeamsStartingLineupComponent } from './teams-starting-lineup/teams-star
 
 @Component({
   selector: 'app-teams',
-  standalone: true,
   templateUrl: './teams.component.html',
   styleUrls: ['./teams.component.scss'],
-  imports: [CommonModule, TranslateModule, TeamsStartingLineupComponent, PageHeaderComponent, PageSectionComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [AsyncPipe, TranslatePipe, TeamsStartingLineupComponent, PageHeaderComponent, PageSectionComponent],
 })
 export class TeamsComponent implements OnInit {
+  private statisticsFacade = inject(StatisticsFacade);
+  private teamsFacade = inject(TeamsFacade);
+
   readonly raceCapacity = 20;
 
   teams$!: Observable<Team[]>;
@@ -25,10 +28,7 @@ export class TeamsComponent implements OnInit {
   attendees$!: Observable<number>;
   startingPlaces$!: Observable<{ registered: number; free: number }>;
 
-  constructor(
-    private statisticsFacade: StatisticsFacade,
-    private teamsFacade: TeamsFacade
-  ) {
+  constructor() {
     this.statisticsFacade.loadStatistics();
     this.teamsFacade.loadTeams();
   }

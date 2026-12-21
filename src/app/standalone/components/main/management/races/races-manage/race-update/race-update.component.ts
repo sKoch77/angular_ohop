@@ -1,8 +1,8 @@
-import { Component, EventEmitter, inject, Input, OnInit, Output, TemplateRef } from '@angular/core';
+import { Component, inject, OnInit, TemplateRef, ChangeDetectionStrategy, output, input } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { RacesFacade } from '../../../../../../../core/facades/races.facade';
 import { RacesModel } from '../../../../../../../models/formly/races/races-formly.model';
 import { RaceObject } from '../../../../../../../models/races/races.interface';
@@ -12,41 +12,41 @@ import { RaceConfirmationDialogComponent } from '../race-confirmation-dialog/rac
 
 @Component({
   selector: 'app-race-update',
-  standalone: true,
   templateUrl: './race-update.component.html',
   styleUrls: ['./race-update.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     ReactiveFormsModule,
     FormlyModule,
-    TranslateModule,
+    TranslatePipe,
     ConfirmDialogComponent,
     PageSectionTitleComponent,
     RaceConfirmationDialogComponent,
   ],
 })
 export class RaceUpdateComponent implements OnInit {
-  @Input() currentRace!: RaceObject;
-  @Output() closeComponent = new EventEmitter<void>();
+  private racesFacade = inject(RacesFacade);
+  private modalService = inject(NgbModal);
+
+  readonly currentRace = input.required<RaceObject>();
+  readonly closeComponent = output<void>();
   raceForm: FormGroup;
   raceModel: RacesModel;
   raceFields!: Array<FormlyFieldConfig>;
 
-  constructor(
-    private racesFacade: RacesFacade,
-    private modalService: NgbModal
-  ) {
-    this.raceModel = new RacesModel(inject(TranslateService));
+  constructor() {
+    this.raceModel = new RacesModel();
     this.raceForm = new FormGroup({});
     this.raceFields = this.raceModel.getMainFormFields();
   }
 
   ngOnInit(): void {
-    this.raceModel.fullFillModel(this.currentRace);
+    this.raceModel.fullFillModel(this.currentRace());
     this.raceForm.patchValue(this.raceModel);
   }
 
   updateRace(confirmed: boolean): void {
-    if (this.currentRace && confirmed) {
+    if (this.currentRace() && confirmed) {
       this.racesFacade.updateRace(this.raceModel.toRace());
       this.close();
     }

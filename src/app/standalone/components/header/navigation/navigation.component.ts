@@ -1,27 +1,25 @@
-import { Component, OnInit } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
-import { CommonModule } from '@angular/common';
+import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
+import { AsyncPipe } from '@angular/common';
 import { Observable } from 'rxjs';
 import { AuthFacade } from '../../../../core/facades/auth.facade';
 import { User } from '../../../../models/users/users.model';
 import { Router, RouterModule } from '@angular/router';
 
-const importModules = [CommonModule, TranslateModule, RouterModule];
+const importModules = [AsyncPipe, TranslatePipe, RouterModule];
 
 @Component({
   selector: 'app-navigation',
-  standalone: true,
   styleUrls: ['./navigation.component.scss'],
   templateUrl: './navigation.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [...importModules],
 })
 export class NavigationComponent implements OnInit {
-  user$!: Observable<User | undefined>;
+  private authFacade = inject(AuthFacade);
+  private router = inject(Router);
 
-  constructor(
-    private authFacade: AuthFacade,
-    private router: Router
-  ) {}
+  user$!: Observable<User | undefined>;
 
   ngOnInit(): void {
     this.user$ = this.authFacade.user$;

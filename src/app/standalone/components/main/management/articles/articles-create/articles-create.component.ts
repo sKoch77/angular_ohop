@@ -1,10 +1,9 @@
-import { CommonModule } from '@angular/common';
-import { Component, DestroyRef, EventEmitter, inject, OnInit, Output, TemplateRef } from '@angular/core';
+import { Component, DestroyRef, inject, OnInit, TemplateRef, ChangeDetectionStrategy, output } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { AccountFacade } from '../../../../../../core/facades/account.facade';
 import { ArticlesFacade } from '../../../../../../core/facades/articles.facade';
 import { Articles } from '../../../../../../models/articles/articles.model';
@@ -15,21 +14,24 @@ import { ArticleCreateConfirmationDialogComponent } from './article-create-confi
 
 @Component({
   selector: 'app-articles-create',
-  standalone: true,
   templateUrl: './articles-create.component.html',
   styleUrls: ['./articles-create.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     ConfirmDialogComponent,
-    CommonModule,
     ReactiveFormsModule,
     FormlyModule,
-    TranslateModule,
+    TranslatePipe,
     PageSectionTitleComponent,
     ArticleCreateConfirmationDialogComponent,
   ],
 })
 export class ArticlesCreateComponent implements OnInit {
-  @Output() terminated = new EventEmitter<boolean>();
+  private accountFacade = inject(AccountFacade);
+  private articlesFacade = inject(ArticlesFacade);
+  private modalService = inject(NgbModal);
+
+  readonly terminated = output<void>();
   createArticlesForm = new FormGroup({});
   createArticlesModel: ArticlesModel;
   createArticlesFields!: Array<FormlyFieldConfig>;
@@ -37,12 +39,8 @@ export class ArticlesCreateComponent implements OnInit {
 
   private destroyRef = inject(DestroyRef);
 
-  constructor(
-    private accountFacade: AccountFacade,
-    private articlesFacade: ArticlesFacade,
-    private modalService: NgbModal
-  ) {
-    this.createArticlesModel = new ArticlesModel(inject(TranslateService));
+  constructor() {
+    this.createArticlesModel = new ArticlesModel();
   }
 
   ngOnInit(): void {
@@ -79,6 +77,7 @@ export class ArticlesCreateComponent implements OnInit {
   }
 
   close(): void {
+    // TODO: The 'emit' function requires a mandatory boolean argument
     this.terminated.emit();
   }
 

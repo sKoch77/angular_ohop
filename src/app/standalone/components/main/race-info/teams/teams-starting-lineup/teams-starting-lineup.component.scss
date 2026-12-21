@@ -1,5 +1,5 @@
 // styling modal component
-@import '../../../../../../../assets/styles/variables.scss';
+@use '../../../../../../../assets/styles/variables' as *;
 
 .starting-lineup-container {
   display: flex;
