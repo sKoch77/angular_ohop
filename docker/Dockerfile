@@ -49,15 +49,15 @@ RUN echo 'server {\
     gzip on;\
     gzip_min_length 1000;\
     gzip_types text/plain text/css application/json application/javascript text/xml application/xml application/xml+rss text/javascript;\
-    # Scripts without a content hash in the file name are revalidated on every load\
-    location ~ ^/(theme-init\.js|silent-refresh\.js|assets/env-config\.js)$ {\
+    # index.html and scripts without a content hash in the file name are revalidated on every load\
+    location ~ ^/(index\.html|theme-init\.js|silent-refresh\.js|assets/env-config\.js)$ {\
         add_header Cache-Control "no-cache";\
         include /etc/nginx/snippets/security-headers.conf;\
     }\
     # Cache static assets\
-    location ~* \.(jpg|jpeg|png|gif|ico|css|js|woff|woff2)$ {\
+    location ~* \.(jpg|jpeg|png|gif|ico|svg|css|js|woff|woff2|ttf|eot)$ {\
         expires 1y;\
-        add_header Cache-Control "public, max-age=31536000";\
+        add_header Cache-Control "public, max-age=31536000, immutable";\
         include /etc/nginx/snippets/security-headers.conf;\
     }\
 }' > /etc/nginx/conf.d/default.conf
