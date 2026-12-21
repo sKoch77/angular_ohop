@@ -39,7 +39,7 @@ if [ -n "$KEYCLOAK_ORIGIN" ]; then
 fi
 
 cat > /etc/nginx/snippets/csp.conf << EOF
-add_header Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src $CSP_IMG; font-src 'self'; connect-src $CSP_CONNECT; frame-src $CSP_FRAME; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; worker-src 'self' blob:" always;
+add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src $CSP_IMG; font-src 'self'; connect-src $CSP_CONNECT; frame-src $CSP_FRAME; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; worker-src 'self' blob:" always;
 EOF
 
 cat > $ENV_FILE << EOF
