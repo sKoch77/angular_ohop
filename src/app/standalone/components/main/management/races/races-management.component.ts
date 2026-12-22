@@ -16,6 +16,7 @@ import { RaceCreateComponent } from './races-manage/race-create/race-create.comp
 import { RacePublishComponent } from './races-manage/race-publish/race-publish.component';
 import { RaceTableComponent } from './races-manage/race-table/race-table.component';
 import { RaceUpdateComponent } from './races-manage/race-update/race-update.component';
+import { TranslateHtmlPipe } from '../../../general/translate-html/translate-html.pipe';
 
 @Component({
   selector: 'app-races-management',
@@ -24,6 +25,7 @@ import { RaceUpdateComponent } from './races-manage/race-update/race-update.comp
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     TranslatePipe,
+    TranslateHtmlPipe,
     AddTeamComponent,
     RaceCreateComponent,
     RaceUpdateComponent,

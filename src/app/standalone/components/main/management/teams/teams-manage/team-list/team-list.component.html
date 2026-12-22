@@ -106,7 +106,8 @@
 <ng-template #deleteTeam let-modal>
   <app-confirm-dialog
     [innerHtmlTextLocalization]="
-      'teams.management.delete.modal.description' | translate: { name: $safeNavigationMigration(selectedTeam?.name) }
+      'teams.management.delete.modal.description'
+        | translateHtml: { name: $safeNavigationMigration(selectedTeam?.name) }
     "
     [confirmationButtonTextKey]="'general.yes'"
     [cancelButtonTextKey]="'general.no'"

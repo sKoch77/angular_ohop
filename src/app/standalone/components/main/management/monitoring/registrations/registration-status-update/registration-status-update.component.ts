@@ -9,13 +9,20 @@ import {
 import { ConfirmDialogComponent } from '../../../../../general/confirm-dialog/confirm-dialog.component';
 import { PageSectionTitleComponent } from '../../../../../general/page-section/page-section-title/page-section-title.component';
 import { StatusSelectBoxComponent } from './status-select-box/status-select-box.component';
+import { TranslateHtmlPipe } from '../../../../../general/translate-html/translate-html.pipe';
 
 @Component({
   selector: 'app-registration-status-update',
   templateUrl: './registration-status-update.component.html',
   styleUrls: ['./registration-status-update.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [TranslatePipe, StatusSelectBoxComponent, PageSectionTitleComponent, ConfirmDialogComponent],
+  imports: [
+    TranslatePipe,
+    TranslateHtmlPipe,
+    StatusSelectBoxComponent,
+    PageSectionTitleComponent,
+    ConfirmDialogComponent,
+  ],
 })
 export class RegistrationStatusUpdateComponent implements OnInit {
   private racesFacade = inject(RacesFacade);

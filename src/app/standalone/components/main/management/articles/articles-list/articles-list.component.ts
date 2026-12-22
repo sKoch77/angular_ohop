@@ -8,6 +8,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { BehaviorSubject, combineLatest, map, Observable, startWith, switchMap } from 'rxjs';
 import { Articles } from '../../../../../../models/articles/articles.model';
 import { ConfirmDialogComponent } from '../../../../general/confirm-dialog/confirm-dialog.component';
+import { TranslateHtmlPipe } from '../../../../general/translate-html/translate-html.pipe';
 
 @Component({
   selector: 'app-articles-list',
@@ -23,6 +24,7 @@ import { ConfirmDialogComponent } from '../../../../general/confirm-dialog/confi
     NgbPaginationModule,
     ConfirmDialogComponent,
     TranslatePipe,
+    TranslateHtmlPipe,
   ],
 })
 export class ArticlesListComponent implements OnInit {

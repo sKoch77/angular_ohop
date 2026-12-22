@@ -9,7 +9,7 @@
       <li
         class="text-danger list-element"
         [innerHTML]="
-          'general.form.invalid' | translate: { label: ('race.registration.form.team-name.label' | translate) }
+          'general.form.invalid' | translateHtml: { label: ('race.registration.form.team-name.label' | translate) }
         "
       ></li>
     } @else {
@@ -24,7 +24,7 @@
       <li
         class="text-danger list-element"
         [innerHTML]="
-          'general.form.invalid' | translate: { label: ('race.registration.form.team-leader.label' | translate) }
+          'general.form.invalid' | translateHtml: { label: ('race.registration.form.team-leader.label' | translate) }
         "
       ></li>
     } @else {
@@ -39,7 +39,7 @@
       <li
         class="text-danger list-element"
         [innerHTML]="
-          'general.form.invalid' | translate: { label: ('race.registration.form.contact.label' | translate) }
+          'general.form.invalid' | translateHtml: { label: ('race.registration.form.contact.label' | translate) }
         "
       ></li>
     } @else {

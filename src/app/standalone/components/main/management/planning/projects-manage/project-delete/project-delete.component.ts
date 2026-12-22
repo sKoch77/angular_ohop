@@ -1,19 +1,19 @@
 import { Component, DestroyRef, OnInit, ChangeDetectionStrategy, output, input, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslatePipe } from '@ngx-translate/core';
 import { withLatestFrom } from 'rxjs';
 import { ProjectsFacade } from '../../../../../../../core/facades/projects.facade';
 import { TasksFacade } from '../../../../../../../core/facades/tasks.facade';
 import { Project } from '../../../../../../../models/projects/projects.model';
 import { Task } from '../../../../../../../models/tasks/tasks.model';
 import { ConfirmDialogComponent } from '../../../../../general/confirm-dialog/confirm-dialog.component';
+import { TranslateHtmlPipe } from '../../../../../general/translate-html/translate-html.pipe';
 
 @Component({
   selector: 'app-project-delete',
   templateUrl: './project-delete.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [TranslatePipe, ConfirmDialogComponent],
+  imports: [TranslateHtmlPipe, ConfirmDialogComponent],
 })
 export class ProjectDeleteComponent implements OnInit {
   private destroyRef = inject(DestroyRef);

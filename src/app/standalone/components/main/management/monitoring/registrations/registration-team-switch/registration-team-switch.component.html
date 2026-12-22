@@ -22,7 +22,7 @@
 <ng-template #confirmation let-modal>
   <app-confirm-dialog
     [innerHtmlTextLocalization]="
-      'race.registration.assign-team.confirmation.title' | translate: { teamName: selectedTeam.name }
+      'race.registration.assign-team.confirmation.title' | translateHtml: { teamName: selectedTeam.name }
     "
     [confirmationButtonTextKey]="'general.yes'"
     [cancelButtonTextKey]="'general.no'"

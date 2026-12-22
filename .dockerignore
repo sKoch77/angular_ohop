@@ -1,0 +1,9 @@
+# Keep the Docker build context small and free of local files such as credentials
+.git
+.angular
+node_modules
+dist
+coverage
+.env
+.env.*
+*.log

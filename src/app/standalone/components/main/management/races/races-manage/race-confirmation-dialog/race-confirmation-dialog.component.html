@@ -5,12 +5,12 @@
       [innerHTML]="
         mode() === 'create'
           ? ('races.management.create.modal.description'
-            | translate: { year: $safeNavigationMigration(formGroup().get('year')?.value) })
+            | translateHtml: { year: $safeNavigationMigration(formGroup().get('year')?.value) })
           : mode() === 'update'
             ? ('races.management.update.modal.description'
-              | translate: { year: $safeNavigationMigration(formGroup().get('year')?.value) })
+              | translateHtml: { year: $safeNavigationMigration(formGroup().get('year')?.value) })
             : ('races.management.publish.modal.description'
-              | translate: { year: $safeNavigationMigration(formGroup().get('year')?.value) })
+              | translateHtml: { year: $safeNavigationMigration(formGroup().get('year')?.value) })
       "
     ></p>
     <h4>{{ 'races.management.form.general.subtitle' | translate }}:</h4>
@@ -20,7 +20,7 @@
     @if (formGroup().get('day')?.invalid) {
       <li
         class="text-danger list-element"
-        [innerHTML]="'general.form.invalid' | translate: { label: ('races.create.day.label' | translate) }"
+        [innerHTML]="'general.form.invalid' | translateHtml: { label: ('races.create.day.label' | translate) }"
       ></li>
     } @else {
       @if (formGroup().get('day')?.value) {
@@ -33,7 +33,7 @@
     @if (formGroup().get('location')?.invalid) {
       <li
         class="text-danger list-element"
-        [innerHTML]="'general.form.invalid' | translate: { label: ('races.create.location.label' | translate) }"
+        [innerHTML]="'general.form.invalid' | translateHtml: { label: ('races.create.location.label' | translate) }"
       ></li>
     } @else {
       @if (formGroup().get('location')?.value) {

@@ -81,7 +81,7 @@
 <ng-template #deleteArticle let-modal>
   <app-confirm-dialog
     [innerHtmlTextLocalization]="
-      'articles.management.delete.confirmation.modal.question' | translate: { title: selectedArticle.headline_de }
+      'articles.management.delete.confirmation.modal.question' | translateHtml: { title: selectedArticle.headline_de }
     "
     [confirmationButtonTextKey]="'general.yes'"
     [cancelButtonTextKey]="'general.no'"

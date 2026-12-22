@@ -37,7 +37,7 @@
 <!-- Delete Modal -->
 <ng-template #deleteTask let-modal>
   <app-confirm-dialog
-    [innerHtmlTextLocalization]="'tasks.delete.modal.description' | translate: { id: task().id }"
+    [innerHtmlTextLocalization]="'tasks.delete.modal.description' | translateHtml: { id: task().id }"
     [confirmationButtonTextKey]="'general.yes'"
     [cancelButtonTextKey]="'general.no'"
     (closeModal)="confirmTaskDeletion($event)"

@@ -7,6 +7,7 @@ import { ResultFacade } from '../../../../../../../../core/facades/result.facade
 import { Result } from '../../../../../../../../models/results/results.model';
 import { ConfirmDialogComponent } from '../../../../../../general/confirm-dialog/confirm-dialog.component';
 import { PageSectionTitleComponent } from '../../../../../../general/page-section/page-section-title/page-section-title.component';
+import { TranslateHtmlPipe } from '../../../../../../general/translate-html/translate-html.pipe';
 
 class RaceTimeFormlyModel {
   time!: string;
@@ -50,7 +51,14 @@ class RaceTimeFormlyModel {
   templateUrl: './manage-time.component.html',
   styleUrls: ['./manage-time.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [ReactiveFormsModule, FormlyModule, TranslatePipe, ConfirmDialogComponent, PageSectionTitleComponent],
+  imports: [
+    ReactiveFormsModule,
+    FormlyModule,
+    TranslatePipe,
+    TranslateHtmlPipe,
+    ConfirmDialogComponent,
+    PageSectionTitleComponent,
+  ],
 })
 export class ManageTimeComponent implements OnInit {
   private resultFacade = inject(ResultFacade);
