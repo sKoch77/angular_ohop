@@ -14,6 +14,7 @@ import { Team } from '../../../../../../../models/teams/teams.model';
 import { ConfirmDialogComponent } from '../../../../../general/confirm-dialog/confirm-dialog.component';
 import { ManageTimeComponent } from './manage-time/manage-time.component';
 import { RaceTableHeaderComponent } from './race-table-header/race-table-header.component';
+import { TranslateHtmlPipe } from '../../../../../general/translate-html/translate-html.pipe';
 
 @Component({
   selector: 'app-race-table',
@@ -25,6 +26,7 @@ import { RaceTableHeaderComponent } from './race-table-header/race-table-header.
     FormsModule,
     NgbPaginationModule,
     TranslatePipe,
+    TranslateHtmlPipe,
     ManageTimeComponent,
     ConfirmDialogComponent,
     RaceTableHeaderComponent,

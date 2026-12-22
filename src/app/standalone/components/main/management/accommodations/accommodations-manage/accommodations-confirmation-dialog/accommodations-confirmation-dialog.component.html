@@ -4,9 +4,9 @@
       [innerHTML]="
         creationMode()
           ? ('accommodations.management.create.modal.description'
-            | translate: { name: $safeNavigationMigration(formGroup().get('name')?.value) })
+            | translateHtml: { name: $safeNavigationMigration(formGroup().get('name')?.value) })
           : ('accommodations.management.update.modal.description'
-            | translate: { name: $safeNavigationMigration(formGroup().get('name')?.value) })
+            | translateHtml: { name: $safeNavigationMigration(formGroup().get('name')?.value) })
       "
     ></p>
     <h4>{{ 'general.form.data' | translate }}:</h4>
@@ -18,7 +18,7 @@
         class="text-danger list-element"
         [innerHTML]="
           'accommodations.management.form.invalid'
-            | translate: { label: ('accommodations.create.name.label' | translate) }
+            | translateHtml: { label: ('accommodations.create.name.label' | translate) }
         "
       ></li>
     } @else {
@@ -34,7 +34,7 @@
         class="text-danger list-element"
         [innerHTML]="
           'accommodations.management.form.invalid'
-            | translate: { label: ('accommodations.create.description-de.label' | translate) }
+            | translateHtml: { label: ('accommodations.create.description-de.label' | translate) }
         "
       ></li>
     } @else {
@@ -50,7 +50,7 @@
         class="text-danger list-element"
         [innerHTML]="
           'accommodations.management.form.invalid'
-            | translate: { label: ('accommodations.create.description-en.label' | translate) }
+            | translateHtml: { label: ('accommodations.create.description-en.label' | translate) }
         "
       ></li>
     } @else {
@@ -66,7 +66,7 @@
         class="text-danger list-element"
         [innerHTML]="
           'accommodations.management.form.invalid'
-            | translate: { label: ('accommodations.create.homepage.label' | translate) }
+            | translateHtml: { label: ('accommodations.create.homepage.label' | translate) }
         "
       ></li>
     } @else {
@@ -82,7 +82,7 @@
         class="text-danger list-element"
         [innerHTML]="
           'accommodations.management.form.invalid'
-            | translate: { label: ('accommodations.create.distance.label' | translate) }
+            | translateHtml: { label: ('accommodations.create.distance.label' | translate) }
         "
       ></li>
     } @else {
@@ -98,7 +98,7 @@
         class="text-danger list-element"
         [innerHTML]="
           'accommodations.management.form.invalid'
-            | translate: { label: ('accommodations.create.guests-number.label' | translate) }
+            | translateHtml: { label: ('accommodations.create.guests-number.label' | translate) }
         "
       ></li>
     } @else {
@@ -114,7 +114,7 @@
         class="text-danger list-element"
         [innerHTML]="
           'accommodations.management.form.invalid'
-            | translate: { label: ('accommodations.create.address-line.label' | translate) }
+            | translateHtml: { label: ('accommodations.create.address-line.label' | translate) }
         "
       ></li>
     } @else {
@@ -130,7 +130,7 @@
         class="text-danger list-element"
         [innerHTML]="
           'accommodations.management.form.invalid'
-            | translate: { label: ('accommodations.create.postal-code.label' | translate) }
+            | translateHtml: { label: ('accommodations.create.postal-code.label' | translate) }
         "
       ></li>
     } @else {
@@ -146,7 +146,7 @@
         class="text-danger list-element"
         [innerHTML]="
           'accommodations.management.form.invalid'
-            | translate: { label: ('accommodations.create.city.label' | translate) }
+            | translateHtml: { label: ('accommodations.create.city.label' | translate) }
         "
       ></li>
     } @else {

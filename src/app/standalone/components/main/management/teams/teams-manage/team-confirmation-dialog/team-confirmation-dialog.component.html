@@ -4,9 +4,9 @@
       [innerHTML]="
         creationMode()
           ? ('teams.management.create.modal.description'
-            | translate: { name: $safeNavigationMigration(formGroup().get('name')?.value) })
+            | translateHtml: { name: $safeNavigationMigration(formGroup().get('name')?.value) })
           : ('teams.management.update.modal.description'
-            | translate: { name: $safeNavigationMigration(formGroup().get('name')?.value) })
+            | translateHtml: { name: $safeNavigationMigration(formGroup().get('name')?.value) })
       "
     ></p>
     <h4>{{ 'general.form.data' | translate }}:</h4>
@@ -16,7 +16,7 @@
     @if (formGroup().get('name')?.invalid) {
       <li
         class="text-danger"
-        [innerHTML]="'teams.management.form.invalid' | translate: { label: ('teams.name' | translate) }"
+        [innerHTML]="'teams.management.form.invalid' | translateHtml: { label: ('teams.name' | translate) }"
       ></li>
     } @else {
       @if (formGroup().get('name')?.value) {
@@ -29,7 +29,7 @@
     @if (formGroup().get('club')?.invalid) {
       <li
         class="text-danger"
-        [innerHTML]="'teams.management.form.invalid' | translate: { label: ('teams.club' | translate) }"
+        [innerHTML]="'teams.management.form.invalid' | translateHtml: { label: ('teams.club' | translate) }"
       ></li>
     } @else {
       @if (formGroup().get('club')?.value) {
@@ -42,7 +42,7 @@
     @if (formGroup().get('contact')?.invalid) {
       <li
         class="text-danger"
-        [innerHTML]="'teams.management.form.invalid' | translate: { label: ('teams.contact' | translate) }"
+        [innerHTML]="'teams.management.form.invalid' | translateHtml: { label: ('teams.contact' | translate) }"
       ></li>
     } @else {
       @if (formGroup().get('contact')?.value) {
@@ -55,7 +55,7 @@
     @if (formGroup().get('homepage')?.invalid) {
       <li
         class="text-danger"
-        [innerHTML]="'teams.management.form.invalid' | translate: { label: ('teams.homepage' | translate) }"
+        [innerHTML]="'teams.management.form.invalid' | translateHtml: { label: ('teams.homepage' | translate) }"
       ></li>
     } @else {
       @if (formGroup().get('homepage')?.value) {
@@ -68,7 +68,7 @@
     @if (formGroup().get('arrivalDistance')?.invalid) {
       <li
         class="text-danger"
-        [innerHTML]="'teams.management.form.invalid' | translate: { label: ('teams.arrivaldistance' | translate) }"
+        [innerHTML]="'teams.management.form.invalid' | translateHtml: { label: ('teams.arrivaldistance' | translate) }"
       ></li>
     } @else {
       @if (formGroup().get('arrivalDistance')?.value) {

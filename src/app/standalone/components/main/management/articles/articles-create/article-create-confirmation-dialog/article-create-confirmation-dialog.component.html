@@ -8,7 +8,9 @@
     @if (formGroup().get('headline_de')?.invalid) {
       <li
         class="text-danger list-element"
-        [innerHTML]="'general.form.invalid' | translate: { label: ('articles.create.headline-de.label' | translate) }"
+        [innerHTML]="
+          'general.form.invalid' | translateHtml: { label: ('articles.create.headline-de.label' | translate) }
+        "
       ></li>
     } @else {
       @if (formGroup().get('headline_de')?.value) {
@@ -21,7 +23,9 @@
     @if (formGroup().get('headline_en')?.invalid) {
       <li
         class="text-danger list-element"
-        [innerHTML]="'general.form.invalid' | translate: { label: ('articles.create.headline-en.label' | translate) }"
+        [innerHTML]="
+          'general.form.invalid' | translateHtml: { label: ('articles.create.headline-en.label' | translate) }
+        "
       ></li>
     } @else {
       @if (formGroup().get('headline_en')?.value) {
@@ -35,7 +39,7 @@
       <li
         class="text-danger list-element"
         [innerHTML]="
-          'general.form.invalid' | translate: { label: ('articles.create.description-de.label' | translate) }
+          'general.form.invalid' | translateHtml: { label: ('articles.create.description-de.label' | translate) }
         "
       ></li>
     } @else {
@@ -50,7 +54,7 @@
       <li
         class="text-danger list-element"
         [innerHTML]="
-          'general.form.invalid' | translate: { label: ('articles.create.description-en.label' | translate) }
+          'general.form.invalid' | translateHtml: { label: ('articles.create.description-en.label' | translate) }
         "
       ></li>
     } @else {

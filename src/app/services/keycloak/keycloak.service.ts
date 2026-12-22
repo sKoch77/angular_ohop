@@ -1,7 +1,7 @@
 import { DestroyRef, Injectable, inject } from '@angular/core';
 import Keycloak from 'keycloak-js';
 import { User } from '../../models/users/users.model';
-import { forkJoin, map, Observable, of, switchMap } from 'rxjs';
+import { firstValueFrom, forkJoin, map, Observable, of, switchMap } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../environments/environment';
 import { ssoLoginSuccessful } from '../../store/core/core';
@@ -157,8 +157,13 @@ export class KeycloakService {
     }
   }
 
-  login() {
-    return this.keycloak.login();
+  /**
+   * Starts the login flow. The login page uses the language selected in the app: keycloak-js sends it as
+   * `ui_locales` (e.g. `de_DE` → `de-DE`), which Keycloak maps to the best matching realm locale.
+   */
+  async login() {
+    const { selectedLanguage } = await firstValueFrom(this.configurationsFacade.configurations$);
+    return this.keycloak.login({ locale: selectedLanguage.id.replace('_', '-') });
   }
 
   logout() {

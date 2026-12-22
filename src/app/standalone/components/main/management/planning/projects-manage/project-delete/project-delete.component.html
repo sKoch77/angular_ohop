@@ -1,5 +1,5 @@
 <app-confirm-dialog
-  [innerHtmlTextLocalization]="'projects.delete.modal.description' | translate: { title: project.title }"
+  [innerHtmlTextLocalization]="'projects.delete.modal.description' | translateHtml: { title: project.title }"
   [confirmationButtonTextKey]="'general.yes'"
   [cancelButtonTextKey]="'general.no'"
   (closeModal)="confirmProjectDeletion($event)"

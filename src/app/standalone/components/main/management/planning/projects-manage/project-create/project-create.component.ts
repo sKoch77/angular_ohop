@@ -7,13 +7,21 @@ import { ProjectsFacade } from '../../../../../../../core/facades/projects.facad
 import { ProjectsModel } from '../../../../../../../models/formly/projects/projects-formly.model';
 import { ConfirmDialogComponent } from '../../../../../general/confirm-dialog/confirm-dialog.component';
 import { PageSectionTitleComponent } from '../../../../../general/page-section/page-section-title/page-section-title.component';
+import { TranslateHtmlPipe } from '../../../../../general/translate-html/translate-html.pipe';
 
 @Component({
   selector: 'app-project-create',
   templateUrl: './project-create.component.html',
   styleUrls: ['./project-create.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [ConfirmDialogComponent, ReactiveFormsModule, FormlyModule, TranslatePipe, PageSectionTitleComponent],
+  imports: [
+    ConfirmDialogComponent,
+    ReactiveFormsModule,
+    FormlyModule,
+    TranslatePipe,
+    TranslateHtmlPipe,
+    PageSectionTitleComponent,
+  ],
 })
 export class ProjectCreateComponent {
   private modalService = inject(NgbModal);

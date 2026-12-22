@@ -87,7 +87,7 @@
   <app-confirm-dialog
     [innerHtmlTextLocalization]="
       'races.management.component.unassign-team.description'
-        | translate: { teamName: selectedTeam?.name ?? selectedResult.teamName, year: currentRace().year }
+        | translateHtml: { teamName: selectedTeam?.name ?? selectedResult.teamName, year: currentRace().year }
     "
     [confirmationButtonTextKey]="'general.yes'"
     [cancelButtonTextKey]="'general.no'"

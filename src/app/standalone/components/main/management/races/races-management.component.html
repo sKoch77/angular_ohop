@@ -86,7 +86,7 @@
 <ng-template #deleteRace let-modal>
   <app-confirm-dialog
     [innerHtmlTextLocalization]="
-      'races.management.component.delete.description' | translate: { year: currentRace ? currentRace.year : '' }
+      'races.management.component.delete.description' | translateHtml: { year: currentRace ? currentRace.year : '' }
     "
     [confirmationButtonTextKey]="'general.yes'"
     [cancelButtonTextKey]="'general.no'"

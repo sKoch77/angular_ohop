@@ -25,8 +25,8 @@
   <app-confirm-dialog
     [innerHtmlTextLocalization]="
       timeForm.invalid
-        ? ('races.management.component.time.confirmation.failure' | translate: { teamName: teamName })
-        : ('races.management.component.time.confirmation.success' | translate: { teamName: teamName })
+        ? ('races.management.component.time.confirmation.failure' | translateHtml: { teamName: teamName })
+        : ('races.management.component.time.confirmation.success' | translateHtml: { teamName: teamName })
     "
     [errorModal]="timeForm.invalid ? true : false"
     [confirmationButtonTextKey]="'general.yes'"

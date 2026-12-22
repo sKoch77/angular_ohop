@@ -1,9 +1,10 @@
 import { HttpClient } from '@angular/common/http';
 import { fakeAsync, flushMicrotasks, TestBed } from '@angular/core/testing';
 import { MockStore, provideMockStore } from '@ngrx/store/testing';
-import Keycloak, { KeycloakInitOptions, KeycloakProfile, KeycloakTokenParsed } from 'keycloak-js';
+import Keycloak, { KeycloakInitOptions, KeycloakLoginOptions, KeycloakProfile, KeycloakTokenParsed } from 'keycloak-js';
 import { Observable, of } from 'rxjs';
 import { ConfigurationsFacade } from '../../core/facades/configurations.facade';
+import { Language } from '../../models/configurations/configurations.model';
 import { KeycloakData } from '../../models/configurations/keycloak/keycloak.interface';
 import { ssoLoginSuccessful } from '../../store/core/core';
 import { KeycloakService } from './keycloak.service';
@@ -14,9 +15,13 @@ describe('KeycloakService', () => {
   let service: KeycloakService;
   let store: MockStore;
   let httpClient: jasmine.SpyObj<HttpClient>;
-  let configurationsFacade: { keycloakData$: Observable<KeycloakData | undefined> };
+  let configurationsFacade: {
+    keycloakData$: Observable<KeycloakData | undefined>;
+    configurations$: Observable<{ selectedLanguage: Language }>;
+  };
   let keycloak: {
     init: jasmine.Spy<(options: KeycloakInitOptions) => Promise<boolean>>;
+    login: jasmine.Spy<(options?: KeycloakLoginOptions) => Promise<void>>;
     updateToken: jasmine.Spy<(minValidity: number) => Promise<boolean>>;
     loadUserProfile: jasmine.Spy<() => Promise<KeycloakProfile>>;
     onTokenExpired?: () => void;
@@ -29,10 +34,14 @@ describe('KeycloakService', () => {
   beforeEach(() => {
     keycloak = {
       init: jasmine.createSpy('init').and.resolveTo(false),
+      login: jasmine.createSpy('login').and.resolveTo(),
       updateToken: jasmine.createSpy('updateToken').and.resolveTo(true),
       loadUserProfile: jasmine.createSpy('loadUserProfile').and.callFake(async () => ({ ...profile })),
     };
-    configurationsFacade = { keycloakData$: of(undefined) };
+    configurationsFacade = {
+      keycloakData$: of(undefined),
+      configurations$: of({ selectedLanguage: { id: 'de_DE', shortName: 'DE' } }),
+    };
     httpClient = jasmine.createSpyObj<HttpClient>('HttpClient', ['get']);
 
     TestBed.configureTestingModule({
@@ -155,6 +164,22 @@ describe('KeycloakService', () => {
 
       expect(service.profile.isAdmin).toBeFalsy();
       expect(service.profile.isMember).toBeFalsy();
+    });
+  });
+
+  describe('login', () => {
+    it('should open the login page in the language selected in the app', async () => {
+      await service.login();
+
+      expect(keycloak.login).toHaveBeenCalledOnceWith({ locale: 'de-DE' });
+    });
+
+    it('should follow a change of the selected language', async () => {
+      configurationsFacade.configurations$ = of({ selectedLanguage: { id: 'en_US', shortName: 'EN' } });
+
+      await service.login();
+
+      expect(keycloak.login).toHaveBeenCalledOnceWith({ locale: 'en-US' });
     });
   });
 

@@ -10,6 +10,7 @@ import { AccommodationsFacade } from '../../../../../../../core/facades/accommod
 import { Accommodations } from '../../../../../../../models/accommodations/accommodations.model';
 import { ConfirmDialogComponent } from '../../../../../general/confirm-dialog/confirm-dialog.component';
 import { AccommodationsUpdateComponent } from '../accommodations-update/accommodations-update.component';
+import { TranslateHtmlPipe } from '../../../../../general/translate-html/translate-html.pipe';
 
 @Component({
   selector: 'app-accommodations-list',
@@ -24,6 +25,7 @@ import { AccommodationsUpdateComponent } from '../accommodations-update/accommod
     NgbHighlight,
     NgbPaginationModule,
     TranslatePipe,
+    TranslateHtmlPipe,
     AccommodationsUpdateComponent,
     ConfirmDialogComponent,
   ],
