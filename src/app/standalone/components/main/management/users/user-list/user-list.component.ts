@@ -8,6 +8,7 @@ import { AuthFacade } from '../../../../../../core/facades/auth.facade';
 import { KeycloakUser } from '../../../../../../models/keycloak/keycloak-user.interface';
 import { ConfirmDialogComponent } from '../../../../general/confirm-dialog/confirm-dialog.component';
 import { UserRoleUpdateComponent } from '../user-role-update/user-role-update.component';
+import { TranslateHtmlPipe } from '../../../../general/translate-html/translate-html.pipe';
 
 @Component({
   selector: 'app-user-list',
@@ -22,6 +23,7 @@ import { UserRoleUpdateComponent } from '../user-role-update/user-role-update.co
     NgbHighlight,
     NgbPaginationModule,
     TranslatePipe,
+    TranslateHtmlPipe,
     ConfirmDialogComponent,
     UserRoleUpdateComponent,
   ],

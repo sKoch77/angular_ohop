@@ -18,13 +18,20 @@ import { Team } from '../../../../../../../models/teams/teams.model';
 import { ConfirmDialogComponent } from '../../../../../general/confirm-dialog/confirm-dialog.component';
 import { PageSectionTitleComponent } from '../../../../../general/page-section/page-section-title/page-section-title.component';
 import { AddTeamSelectBoxComponent } from './add-team-select-box/add-team-select-box.component';
+import { TranslateHtmlPipe } from '../../../../../general/translate-html/translate-html.pipe';
 
 @Component({
   selector: 'app-registration-team-switch',
   templateUrl: './registration-team-switch.component.html',
   styleUrls: ['./registration-team-switch.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [TranslatePipe, AddTeamSelectBoxComponent, PageSectionTitleComponent, ConfirmDialogComponent],
+  imports: [
+    TranslatePipe,
+    TranslateHtmlPipe,
+    AddTeamSelectBoxComponent,
+    PageSectionTitleComponent,
+    ConfirmDialogComponent,
+  ],
 })
 export class RegistrationTeamSwitchComponent implements OnInit {
   private racesFacade = inject(RacesFacade);

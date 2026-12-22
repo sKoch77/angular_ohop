@@ -100,7 +100,7 @@
   <app-confirm-dialog
     [innerHtmlTextLocalization]="
       'accommodations.management.delete.modal.description'
-        | translate: { name: $safeNavigationMigration(selectedAccommodation?.name) }
+        | translateHtml: { name: $safeNavigationMigration(selectedAccommodation?.name) }
     "
     [confirmationButtonTextKey]="'general.yes'"
     [cancelButtonTextKey]="'general.no'"

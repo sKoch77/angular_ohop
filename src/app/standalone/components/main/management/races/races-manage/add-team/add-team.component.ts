@@ -19,13 +19,20 @@ import { Team } from '../../../../../../../models/teams/teams.model';
 import { ConfirmDialogComponent } from '../../../../../general/confirm-dialog/confirm-dialog.component';
 import { PageSectionTitleComponent } from '../../../../../general/page-section/page-section-title/page-section-title.component';
 import { AddTeamSelectBoxComponent } from './add-team-select-box/add-team-select-box.component';
+import { TranslateHtmlPipe } from '../../../../../general/translate-html/translate-html.pipe';
 
 @Component({
   selector: 'app-add-team',
   templateUrl: './add-team.component.html',
   styleUrls: ['./add-team.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [TranslatePipe, ConfirmDialogComponent, PageSectionTitleComponent, AddTeamSelectBoxComponent],
+  imports: [
+    TranslatePipe,
+    TranslateHtmlPipe,
+    ConfirmDialogComponent,
+    PageSectionTitleComponent,
+    AddTeamSelectBoxComponent,
+  ],
 })
 export class AddTeamComponent implements OnInit {
   private modalService = inject(NgbModal);

@@ -7,13 +7,14 @@ import { TasksFacade } from '../../../../../../../core/facades/tasks.facade';
 import { Task } from '../../../../../../../models/tasks/tasks.model';
 import { ConfirmDialogComponent } from '../../../../../general/confirm-dialog/confirm-dialog.component';
 import { TaskUpdateComponent } from '../task-update/task-update.component';
+import { TranslateHtmlPipe } from '../../../../../general/translate-html/translate-html.pipe';
 
 @Component({
   selector: 'app-task-item',
   templateUrl: './task-item.component.html',
   styleUrls: ['./task-item.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [CdkDrag, TranslatePipe, ConfirmDialogComponent, TaskUpdateComponent],
+  imports: [CdkDrag, TranslatePipe, TranslateHtmlPipe, ConfirmDialogComponent, TaskUpdateComponent],
 })
 export class TaskItemComponent {
   private modalService = inject(NgbModal);

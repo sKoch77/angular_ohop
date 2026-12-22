@@ -10,6 +10,7 @@ import { TeamsFacade } from '../../../../../../../core/facades/teams.facade';
 import { Team } from '../../../../../../../models/teams/teams.model';
 import { ConfirmDialogComponent } from '../../../../../general/confirm-dialog/confirm-dialog.component';
 import { TeamUpdateComponent } from '../team-update/team-update.component';
+import { TranslateHtmlPipe } from '../../../../../general/translate-html/translate-html.pipe';
 
 @Component({
   selector: 'app-team-list',
@@ -25,6 +26,7 @@ import { TeamUpdateComponent } from '../team-update/team-update.component';
     NgbHighlight,
     NgbPaginationModule,
     TranslatePipe,
+    TranslateHtmlPipe,
     TeamUpdateComponent,
     ConfirmDialogComponent,
   ],
